@@ -73,6 +73,12 @@ const RoomDetail = () => {
                   <span className="text-gray-700 font-medium">Name</span>
                   <span className="text-gray-900">Tester</span>
                 </div>
+                 <div className="flex justify-between py-2">
+                  <span className="text-gray-700 font-medium">
+                    Room No
+                  </span>
+                  <span className="text-gray-900">101</span>
+                </div>
 
                 <div className="flex justify-between py-2">
                   <span className="text-gray-700 font-medium">
@@ -81,12 +87,7 @@ const RoomDetail = () => {
                   <span className="text-gray-900">2025-09-16</span>
                 </div>
 
-                <div className="flex justify-between py-2">
-                  <span className="text-gray-700 font-medium">
-                    Check-out Date
-                  </span>
-                  <span className="text-gray-900">2025-09-26</span>
-                </div>
+               
 
                 <div className="flex justify-between py-2">
                   <span className="text-gray-700 font-medium">
@@ -132,6 +133,7 @@ const RoomDetail = () => {
         >
           Change
         </button>
+         
         </div>
       </div>
     </>

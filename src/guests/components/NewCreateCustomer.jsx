@@ -1,9 +1,155 @@
-import React from 'react'
-
+import { Controller, useForm } from "react-hook-form";
+import DatePicker from "react-datepicker";
+import "react-datepicker/dist/react-datepicker.css";
+import { FaRegCalendarAlt } from "react-icons/fa";
+import { Link } from "react-router-dom";
 const NewCreateCustomer = () => {
-  return (
-    <div>NewCreateCustomer</div>
-  )
-}
+  const {
+    register,
+    handleSubmit,
+    formState: { errors },
+    control,
+  } = useForm();
 
-export default NewCreateCustomer
+  const onSubmit = (data) => {
+    console.log("Form Submitted:", data);
+  };
+
+  return (
+ 
+ <div className="p-4 sm:p-4 md:p-6 lg:p-6 mt-6 w-full flex flex-col md:mt-3">
+  <h1 className="text-2xl sm:text-3xl md:text-3xl lg:text-4xl font-bold text-[#C51114] font-serif mb-6  ">
+    Make A New Guest
+  </h1>
+
+  <form
+    onSubmit={handleSubmit(onSubmit)}
+    className="bg-white shadow-xl rounded-2xl p-6 sm:p-8 md:p-10 w-full grid grid-cols-1 md:grid-cols-2 gap-2 md:gap-6 pl-10"
+  >
+    {/* Image Upload */}
+    <div className="flex flex-col items-center justify-center bg-gray-300 rounded-xl lg:w-[300px] h-32 w-[160px] sm:h-48 md:h-52 md:w-[250px] lg:h-[150px] ml-5">
+      <span className="text-black text-sm sm:text-base">Please Select an Image</span>
+      <input type="file" className="hidden" {...register("image")} />
+    </div>
+
+    {/* Right Column */}
+    <div className="flex flex-col gap-2 sm:gap-6">
+      {/* Phone */}
+      <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4">
+        <label className="w-full sm:w-32 text-gray-700">Phone No.</label>
+        <input
+          type="text"
+          {...register("phone", { required: "Phone is required" })}
+          placeholder="Please Enter a phone number"
+          className="w-[200px] lg:w-[242px] md:w-[180px] border rounded-lg p-2  shadow-sm focus:ring-2 focus:ring-red-300"
+        />
+        {errors.phone && (
+          <span className="text-red-500 text-xs mt-1 sm:mt-0">{errors.phone.message}</span>
+        )}
+      </div>
+
+      {/* National ID */}
+      <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4">
+        <label className="w-full  sm:w-32 text-gray-700">National ID</label>
+        <input
+          type="text"
+          {...register("nationalId")}
+          placeholder="Please Enter a national ID"
+          className="w-[200px] border lg:w-[242px] md:w-[180px]  rounded-lg p-2 shadow-sm focus:ring-2 focus:ring-red-300"
+        />
+      </div>
+
+      {/* Date of Birth */}
+     <div className="flex flex-col sm:flex-row sm:items-center gap-2 lg:gap-8 xl:gap-14 sm:gap-4">
+            <label className="text-base text-gray-700 ">Date of Birth</label>
+            <div className="relative w-48 ">
+              <Controller
+                name="dob"
+                control={control}
+                render={({ field }) => (
+                  <DatePicker
+                    placeholderText="Select Date"
+                    selected={field.value}
+                    onChange={(date) => field.onChange(date)}
+                    dateFormat="MM/dd/yyyy"
+                  className=" border lg:w-[210px] md:w-[180px] w-[200px] xl:w-[250px] rounded-lg p-2 shadow-sm focus:ring-2 focus:ring-red-300"
+                  />
+                )}
+              />
+              {/* Calendar Icon */}
+              <FaRegCalendarAlt className="absolute right-0 md:right-3 xl:right-0 top-1/2 transform -translate-y-1/2 text-gray-500 pointer-events-none" />
+            </div>
+          </div>
+    </div>
+
+    {/* Name */}
+    <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 ">
+      <label className="w-full sm:w-32 text-gray-700">Name</label>
+      <input
+        type="text"
+        {...register("name", { required: "Name is required" })}
+        placeholder="Please Enter a Name"
+        className="w-[200px] lg:w-[242px] md:w-[180px] border rounded-lg p-2 shadow-sm focus:ring-2 focus:ring-red-300"
+      />
+    </div>
+
+    {/* Address */}
+    <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4">
+      <label className="w-full sm:w-32 text-gray-700">Address</label>
+      <input
+        type="text"
+        {...register("address")}
+        placeholder="Please Enter address"
+        className="w-[200px] lg:w-[242px] md:w-[180px] border rounded-lg p-2 shadow-sm focus:ring-2 focus:ring-red-300"
+      />
+    </div>
+
+    {/* Email */}
+    <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4">
+      <label className="w-full sm:w-32 text-gray-700">Email</label>
+      <input
+        type="email"
+        {...register("email", { required: "Email is required" })}
+        placeholder="Please Enter an Email"
+        className="w-[200px] lg:w-[242px] md:w-[180px] border rounded-lg p-2 shadow-sm focus:ring-2 focus:ring-red-300"
+      />
+    </div>
+
+    {/* Occupation */}
+    <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4">
+      <label className="w-full  sm:w-32 text-gray-700">Occupation</label>
+      <input
+        type="text"
+        {...register("occupation")}
+        placeholder="Please Enter occupation"
+        className="w-[200px] lg:w-[242px] md:w-[180px] border rounded-lg p-2 shadow-sm focus:ring-2 focus:ring-red-300"
+      />
+    </div>
+
+    {/* Confirm Button */}
+    <div className="col-span-2 sm:col-span-2 gap-4 flex justify-center sm:justify-end mt-4 lg:mr-34 mr-11 md:w-[180px] xl:w-[542px] md:ml-96  ">
+      <Link
+       to="/dashboard/guests"
+        
+        className="bg-[#d01114] text-white py-3 pl-24 rounded-xl shadow-lg hover:bg-red-700 w-[200px] sm:w-64 md:w-72 lg:w-[242px] "
+      >
+       Cancel
+      </Link>
+      <button
+        type="submit"
+        className="bg-[#9D5051] text-white py-3 px-6 rounded-xl shadow-lg hover:bg-red-700 w-[200px] sm:w-64 md:w-72 lg:w-[242px] "
+      >
+        Confirm
+      </button>
+       
+    </div>
+  </form>
+</div>
+
+
+
+
+  );
+};
+
+export default NewCreateCustomer;

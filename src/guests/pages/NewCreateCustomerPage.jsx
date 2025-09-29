@@ -1,17 +1,15 @@
-import React from 'react'
-import NewCreateCustomer from '../components/NewCreateCustomer'
-import Container from '../../common/components/Container'
+import React from "react";
+import NewCreateCustomer from "../components/NewCreateCustomer";
+import Container from "../../common/components/Container";
 
 const NewCreateCustomerPage = () => {
   return (
-     <section>
+    <section>
       <Container>
-          <NewCreateCustomer/>
-
+        <NewCreateCustomer />
       </Container>
-       
     </section>
-  )
-}
+  );
+};
 
-export default NewCreateCustomerPage
+export default NewCreateCustomerPage;
