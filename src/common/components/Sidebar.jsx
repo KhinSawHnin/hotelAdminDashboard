@@ -124,18 +124,14 @@ const Sidebar = ({ isOpen, onClose }) => {
   const location = useLocation();
   const currentPath = location.pathname;
 
-  // const link = (path) =>
-  //   `inline-flex items-center gap-2 pl-3 py-2 sm:py-3 md:py-4 lg:py-2.5  md:px-4 rounded-lg shadow-lg transition-colors duration-200 ${
-  //     currentPath === path
-  //       ? "bg-red-700 text-white"
-  //       : "text-red-700 bg-white hover:bg-red-700 hover:text-white"
-  //   }`;
-
   const link = (path) => {
     const isActive =
       path === "/dashboard/guests"
         ? currentPath === "/dashboard/guests" ||
           currentPath === "/dashboard/guests_create"
+        : path === "/dashboard/rooms"
+        ? currentPath === "/dashboard/rooms" ||
+          currentPath.startsWith("/dashboard/rooms-detail")
         : currentPath === path;
 
     return `inline-flex items-center gap-2 pl-3 py-2 sm:py-3 md:py-4 lg:py-2.5 md:px-4 rounded-lg shadow-lg transition-colors duration-200 ${

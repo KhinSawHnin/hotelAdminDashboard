@@ -1,17 +1,26 @@
 import React, { useState } from "react";
+import { Controller, useForm } from "react-hook-form";
+import { BiX } from "react-icons/bi";
 import {
   MdKeyboardDoubleArrowRight,
   MdOutlineArrowDropDown,
 } from "react-icons/md";
 import { Link, useParams } from "react-router-dom";
+import DatePicker from "react-datepicker";
+import "react-datepicker/dist/react-datepicker.css";
+import { FaRegCalendarAlt } from "react-icons/fa";
 
 const RoomDetail = () => {
   const [status, setStatus] = useState("");
+  const [moveRoomChoice, setMoveRoomChoice] = useState("no");
+  const [showModal, setShowModal] = useState(false);
 
   const handleStatusChange = () => {
     if (!status) return;
     alert(`Room status changed to: ${status}`);
   };
+
+  const { control } = useForm();
   return (
     <>
       <div className="p-4 w-full ">
@@ -30,7 +39,7 @@ const RoomDetail = () => {
           <div className="flex justify-between mb-6">
             {/* Room Properties */}
             <div className="w-1/2 px-6">
-              <h2 className="text-base font-serif  text-red-600 border-l-4 border-red-400 pl-2 mb-4">
+              <h2 className="text-base font-serif  text-red-600 border-l-4 border-red-400 pl-2 mb-8">
                 Room Properties
               </h2>
               <div>
@@ -64,38 +73,34 @@ const RoomDetail = () => {
 
             {/* Guest Information */}
             <div className="w-1/2 px-6">
-              <h2 className="text-base font-serif  text-red-600 border-l-4 border-red-400 pl-2 mb-4">
+              <h2 className="text-base font-serif  text-red-600 border-l-4 border-red-400 pl-2 mb-8">
                 Guest Information
               </h2>
-               <div>
+              <div>
                 <div className="space-y-4">
                   <div className="flex justify-between py-2">
-                  <span className="text-gray-700 font-medium">Name</span>
-                  <span className="text-gray-900">Tester</span>
-                </div>
-                 <div className="flex justify-between py-2">
-                  <span className="text-gray-700 font-medium">
-                    Room No
-                  </span>
-                  <span className="text-gray-900">101</span>
-                </div>
+                    <span className="text-gray-700 font-medium">Name</span>
+                    <span className="text-gray-900">Tester</span>
+                  </div>
+                  <div className="flex justify-between py-2">
+                    <span className="text-gray-700 font-medium">Room No</span>
+                    <span className="text-gray-900">101</span>
+                  </div>
 
-                <div className="flex justify-between py-2">
-                  <span className="text-gray-700 font-medium">
-                    Check-in Date
-                  </span>
-                  <span className="text-gray-900">2025-09-16</span>
-                </div>
+                  <div className="flex justify-between py-2">
+                    <span className="text-gray-700 font-medium">
+                      Check-in Date
+                    </span>
+                    <span className="text-gray-900">2025-09-16</span>
+                  </div>
 
-               
-
-                <div className="flex justify-between py-2">
-                  <span className="text-gray-700 font-medium">
-                    no of Guests
-                  </span>
-                  <span className="text-gray-900">2 nos</span>
+                  <div className="flex justify-between py-2">
+                    <span className="text-gray-700 font-medium">
+                      no of Guests
+                    </span>
+                    <span className="text-gray-900">2 nos</span>
+                  </div>
                 </div>
-              </div>
               </div>
             </div>
           </div>
@@ -104,36 +109,182 @@ const RoomDetail = () => {
           <hr className="m-6 border-gray-300" />
 
           {/* Change Room Status */}
-         <div className="px-6 pb-3"> 
-          <h2 className="text-base font-serif  text-red-600 border-l-4 border-red-400 pl-2 mb-4 ">
-                Change Room Status
-              </h2></div>
-          <div className="flex items-center gap-6 px-6">
-            <span className="text-gray-700 font-medium">Choose Status</span>
+          <div className="px-6 pb-3">
+            <h2 className="text-base font-serif  text-red-600 border-l-4 border-red-400 pl-2 mb-8 ">
+              Change Room Status
+            </h2>
+          </div>
+          <div className="flex items-center gap-6 px-6  ">
+            <span className="text-gray-700 font-medium ">Choose Status</span>
 
-            <div className="relative">
-              <select className="appearance-none bg-white border border-gray-300 rounded px-4 py-2 pr-8 text-gray-500 focus:outline-none focus:border-gray-400">
+            <div className="relative  ">
+              <select className="appearance-none bg-white border border-gray-300 rounded px-4 py-2 pr-8 text-gray-500 focus:outline-none focus:border-gray-400 w-[180px]">
                 <option>Select Status</option>
                 <option>Available</option>
                 <option>Occupied</option>
                 <option>Reserved</option>
               </select>
               <div className="absolute inset-y-0 right-0 flex items-center px-2 pointer-events-none">
-                <MdOutlineArrowDropDown  className="size-6"/>
+                <MdOutlineArrowDropDown className="size-6" />
               </div>
             </div>
           </div>
+          <div className="flex flex-col px-6 py-4 gap-4">
+            {/* Question */}
+            <div className="flex items-center gap-6">
+              <span className="text-gray-700 font-medium">
+                Do you want to move to another room?
+              </span>
+
+              {/* Yes */}
+              <label className="flex items-center gap-2">
+                <input
+                  type="radio"
+                  name="moveRoom"
+                  value="yes"
+                  checked={moveRoomChoice === "yes"}
+                  onChange={(e) => {
+                    setMoveRoomChoice(e.target.value);
+                    setShowModal(true);
+                  }}
+                  className="accent-red-700 w-4 h-4"
+                />
+                <span className="text-gray-800">Yes</span>
+              </label>
+
+              {/* No */}
+              <label className="flex items-center gap-2">
+                <input
+                  type="radio"
+                  name="moveRoom"
+                  value="no"
+                  checked={moveRoomChoice === "no"}
+                  onChange={(e) => {
+                    setMoveRoomChoice(e.target.value);
+                    setShowModal(false);
+                  }}
+                  className="accent-red-700 w-4 h-4"
+                />
+                <span className="text-gray-800">No</span>
+              </label>
+            </div>
+
+            {/* Modal Popup */}
+            {showModal && (
+              <div className="fixed inset-0 flex items-center justify-center z-50 bg-black/40  ">
+                <div className="bg-white rounded-xl shadow-2xl w-[90%] max-w-md p-6 relative h-[500px] mt-6">
+                  {/* Header */}
+                  <div className="flex justify-between items-center mb-8">
+                    <h3 className="text-[#C51114] font-base text-lg font-serif ">
+                      Change Room
+                    </h3>
+                    <BiX
+                      className="size-6 cursor-pointer text-red-700 hover:text-red-900"
+                      onClick={() => {
+                        setShowModal(false);
+                        setMoveRoomChoice("no");
+                      }}
+                    />
+                  </div>
+
+                  {/* Current Room */}
+                  <div className="mb-8 flex justify-between items-center">
+                    <label className=" text-sm font-medium text-gray-700 mb-1">
+                      Current Room
+                    </label>
+                    <select className="w-[160px] border rounded-md px-3 py-2 text-gray-700 focus:ring-red-700 focus:border-red-700">
+                      <option>1</option>
+                      <option>2</option>
+                    </select>
+                  </div>
+
+                  {/* Desire Room */}
+                  <div className="mb-8 flex justify-between items-center">
+                    <label className=" text-sm font-medium text-gray-700 mb-1">
+                      Desire Room
+                    </label>
+                    <select className="w-[160px] border rounded-md px-3 py-2 text-gray-700 focus:ring-red-700 focus:border-red-700">
+                      <option>Select Room</option>
+                      <option>MR-02</option>
+                      <option>MR-03</option>
+                    </select>
+                  </div>
+
+                  {/* Check in Date */}
+                  <div className="mb-8 flex justify-between items-center">
+                    <label className=" text-sm font-medium text-gray-700 mb-1 ">
+                      Check in Date
+                    </label>
+                    <div className="relative ">
+                      <Controller
+                        name="dob"
+                        control={control}
+                        render={({ field }) => (
+                          <DatePicker
+                            placeholderText="Select Date"
+                            selected={field.value}
+                            onChange={(date) => field.onChange(date)}
+                            dateFormat="MM/dd/yyyy"
+                            // className=" border lg:w-w-[160px] md:w-[180px] w-[200px] xl:w-w-[160px] rounded-lg p-2 shadow-sm focus:ring-2 focus:ring-red-300"
+                            className="w-[160px] border rounded-md px-3 py-2 text-gray-700 focus:ring-red-700 focus:border-red-700"
+                          />
+                        )}
+                      />
+                      {/* Calendar Icon */}
+                      <FaRegCalendarAlt className="absolute right-1 md:right-1 xl:right-1 top-1/2 transform -translate-y-1/2 text-gray-500 pointer-events-none" />
+                    </div>
+                  </div>
+
+                  {/* Check out Date */}
+                  <div className="mb-8 flex justify-between items-center">
+                    <label className=" text-sm font-medium text-gray-700 mb-1">
+                      Check out Date
+                    </label>
+                    <div className="relative ">
+                      <Controller
+                        name="dob"
+                        control={control}
+                        render={({ field }) => (
+                          <DatePicker
+                            placeholderText="Select Date"
+                            selected={field.value}
+                            onChange={(date) => field.onChange(date)}
+                            dateFormat="MM/dd/yyyy"
+                            // className=" border lg:w-w-[160px] md:w-[180px] w-[200px] xl:w-w-[160px] rounded-lg p-2 shadow-sm focus:ring-2 focus:ring-red-300"
+                            className="w-[160px] border rounded-md px-3 py-2 text-gray-700 focus:ring-red-700 focus:border-red-700"
+                          />
+                        )}
+                      />
+                      {/* Calendar Icon */}
+                      <FaRegCalendarAlt className="absolute right-1 md:right-1 xl:right-1 top-1/2 transform -translate-y-1/2 text-gray-500 pointer-events-none" />
+                    </div>
+                  </div>
+
+                  {/* Action Button */}
+
+                  <button
+                    className={`w-fit px-6 py-2 text-sm rounded-md text-white font-semibold shadow ml-40 ${
+                      status
+                        ? "bg-red-300 cursor-not-allowed"
+                        : " bg-[#9D5051] opacity-50 hover:bg-red-700 cursor-allowed"
+                    }`}
+                  >
+                    Change
+                  </button>
+                </div>
+              </div>
+            )}
+          </div>
+
           <button
-          // disabled={!status}
-          className={`w-fit px-6 py-2 text-sm rounded-md text-white font-semibold shadow ml-40 ${
-            status
-              ? "bg-red-300 cursor-not-allowed"
-              : " bg-[#9D5051] opacity-50 hover:bg-red-700 cursor-allowed"
-          }`}
-        >
-          Change
-        </button>
-         
+            className={`w-fit px-6 py-2 text-sm rounded-md text-white font-semibold shadow ml-40 ${
+              status
+                ? "bg-red-300 cursor-not-allowed"
+                : " bg-[#9D5051] opacity-50 hover:bg-red-700 cursor-allowed"
+            }`}
+          >
+            Change
+          </button>
         </div>
       </div>
     </>

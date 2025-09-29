@@ -57,7 +57,7 @@ const RoomsList = () => {
   return (
     <>
       <div className="p-6 w-full">
-        <h1 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl 3xl:text-5xl font-medium font-serif hover:text-red-500 pb-4 ">
+        <h1 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl 3xl:text-5xl font-medium font-serif hover:text-red-500 pb-4  ">
           Room Overview
         </h1>
         <div className="bg-white shadow-2xl py-5 px-4 sm:px-6 lg:px-8 3xl:px-16 max-w-[1920px] mx-auto rounded-lg">
