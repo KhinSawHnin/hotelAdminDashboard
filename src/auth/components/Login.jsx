@@ -4,12 +4,21 @@ import login_form from "../../assets/login_form.png"
 import star from "../../assets/star.png"
 import { useForm } from "react-hook-form";
 import { useNavigate } from "react-router-dom";
-
+import { useDispatch } from 'react-redux';
+import { login } from '../../stores/authSlice';
 const Login = () => {
   const { register, handleSubmit, formState: { errors } } = useForm();
   const navigate = useNavigate();
-  const onSubmit = (data) => {
-    navigate("/dashboard");
+  const dispatch=useDispatch();
+  const onSubmit =async (data) => {
+    try{
+      await dispatch(login(data)).unwrap();
+       navigate("/dashboard");
+    }
+    catch(err){
+      console.log("login error",err)
+    }
+   
   }
   return (
     <div className="relative h-screen w-full">
@@ -45,7 +54,7 @@ const Login = () => {
                   className=" bg-white border-2 px-3 py-1 rounded-lg border-red-300" placeholder='Please Enter' />
               </div>
               <div className="flex w-full justify-center">
-              <button className="bg-red-700 text-white px-6 py-1.5 rounded-md shadow-md">Login</button>
+              <button type="submit" className="bg-red-700 text-white px-6 py-1.5 rounded-md shadow-md">Login</button>
               </div>
             </form>
       </div>
