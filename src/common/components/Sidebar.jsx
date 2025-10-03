@@ -149,10 +149,10 @@ const Sidebar = ({ isOpen, onClose }) => {
       )}
 
       <div
-        className={`fixed lg:static z-50 top-0 left-0 h-screen flex flex-col
+        className={`fixed lg:static z-50 top-0 left-0 h-screen lg:h-screen flex flex-col 
           w-[45%] sm:w-2/5 md:w-2/5 lg:w-1/6 xl:w-1/5
           transform transition-transform duration-300 ease-in-out
-          bg-regal-pink font-serif
+          bg-regal-pink font-serif lg:bg-green-500 xl:bg-blue-500
           ${isOpen ? "translate-x-0" : "-translate-x-full"} lg:translate-x-0`}
       >
         {/* Desktop profile */}
@@ -174,7 +174,7 @@ const Sidebar = ({ isOpen, onClose }) => {
         </h2>
 
         {/* Links */}
-        <div className="flex flex-col flex-1 gap-4 md:gap-5 lg:px-14  px-6 py-4 sm:px-14 overflow-auto z-80">
+        <div className="flex flex-col flex-1 gap-4 md:gap-5 lg:px-14  px-6 py-4 sm:px-14 overflow-auto z-80 ">
           <Link to="/dashboard" className={link("/dashboard")}>
             <TbChartHistogram className="w-6 h-6" />
             <span className="text-sm md:text-xl">Dashboard</span>

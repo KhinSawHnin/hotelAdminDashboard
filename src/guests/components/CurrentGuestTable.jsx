@@ -33,7 +33,7 @@ const CurrentGuestTable = () => {
 
     <table className="w-full text-sm table-auto border-collapse  rounded-lg ">
       <thead>
-        <tr className="bg-[#9D505196] text-white text-left rounded-lg px-4 font-serif">
+        <tr className=" bg-[#C51114BD] text-white text-left rounded-lg px-4 font-serif">
           <th className="p-3 font-serif">No.</th>
           <th className="p-3 font-serif">Name</th>
           <th className="p-3 font-serif">Phone no</th>

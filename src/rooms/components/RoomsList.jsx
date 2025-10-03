@@ -66,20 +66,24 @@ const RoomsList = () => {
               key={floor}
               className="flex flex-col md:flex-row md:items-center gap-2 md:gap-4 mb-4"
             >
-              <div className="w-full md:w-24 font-semibold text-left md:text-right">
+              <div className="w-full md:w-24 font-semibold text-left md:text-right font-serif">
                 {floor}
               </div>
 
-              <div className="grid grid-cols-5 sm:grid-cols-10 gap-2 py-3 w-full">
+              <div className="grid grid-cols-5 sm:grid-cols-10 gap-2 py-3 w-full font-serif">
                 {rooms[index].map((roomId) => {
                   const status = getRoomStatus(roomId);
+                  const trimmedId = roomId.trim();
+
                   return (
+                      <Link key={roomId} to={`/dashboard/rooms-detail/${trimmedId }`}>
                     <div
                       key={roomId}
                       className={`h-10 md:h-12 lg:h-14 rounded px-2 py-2 text-center font-medium shadow flex items-center justify-center ${statusColors[status]}`}
                     >
                       {roomId}
                     </div>
+                    </Link>
                   );
                 })}
               </div>

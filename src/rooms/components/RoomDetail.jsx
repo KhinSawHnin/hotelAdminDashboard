@@ -5,13 +5,14 @@ import {
   MdKeyboardDoubleArrowRight,
   MdOutlineArrowDropDown,
 } from "react-icons/md";
-import { Link, useParams } from "react-router-dom";
+import { Link } from "react-router-dom";
 import DatePicker from "react-datepicker";
 import "react-datepicker/dist/react-datepicker.css";
 import { FaRegCalendarAlt } from "react-icons/fa";
 
 const RoomDetail = () => {
   const [status, setStatus] = useState("");
+
   const [moveRoomChoice, setMoveRoomChoice] = useState("no");
   const [showModal, setShowModal] = useState(false);
 
@@ -45,27 +46,27 @@ const RoomDetail = () => {
               <div>
                 <div className="space-y-4">
                   <div className="flex justify-between py-2">
-                    <span className="text-gray-700 font-medium">Room Type</span>
-                    <span className="text-gray-900">Master Bed Room</span>
+                    <span className="text-gray-700 font-medium font-serif">Room Type</span>
+                    <span className="text-gray-900 font-serif">Master Bed Room</span>
                   </div>
 
                   <div className="flex justify-between py-2">
-                    <span className="text-gray-700 font-medium">Price</span>
-                    <span className="text-gray-900">90,000 MMK</span>
+                     <span className="text-gray-700 font-medium font-serif">Price</span>
+                    <span className="text-gray-900 font-serif">90,000 MMK</span>
                   </div>
 
                   <div className="flex justify-between py-2">
-                    <span className="text-gray-700 font-medium">
+                     <span className="text-gray-700 font-medium font-serif">
                       Available Person
                     </span>
-                    <span className="text-gray-900">2 nos</span>
+                    <span className="text-gray-900 font-serif">2 nos</span>
                   </div>
 
                   <div className="flex justify-between py-2">
-                    <span className="text-gray-700 font-medium">
+                     <span className="text-gray-700 font-medium font-serif">
                       Current Status
                     </span>
-                    <span className="text-red-500 font-medium">Occupied</span>
+                    <span className="text-red-500 font-medium font-serif">Occupied</span>
                   </div>
                 </div>
               </div>
@@ -79,26 +80,26 @@ const RoomDetail = () => {
               <div>
                 <div className="space-y-4">
                   <div className="flex justify-between py-2">
-                    <span className="text-gray-700 font-medium">Name</span>
-                    <span className="text-gray-900">Tester</span>
+                     <span className="text-gray-700 font-medium font-serif">Name</span>
+                    <span className="text-gray-900 font-serif">Tester</span>
                   </div>
                   <div className="flex justify-between py-2">
-                    <span className="text-gray-700 font-medium">Room No</span>
-                    <span className="text-gray-900">101</span>
+                     <span className="text-gray-700 font-medium font-serif">Room No</span>
+                    <span className="text-gray-900 font-serif">101</span>
                   </div>
 
                   <div className="flex justify-between py-2">
-                    <span className="text-gray-700 font-medium">
+                     <span className="text-gray-700 font-medium font-serif">
                       Check-in Date
                     </span>
-                    <span className="text-gray-900">2025-09-16</span>
+                    <span className="text-gray-900 font-serif">2025-09-16</span>
                   </div>
 
                   <div className="flex justify-between py-2">
-                    <span className="text-gray-700 font-medium">
+                     <span className="text-gray-700 font-medium font-serif">
                       no of Guests
                     </span>
-                    <span className="text-gray-900">2 nos</span>
+                    <span className="text-gray-900 font-serif">2 nos</span>
                   </div>
                 </div>
               </div>
@@ -115,10 +116,14 @@ const RoomDetail = () => {
             </h2>
           </div>
           <div className="flex items-center gap-6 px-6  ">
-            <span className="text-gray-700 font-medium ">Choose Status</span>
+            <span className="text-gray-700 font-medium font-serif">Choose Status</span>
 
             <div className="relative  ">
-              <select className="appearance-none bg-white border border-gray-300 rounded px-4 py-2 pr-8 text-gray-500 focus:outline-none focus:border-gray-400 w-[180px]">
+              <select
+                className="appearance-none bg-white border border-gray-300 rounded px-4 py-2 pr-8 text-gray-500 focus:outline-none focus:border-gray-400 w-[180px] font-serif"
+                value={status}
+                onChange={(e) => setStatus(e.target.value)}
+              >
                 <option>Select Status</option>
                 <option>Available</option>
                 <option>Occupied</option>
@@ -132,12 +137,12 @@ const RoomDetail = () => {
           <div className="flex flex-col px-6 py-4 gap-4">
             {/* Question */}
             <div className="flex items-center gap-6">
-              <span className="text-gray-700 font-medium">
+               <span className="text-gray-700 font-medium font-serif">
                 Do you want to move to another room?
               </span>
 
               {/* Yes */}
-              <label className="flex items-center gap-2">
+              <label className="flex items-center gap-2 font-serif">
                 <input
                   type="radio"
                   name="moveRoom"
@@ -145,7 +150,7 @@ const RoomDetail = () => {
                   checked={moveRoomChoice === "yes"}
                   onChange={(e) => {
                     setMoveRoomChoice(e.target.value);
-                    setShowModal(true);
+                    // setShowModal(true);
                   }}
                   className="accent-red-700 w-4 h-4"
                 />
@@ -153,7 +158,7 @@ const RoomDetail = () => {
               </label>
 
               {/* No */}
-              <label className="flex items-center gap-2">
+              <label className="flex items-center gap-2 font-serif">
                 <input
                   type="radio"
                   name="moveRoom"
@@ -161,7 +166,7 @@ const RoomDetail = () => {
                   checked={moveRoomChoice === "no"}
                   onChange={(e) => {
                     setMoveRoomChoice(e.target.value);
-                    setShowModal(false);
+                    // setShowModal(false);
                   }}
                   className="accent-red-700 w-4 h-4"
                 />
@@ -172,7 +177,7 @@ const RoomDetail = () => {
             {/* Modal Popup */}
             {showModal && (
               <div className="fixed inset-0 flex items-center justify-center z-50 bg-black/40  ">
-                <div className="bg-white rounded-xl shadow-2xl w-[90%] max-w-md p-6 relative h-[500px] mt-6">
+                <div className="bg-white rounded-xl shadow-2xl w-[90%] max-w-md p-6 relative h-[500px] mt-6 flex flex-col justify-between items">
                   {/* Header */}
                   <div className="flex justify-between items-center mb-8">
                     <h3 className="text-[#C51114] font-base text-lg font-serif ">
@@ -189,7 +194,7 @@ const RoomDetail = () => {
 
                   {/* Current Room */}
                   <div className="mb-8 flex justify-between items-center">
-                    <label className=" text-sm font-medium text-gray-700 mb-1">
+                    <label className=" text-sm font-medium text-gray-700 mb-1 font-serif">
                       Current Room
                     </label>
                     <select className="w-[160px] border rounded-md px-3 py-2 text-gray-700 focus:ring-red-700 focus:border-red-700">
@@ -200,10 +205,11 @@ const RoomDetail = () => {
 
                   {/* Desire Room */}
                   <div className="mb-8 flex justify-between items-center">
-                    <label className=" text-sm font-medium text-gray-700 mb-1">
+                  <label className=" text-sm font-medium text-gray-700 mb-1 font-serif">
+
                       Desire Room
                     </label>
-                    <select className="w-[160px] border rounded-md px-3 py-2 text-gray-700 focus:ring-red-700 focus:border-red-700">
+                    <select className="w-[160px] border rounded-md px-3 py-2 text-gray-700 focus:ring-red-700 focus:border-red-700 font-serif">
                       <option>Select Room</option>
                       <option>MR-02</option>
                       <option>MR-03</option>
@@ -212,7 +218,7 @@ const RoomDetail = () => {
 
                   {/* Check in Date */}
                   <div className="mb-8 flex justify-between items-center">
-                    <label className=" text-sm font-medium text-gray-700 mb-1 ">
+                    <label className=" text-sm font-medium text-gray-700 mb-1  font-serif">
                       Check in Date
                     </label>
                     <div className="relative ">
@@ -237,7 +243,8 @@ const RoomDetail = () => {
 
                   {/* Check out Date */}
                   <div className="mb-8 flex justify-between items-center">
-                    <label className=" text-sm font-medium text-gray-700 mb-1">
+                                      <label className=" text-sm font-medium text-gray-700 mb-1 font-serif">
+
                       Check out Date
                     </label>
                     <div className="relative ">
@@ -262,26 +269,29 @@ const RoomDetail = () => {
 
                   {/* Action Button */}
 
-                  <button
-                    className={`w-fit px-6 py-2 text-sm rounded-md text-white font-semibold shadow ml-40 ${
-                      status
-                        ? "bg-red-300 cursor-not-allowed"
-                        : " bg-[#9D5051] opacity-50 hover:bg-red-700 cursor-allowed"
-                    }`}
-                  >
-                    Change
-                  </button>
+                  <div className="w-full flex justify-end ">
+                    <button
+                      className={` w-[100px] border rounded-md px-3 py-2 text-gray-700 focus:ring-red-700 focus:border-red-500  bg-[#C39596] mr-14 font-serif`}
+                    >
+                      Change
+                    </button>
+                  </div>
                 </div>
               </div>
             )}
           </div>
 
           <button
-            className={`w-fit px-6 py-2 text-sm rounded-md text-white font-semibold shadow ml-40 ${
-              status
-                ? "bg-red-300 cursor-not-allowed"
-                : " bg-[#9D5051] opacity-50 hover:bg-red-700 cursor-allowed"
+            className={`w-fit px-6 py-3 text-sm rounded-md text-white font-semibold shadow ml-40 font-serif ${
+              status === "" || moveRoomChoice !== "yes"
+                ? "bg-[#C39596]   cursor-not-allowed"
+                : "bg-[#9D5051] opacity-90 hover:bg-red-700 cursor-pointer"
             }`}
+            onClick={() => {
+              if (status !== "" && moveRoomChoice === "yes") {
+                setShowModal(true);
+              }
+            }}
           >
             Change
           </button>
