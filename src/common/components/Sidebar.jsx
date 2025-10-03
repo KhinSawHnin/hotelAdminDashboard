@@ -195,7 +195,7 @@ const Sidebar = ({ isOpen, onClose }) => {
             <FaPeopleRoof className="w-6 h-6" />
             <span className="text-sm md:text-xl">Guests</span>
           </Link>
-          <Link to="/dashboard/finance" className={link("/dashboard/finance")}>
+          <Link to="/dashboard/balance_sheet" className={link("/dashboard/balance_sheet")}>
             <TbReportMoney className="w-6 h-6" />
             <span className="text-sm md:text-xl">Finance</span>
           </Link>
