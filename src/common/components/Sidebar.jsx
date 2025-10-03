@@ -119,6 +119,7 @@ import { FaPeopleRoof } from "react-icons/fa6";
 import { TbReportMoney } from "react-icons/tb";
 import { formatCreatedAt } from "../../utils/date";
 import { IoLogOutOutline } from "react-icons/io5";
+import { PiUserListLight } from "react-icons/pi";
 
 const Sidebar = ({ isOpen, onClose }) => {
   const location = useLocation();
@@ -197,6 +198,10 @@ const Sidebar = ({ isOpen, onClose }) => {
           <Link to="/dashboard/finance" className={link("/dashboard/finance")}>
             <TbReportMoney className="w-6 h-6" />
             <span className="text-sm md:text-xl">Finance</span>
+          </Link>
+          <Link to="/dashboard/staff" className={link("/dashboard/staff")}>
+            <PiUserListLight  className="w-6 h-6" />
+            <span className="text-sm md:text-xl">Staff</span>
           </Link>
         </div>
 
