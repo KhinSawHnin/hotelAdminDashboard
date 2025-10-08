@@ -1,14 +1,14 @@
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
-import { buildCreateApi } from "@reduxjs/toolkit/query";
+
 import axios from "axios";
 import toast from "react-hot-toast";
-const apiUrl="http://localhost:9984"
+const apiUrl=`${import.meta.env.VITE_API_URL}/users/api`;
 export const login=createAsyncThunk(
   "auth/login",async(formData,{rejectWithValue})=>{
     try{
       const response =await axios.post(`${apiUrl}/signin`,formData);
       localStorage.setItem("authData",JSON.stringify(response.data));
-      toast.success("Login Successful!")
+      toast.success(response.data.message)
       console.log("response",response.data)
       return response.data;
     }catch(error){
