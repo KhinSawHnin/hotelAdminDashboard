@@ -3,12 +3,15 @@ import { combineReducers, configureStore } from "@reduxjs/toolkit";
 import persistReducer from "redux-persist/es/persistReducer";
 import persistStore from "redux-persist/es/persistStore";
 import authReducer from "../stores/authSlice"
+import staffReducer from "../stores/staffSlice"
 const persistConfig={
     key:"root",
     storage,
 }
 const rootReducer = combineReducers({
   auth: authReducer,
+ staff:staffReducer,
+  
 })
 
 const persistedReducer =persistReducer(persistConfig,rootReducer);

@@ -2,9 +2,13 @@ import React, { useState } from 'react'
 import StaffListTable from './StaffListTable';
 import { FaSearch } from "react-icons/fa";
 import NewCreateStaff from './NewCreateStaff';
+
 const StaffList = () => {
+  
    const [activeTab, setActiveTab] = useState("staff");
    
+
+
 
   return (
     <div className="p-6 mt-6 w-full">
@@ -56,7 +60,7 @@ const StaffList = () => {
       <div className="py-4">
         {activeTab === "staff" && <StaffListTable/>}
 
-        {activeTab === "register" && <NewCreateStaff/>}
+        {activeTab === "register" && <NewCreateStaff  />}
       </div>
     </div>
   );

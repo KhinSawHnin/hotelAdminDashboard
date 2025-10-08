@@ -98,7 +98,7 @@ const Navbar = ({ onMenuClick }) => {
           <div className="flex items-center gap-6 text-red-600">
             <div className="flex  flex-col items-center gap-2">
               <IoPersonOutline className="w-6 h-6" />
-              <span className="text-base">{authData?.response.email}</span>
+              <span className="text-base">{authData?.response?.email}</span>
             </div>
 
             {/* Logout */}

@@ -7,9 +7,10 @@ export const login=createAsyncThunk(
   "auth/login",async(formData,{rejectWithValue})=>{
     try{
       const response =await axios.post(`${apiUrl}/signin`,formData);
+       
       localStorage.setItem("authData",JSON.stringify(response.data));
       toast.success(response.data.message)
-      console.log("response",response.data)
+      // console.log("response",response.data)
       return response.data;
     }catch(error){
       return rejectWithValue(error.response.data);
