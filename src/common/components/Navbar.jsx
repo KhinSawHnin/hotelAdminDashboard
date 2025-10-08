@@ -45,6 +45,7 @@
 // };
 
 // export default Navbar;
+
 // Navbar.jsx
 import React from "react";
 import { FaBars } from "react-icons/fa6";

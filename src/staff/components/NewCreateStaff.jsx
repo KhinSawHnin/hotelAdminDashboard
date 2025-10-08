@@ -151,7 +151,7 @@ const NewCreateStaff = () => {
 
         {/* Joined Date */}
         <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 font-serif">
-          <label className="w-full  sm:w-32 text-gray-700">Salary</label>
+          <label className="w-full  sm:w-32 text-gray-700">Password</label>
           <input
             type="text"
             {...register("salary")}
