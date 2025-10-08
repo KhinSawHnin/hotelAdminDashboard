@@ -33,7 +33,7 @@ const CurrentGuestTable = () => {
 
     <table className="w-full text-sm table-auto border-collapse  rounded-lg ">
       <thead>
-        <tr className="bg-[#9D505196] text-white text-left rounded-lg px-4 font-serif">
+        <tr className=" bg-[#C51114BD] text-white text-left rounded-lg px-4 font-serif">
           <th className="p-3 font-serif">No.</th>
           <th className="p-3 font-serif">Name</th>
           <th className="p-3 font-serif">Phone no</th>
@@ -48,7 +48,7 @@ const CurrentGuestTable = () => {
       </thead>
       <tbody>
       {guestData.map((guest, idx) => (
-                <tr key={idx} className=" hover:bg-gray-100">
+                <tr key={idx} className=" hover:bg-gray-100 h-[50px]">
                   <td className="p-2 font-serif">{idx + 1}</td>
                   <td className="p-2 font-serif">{guest.name}</td>
                   <td className="p-2 font-serif">{guest.phone}</td>
@@ -64,10 +64,11 @@ const CurrentGuestTable = () => {
 
       </tbody>
     </table>
-    <div className="flex justify-end items-center p-3 text-sm">
+   
+  </div>
+   <div className="flex justify-end items-center p-3 text-sm">
       <span>{`<< < 1 out of 1 > >>`}</span>
     </div>
-  </div>
     </>
   )
 }

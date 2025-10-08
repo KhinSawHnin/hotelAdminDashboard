@@ -10,7 +10,7 @@ const HomePage = () => {
     phoneToggleMenu,
     closeMenuIcon}=useResponsive();
   return (
-    <div className="flex">
+    <div className="flex ">
        <Sidebar isOpen={sidebarOpen} onClose={closeMenuIcon} />
       <div className="flex-1">
         <Navbar onMenuClick={phoneToggleMenu} />

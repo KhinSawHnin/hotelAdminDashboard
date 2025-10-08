@@ -1,4 +1,5 @@
 import React from "react";
+import { Link } from "react-router-dom";
 
 const RoomsList = () => {
   const statusColors = {
@@ -55,34 +56,48 @@ const RoomsList = () => {
   };
   return (
     <>
-     <div className="p-6 w-full">
- <h1 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl 3xl:text-5xl font-medium font-serif hover:text-red-500 pb-4 ">
-    Room Overview
-  </h1>
-<div className="bg-white shadow-2xl py-5 px-4 sm:px-6 lg:px-8 3xl:px-16 max-w-[1920px] mx-auto rounded-lg">
-  {floors.map((floor, index) => (
-    <div key={floor} className="flex flex-col md:flex-row md:items-center gap-2 md:gap-4 mb-4">
-      <div className="w-full md:w-24 font-semibold text-left md:text-right">{floor}</div>
-
-      <div className="grid grid-cols-5 sm:grid-cols-10 gap-2 py-3 w-full">
-        {rooms[index].map((roomId) => {
-          const status = getRoomStatus(roomId);
-          return (
+      <div className="p-6 w-full">
+        <h1 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl 3xl:text-5xl font-medium font-serif hover:text-red-500 pb-4  ">
+          Room Overview
+        </h1>
+        <div className="bg-white shadow-2xl py-5 px-4 sm:px-6 lg:px-8 3xl:px-16 max-w-[1920px] mx-auto rounded-lg">
+          {floors.map((floor, index) => (
             <div
-              key={roomId}
-              className={`h-10 md:h-12 lg:h-14 rounded px-2 py-2 text-center font-medium shadow flex items-center justify-center ${statusColors[status]}`}
+              key={floor}
+              className="flex flex-col md:flex-row md:items-center gap-2 md:gap-4 mb-4"
             >
-              {roomId}
+              <div className="w-full md:w-24 font-semibold text-left md:text-right font-serif">
+                {floor}
+              </div>
+
+              <div className="grid grid-cols-5 sm:grid-cols-10 gap-2 py-3 w-full font-serif">
+                {rooms[index].map((roomId) => {
+                  const status = getRoomStatus(roomId);
+                  const trimmedId = roomId.trim();
+
+                  return (
+                      <Link key={roomId} to={`/dashboard/rooms-detail/${trimmedId }`}>
+                    <div
+                      key={roomId}
+                      className={`h-10 md:h-12 lg:h-14 rounded px-2 py-2 text-center font-medium shadow flex items-center justify-center ${statusColors[status]}`}
+                    >
+                      {roomId}
+                    </div>
+                    </Link>
+                  );
+                })}
+              </div>
             </div>
-          );
-        })}
+          ))}
+           {/* <Link to="/dashboard/rooms-add"
+          className={`px-4 py-1.5 text-md font-medium transition-all rounded-lg  font-serif bg-[#C51114BD] text-white shadow-xl `}
+        >
+          Add Customer
+        </Link> */}
+        </div>
+
+       
       </div>
-    </div>
-  ))}
-</div>
-
-  </div>
-
     </>
   );
 };

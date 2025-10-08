@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { FaSearch } from "react-icons/fa";
-import { Link } from "react-router-dom";
+import { Link, NavLink } from "react-router-dom";
 import CurrentGuestTable from "./CurrentGuestTable";
 import CustomerRecords from "./CustomerRecords";
 
@@ -41,17 +41,22 @@ const GuestManager = () => {
                 <input
                   type="text"
                   placeholder="Search. . ."
-                  className="border-b w-[180px] px-3 py-1 focus:outline-none text-[#C51114BD] placeholder:text-[#C51114BD]"
+                  className="border-b w-[200px] px-3 py-1 focus:outline-none text-[#C51114BD] placeholder:text-[#C51114BD]"
                 />
                 <FaSearch className="absolute right-2 top-2 text-[#C51114BD] text-sm" />
               </div>
-
-              <Link
-                to="/dashboard/guest_create"
-                className="text-[#C39596] text-md font-semibold underline font-serif"
-              >
-                Make a New Guest Here!
-              </Link>
+              {activeTab === "current" && (
+                <NavLink
+                  to="/dashboard/guests_create"
+                  className={({ isActive }) =>
+                    isActive
+                      ? "text-white bg-red-700"
+                      : "text-[#C39596] text-base font-semibold underline font-serif"
+                  }
+                >
+                  Make a New Guest Here!
+                </NavLink>
+              )}
             </div>
           </div>
         )}
@@ -63,16 +68,6 @@ const GuestManager = () => {
 
         {activeTab === "records" && <CustomerRecords />}
       </div>
-
-      {/* Create Guest Page */}
-      {activeTab === "create" && (
-        <div className="mt-10 text-center">
-          <h1 className="text-2xl font-bold text-[#b33e3e] font-serif">
-            Create New Guest
-          </h1>
-         
-        </div>
-      )}
     </div>
   );
 };

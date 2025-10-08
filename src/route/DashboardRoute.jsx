@@ -4,6 +4,7 @@ import bookingRoute from "./bookingRoute";
 import financeRoute from "./financeRoute";
 import guestsRoute from "./guestsRoute";
 import roomRoute from "./roomRoute";
+import staffRoute from "./staffRoute";
 const DashboardRoute = [
   {
     path: "/dashboard",
@@ -16,7 +17,8 @@ const DashboardRoute = [
       ...bookingRoute,
       ...roomRoute,
       ...guestsRoute,
-      ...financeRoute
+      ...financeRoute,
+      ...staffRoute
     ],
   },
 ];

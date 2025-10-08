@@ -32,11 +32,11 @@
 //       {/* Sidebar width */}
 //       <div
 //         className={`
-//           fixed lg:static  z-30 top-0 left-0 h-screen 
+//           fixed lg:static  z-30 top-0 left-0 h-screen
 //           w-[45%] sm:w-2/5 md:w-2/5 lg:w-[35%] xl:w-1/5
 //           transform transition-transform duration-300 ease-in-out
-//           bg-regal-pink font-serif  
-//           ${isOpen ? "translate-x-0" : "-translate-x-full"} 
+//           bg-regal-pink font-serif
+//           ${isOpen ? "translate-x-0" : "-translate-x-full"}
 //           lg:translate-x-0
 //         `}
 //         onClick={onClose}
@@ -61,8 +61,8 @@
 //         {/* Links */}
 //         <div className="flex flex-col pl-6 pr-6 sm:pl-8 sm:pr-10 pt-6 md:pl-10 md:pr-16 py-7 gap-4 sm:gap-5 md:gap-6   lg:pt-4  sm:pt-4 md:pt-8 ">
 //           <h2
-//             className=" lg:hidden 
-//     text-base sm:text-lg md:text-xl 
+//             className=" lg:hidden
+//     text-base sm:text-lg md:text-xl
 //     font-semibold
 //     text-white
 //     text-center sm:text-left
@@ -119,35 +119,47 @@ import { FaPeopleRoof } from "react-icons/fa6";
 import { TbReportMoney } from "react-icons/tb";
 import { formatCreatedAt } from "../../utils/date";
 import { IoLogOutOutline } from "react-icons/io5";
-
+import { PiUserListLight } from "react-icons/pi";
 
 const Sidebar = ({ isOpen, onClose }) => {
   const location = useLocation();
   const currentPath = location.pathname;
 
-  const link = (path) =>
-    `inline-flex items-center gap-2 pl-3 py-2 sm:py-3 md:py-4 lg:py-2.5  md:px-4 rounded-lg shadow-lg transition-colors duration-200 ${
-      currentPath === path
+  const link = (path) => {
+    const isActive =
+      path === "/dashboard/guests"
+        ? currentPath === "/dashboard/guests" ||
+          currentPath === "/dashboard/guests_create"
+        : path === "/dashboard/rooms"
+        ? currentPath === "/dashboard/rooms" ||
+          currentPath.startsWith("/dashboard/rooms-detail")
+        : currentPath === path;
+
+    return `inline-flex items-center gap-2 pl-3 py-2 sm:py-3 md:py-4 lg:py-2.5 md:px-4 rounded-lg shadow-lg transition-colors duration-200 ${
+      isActive
         ? "bg-red-700 text-white"
         : "text-red-700 bg-white hover:bg-red-700 hover:text-white"
     }`;
+  };
 
   return (
     <>
       {/* Overlay for mobile */}
-      {isOpen && <div className="fixed inset-0 z-50 lg:hidden" onClick={onClose} />}
+      {isOpen && (
+        <div className="fixed inset-0 z-50 lg:hidden" onClick={onClose} />
+      )}
 
       <div
-        className={`fixed lg:static z-50 top-0 left-0 h-screen flex flex-col
+        className={`fixed lg:static z-50 top-0 left-0 h-screen lg:h-screen flex flex-col 
           w-[45%] sm:w-2/5 md:w-2/5 lg:w-1/6 xl:w-1/5
           transform transition-transform duration-300 ease-in-out
-          bg-regal-pink font-serif
+          bg-regal-pink font-serif lg:bg-green-500 xl:bg-blue-500
           ${isOpen ? "translate-x-0" : "-translate-x-full"} lg:translate-x-0`}
       >
         {/* Desktop profile */}
         <div className="hidden lg:flex items-center gap-4 p-4 lg:pl-8">
-           <img
-             src={login_form}
+          <img
+            src={login_form}
             alt="Profile"
             className="w-14 sm:w-16 md:w-20 lg:w-20 3xl:w-24 rounded-full lg:ml-4"
           />
@@ -160,15 +172,18 @@ const Sidebar = ({ isOpen, onClose }) => {
         {/* Mobile/Tablet date */}
         <h2 className="lg:hidden text-center md:text-2xl md:mt-4 sm:my-3 sm:text-center md:mb-3 md:text-center  text-white font-semibold px-6 pt-4 sm:text-lg">
           {formatCreatedAt(Date.now())}
-        </h2> 
+        </h2>
 
         {/* Links */}
-        <div className="flex flex-col flex-1 gap-4 md:gap-5 lg:px-14  px-6 py-4 sm:px-14 overflow-auto z-80">
+        <div className="flex flex-col flex-1 gap-4 md:gap-5 lg:px-14  px-6 py-4 sm:px-14 overflow-auto z-80 ">
           <Link to="/dashboard" className={link("/dashboard")}>
             <TbChartHistogram className="w-6 h-6" />
             <span className="text-sm md:text-xl">Dashboard</span>
           </Link>
-          <Link to="/dashboard/bookings" className={link("/dashboard/bookings")}>
+          <Link
+            to="/dashboard/bookings"
+            className={link("/dashboard/bookings")}
+          >
             <BsEnvelopePlus className="w-6 h-6" />
             <span className="text-sm md:text-xl">Bookings</span>
           </Link>
@@ -180,16 +195,22 @@ const Sidebar = ({ isOpen, onClose }) => {
             <FaPeopleRoof className="w-6 h-6" />
             <span className="text-sm md:text-xl">Guests</span>
           </Link>
-          <Link to="/dashboard/finance" className={link("/dashboard/finance")}>
+          <Link to="/dashboard/balance_sheet" className={link("/dashboard/balance_sheet")}>
             <TbReportMoney className="w-6 h-6" />
             <span className="text-sm md:text-xl">Finance</span>
+          </Link>
+          <Link to="/dashboard/staff" className={link("/dashboard/staff")}>
+            <PiUserListLight  className="w-6 h-6" />
+            <span className="text-sm md:text-xl">Staff</span>
           </Link>
         </div>
 
         {/* Logout (mobile/tablet) */}
         <div className="flex flex-col items-center lg:hidden px-6 py-4 md:mb-4  border-t border-red-600">
           <IoLogOutOutline className="w-6 h-6 sm:w-7 sm:h-7 text-white md:size-9" />
-          <span className="text-xs sm:text-sm md:text-base text-white">Logout</span>
+          <span className="text-xs sm:text-sm md:text-base text-white">
+            Logout
+          </span>
         </div>
       </div>
     </>

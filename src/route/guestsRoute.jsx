@@ -15,7 +15,7 @@ const guestsRoute=[
     //     element:<CustomerRecordsPage/>
     // },
      {
-        path:"guest_create",
+        path:"guests_create",
         element:<NewCreateCustomerPage/>
     }
 ]

@@ -58,7 +58,7 @@ const CustomerRecords = () => {
       </thead>
       <tbody>
       {recordData .map((guest, idx) => (
-                <tr key={idx} className=" hover:bg-gray-100">
+                <tr key={idx} className=" hover:bg-gray-100 h-[50px]">
                   <td className="p-2 font-serif">{idx + 1}</td>
                   <td className="p-2 font-serif">{guest.name}</td>
                   <td className="p-2 font-serif">{guest.phone}</td>
@@ -74,10 +74,11 @@ const CustomerRecords = () => {
 
       </tbody>
     </table>
-    <div className="flex justify-end items-center p-3 text-sm">
+   
+  </div>
+   <div className="flex justify-end items-center p-3 text-sm">
       <span>{`<< < 1 out of 1 > >>`}</span>
     </div>
-  </div>
     </>
   )
 }
