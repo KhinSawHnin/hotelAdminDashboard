@@ -8,11 +8,12 @@ import { useDispatch } from "react-redux";
 import { login } from "../../stores/authSlice";
 import { FaEye, FaEyeSlash } from "react-icons/fa";
 import { useState } from "react";
+import { FaSpinner } from "react-icons/fa6";
 const Login = () => {
   const {
     register,
     handleSubmit,
-    formState: { errors },
+    formState: { errors ,isSubmitting},
   } = useForm();
   const navigate = useNavigate();
   const dispatch = useDispatch();
@@ -106,9 +107,9 @@ const Login = () => {
               <div className="flex w-full justify-center">
                 <button
                   type="submit"
-                  className="bg-red-700 text-white px-6 py-1.5 rounded-md shadow-md"
+                  className="bg-red-700 inline-flex items-center text-white px-6 py-1.5 rounded-md shadow-md"
                 >
-                  Login
+                  Login {isSubmitting && <FaSpinner className="animate-spin ml-2"/>}
                 </button>
               </div>
             </form>
