@@ -43,16 +43,17 @@ const Sidebar = ({ isOpen, onClose }) => {
     //   : path === "/dashboard/finance"
     //   ? financePaths.includes(currentPath)
     //   : currentPath === path;
-    const isActive =
-     path === "/dashboard/finance"
-      ? financePaths.includes(currentPath) 
-      : path === "/dashboard/guests"
-      ? currentPath === "/dashboard/guests" ||
-        currentPath === "/dashboard/guests_create"
-      : path === "/dashboard/rooms"
-      ? currentPath === "/dashboard/rooms" ||
-        currentPath.startsWith("/dashboard/rooms-detail")
-      : currentPath === path;
+    const isActive = 
+       path === "/dashboard/guests"
+    ? currentPath === "/dashboard/guests" || 
+      currentPath === "/dashboard/guests_create"
+    : path === "/dashboard/finance"
+    ? financePaths.includes(currentPath)
+    : path === "/dashboard/rooms"
+    ? currentPath === "/dashboard/rooms" ||
+      currentPath.startsWith("/dashboard/rooms-detail")
+    : currentPath === path;
+
 
     return `inline-flex items-center gap-2 pl-3 py-1 sm:py-3 md:py-2 lg:py-1.5 md:px-4 rounded-lg shadow-lg transition-colors duration-200 ${
       isActive
