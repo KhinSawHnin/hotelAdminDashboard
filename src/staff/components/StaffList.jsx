@@ -60,7 +60,7 @@ const StaffList = () => {
       <div className="py-4">
         {activeTab === "staff" && <StaffListTable/>}
 
-        {activeTab === "register" && <NewCreateStaff  />}
+        {activeTab === "register" && <NewCreateStaff setActiveTab={setActiveTab} />}
       </div>
     </div>
   );

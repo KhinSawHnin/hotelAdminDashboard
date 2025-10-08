@@ -1,9 +1,9 @@
 import { useDispatch } from "react-redux";
 import { createStaff } from "../../stores/staffSlice";
 import { useForm } from "react-hook-form";
-import toast from "react-hot-toast";
 
-export const useCreateStaff = () => {
+
+export const useCreateStaff = (onSuccess) => {
   const dispatch = useDispatch();
 
   const {
@@ -23,6 +23,7 @@ export const useCreateStaff = () => {
       };
       await dispatch(createStaff(newStaffPayload)).unwrap();
       reset();
+      if (onSuccess) onSuccess();
     } catch (error) {
       console.error("Registration error:", error);
     }

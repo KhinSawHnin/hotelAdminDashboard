@@ -1,18 +1,15 @@
-import { Controller, useForm } from "react-hook-form";
+import { Controller} from "react-hook-form";
 import DatePicker from "react-datepicker";
 import "react-datepicker/dist/react-datepicker.css";
-import { FaRegCalendarAlt } from "react-icons/fa";
-import { Link } from "react-router-dom";
-import { useState } from "react";
+import { FaRegCalendarAlt, FaSpinner } from "react-icons/fa";
 import { useCreateStaff } from "../hooks/useCreateStaff";
-
-const NewCreateStaff = () => {
+const NewCreateStaff = ({setActiveTab}) => {
 const {register,
     handleNewStaff,
     isSubmitting,
     control,
     errors,
-    handleSubmit}=useCreateStaff();
+    handleSubmit}=useCreateStaff(() => setActiveTab("staff"));
   //  const [activeTab, setActiveTab] = useState("");
   return (
     <div className="p-4 sm:p-4 md:p-6 lg:p-6 mt-6 w-full flex flex-col md:mt-3  xl:p-0">
@@ -179,16 +176,17 @@ const {register,
           {/* Confirm Button */}
           <div className="flex justify-start gap-4 mt-4 font-serif">
             <button
-              type="button"
-              className="w-[100px] border rounded-md px-6 py-2 text-[#C39596] focus:ring-[#C39596] focus:border-[#C39596]"
+                type="button" 
+              className="w-[100px] border rounded-md px-6 py-2 text-[#C39596] focus:ring-[#C39596] focus:border-[#C39596] cursor-pointer"
+              onClick={() => setActiveTab("staff")}
             >
               Cancel
             </button>
             <button
               type="submit"
-              className="w-[100px] border rounded-md px-3 py-2 text-white bg-[#C39596] focus:ring-red-700 focus:border-red-500"
+              className="w-[100px] border  inline-flex items-center rounded-md px-3 py-2 text-white bg-[#C39596] focus:ring-red-700 focus:border-red-500"
             >
-              Confirm
+              Confirm {isSubmitting && <FaSpinner className="animate-spin ml-2 size-4"/>}
             </button>
           </div>
         </div>
