@@ -52,8 +52,21 @@ import { FaBars } from "react-icons/fa6";
 import { IoPersonOutline, IoLogOutOutline } from "react-icons/io5";
 import { formatCreatedAt } from "../../utils/date";
 import login_form from "../../assets/navbar_logo.png";
+import { useDispatch } from "react-redux";
+import { logout } from "../../stores/authSlice";
+import { useNavigate } from "react-router-dom";
+import toast from "react-hot-toast";
 
 const Navbar = ({ onMenuClick }) => {
+ const authData = JSON.parse(localStorage.getItem("authData") || "{}");
+  console.log("auth data",authData)
+  const dispatch =useDispatch();
+  const navigate=useNavigate();
+  const handleLogout=async()=>{
+    dispatch(logout());
+    navigate("/");
+    toast.success("Logout Successful!");
+  }
   return (
     <div className="bg-white font-serif top-0 z-30 sticky p-4 border-b border-b-regal-pink shadow-regal-pink shadow-lg ">
       <div className="flex items-center justify-between flex-wrap gap-4  font-serif">
@@ -85,14 +98,14 @@ const Navbar = ({ onMenuClick }) => {
           <div className="flex items-center gap-6 text-red-600">
             <div className="flex  flex-col items-center gap-2">
               <IoPersonOutline className="w-6 h-6" />
-              <span className="text-base">khinsawhnin@gmail.com</span>
+              <span className="text-base">{authData?.email}</span>
             </div>
 
             {/* Logout */}
-            <div className="flex items-center flex-col gap-2 cursor-pointer">
+            <button type="button" onClick={handleLogout}className="flex items-center flex-col gap-2 cursor-pointer hover:bg-regal-pink hover:p-1 hover:rounded-lg hover:text-white">
               <IoLogOutOutline className="w-6 h-6" />
-              <span className="text-base">Logout</span>
-            </div>
+              <span className="text-base ">Logout</span>
+            </button>
           </div>
         </div>
       </div>
