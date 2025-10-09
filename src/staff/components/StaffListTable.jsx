@@ -32,16 +32,19 @@ const StaffListTable = () => {
               <th className="p-3 font-serif">Date of Birth</th>
               <th className="p-3 font-serif">Joined Date</th>
               <th className="p-3 font-serif">Position</th>
-            
+
               <th className="p-3 font-serif">Action</th>
             </tr>
           </thead>
           <tbody>
             {Array.isArray(staffData) &&
               staffData.map((staff, idx) => (
-                <tr key={idx} className={`hover:bg-gray-100 h-[50px] ${
-          staff.enabled ? "text-black" : "text-gray-400 italic"
-        }`}>
+                <tr
+                  key={idx}
+                  className={`hover:bg-gray-100 h-[50px] ${
+                    staff.enabled ? "text-black" : "text-gray-400 italic"
+                  }`}
+                >
                   <td className="p-4 font-serif">{idx + 1}</td>
                   <td className="p-4 font-serif">
                     <img
@@ -52,19 +55,21 @@ const StaffListTable = () => {
                   <td className="p-4 font-serif">{staff.name || "None"}</td>
                   {/* <td className="p-4 font-serif">{staff.email || "None"}</td> */}
                   <td className="p-4 font-serif">{staff.nrc || "None"}</td>
-                  <td className="p-4 font-serif">{staff.birthDate || "None"}</td>
+                  <td className="p-4 font-serif">
+                    {staff.birthDate || "None"}
+                  </td>
                   <td className="p-4 font-serif">{staff.joinDate || "None"}</td>
                   <td className="p-4 font-serif">{staff.position || "None"}</td>
-                 
+
                   <td className="p-4 font-serif flex gap-4">
                     <Link
-                       to={`/dashboard/staff_detail/${staff.id}`}
+                      to={`/dashboard/staff_detail/${staff.id}`}
                       className="hover:scale-110 transition-transform duration-150"
                     >
                       <TbListDetails className="size-5 text-yellow-600" />
                     </Link>
                     <Link
-                      title="Edit"
+                       to={`/dashboard/staff_edit/${staff.id}`}
                       className="hover:scale-110 transition-transform duration-150"
                     >
                       <BiEdit className="size-5 text-blue-600" />

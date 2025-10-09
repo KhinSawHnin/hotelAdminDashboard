@@ -35,6 +35,7 @@ const Sidebar = ({ isOpen, onClose }) => {
           currentPath === "/dashboard/guests_create"
         : path === "/dashboard/staff"
         ? currentPath === "/dashboard/staff" ||
+          currentPath.startsWith("/dashboard/staff_edit")||
           currentPath.startsWith("/dashboard/staff_detail")
         : path === "/dashboard/finance"
         ? financePaths.includes(currentPath)
