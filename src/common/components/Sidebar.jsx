@@ -21,29 +21,27 @@ const Sidebar = ({ isOpen, onClose }) => {
   const currentPath = location.pathname;
 
   const link = (path) => {
-   
+    // Finance submenu paths
+    const financePaths = [
+      "/dashboard/balance_sheet",
+      "/dashboard/balance_expenses",
+      "/dashboard/balance_payment",
+      "/dashboard/balance_refund",
+    ];
 
-     // Finance submenu paths
-  const financePaths = [
-    "/dashboard/balance_sheet",
-    "/dashboard/balance_expenses",
-    "/dashboard/balance_payment",
-    "/dashboard/balance_refund",
-  ];
-
-
-  
-    const isActive = 
-       path === "/dashboard/guests"
-    ? currentPath === "/dashboard/guests" || 
-      currentPath === "/dashboard/guests_create"
-    : path === "/dashboard/finance"
-    ? financePaths.includes(currentPath)
-    : path === "/dashboard/rooms"
-    ? currentPath === "/dashboard/rooms" ||
-      currentPath.startsWith("/dashboard/rooms-detail")
-    : currentPath === path;
-
+    const isActive =
+      path === "/dashboard/guests"
+        ? currentPath === "/dashboard/guests" ||
+          currentPath === "/dashboard/guests_create"
+        : path === "/dashboard/staff"
+        ? currentPath === "/dashboard/staff" ||
+          currentPath.startsWith("/dashboard/staff_detail")
+        : path === "/dashboard/finance"
+        ? financePaths.includes(currentPath)
+        : path === "/dashboard/rooms"
+        ? currentPath === "/dashboard/rooms" ||
+          currentPath.startsWith("/dashboard/rooms-detail")
+        : currentPath === path;
 
     return `inline-flex items-center gap-2 pl-3 py-1 sm:py-3 md:py-2 lg:py-1.5 md:px-4 rounded-lg shadow-lg transition-colors duration-200 ${
       isActive

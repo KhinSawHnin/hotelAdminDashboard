@@ -65,7 +65,25 @@ export const fetchStaffById = createAsyncThunk(
   "staff/fetchStaffById",
   async (id, { rejectWithValue }) => {
     try {
-      const response = await axios.get(`${staffUrl}/${id}`, {
+      const response = await axios.get(`${staffUrl}/detail/${id}`, {
+        headers: getAuthHeader(),
+      });
+      return response.data;
+    } catch (error) {
+      const message = error.response?.data?.message || error.message;
+      toast.error(message);
+      return rejectWithValue(message);
+    }
+  }
+);
+
+//update staff
+
+export const updateStaff = createAsyncThunk(
+  "staff/updateStaff",
+  async ({ id, staffData }, { rejectWithValue }) => {
+    try {
+      const response = await axios.put(`${staffUrl}/update/${id}`, staffData, {
         headers: getAuthHeader(),
       });
       toast.success(response.data.message);
@@ -78,28 +96,28 @@ export const fetchStaffById = createAsyncThunk(
   }
 );
 
-//update staff
+//enable staff
+export const toggleStaffEnabled = createAsyncThunk(
+  "staff/toggleStaffEnabled",
+  async ({ id, enabled }, { rejectWithValue }) => {
+    try {
+      const action = enabled ? "disable" : "enable";
+      const response = await axios.patch(
+        `${staffUrl}/${action}/${id}`,
+        { enabled: !enabled },
+        {
+          headers: getAuthHeader(),
+        }
+      );
 
-export const updateStaff  = createAsyncThunk(
-  "staff/updateStaff",
-    async ({ id, staffData }, { rejectWithValue }) => {
-      try {
-        const response = await axios.put(
-          `${staffUrl}/update/${id}`,
-          staffData,
-          {
-            headers: getAuthHeader(),
-          }
-        );
-        toast.success(response.data.message);
-        return response.data;
-      } catch (error) {
-        const message = error.response?.data?.message || error.message;
-        toast.error(message);
-        return rejectWithValue(message);
-      }
+      return response.data;
+    } catch (error) {
+      const message = error.response?.data?.message || error.message;
+      toast.error(message);
+      return rejectWithValue(message);
     }
-  );
+  }
+);
 
 const staffSlice = createSlice({
   name: "staff",
@@ -146,8 +164,8 @@ const staffSlice = createSlice({
       })
       //update the staff
 
-      .addCase(updateStaff.pending, (state,action) => {
-         state.loading = false;
+      .addCase(updateStaff.pending, (state, action) => {
+        state.loading = false;
         state.error = action.payload;
       })
       .addCase(updateStaff.fulfilled, (state, action) => {
@@ -173,9 +191,30 @@ const staffSlice = createSlice({
       })
       .addCase(fetchStaffById.fulfilled, (state, action) => {
         state.loading = false;
-        state.currentStaff = action.payload;
+        state.currentStaff = action.payload.response;
       })
       .addCase(fetchStaffById.rejected, (action, state) => {
+        state.loading = false;
+        state.error = action.payload;
+      })
+
+      //toogle enabled
+      .addCase(toggleStaffEnabled.pending, (state, action) => {
+        state.loading = false;
+        state.error = action.payload;
+      })
+
+      .addCase(toggleStaffEnabled.fulfilled, (state, action) => {
+        state.loading = false;
+        state.currentStaff = action.payload;
+
+        // update in staffData if exists
+        const idx = state.staffData.findIndex(
+          (s) => s.id === action.payload.id
+        );
+        if (idx !== -1) state.staffData[idx] = action.payload;
+      })
+      .addCase(toggleStaffEnabled.rejected, (state, action) => {
         state.loading = false;
         state.error = action.payload;
       })

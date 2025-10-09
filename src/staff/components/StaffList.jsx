@@ -12,7 +12,7 @@ const StaffList = () => {
 
   return (
     <div className="p-6 mt-6 w-full">
-      <div className="flex justify-between items-start mb-6 w-full">
+      <div className="flex justify-between  items-start  w-full">
         {/* Tabs */}
         <div className="flex gap-0">
           <button
