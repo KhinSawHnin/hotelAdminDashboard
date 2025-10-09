@@ -10,11 +10,9 @@ export const fetchStaff = createAsyncThunk(
   "staff/fetchStaff",
   async ({ page = 0, size = 10 }, { rejectWithValue }) => {
     try {
-      
       const response = await axios.get(`${staffUrl}/list`, {
         params: { page, size },
         headers: getAuthHeader(),
-        
       });
       return response.data;
     } catch (error) {
@@ -31,7 +29,6 @@ export const createStaff = createAsyncThunk(
       const response = await axios.post(`${staffUrl}/register`, staffData, {
         headers: getAuthHeader(),
       });
-     
 
       toast.success(response.data.message);
       return response.data;
@@ -43,29 +40,72 @@ export const createStaff = createAsyncThunk(
   }
 );
 
+//delete staff
 
-//delete staff 
-
-export const deleteStaff=createAsyncThunk(
+export const deleteStaff = createAsyncThunk(
   "staff/deleteStaff",
-  async(id,{rejectWithValue})=>{
-    try{
-      const response=await axios.delete(`${staffUrl}/delete/${id}`,{
-      headers: getAuthHeader(),
-      })
+  async (id, { rejectWithValue }) => {
+    try {
+      const response = await axios.delete(`${staffUrl}/delete/${id}`, {
+        headers: getAuthHeader(),
+      });
       toast.success(response.data.message);
       return response.data;
-    }catch (error) {
+    } catch (error) {
       const message = error.response?.data?.message || error.message;
       toast.error(message);
       return rejectWithValue(message);
     }
   }
-)
+);
+
+//fetch by id
+
+export const fetchStaffById = createAsyncThunk(
+  "staff/fetchStaffById",
+  async (id, { rejectWithValue }) => {
+    try {
+      const response = await axios.get(`${staffUrl}/${id}`, {
+        headers: getAuthHeader(),
+      });
+      toast.success(response.data.message);
+      return response.data;
+    } catch (error) {
+      const message = error.response?.data?.message || error.message;
+      toast.error(message);
+      return rejectWithValue(message);
+    }
+  }
+);
+
+//update staff
+
+export const updateStaff  = createAsyncThunk(
+  "staff/updateStaff",
+    async ({ id, staffData }, { rejectWithValue }) => {
+      try {
+        const response = await axios.put(
+          `${staffUrl}/update/${id}`,
+          staffData,
+          {
+            headers: getAuthHeader(),
+          }
+        );
+        toast.success(response.data.message);
+        return response.data;
+      } catch (error) {
+        const message = error.response?.data?.message || error.message;
+        toast.error(message);
+        return rejectWithValue(message);
+      }
+    }
+  );
+
 const staffSlice = createSlice({
   name: "staff",
   initialState: {
     staffData: [],
+    currentStaff: null,
     loading: false,
     error: null,
     initialized: false,
@@ -104,13 +144,50 @@ const staffSlice = createSlice({
         state.status = "failed";
         state.error = action.payload;
       })
+      //update the staff
 
-      .addCase(deleteStaff.fulfilled,(state,action)=>{
+      .addCase(updateStaff.pending, (state,action) => {
          state.loading = false;
-           state.staffData = state.staffData.filter(
+        state.error = action.payload;
+      })
+      .addCase(updateStaff.fulfilled, (state, action) => {
+        state.loading = false;
+        state.error = null;
+        state.currentStaff = action.payload;
+
+        const updatedStaff = action.payload;
+        const idx = state.staffData.findIndex((s) => s.id === updatedStaff.id);
+        if (idx !== -1) {
+          state.staffData[idx] = updatedStaff;
+        }
+      })
+      .addCase(updateStaff.rejected, (state, action) => {
+        state.loading = false;
+        state.error = action.payload || action.error?.message;
+      })
+
+      //detail by id the staff
+      .addCase(fetchStaffById.pending, (state, action) => {
+        state.loading = false;
+        state.error = action.payload;
+      })
+      .addCase(fetchStaffById.fulfilled, (state, action) => {
+        state.loading = false;
+        state.currentStaff = action.payload;
+      })
+      .addCase(fetchStaffById.rejected, (action, state) => {
+        state.loading = false;
+        state.error = action.payload;
+      })
+
+      //delete the staff
+
+      .addCase(deleteStaff.fulfilled, (state, action) => {
+        state.loading = false;
+        state.staffData = state.staffData.filter(
           (s) => s.id !== action.meta.arg
         );
-      })
+      });
   },
 });
 export default staffSlice.reducer;

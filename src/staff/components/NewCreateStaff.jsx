@@ -24,7 +24,7 @@ const {register,
         {/* left Column */}
         <div className="flex flex-col gap-6 pl-6">
           {/* Image Upload */}
-          <div className="flex flex-col items-center justify-center bg-gray-300 rounded-xl lg:w-[300px] h-32 w-[160px] sm:h-48 md:h-52 md:w-[250px] lg:h-[150px] ml-5">
+          <div className="flex flex-col items-center justify-center bg-gray-300 rounded-xl lg:w-[300px] h-32 w-[160px] sm:h-48 md:h-52 md:w-[250px] lg:h-[150px]">
             <span className="text-black text-sm sm:text-base font-serif">
               Please Select an Image
             </span>
@@ -173,8 +173,8 @@ const {register,
               <FaRegCalendarAlt className="absolute right-0 md:right-3 xl:right-0 top-1/2 transform -translate-y-1/2 text-gray-500 pointer-events-none" />
             </div>
           </div>
-          {/* Confirm Button */}
-          <div className="flex justify-start gap-4 mt-4 font-serif">
+           {/* Confirm Button */}
+          <div className="flex justify-center  gap-4 mt-4 font-serif">
             <button
                 type="button" 
               className="w-[100px] border rounded-md px-6 py-2 text-[#C39596] focus:ring-[#C39596] focus:border-[#C39596] cursor-pointer"
@@ -184,12 +184,13 @@ const {register,
             </button>
             <button
               type="submit"
-              className="w-[100px] border  inline-flex items-center rounded-md px-3 py-2 text-white bg-[#C39596] focus:ring-red-700 focus:border-red-500"
+              className="w-[100px] border  inline-flex justify-center items-center text-center rounded-md px-3 py-2 text-white bg-[#C39596] focus:ring-red-700 focus:border-red-500"
             >
-              Confirm {isSubmitting && <FaSpinner className="animate-spin ml-2 size-4"/>}
+              Confirm {isSubmitting && <FaSpinner className="animate-spin ml-2  size-6"/>}
             </button>
           </div>
         </div>
+          
       </form>
     </div>
   );

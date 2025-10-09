@@ -20,8 +20,8 @@ const Sidebar = ({ isOpen, onClose }) => {
   const location = useLocation();
   const currentPath = location.pathname;
 
-  const link = (path, options = {}) => {
-    const { matchPrefix = false } = options;
+  const link = (path) => {
+   
 
      // Finance submenu paths
   const financePaths = [
@@ -32,17 +32,7 @@ const Sidebar = ({ isOpen, onClose }) => {
   ];
 
 
-    // const isActive = matchPrefix
-    //   ? currentPath.startsWith(path)
-    //   : path === "/dashboard/guests"
-    //   ? currentPath === "/dashboard/guests" ||
-    //     currentPath === "/dashboard/guests_create"
-    //   : path === "/dashboard/rooms"
-    //   ? currentPath === "/dashboard/rooms" ||
-    //     currentPath.startsWith("/dashboard/rooms-detail")
-    //   : path === "/dashboard/finance"
-    //   ? financePaths.includes(currentPath)
-    //   : currentPath === path;
+  
     const isActive = 
        path === "/dashboard/guests"
     ? currentPath === "/dashboard/guests" || 
