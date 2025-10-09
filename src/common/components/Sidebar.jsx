@@ -102,7 +102,7 @@ const Sidebar = ({ isOpen, onClose }) => {
       )}
 
       <div
-        className={`fixed lg:static z-50 top-0 left-0 h-screen lg:h-screen flex flex-col 
+        className={`fixed lg:static z-50 top-0 left-0 h-screen lg:h-screen flex flex-col  
           w-[45%] sm:w-2/5 md:w-2/5 lg:w-1/6 xl:w-1/5
           transform transition-transform duration-300 ease-in-out
           bg-regal-pink font-serif 
