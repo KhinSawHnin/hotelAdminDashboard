@@ -1,9 +1,15 @@
-import React from 'react'
+import React from "react";
+import Container from "../../common/components/Container";
+import GuestsList from "../components/GuestsList";
 
 const GuestsListPage = () => {
   return (
-    <div>GuestsListPage</div>
-  )
-}
+    <section>
+      <Container>
+        <GuestsList />
+      </Container>
+    </section>
+  );
+};
 
-export default GuestsListPage
+export default GuestsListPage;

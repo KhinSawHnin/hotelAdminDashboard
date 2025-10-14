@@ -3,7 +3,6 @@ export const getAuthHeader = () => {
     const authData = JSON.parse(localStorage.getItem("authData") || "{}");
     const token = authData?.response?.accessToken;;
 
-   
 
     if (!token) {
       console.warn("No token found in localStorage");

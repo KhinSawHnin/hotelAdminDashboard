@@ -1,13 +1,15 @@
 import React from "react";
-import CustomerRecords from "../components/CustomerRecords";
 import Container from "../../common/components/Container";
+import CurrentGuestList from '../components/CurrentGuestList'
 
 const CustomerRecordsPage = () => {
   return (
     <section>
       <Container>
-        <CustomerRecords />
+          <CurrentGuestList/>
+
       </Container>
+       
     </section>
   );
 };

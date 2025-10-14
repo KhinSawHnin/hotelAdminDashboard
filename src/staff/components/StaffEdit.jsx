@@ -4,6 +4,8 @@ import { Controller} from "react-hook-form";
 import DatePicker from "react-datepicker";
 import "react-datepicker/dist/react-datepicker.css";
 import { FaRegCalendarAlt, FaSpinner } from 'react-icons/fa';
+import { Link } from 'react-router-dom';
+import { MdKeyboardDoubleArrowRight } from 'react-icons/md';
 const StaffEdit = () => {
 
     const {register,
@@ -18,10 +20,21 @@ const StaffEdit = () => {
 
     
   return (
-    <div className="p-4 sm:p-4 md:p-6 lg:p-6 mt-6 w-full flex flex-col md:mt-3  xl:p-0">
-      {/* <h1 className="text-2xl sm:text-3xl md:text-3xl lg:text-4xl font-bold text-[#C51114] font-serif mb-6  ">
-        Make A New Guest
-      </h1> */}
+    <div className="p-4 sm:p-4 md:p-6 lg:p-6 xl:p-6 mt-6 w-full flex flex-col md:mt-3  ">
+     
+         <div className="flex items-center gap-2 text-2xl font-medium font-serif mb-6 ">
+        <Link
+          to="/dashboard/staff"
+          className="text-2xl font-medium font-serif hover:text-red-500 "
+        >
+          Staff Update 
+        </Link>
+        <MdKeyboardDoubleArrowRight className="text-gray-500 size-6" />
+        <span className="text-black font-serif">
+          Staff Name:{currentStaff?.name || "None"}
+        </span>
+      </div>
+      
 
       <form
         onSubmit={handleSubmit( handleUpdateStaff)}

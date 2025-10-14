@@ -9,7 +9,7 @@ const StaffDetail = () => {
   const { currentStaff, handleToggleEnable, toggled } = useStaffDetail();
 
   return (
-    <div className="p-4 w-full ">
+    <div className="p-6 w-full ">
       <div className="flex items-center gap-2 text-2xl font-medium font-serif mb-6 ">
         <Link
           to="/dashboard/staff"
@@ -19,7 +19,7 @@ const StaffDetail = () => {
         </Link>
         <MdKeyboardDoubleArrowRight className="text-gray-500 size-6" />
         <span className="text-black font-serif">
-          Staff Id:{currentStaff?.id || "None"}
+          Staff Name:{currentStaff?.name || "None"}
         </span>
       </div>
       <div className="space-y-4 bg-white shadow-2xl py-5  rounded-lg ">

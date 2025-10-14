@@ -99,7 +99,7 @@ const Sidebar = ({ isOpen, onClose }) => {
   const guestSubmenu = [
     {
       icon: <FaPeopleLine className="size-5" />,
-      name: "Guests",
+      name: "Guests Lists",
       path: "/dashboard/guests",
     },
     {
@@ -169,7 +169,7 @@ const Sidebar = ({ isOpen, onClose }) => {
               })} rounded-t-lg`}
             >
               <FaPeopleRoof className="w-6 h-6" />
-              <span className="text-sm md:text-xl">Guests Info</span>
+              <span className="text-sm md:text-xl xl:text-lg">Guests Info</span>
               <span className="ml-auto">
                 {guestOpen ? <FaAngleUp /> : <FaAngleDown />}
               </span>

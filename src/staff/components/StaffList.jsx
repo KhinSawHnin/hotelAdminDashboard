@@ -7,9 +7,6 @@ const StaffList = () => {
   
    const [activeTab, setActiveTab] = useState("staff");
    
-
-
-
   return (
     <div className="p-6 mt-6 w-full">
       <div className="flex justify-between  items-start  w-full">

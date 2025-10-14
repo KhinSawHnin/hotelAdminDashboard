@@ -25,6 +25,7 @@ export const fetchStaff = createAsyncThunk(
 export const createStaff = createAsyncThunk(
   "staff/createStaff",
   async (staffData, { rejectWithValue }) => {
+ 
     try {
       const response = await axios.post(`${staffUrl}/register`, staffData, {
         headers: getAuthHeader(),
@@ -46,6 +47,7 @@ export const deleteStaff = createAsyncThunk(
   "staff/deleteStaff",
   async (id, { rejectWithValue }) => {
     try {
+        console.log("Auth Header:", getAuthHeader());
       const response = await axios.delete(`${staffUrl}/delete/${id}`, {
         headers: getAuthHeader(),
       });

@@ -1,0 +1,57 @@
+import React from "react";
+import { useGuestList } from "../hooks/UseGuestsList";
+import GuestListRow from "./GuestListRow";
+
+const GuestListTable = () => {
+  const {
+    guestData,
+    loading,
+    error,
+    totalPages,
+    totalItems,
+    handleDelete,
+    isDeleting,
+  } = useGuestList();
+
+ 
+  return (
+    <>
+      <div className="overflow-x-auto shadow-md rounded  bg-white">
+        <table className="w-full text-sm table-auto border-collapse  rounded-lg ">
+          <thead className="sticky top-0 bg-gray-100 z-10">
+            <tr className="bg-[#C51114BD] text-white text-left rounded-lg px-4 font-serif">
+              <th className="p-3 font-serif">No.</th>
+              <th className="p-3 font-serif">Name</th>
+              <th className="p-3 font-serif">Phone No.</th>
+              <th className="p-3 font-serif">Email</th>
+              <th className="p-3 font-serif">NRC</th>
+              <th className="p-3 font-serif">Occupation</th>
+              <th className="p-3 font-serif text-nowrap">Date of Birth</th>
+              <th className="p-3 font-serif">Passport</th>
+              <th className="p-3 font-serif text-nowrap">Marital </th>
+              <th className="p-3 font-serif">Address</th>
+              <th className="p-3 font-serif">Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            {Array.isArray(guestData) &&
+              guestData.map((guest, idx) => (
+                <GuestListRow
+                  guest={guest}
+                  key={guest.id}
+                  handleDelete={handleDelete}
+                  isDeleting={isDeleting}
+                  idx={idx}
+                />
+              ))}
+          </tbody>
+        </table>
+      </div>
+      <div className="flex justify-end items-center p-3 text-sm">
+        <span>{`<< < 1 out of 1 > >>`}</span>
+      </div>
+    </>
+  );
+};
+
+export default GuestListTable;
