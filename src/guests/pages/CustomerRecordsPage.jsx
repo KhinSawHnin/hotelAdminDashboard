@@ -1,16 +1,15 @@
-import React from 'react'
-import CustomerRecords from '../components/CustomerRecords'
-import Container from '../../common/components/Container'
+import React from "react";
+import CustomerRecords from "../components/CustomerRecords";
+import Container from "../../common/components/Container";
 
 const CustomerRecordsPage = () => {
   return (
-      <section>
+    <section>
       <Container>
-    <CustomerRecords/>
+        <CustomerRecords />
       </Container>
-       
     </section>
-  )
-}
+  );
+};
 
-export default CustomerRecordsPage
+export default CustomerRecordsPage;

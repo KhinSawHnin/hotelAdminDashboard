@@ -39,7 +39,7 @@ const BookingList = () => {
                 : "bg-white text-[#b33e3e]  shadow-md"
             }`}
           >
-            Make a Reservation
+             Reservation Register 
           </button>
         </div>
         {activeTab === "reservation"  && (

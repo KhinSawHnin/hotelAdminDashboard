@@ -4,8 +4,8 @@ import login_form from "../../assets/login_form.png";
 import { TbChartHistogram } from "react-icons/tb";
 import { BsEnvelopePlus } from "react-icons/bs";
 import { Link, useLocation } from "react-router-dom";
-import { MdOutlineBedroomParent } from "react-icons/md";
-import { FaPeopleRoof } from "react-icons/fa6";
+import { MdOutlineBedroomParent, MdOutlineStickyNote2 } from "react-icons/md";
+import { FaPeopleLine, FaPeopleRoof } from "react-icons/fa6";
 import { TbReportMoney } from "react-icons/tb";
 import { formatCreatedAt } from "../../utils/date";
 import { IoLogOutOutline } from "react-icons/io5";
@@ -32,10 +32,10 @@ const Sidebar = ({ isOpen, onClose }) => {
     const isActive =
       path === "/dashboard/guests"
         ? currentPath === "/dashboard/guests" ||
-          currentPath === "/dashboard/guests_create"
+          currentPath.startsWith("/dashboard/guests_records")
         : path === "/dashboard/staff"
         ? currentPath === "/dashboard/staff" ||
-          currentPath.startsWith("/dashboard/staff_edit")||
+          currentPath.startsWith("/dashboard/staff_edit") ||
           currentPath.startsWith("/dashboard/staff_detail")
         : path === "/dashboard/finance"
         ? financePaths.includes(currentPath)
@@ -50,7 +50,10 @@ const Sidebar = ({ isOpen, onClose }) => {
         : "text-red-700 bg-white hover:bg-red-700 hover:text-white"
     }`;
   };
-
+  //guest
+  const [guestOpen, setGuestOpen] = useState(false);
+  const handleGuestOpen = () => setGuestOpen(!guestOpen);
+  //finance
   const [open, setOpen] = useState(false);
   const handleOpen = () => setOpen(!open);
 
@@ -90,6 +93,19 @@ const Sidebar = ({ isOpen, onClose }) => {
       ),
       name: "Refund",
       path: "/dashboard/balance_refund",
+    },
+  ];
+  //guest
+  const guestSubmenu = [
+    {
+      icon: <FaPeopleLine className="size-5" />,
+      name: "Guests",
+      path: "/dashboard/guests",
+    },
+    {
+      icon: <MdOutlineStickyNote2 className="size-5" />,
+      name: "Guests Records",
+      path: "/dashboard/guests_records",
     },
   ];
 
@@ -136,16 +152,49 @@ const Sidebar = ({ isOpen, onClose }) => {
             className={link("/dashboard/bookings")}
           >
             <BsEnvelopePlus className="w-6 h-6" />
-            <span className="text-sm md:text-xl">Bookings</span>
+            <span className="text-sm md:text-xl">Reservation</span>
           </Link>
           <Link to="/dashboard/rooms" className={link("/dashboard/rooms")}>
             <MdOutlineBedroomParent className="w-6 h-6" />
             <span className="text-sm md:text-xl">Rooms</span>
           </Link>
-          <Link to="/dashboard/guests" className={link("/dashboard/guests")}>
-            <FaPeopleRoof className="w-6 h-6" />
-            <span className="text-sm md:text-xl">Guests</span>
-          </Link>
+
+          {/* guest */}
+          <div className="flex flex-col">
+            {/* Finance main button */}
+            <button
+              onClick={handleGuestOpen}
+              className={`${link("/dashboard/guests", {
+                matchPrefix: true,
+              })} rounded-t-lg`}
+            >
+              <FaPeopleRoof className="w-6 h-6" />
+              <span className="text-sm md:text-xl">Guests Info</span>
+              <span className="ml-auto">
+                {guestOpen ? <FaAngleUp /> : <FaAngleDown />}
+              </span>
+            </button>
+
+            {/* Finance submenu */}
+            {guestOpen && (
+              <div className="flex flex-col bg-white rounded-lg overflow-hidden ">
+                {guestSubmenu.map((item) => (
+                  <Link
+                    key={item.path}
+                    to={item.path}
+                    className={`pl-6 py-2 text-sm transition-colors flex items-center gap-2 border-b  ${
+                      currentPath === item.path
+                        ? "bg-gray-200 text-red-700"
+                        : "text-red-700 hover:bg-red-100"
+                    }`}
+                  >
+                    {item.icon}
+                    <span className="text-lg">{item.name}</span>
+                  </Link>
+                ))}
+              </div>
+            )}
+          </div>
 
           {/* Finance Dropdown */}
           <div className="flex flex-col">

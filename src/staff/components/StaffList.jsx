@@ -33,7 +33,8 @@ const StaffList = () => {
                 : "bg-white text-[#b33e3e]  shadow-md"
             }`}
           >
-           Register Staff
+           Staff Register 
+
           </button>
         </div>
         {activeTab === "staff"  && (
