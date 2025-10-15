@@ -5,6 +5,7 @@ import persistStore from "redux-persist/es/persistStore";
 import authReducer from "../stores/authSlice"
 import staffReducer from "../stores/staffSlice"
 import guestReducer from "../stores/guestSlice"
+import roomReducer from "./roomSlice";
 const persistConfig={
     key:"root",
     storage,
@@ -13,6 +14,7 @@ const rootReducer = combineReducers({
   auth: authReducer,
   staff:staffReducer,
   guest:guestReducer,
+  room:roomReducer,
   
 })
 

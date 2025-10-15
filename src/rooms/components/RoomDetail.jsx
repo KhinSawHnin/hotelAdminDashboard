@@ -9,7 +9,8 @@ import { Link } from "react-router-dom";
 import DatePicker from "react-datepicker";
 import "react-datepicker/dist/react-datepicker.css";
 import { FaRegCalendarAlt } from "react-icons/fa";
-
+import useRoomDetailData from "../hooks/useRoomDetailData";
+import { formatCreatedAt } from "../../utils/date";
 const RoomDetail = () => {
   const [status, setStatus] = useState("");
 
@@ -22,6 +23,12 @@ const RoomDetail = () => {
   };
 
   const { control } = useForm();
+  const {
+    roomData,
+    loading,
+    error
+  } =useRoomDetailData();
+  console.log("room detail data",roomData)
   return (
     <>
       <div className="p-4 w-full ">
@@ -33,7 +40,7 @@ const RoomDetail = () => {
             Room Overview
           </Link>
           <MdKeyboardDoubleArrowRight className="text-gray-500 size-6" />
-          <span>101</span>
+          <span>{roomData?.response.no}</span>
         </div>
         <div className="space-y-4 bg-white shadow-2xl py-5  rounded-lg ">
           {/* Top Info Section */}
@@ -47,26 +54,38 @@ const RoomDetail = () => {
                 <div className="space-y-4">
                   <div className="flex justify-between py-2">
                     <span className="text-gray-700 font-medium font-serif">Room Type</span>
-                    <span className="text-gray-900 font-serif">Master Bed Room</span>
+                    <span className="text-gray-900 font-serif">{roomData?.response.roomType}</span>
                   </div>
 
                   <div className="flex justify-between py-2">
-                     <span className="text-gray-700 font-medium font-serif">Price</span>
-                    <span className="text-gray-900 font-serif">90,000 MMK</span>
+                     <span className="text-gray-700 font-medium font-serif">Base Price</span>
+                    <span className="text-gray-900 font-serif">{roomData?.response.basePrice} MMK</span>
+                  </div>
+                  <div className="flex justify-between py-2">
+                     <span className="text-gray-700 font-medium font-serif">AddOn Price</span>
+                    <span className="text-gray-900 font-serif">{roomData?.response.addOnPrice} MMK</span>
                   </div>
 
                   <div className="flex justify-between py-2">
                      <span className="text-gray-700 font-medium font-serif">
                       Available Person
                     </span>
-                    <span className="text-gray-900 font-serif">2 nos</span>
+                    <span className="text-gray-900 font-serif">{roomData?.response.capacity} nos</span>
                   </div>
 
                   <div className="flex justify-between py-2">
                      <span className="text-gray-700 font-medium font-serif">
                       Current Status
                     </span>
-                    <span className="text-red-500 font-medium font-serif">Occupied</span>
+                    <span className={`font-medium font-serif ${roomData?.response.currentStatus === "AVAILABLE"
+                              ? "text-green-500"
+                              : roomData?.response.currentStatus === "NORMAL_STAY"
+                              ? "text-sky-500"
+                              : roomData?.response.currentStatus === "LONG_STAY"
+                              ? "text-yellow-500"
+                              :roomData?.response.currentStatus === "IN_SERVICE"
+                              ? "text-pink-500"
+                              : "text-gray-400"}` } >{roomData?.response.currentStatus}</span>
                   </div>
                 </div>
               </div>
@@ -77,32 +96,38 @@ const RoomDetail = () => {
               <h2 className="text-base font-serif  text-red-600 border-l-4 border-red-400 pl-2 mb-8">
                 Guest Information
               </h2>
+              {roomData?.response.guestInfo === null ? <div className="text-gray-500 flex font-serif justify-center pt-5 text-xl">No Guest Info</div> :(
               <div>
                 <div className="space-y-4">
                   <div className="flex justify-between py-2">
                      <span className="text-gray-700 font-medium font-serif">Name</span>
-                    <span className="text-gray-900 font-serif">Tester</span>
+                    <span className="text-gray-900 font-serif">{roomData?.response.guestInfo.guestName}</span>
+                  </div>
+                   <div className="flex justify-between py-2">
+                     <span className="text-gray-700 font-medium font-serif">Phone No</span>
+                    <span className="text-gray-900 font-serif">{roomData?.response.guestInfo.guestPhone}</span>
                   </div>
                   <div className="flex justify-between py-2">
-                     <span className="text-gray-700 font-medium font-serif">Room No</span>
-                    <span className="text-gray-900 font-serif">101</span>
+                     <span className="text-gray-700 font-medium font-serif">Days of Stay</span>
+                    <span className="text-gray-900 font-serif">{roomData?.response.guestInfo.daysOfStay}</span>
                   </div>
 
                   <div className="flex justify-between py-2">
                      <span className="text-gray-700 font-medium font-serif">
                       Check-in Date
                     </span>
-                    <span className="text-gray-900 font-serif">2025-09-16</span>
+                    <span className="text-gray-900 font-serif">{formatCreatedAt(roomData?.response.guestInfo.checkInTime)}</span>
                   </div>
 
                   <div className="flex justify-between py-2">
                      <span className="text-gray-700 font-medium font-serif">
                       no of Guests
                     </span>
-                    <span className="text-gray-900 font-serif">2 nos</span>
+                    <span className="text-gray-900 font-serif">{roomData?.response.guestInfo.noOfGuests} nos</span>
                   </div>
                 </div>
               </div>
+              )}
             </div>
           </div>
 
@@ -110,12 +135,16 @@ const RoomDetail = () => {
           <hr className="m-6 border-gray-300" />
 
           {/* Change Room Status */}
-          <div className="px-6 pb-3">
+          <div className="px-6">
             <h2 className="text-base font-serif  text-red-600 border-l-4 border-red-400 pl-2 mb-8 ">
               Change Room Status
             </h2>
           </div>
-          <div className="flex items-center gap-6 px-6  ">
+          <div className="flex font-serif px-6 gap-4 pb-6">
+            <button className="bg-regal-pink text-white px-3 py-1 rounded-lg">Change Price</button>
+            <button className="bg-red-500 text-white px-3 py-1 rounded-lg"> Change Status</button>
+          </div>
+          {/* <div className="flex items-center gap-6 px-6  ">
             <span className="text-gray-700 font-medium font-serif">Choose Status</span>
 
             <div className="relative  ">
@@ -133,16 +162,16 @@ const RoomDetail = () => {
                 <MdOutlineArrowDropDown className="size-6" />
               </div>
             </div>
-          </div>
-          <div className="flex flex-col px-6 py-4 gap-4">
+          </div> */}
+          {/*<div className="flex flex-col px-6 py-4 gap-4">
             {/* Question */}
-            <div className="flex items-center gap-6">
+           {/*} <div className="flex items-center gap-6">
                <span className="text-gray-700 font-medium font-serif">
                 Do you want to move to another room?
               </span>
 
               {/* Yes */}
-              <label className="flex items-center gap-2 font-serif">
+             {/*} <label className="flex items-center gap-2 font-serif">
                 <input
                   type="radio"
                   name="moveRoom"
@@ -158,7 +187,7 @@ const RoomDetail = () => {
               </label>
 
               {/* No */}
-              <label className="flex items-center gap-2 font-serif">
+              {/*<label className="flex items-center gap-2 font-serif">
                 <input
                   type="radio"
                   name="moveRoom"
@@ -175,11 +204,11 @@ const RoomDetail = () => {
             </div>
 
             {/* Modal Popup */}
-            {showModal && (
+            {/*{showModal && (
               <div className="fixed inset-0 flex items-center justify-center z-50 bg-black/40  ">
                 <div className="bg-white rounded-xl shadow-2xl w-[90%] max-w-md p-6 relative h-[500px] mt-6 flex flex-col justify-between items">
                   {/* Header */}
-                  <div className="flex justify-between items-center mb-8">
+                  {/*<div className="flex justify-between items-center mb-8">
                     <h3 className="text-[#C51114] font-base text-lg font-serif ">
                       Change Room
                     </h3>
@@ -193,7 +222,7 @@ const RoomDetail = () => {
                   </div>
 
                   {/* Current Room */}
-                  <div className="mb-8 flex justify-between items-center">
+                  {/*<div className="mb-8 flex justify-between items-center">
                     <label className=" text-sm font-medium text-gray-700 mb-1 font-serif">
                       Current Room
                     </label>
@@ -204,7 +233,7 @@ const RoomDetail = () => {
                   </div>
 
                   {/* Desire Room */}
-                  <div className="mb-8 flex justify-between items-center">
+                  {/*<div className="mb-8 flex justify-between items-center">
                   <label className=" text-sm font-medium text-gray-700 mb-1 font-serif">
 
                       Desire Room
@@ -217,7 +246,7 @@ const RoomDetail = () => {
                   </div>
 
                   {/* Check in Date */}
-                  <div className="mb-8 flex justify-between items-center">
+                  {/*<div className="mb-8 flex justify-between items-center">
                     <label className=" text-sm font-medium text-gray-700 mb-1  font-serif">
                       Check in Date
                     </label>
@@ -237,12 +266,12 @@ const RoomDetail = () => {
                         )}
                       />
                       {/* Calendar Icon */}
-                      <FaRegCalendarAlt className="absolute right-1 md:right-1 xl:right-1 top-1/2 transform -translate-y-1/2 text-gray-500 pointer-events-none" />
+                      {/*<FaRegCalendarAlt className="absolute right-1 md:right-1 xl:right-1 top-1/2 transform -translate-y-1/2 text-gray-500 pointer-events-none" />
                     </div>
                   </div>
 
                   {/* Check out Date */}
-                  <div className="mb-8 flex justify-between items-center">
+                  {/*<div className="mb-8 flex justify-between items-center">
                                       <label className=" text-sm font-medium text-gray-700 mb-1 font-serif">
 
                       Check out Date
@@ -263,13 +292,13 @@ const RoomDetail = () => {
                         )}
                       />
                       {/* Calendar Icon */}
-                      <FaRegCalendarAlt className="absolute right-1 md:right-1 xl:right-1 top-1/2 transform -translate-y-1/2 text-gray-500 pointer-events-none" />
+                     {/*} <FaRegCalendarAlt className="absolute right-1 md:right-1 xl:right-1 top-1/2 transform -translate-y-1/2 text-gray-500 pointer-events-none" />
                     </div>
                   </div>
 
                   {/* Action Button */}
 
-                  <div className="w-full flex justify-end ">
+                 {/*} <div className="w-full flex justify-end ">
                     <button
                       className={` w-[100px] border rounded-md px-3 py-2 text-gray-700 focus:ring-red-700 focus:border-red-500  bg-[#C39596] mr-14 font-serif`}
                     >
@@ -294,7 +323,7 @@ const RoomDetail = () => {
             }}
           >
             Change
-          </button>
+          </button>*/}
         </div>
       </div>
     </>
