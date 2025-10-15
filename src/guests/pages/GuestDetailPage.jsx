@@ -1,8 +1,14 @@
 import React from 'react'
+import GuestDetail from '../components/GuestDetail'
+import Container from '../../common/components/Container'
 
 const GuestDetailPage = () => {
   return (
-    <div>GuestDetailPage</div>
+    <section>
+      <Container>
+        <GuestDetail/>
+      </Container>
+    </section>
   )
 }
 

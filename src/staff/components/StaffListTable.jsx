@@ -2,6 +2,8 @@ import React from "react";
 import { useStaffList } from "../hooks/useStaffList";
 import { bouncy } from "ldrs";
 import StaffListRow from "./StaffListRow";
+import { ImSpinner3 } from "react-icons/im";
+import NotFoundData from "../../common/components/NotFoundData";
 
 bouncy.register();
 const StaffListTable = () => {
@@ -34,10 +36,24 @@ const StaffListTable = () => {
             </tr>
           </thead>
           <tbody>
-            {Array.isArray(staffData) &&
+            {loading ? (
+              <tr>
+                <td colSpan="11" className="py-10 text-center">
+                  <ImSpinner3 className="size-12 animate-spin mx-auto text-[#C51114BD]" />
+                </td>
+              </tr>
+            ) : staffData?.length === 0 ? (
+              <tr>
+                <td colSpan="11" className="py-5 text-center text-[#C51114BD]">
+                 <NotFoundData/>
+                </td>
+              </tr>
+            ) : (
+             Array.isArray(staffData) &&
               staffData.map((staff,idx) => (
                <StaffListRow staff={staff} key={staff.id}  handleDelete={handleDelete} isDeleting={isDeleting} idx={idx}/>
-              ))}
+              ))
+            )}
           </tbody>
         </table>
       </div>

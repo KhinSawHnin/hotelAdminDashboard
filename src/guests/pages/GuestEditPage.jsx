@@ -1,8 +1,14 @@
 import React from 'react'
+import GuestEdit from '../components/GuestEdit'
+import Container from '../../common/components/Container'
 
 const GuestEditPage = () => {
   return (
-    <div>GuestEditPage</div>
+    <section>
+      <Container>
+        <GuestEdit/>
+      </Container>
+    </section>
   )
 }
 

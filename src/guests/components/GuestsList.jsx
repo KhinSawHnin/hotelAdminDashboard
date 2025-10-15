@@ -4,11 +4,20 @@ import { FaSearch } from "react-icons/fa";
 import { Link, NavLink } from "react-router-dom";
 import GuestListTable from "./GuestListTable";
 import NewCreateCustomer from "./NewCreateCustomer";
+import { useGuestList } from "../hooks/UseGuestsList";
+import { HiX } from "react-icons/hi";
 // import guestGuestTable from "./guestGuestTable";
 // import Customerregister from "./Customerregister";
 const GuestsList = () => {
     
       const [activeTab, setActiveTab] = useState("guest");
+
+       const {
+          searchRef,
+          clearSearchInput,
+          searchInput,
+         handleInputChange
+        } = useGuestList();
 
   return (
     <div className="p-6 mt-6 w-full xl:p-4">
@@ -42,12 +51,27 @@ const GuestsList = () => {
             <div /> {/* Placeholder for left side */}
             <div className="flex flex-col items-end gap-6">
               <div className="relative">
+                
                 <input
                   type="text"
                   placeholder="Search. . ."
                   className="border-b w-[200px] px-3 py-1 focus:outline-none text-[#C51114BD] placeholder:text-[#C51114BD]"
+                  onChange={handleInputChange}
+                  ref={searchRef}
+                  value={searchInput}
                 />
+
+                  {searchInput ? (
+                <div
+                  className="absolute inset-y-0 end-0 flex items-center pe-3.5 cursor-pointer"
+                  onClick={clearSearchInput}
+                >
+                  <HiX className="size-5 text-[#C51114BD] dark:text-stone-400" />
+                </div>
+              ) : (
                 <FaSearch className="absolute right-2 top-2 text-[#C51114BD] text-sm" />
+              )}
+                
               </div>
              <div>
 

@@ -1,6 +1,8 @@
 
 import CurrentGuestListPage from "../guests/pages/CurrentGuestListPage";
 import CustomerRecordsPage from "../guests/pages/CustomerRecordsPage";
+import GuestDetailPage from "../guests/pages/GuestDetailPage";
+import GuestEditPage from "../guests/pages/GuestEditPage";
 import GuestsListPage from "../guests/pages/GuestsListPage";
 import NewCreateCustomerPage from "../guests/pages/NewCreateCustomerPage";
 
@@ -13,11 +15,11 @@ const guestsRoute=[
     },
      {
         path:"guests_edit/:id",
-        element:<GuestsListPage/>
+        element:<GuestEditPage/>
     },
      {
         path:"guests_detail/:id",
-        element:<GuestsListPage/>
+        element:<GuestDetailPage/>
     },
      {
         path:"guests_records",

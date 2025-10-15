@@ -1,6 +1,9 @@
 import React from "react";
 import { useGuestList } from "../hooks/UseGuestsList";
 import GuestListRow from "./GuestListRow";
+import { ImSpinner3 } from "react-icons/im";
+import { BiSolidError } from "react-icons/bi";
+import NotFoundData from "../../common/components/NotFoundData";
 
 const GuestListTable = () => {
   const {
@@ -13,7 +16,6 @@ const GuestListTable = () => {
     isDeleting,
   } = useGuestList();
 
- 
   return (
     <>
       <div className="overflow-x-auto shadow-md rounded  bg-white">
@@ -33,17 +35,32 @@ const GuestListTable = () => {
               <th className="p-3 font-serif">Action</th>
             </tr>
           </thead>
+         
           <tbody>
-            {Array.isArray(guestData) &&
+            {loading ? (
+              <tr>
+                <td colSpan="11" className="py-10 text-center">
+                  <ImSpinner3 className="size-12 animate-spin mx-auto text-[#C51114BD]" />
+                </td>
+              </tr>
+            ) : guestData?.length === 0 ? (
+              <tr>
+                <td colSpan="11" className="py-5 text-center text-[#C51114BD]">
+                 <NotFoundData/>
+                </td>
+              </tr>
+            ) : (
+              Array.isArray(guestData) &&
               guestData.map((guest, idx) => (
                 <GuestListRow
-                  guest={guest}
                   key={guest.id}
+                  guest={guest}
+                  idx={idx}
                   handleDelete={handleDelete}
                   isDeleting={isDeleting}
-                  idx={idx}
                 />
-              ))}
+              ))
+            )}
           </tbody>
         </table>
       </div>

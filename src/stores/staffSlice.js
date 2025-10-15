@@ -47,7 +47,7 @@ export const deleteStaff = createAsyncThunk(
   "staff/deleteStaff",
   async (id, { rejectWithValue }) => {
     try {
-        console.log("Auth Header:", getAuthHeader());
+        
       const response = await axios.delete(`${staffUrl}/delete/${id}`, {
         headers: getAuthHeader(),
       });
