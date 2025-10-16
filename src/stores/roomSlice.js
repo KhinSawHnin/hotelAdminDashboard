@@ -7,10 +7,10 @@ import axios from "axios";
 import { getAuthHeader } from "../utils/getAuthHeader";
 import toast from "react-hot-toast";
 export const fetchRooms=createAsyncThunk(
-    "roomList/fetchRooms",async({query},{rejectWithValue})=>{
+    "roomList/fetchRooms",async({status},{rejectWithValue})=>{
         try{
             const response=await axios.get(`${roomUrl}`,{
-                params:{query},
+                params:{status},
                 headers:getAuthHeader(),
             });
             

@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { Controller, useForm } from "react-hook-form";
 import { BiX } from "react-icons/bi";
+import { ImSpinner3 } from "react-icons/im";
 import {
   MdKeyboardDoubleArrowRight,
   MdOutlineArrowDropDown,
@@ -42,6 +43,9 @@ const RoomDetail = () => {
           <MdKeyboardDoubleArrowRight className="text-gray-500 size-6" />
           <span>{roomData?.response.no}</span>
         </div>
+        {loading? <div className="flex justify-center"><ImSpinner3 className="size-12"/></div>:(
+
+       
         <div className="space-y-4 bg-white shadow-2xl py-5  rounded-lg ">
           {/* Top Info Section */}
           <div className="flex justify-between mb-6">
@@ -325,7 +329,10 @@ const RoomDetail = () => {
             Change
           </button>*/}
         </div>
+         )
+        }
       </div>
+      
     </>
   );
 };
