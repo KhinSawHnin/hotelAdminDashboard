@@ -32,9 +32,10 @@ const Sidebar = ({ isOpen, onClose }) => {
     const isActive =
       path === "/dashboard/guests"
         ? currentPath === "/dashboard/guests" ||
-          currentPath.startsWith("/dashboard/guests_records")||
+          currentPath.startsWith("/dashboard/guests_register") ||
+          currentPath.startsWith("/dashboard/guests_records") ||
           currentPath.startsWith("/dashboard/guests_edit") ||
-          currentPath.startsWith("/dashboard/guests_detail") 
+          currentPath.startsWith("/dashboard/guests_detail")
         : path === "/dashboard/staff"
         ? currentPath === "/dashboard/staff" ||
           currentPath.startsWith("/dashboard/staff_edit") ||

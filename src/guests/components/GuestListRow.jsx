@@ -9,19 +9,13 @@ const GuestListRow = ({ guest, isDeleting, handleDelete, idx }) => {
       <td className="p-3 font-serif">{idx + 1}</td>
       <td className="p-3 font-serif text-nowrap">{guest.name || "None"}</td>
       <td className="p-3 font-serif text-nowrap">{guest.phone || "None"}</td>
-      <td className="p-3 font-serif text-nowrap">{guest.email || "None"}</td>
+
       <td className="p-3 font-serif text-nowrap">{guest.nrc || "None"}</td>
       <td className="p-3 font-serif text-nowrap">
         {guest.occupation || "None"}
       </td>
-      <td className="p-3 font-serif text-nowrap">
-        {guest.birthDate || "None"}
-      </td>
+
       <td className="p-3 font-serif text-nowrap">{guest.passport || "None"}</td>
-      <td className="p-3 font-serif text-nowrap">
-        {guest.maritalStatus || "None"}
-      </td>
-      <td className="p-3 font-serif text-nowrap">{guest.address || "None"}</td>
 
       <td className="p-4 font-serif flex gap-3">
         <Link

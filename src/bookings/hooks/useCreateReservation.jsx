@@ -1,0 +1,117 @@
+import { useDispatch, useSelector } from "react-redux";
+
+import { useForm } from "react-hook-form";
+import { createReservation } from "../../stores/reservationSlice";
+import { useEffect, useState } from "react";
+import { fetchRoomName } from "../../stores/roomSlice";
+import { useGuestList } from "../../guests/hooks/UseGuestsList";
+import { useNavigate } from "react-router-dom";
+
+export const useCreateReservation = (onSuccess,setActiveTab) => {
+  const dispatch = useDispatch();
+  const navigate=useNavigate();
+
+  const [message, setMessage] = useState("");
+  const [showCreateGuestBtn, setShowCreateGuestBtn] = useState(false);
+
+  const { guestData } = useGuestList();
+  const { roomListName } = useSelector((state) => state.room);
+
+  // console.log("GuestList", guestData)
+
+  const {
+    register,
+    handleSubmit,
+    control,
+    formState: { isSubmitting, errors },
+    reset,
+    watch,
+  } = useForm();
+
+  const guestName = watch("guestName");
+  const guestNrc = watch("guestNrc");
+
+  // Dynamic check while typing
+  useEffect(() => {
+    if (!guestName || !guestNrc) {
+      setMessage("");
+      setShowCreateGuestBtn(false);
+      return;
+    }
+
+    const exists = guestData.find(
+      (guest) =>
+        guest.name.toLowerCase() === guestName.toLowerCase() &&
+        guest.nrc === guestNrc
+    );
+
+    if (!exists) {
+      setMessage("Guest does not exist! Please ");
+      setShowCreateGuestBtn(true);
+    } else {
+      setMessage("");
+      setShowCreateGuestBtn(false);
+    }
+  }, [guestName, guestNrc]);
+
+  useEffect(() => {
+    dispatch(fetchRoomName());
+  }, [dispatch]);
+
+  if (!roomListName) return;
+
+  const handleNewReservation = async (data) => {
+    console.log("data", data);
+
+    const exists = guestData.find(
+      (guest) =>
+        guest.name.toLowerCase() === data.guestName.toLowerCase() &&
+        guest.nrc === data.guestNrc
+    );
+
+    if (!exists) {
+      setMessage("Guest does not exist! Please create a new guest.");
+      setShowCreateGuestBtn(true);
+      return;
+    }
+
+    try {
+      const newReservationPayload = {
+        ...data,
+        checkInTime: new Date(data.checkInTime).toISOString(),
+        // checkInTime: new Date(data.checkInTime).toISOString().split("T")[0],
+        pricePerNight: parseInt(data.pricePerNight),
+        depositAmount: parseInt(data.depositAmount),
+        noOfGuests: parseInt(data.noOfGuests),
+        roomId: parseInt(data.roomId),
+      };
+      await dispatch(createReservation(newReservationPayload)).unwrap();
+      reset();
+      if (onSuccess) onSuccess();
+    } catch (error) {
+      console.error("Registration error:", error);
+    }
+  };
+
+ const handleCreateGuest = () => {
+    navigate("/dashboard/guests_register")
+  };
+
+
+
+  return {
+    register,
+    handleNewReservation,
+    isSubmitting,
+    errors,
+    handleSubmit,
+    control,
+    roomListName,
+    message,
+    showCreateGuestBtn,
+    handleCreateGuest,
+   
+  
+  
+  };
+};

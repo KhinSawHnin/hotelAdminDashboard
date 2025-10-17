@@ -4,18 +4,19 @@ import "react-datepicker/dist/react-datepicker.css";
 import { FaRegCalendarAlt, FaSpinner } from "react-icons/fa";
 import { Link } from "react-router-dom";
 import { useCreateGuest } from "../hooks/useCreateGuest";
-const NewCreateCustomer = ({setActiveTab}) => {
+const NewCreateCustomer = () => {
   const {
    register,
     handleNewGuest,
     isSubmitting,
     errors,
     handleSubmit,
-    control,}=useCreateGuest(() => setActiveTab("guest"));
+    navigate,
+    control,}=useCreateGuest();
 
   return (
-  
-     <div className="p-4 sm:p-4 md:p-6 lg:p-6 mt-6 w-full flex flex-col md:mt-3  xl:p-0">
+     <div className="mx-2 lg:py-0 mt-2  w-full xl:p-4">
+       <div className="p-4 sm:p-4 md:p-6 lg:p-6 w-full flex flex-col   xl:p-0">
           {/* <h1 className="text-2xl sm:text-3xl md:text-3xl lg:text-4xl font-bold text-[#C51114] font-serif mb-6  ">
             Make A New Guest
           </h1> */}
@@ -170,7 +171,7 @@ const NewCreateCustomer = ({setActiveTab}) => {
                 <button
                     type="button" 
                   className="w-[100px] border rounded-md px-6 py-2 text-[#C39596] focus:ring-[#C39596] focus:border-[#C39596] cursor-pointer"
-                  onClick={() => setActiveTab("guest")}
+                  onClick={() => navigate("/dashboard/guests")}
                 >
                   Cancel
                 </button>
@@ -186,6 +187,8 @@ const NewCreateCustomer = ({setActiveTab}) => {
               
           </form>
         </div>
+     </div>
+    
   );
 };
 

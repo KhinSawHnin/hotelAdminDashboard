@@ -18,6 +18,8 @@ const RoomsList = () => {
   const { roomData, loading, selectedRoom, handleChange, status } =
     useRoomList();
 
+    console.log("roomData",roomData)
+
   return (
     <>
       <div className="p-6 w-full">

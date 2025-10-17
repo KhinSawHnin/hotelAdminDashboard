@@ -5,16 +5,14 @@ import ReservationListTable from "./ReservationListTable";
 import { Controller, useForm } from "react-hook-form";
 import DatePicker from "react-datepicker";
 import "react-datepicker/dist/react-datepicker.css";
-import NewReservationMake from "./NewReservationMake";
+import NewCreateReservation from "./NewCreateReservation";
+import { useReservationList } from "../hooks/useReservationList";
 
 
 const BookingList = () => {
 
   const [activeTab, setActiveTab] = useState("reservation");
-    const {
-     
-      control,
-    } = useForm();
+   const{control}=useReservationList();
 
   return (
     <div className="p-6 mt-6 w-full">
@@ -110,7 +108,7 @@ const BookingList = () => {
       <div className="py-4">
         {activeTab === "reservation" && <ReservationListTable />}
 
-        {activeTab === "make" && <NewReservationMake/>}
+        {activeTab === "make" && <NewCreateReservation setActiveTab={setActiveTab}/>}
       </div>
     </div>
   );

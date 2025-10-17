@@ -14,6 +14,10 @@ const guestsRoute=[
         element:<GuestsListPage/>
     },
      {
+        path:"guests_register",
+        element:<NewCreateCustomerPage/>
+    },
+     {
         path:"guests_edit/:id",
         element:<GuestEditPage/>
     },

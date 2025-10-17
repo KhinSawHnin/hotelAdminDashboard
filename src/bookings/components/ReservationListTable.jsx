@@ -1,58 +1,19 @@
 import React from "react";
 import { BiEdit, BiTrash } from "react-icons/bi";
 import { Link } from "react-router-dom";
+import { useReservationList } from "../hooks/useReservationList";
+import ReservationListRow from "./ReservationListRow";
 
 const ReservationListTable = () => {
-  const reservationData = [
-    {
-      name: "Tester",
-      room: "1",
-      days: 10,
-      checkIn: "2025-01-01",
-      checkOut: "2025-01-10",
-      no: 1,
-    },
-    {
-      name: "Alice",
-      room: "2",
-      days: 5,
-      checkIn: "2025-01-05",
-      checkOut: "2025-01-10",
-      no: 2,
-    },
-    {
-      name: "Bob",
-      room: "3",
-      days: 3,
-      checkIn: "2025-01-08",
-      checkOut: "2025-01-11",
-      no: 3,
-    },
-    {
-      name: "Charlie",
-      room: "4",
-      days: 7,
-      checkIn: "2025-01-10",
-      checkOut: "2025-01-17",
-      no: 4,
-    },
-    {
-      name: "Diana",
-      room: "5",
-      days: 2,
-      checkIn: "2025-01-12",
-      checkOut: "2025-01-14",
-      no: 5,
-    },
-    {
-      name: "Ethan",
-      room: "6",
-      days: 4,
-      checkIn: "2025-01-15",
-      checkOut: "2025-01-19",
-      no: 6,
-    },
-  ];
+  const {
+    reservationData,
+    loading,
+    error,
+    totalPages,
+    totalItems,
+    handleDelete,
+    isDeleting,
+  } = useReservationList();
 
   return (
     <>
@@ -70,30 +31,30 @@ const ReservationListTable = () => {
             </tr>
           </thead>
           <tbody>
-            {reservationData.map((reservation, idx) => (
-              <tr key={idx} className=" hover:bg-gray-100 h-[50px]">
-                <td className="p-4 font-serif">{idx + 1}</td>
-                <td className="p-4 font-serif">{reservation.name}</td>
-                <td className="p-4 font-serif">{reservation.checkIn}</td>
-                <td className="p-4 font-serif">{reservation.checkOut}</td>
-                <td className="p-4 font-serif">{reservation.room}</td>
-                <td className="p-4 font-serif">{reservation.days}</td>
-                <td className="p-2 font-serif flex gap-4">
-                  <Link
-                    title="Edit"
-                    className="hover:scale-110 transition-transform duration-150"
-                  >
-                    <BiEdit className="size-6 text-blue-600" />
-                  </Link>
-                  <button
-                    title="Delete"
-                    className="hover:scale-110 transition-transform duration-150"
-                  >
-                    <BiTrash className="size-6 text-red-600" />
-                  </button>
+            {loading ? (
+              <tr>
+                <td colSpan="11" className="py-10 text-center">
+                  <ImSpinner3 className="size-12 animate-spin mx-auto text-[#C51114BD]" />
                 </td>
               </tr>
-            ))}
+            ) : reservationData?.length === 0 ? (
+              <tr>
+                <td colSpan="11" className="py-5 text-center text-[#C51114BD]">
+                  <NotFoundData />
+                </td>
+              </tr>
+            ) : (
+              Array.isArray(reservationData) &&
+              reservationData.map((reservation, idx) => (
+                <ReservationListRow
+                  reservation={reservation}
+                  key={reservation.id}
+                  handleDelete={handleDelete}
+                  isDeleting={isDeleting}
+                  idx={idx}
+                />
+              ))
+            )}
           </tbody>
         </table>
       </div>

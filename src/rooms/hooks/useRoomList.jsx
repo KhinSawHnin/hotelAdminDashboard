@@ -34,7 +34,7 @@ const useRoomList = () => {
       dispatch(fetchRooms({}));
     }
   }, [dispatch, roomStatus]);
-  console.log("rooms", roomData);
+  // console.log("rooms", roomData);
   return {
     roomData,
     loading,

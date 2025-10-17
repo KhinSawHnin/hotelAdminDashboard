@@ -1,9 +1,11 @@
 import { useForm } from "react-hook-form";
 import { useDispatch } from "react-redux";
 import { createGuest } from "../../stores/guestSlice";
+import { useNavigate } from "react-router-dom";
 
 export const useCreateGuest = (onSuccess) => {
   const dispatch = useDispatch();
+  const navigate=useNavigate();
 
   const {
     register,
@@ -33,5 +35,6 @@ export const useCreateGuest = (onSuccess) => {
     errors,
     handleSubmit,
     control,
+    navigate
   };
 };

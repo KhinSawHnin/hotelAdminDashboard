@@ -7,7 +7,6 @@ const CurrentGuestListPage = () => {
       <section>
       <Container>
           <CurrentGuestList/>
-
       </Container>
        
     </section>

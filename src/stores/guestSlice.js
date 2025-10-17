@@ -1,18 +1,19 @@
-export const guestUrl = `${import.meta.env.VITE_API_URL}/guests/api`;
 
-//fetch all guest list
 
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
 import axios from "axios";
 import { getAuthHeader } from "../utils/getAuthHeader";
 import toast from "react-hot-toast";
+export const guestUrl = `${import.meta.env.VITE_API_URL}/guests/api`;
 
-//delete guess
+//fetch all guest list
+
+
 export const fetchGuest = createAsyncThunk(
   "guest/fetchGuest",
   async ({ page = 0, size = 10 }, { rejectWithValue }) => {
     try {
-      const response = await axios.get(`${guestUrl}`, {
+      const response = await axios.get(`${guestUrl}/list`, {
         params: { page, size },
         headers: getAuthHeader(),
       });

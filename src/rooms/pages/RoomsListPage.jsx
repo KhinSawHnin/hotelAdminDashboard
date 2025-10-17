@@ -8,7 +8,7 @@ const RoomsListPage = () => {
     <section>
       <Container>
           <RoomsList/>
-
+           
       </Container>
        
     </section>

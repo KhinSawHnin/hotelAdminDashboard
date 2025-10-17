@@ -8,7 +8,7 @@ const NotFoundData = () => {
       <Container>
         <div className="flex flex-col items-center justify-center min-h-[200px]">
           <BiSolidError className="size-10 mb-3 text-[#C51114BD]" />
-          <span className="text-base font-medium">Oop! No found Data</span>
+          <span className="text-base font-medium">Oop! No Data Found</span>
         </div>
       </Container>
     </section>

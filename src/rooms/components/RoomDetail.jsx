@@ -15,7 +15,7 @@ import { formatCreatedAt } from "../../utils/date";
 const RoomDetail = () => {
   const [status, setStatus] = useState("");
 
-  const [moveRoomChoice, setMoveRoomChoice] = useState("no");
+  // const [moveRoomChoice, setMoveRoomChoice] = useState("no");
   const [showModal, setShowModal] = useState(false);
 
   const handleStatusChange = () => {
@@ -41,7 +41,7 @@ const RoomDetail = () => {
             Room Overview
           </Link>
           <MdKeyboardDoubleArrowRight className="text-gray-500 size-6" />
-          <span>{roomData?.response.no}</span>
+          <span>{roomData?.response?.no}</span>
         </div>
         {loading? <div className="flex justify-center"><ImSpinner3 className="size-12"/></div>:(
 
@@ -58,38 +58,38 @@ const RoomDetail = () => {
                 <div className="space-y-4">
                   <div className="flex justify-between py-2">
                     <span className="text-gray-700 font-medium font-serif">Room Type</span>
-                    <span className="text-gray-900 font-serif">{roomData?.response.roomType}</span>
+                    <span className="text-gray-900 font-serif">{roomData?.response?.roomType}</span>
                   </div>
 
                   <div className="flex justify-between py-2">
                      <span className="text-gray-700 font-medium font-serif">Base Price</span>
-                    <span className="text-gray-900 font-serif">{roomData?.response.basePrice} MMK</span>
+                    <span className="text-gray-900 font-serif">{roomData?.response?.basePrice} MMK</span>
                   </div>
                   <div className="flex justify-between py-2">
                      <span className="text-gray-700 font-medium font-serif">AddOn Price</span>
-                    <span className="text-gray-900 font-serif">{roomData?.response.addOnPrice} MMK</span>
+                    <span className="text-gray-900 font-serif">{roomData?.response?.addOnPrice} MMK</span>
                   </div>
 
                   <div className="flex justify-between py-2">
                      <span className="text-gray-700 font-medium font-serif">
                       Available Person
                     </span>
-                    <span className="text-gray-900 font-serif">{roomData?.response.capacity} nos</span>
+                    <span className="text-gray-900 font-serif">{roomData?.response?.capacity} nos</span>
                   </div>
 
                   <div className="flex justify-between py-2">
                      <span className="text-gray-700 font-medium font-serif">
                       Current Status
                     </span>
-                    <span className={`font-medium font-serif ${roomData?.response.currentStatus === "AVAILABLE"
+                    <span className={`font-medium font-serif ${roomData?.response?.currentStatus === "AVAILABLE"
                               ? "text-green-500"
-                              : roomData?.response.currentStatus === "NORMAL_STAY"
+                              : roomData?.response?.currentStatus === "NORMAL_STAY"
                               ? "text-sky-500"
-                              : roomData?.response.currentStatus === "LONG_STAY"
+                              : roomData?.response?.currentStatus === "LONG_STAY"
                               ? "text-yellow-500"
-                              :roomData?.response.currentStatus === "IN_SERVICE"
+                              :roomData?.response?.currentStatus === "IN_SERVICE"
                               ? "text-pink-500"
-                              : "text-gray-400"}` } >{roomData?.response.currentStatus}</span>
+                              : "text-gray-400"}` } >{roomData?.response?.currentStatus}</span>
                   </div>
                 </div>
               </div>
@@ -100,34 +100,34 @@ const RoomDetail = () => {
               <h2 className="text-base font-serif  text-red-600 border-l-4 border-red-400 pl-2 mb-8">
                 Guest Information
               </h2>
-              {roomData?.response.guestInfo === null ? <div className="text-gray-500 flex font-serif justify-center pt-5 text-xl">No Guest Info</div> :(
+              {roomData?.response?.guestInfo === null ? <div className="text-gray-500 flex font-serif justify-center pt-5 text-xl">No Guest Info</div> :(
               <div>
                 <div className="space-y-4">
                   <div className="flex justify-between py-2">
                      <span className="text-gray-700 font-medium font-serif">Name</span>
-                    <span className="text-gray-900 font-serif">{roomData?.response.guestInfo.guestName}</span>
+                    <span className="text-gray-900 font-serif">{roomData?.response?.guestInfo.guestName}</span>
                   </div>
                    <div className="flex justify-between py-2">
                      <span className="text-gray-700 font-medium font-serif">Phone No</span>
-                    <span className="text-gray-900 font-serif">{roomData?.response.guestInfo.guestPhone}</span>
+                    <span className="text-gray-900 font-serif">{roomData?.response?.guestInfo.guestPhone}</span>
                   </div>
                   <div className="flex justify-between py-2">
                      <span className="text-gray-700 font-medium font-serif">Days of Stay</span>
-                    <span className="text-gray-900 font-serif">{roomData?.response.guestInfo.daysOfStay}</span>
+                    <span className="text-gray-900 font-serif">{roomData?.response?.guestInfo.daysOfStay}</span>
                   </div>
 
                   <div className="flex justify-between py-2">
                      <span className="text-gray-700 font-medium font-serif">
                       Check-in Date
                     </span>
-                    <span className="text-gray-900 font-serif">{formatCreatedAt(roomData?.response.guestInfo.checkInTime)}</span>
+                    <span className="text-gray-900 font-serif">{formatCreatedAt(roomData?.response?.guestInfo.checkInTime)}</span>
                   </div>
 
                   <div className="flex justify-between py-2">
                      <span className="text-gray-700 font-medium font-serif">
                       no of Guests
                     </span>
-                    <span className="text-gray-900 font-serif">{roomData?.response.guestInfo.noOfGuests} nos</span>
+                    <span className="text-gray-900 font-serif">{roomData?.response?.guestInfo.noOfGuests} nos</span>
                   </div>
                 </div>
               </div>
