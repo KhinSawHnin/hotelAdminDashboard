@@ -25,14 +25,14 @@ export const useEditReservation = () => {
     setValue,
     control,
     formState: { isSubmitting, errors },
-  } = useForm({ defaultValues: { birthDate: null } });
+  } = useForm({ defaultValues: {checkInTime: null } });
 
   useEffect(() => {
     if (currentReservation) {
       setValue(
-        "birthDate",
-        currentReservation.birthDate
-          ? new Date(currentReservation.birthDate)
+        " checkInTime",
+        currentReservation. checkInTime
+          ? new Date(currentReservation. checkInTime)
           : null
       );
     }

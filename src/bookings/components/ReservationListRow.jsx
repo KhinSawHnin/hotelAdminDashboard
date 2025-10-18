@@ -1,19 +1,25 @@
-import React from 'react'
-import { Link } from 'react-router-dom';
+import React from "react";
+import { Link } from "react-router-dom";
 import { BiEdit, BiTrash } from "react-icons/bi";
 import { TbListDetails } from "react-icons/tb";
+import { formatCreatedAt } from "../../utils/date";
 
-const ReservationListRow = ({reservation, isDeleting, handleDelete,idx}) => {
+const ReservationListRow = ({ reservation, isDeleting, handleDelete, idx }) => {
+
   return (
-    <tr
-      className={`hover:bg-gray-100 h-[50px] text-black`}
-    >
-      <td className="p-4 font-serif">{idx+1}</td>
-     
+    <tr className={`hover:bg-gray-100 h-[50px] text-black`}>
+      <td className="p-4 font-serif">{idx + 1}</td>
+
       <td className="p-4 font-serif">{reservation.guestName || "None"}</td>
       {/* <td className="p-4 font-serif">{reservation.email || "None"}</td> */}
-      <td className="p-4 font-serif">{reservation.checkInTime || "None"}</td>
-      <td className="p-4 font-serif">{reservation.checkOutTime || "None"}</td>
+      <td className="p-4 font-serif">
+        {formatCreatedAt(reservation.checkInTime) || "None"}
+      </td>
+      <td className="p-4 font-serif">
+        {reservation.checkOutTime
+          ? formatCreatedAt(reservation.checkOutTime)
+          : "None"}
+      </td>
       <td className="p-4 font-serif">{reservation.roomNo || "None"}</td>
       <td className="p-4 font-serif">{reservation.daysOfStay || "None"}</td>
 
@@ -49,7 +55,7 @@ const ReservationListRow = ({reservation, isDeleting, handleDelete,idx}) => {
         </button>
       </td>
     </tr>
-  )
-}
+  );
+};
 
-export default ReservationListRow
+export default ReservationListRow;

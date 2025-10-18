@@ -3,11 +3,13 @@ import { useReservationDetail } from "../hooks/useReservationDetail";
 import { Link } from "react-router-dom";
 import { MdKeyboardDoubleArrowRight } from "react-icons/md";
 import { formatCreatedAt } from "../../utils/date";
+import { useCheckoutRoomChange } from "../hooks/useCheckoutRoomChange";
 
 const ReservationDetail = () => {
   const { currentReservation } = useReservationDetail();
 
-  console.log("currentReservation", currentReservation);
+  const { onCheckout, checkoutData } = useCheckoutRoomChange();
+
   return (
     <div className="p-6 w-full">
       {/* Header */}
@@ -22,6 +24,35 @@ const ReservationDetail = () => {
         <span className="text-gray-600 font-serif">
           {currentReservation?.guestDetails?.name || "None"}
         </span>
+      </div>
+      {/* Header Section */}
+      <div className="flex justify-between items-center bg-gray-50 px-6 py-4">
+        <h1 className="text-lg font-semibold text-gray-800">
+          Reservation Details
+        </h1>
+        <div className="flex gap-3">
+          <button
+            // onClick={() =>
+            //   handleChangeRoom(currentReservation?.id, 3)
+            // }
+            className="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg text-sm transition-colors"
+          >
+            Change Room
+          </button>
+          <button
+            // onClick={onCheckout}
+            onClick={() => {
+              onCheckout();
+              console.log("Button clicked, checkoutData:", checkoutData);
+            }}
+            className="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-lg text-sm transition-colors"
+          >
+            Checkout
+          </button>
+          {/* {checkoutData?.response && (
+        <p className="mt-2 text-green-600">{checkoutData.response}</p>
+      )} */}
+        </div>
       </div>
 
       {/* Main Card */}
@@ -159,7 +190,7 @@ const ReservationDetail = () => {
                 {
                   label: "Stay Type",
                   value: currentReservation?.stayType || "None",
-                   highlightColor: true,
+                  highlightColor: true,
                 },
                 {
                   label: "No Of Guests",

@@ -32,8 +32,8 @@ const GuestEdit = () => {
           Guest Update 
         </Link>
         <MdKeyboardDoubleArrowRight className="text-gray-500 size-6" />
-        <span className="text-black font-serif">
-          Guest Name:{currentGuest?.name || "None"}
+        <span className="text-gray-500 font-serif">
+          {currentGuest?.name || "None"}
         </span>
       </div>
       

@@ -4,6 +4,8 @@ import { Controller} from "react-hook-form";
 import DatePicker from "react-datepicker";
 import "react-datepicker/dist/react-datepicker.css";
 import { FaRegCalendarAlt,  FaSpinner } from "react-icons/fa";
+import { Link } from 'react-router-dom';
+import { MdKeyboardDoubleArrowRight } from 'react-icons/md';
 const ReservationEdit = () => {
 
     const {
@@ -19,10 +21,20 @@ const ReservationEdit = () => {
     navigate
 }=useEditReservation();
   return (
-     <div className="p-4 sm:p-4 md:p-6 lg:p-3 mt-3 w-full flex flex-col md:mt-3 xl:mt-0 xl:pt-0 xl:p-0">
-      {/* <h1 className="text-2xl sm:text-3xl md:text-3xl lg:text-4xl font-bold text-[#C51114] font-serif  ">
-        Make A New Reservation
-      </h1> */}
+     <div className="p-4 sm:p-4 md:p-6 lg:p-6 xl:p-6 mt-6 w-full flex flex-col md:mt-3  ">      <div className="flex items-center gap-2 text-2xl font-medium font-serif mb-6 ">
+        <div className="flex items-center gap-2 text-2xl font-medium font-serif mb-6 ">
+               <Link
+                 to="/dashboard/guests"
+                 className="text-2xl font-medium font-serif hover:text-red-500 "
+               >
+                 Guest Update 
+               </Link>
+               <MdKeyboardDoubleArrowRight className="text-gray-500 size-6" />
+               <span className="text-gray-500 font-serif">
+                 {currentReservation?.name || "None"}
+               </span>
+             </div>
+      </div>
       <form
         onSubmit={handleSubmit( handleUpdateReservation)}
          className="bg-white shadow-xl rounded-2xl p-6 sm:p-8 md:p-10 w-full grid grid-cols-1 md:grid-cols-2 gap-2 md:gap-6 pl-10"      >

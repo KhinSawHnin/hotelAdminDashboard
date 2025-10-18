@@ -2,6 +2,7 @@ import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
 import axios from "axios";
 import { getAuthHeader } from "../utils/getAuthHeader";
 import toast from "react-hot-toast";
+import { getTodayAtNoon } from "../utils/date";
 export const reservationUrl = `${import.meta.env.VITE_API_URL}/reservations/api`;
 
 //fetch all reservation list
@@ -98,12 +99,35 @@ export const updateReservation = createAsyncThunk(
   }
 );
 
+//update checkout 
+
+export const checkoutReservation=createAsyncThunk(
+  "reservation/checkoutReservation",
+  async ({id}, { rejectWithValue }) => {
+  const checkout=getTodayAtNoon();
+
+    try {
+      const response = await axios.put(`${reservationUrl}/checkout/${id}?checkout=${checkout}`,  {}, {
+        headers: getAuthHeader(),
+      });
+      
+      return response.data;
+    } catch (error) {
+      const message = error.response?.data?.message || error.message;
+      return rejectWithValue(message);
+    }
+  }
+)
+
+//update change room
+
 
 const reservationSlice = createSlice({
   name: "reservation",
   initialState: {
     reservationData: [],
     currentReservation: null,
+    checkoutData: null,
     loading: false,
     error: null,
     initialized: false,
@@ -176,6 +200,22 @@ const reservationSlice = createSlice({
       .addCase(fetchReservationById.rejected, (action, state) => {
         state.loading = false;
         state.error = action.payload;
+      })
+      //update checkout 
+
+      .addCase(checkoutReservation.pending,(state)=>{
+        state.loading=true;
+        state.error=null;
+      })
+      .addCase(checkoutReservation.fulfilled,(state,action)=>{
+        
+        state.loading=false;
+        state.checkoutData = action.payload;
+
+      })
+      .addCase(checkoutReservation.rejected,(state,action)=>{
+        state.loading=false;
+        state.error=action.payload;
       })
 
 
