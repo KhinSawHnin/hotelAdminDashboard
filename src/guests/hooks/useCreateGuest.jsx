@@ -22,6 +22,7 @@ export const useCreateGuest = (onSuccess) => {
         birthDate: new Date(data.birthDate).toISOString().split("T")[0],
       };
       await dispatch(createGuest(newGuestPayload)).unwrap();
+       navigate("/dashboard/guests");
       reset();
       if (onSuccess) onSuccess();
     } catch (error) {

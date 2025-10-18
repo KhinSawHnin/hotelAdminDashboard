@@ -1,8 +1,8 @@
-import { Controller, useForm } from "react-hook-form";
+import { Controller} from "react-hook-form";
 import DatePicker from "react-datepicker";
 import "react-datepicker/dist/react-datepicker.css";
-import { FaRegCalendarAlt, FaSpider } from "react-icons/fa";
-import { Link } from "react-router-dom";
+import { FaRegCalendarAlt,  FaSpinner } from "react-icons/fa";
+
 import { useCreateReservation } from "../hooks/useCreateReservation";
 
 const NewCreateReservation = ({setActiveTab}) => {

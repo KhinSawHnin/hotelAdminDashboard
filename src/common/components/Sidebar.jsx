@@ -151,8 +151,8 @@ const Sidebar = ({ isOpen, onClose }) => {
             <span className="text-sm md:text-xl">Dashboard</span>
           </Link>
           <Link
-            to="/dashboard/bookings"
-            className={link("/dashboard/bookings")}
+            to="/dashboard/reservation"
+            className={link("/dashboard/reservation")}
           >
             <BsEnvelopePlus className="w-6 h-6" />
             <span className="text-sm md:text-xl">Reservation</span>

@@ -3,6 +3,7 @@ import { BiEdit, BiTrash } from "react-icons/bi";
 import { Link } from "react-router-dom";
 import { useReservationList } from "../hooks/useReservationList";
 import ReservationListRow from "./ReservationListRow";
+import NotFoundData from "../../common/components/NotFoundData";
 
 const ReservationListTable = () => {
   const {

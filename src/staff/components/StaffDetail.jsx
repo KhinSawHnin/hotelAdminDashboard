@@ -13,13 +13,13 @@ const StaffDetail = () => {
       <div className="flex items-center gap-2 text-2xl font-medium font-serif mb-6 ">
         <Link
           to="/dashboard/staff"
-          className="text-2xl font-medium font-serif hover:text-red-500 "
+          className="text-2xl font-medium font-serif hover:text-red-500 underline"
         >
           Staff Overview
         </Link>
         <MdKeyboardDoubleArrowRight className="text-gray-500 size-6" />
-        <span className="text-black font-serif">
-          Staff Name:{currentStaff?.name || "None"}
+        <span className="text-gray-600 font-serif">
+         {currentStaff?.name || "None"}
         </span>
       </div>
       <div className="space-y-4 bg-white shadow-2xl py-5  rounded-lg ">

@@ -171,7 +171,7 @@ const reservationSlice = createSlice({
       })
       .addCase(fetchReservationById.fulfilled, (state, action) => {
         state.loading = false;
-        state.currentreservation = action.payload.response;
+        state.currentReservation = action.payload.response;
       })
       .addCase(fetchReservationById.rejected, (action, state) => {
         state.loading = false;

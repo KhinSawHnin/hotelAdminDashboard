@@ -1,12 +1,23 @@
 
 import BookingListPage from "../bookings/pages/BookingListPage";
+import ReservationDetailPage from "../bookings/pages/ReservationDetailPage";
+import ReservationEditPage from "../bookings/pages/ReservationEditPage";
 
 
 
 const bookingRoute=[
     {
-        path:"bookings",
+        path:"reservation",
         element:<BookingListPage/>
+    },
+    {
+        path:"reservation_detail:/id",
+        element:<ReservationDetailPage/>
+    },
+    {
+        path:"reservation_edit:/id",
+        element:<ReservationEditPage/>
+
     }
 ]
 
