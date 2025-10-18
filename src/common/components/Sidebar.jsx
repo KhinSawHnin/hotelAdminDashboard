@@ -36,6 +36,11 @@ const Sidebar = ({ isOpen, onClose }) => {
           currentPath.startsWith("/dashboard/guests_records") ||
           currentPath.startsWith("/dashboard/guests_edit") ||
           currentPath.startsWith("/dashboard/guests_detail")
+           : path === "/dashboard/reservation"
+        ? currentPath === "/dashboard/reservation" ||
+        currentPath.startsWith("/dashboard/reservation_register") ||
+          currentPath.startsWith("/dashboard/reservation_edit") ||
+          currentPath.startsWith("/dashboard/reservation_detail")
         : path === "/dashboard/staff"
         ? currentPath === "/dashboard/staff" ||
           currentPath.startsWith("/dashboard/staff_edit") ||

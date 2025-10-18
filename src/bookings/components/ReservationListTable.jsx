@@ -18,6 +18,7 @@ const ReservationListTable = () => {
 
   return (
     <>
+     <div className="mx-2  w-full xl:p-4">
       <div className="overflow-x-auto shadow-md rounded  bg-white">
         <table className="w-full text-sm table-auto border-collapse  rounded-lg ">
           <thead>
@@ -62,6 +63,8 @@ const ReservationListTable = () => {
       <div className="flex justify-end items-center p-3 text-sm">
         <span>{`<< < 1 out of 1 > >>`}</span>
       </div>
+     </div>
+      
     </>
   );
 };

@@ -7,19 +7,11 @@ import { fetchRoomName } from "../../stores/roomSlice";
 import { useGuestList } from "../../guests/hooks/UseGuestsList";
 import { useNavigate } from "react-router-dom";
 
-export const useCreateReservation = (onSuccess,setActiveTab) => {
+export const useCreateReservation = (onSuccess) => {
   const dispatch = useDispatch();
   const navigate=useNavigate();
 
-  const [message, setMessage] = useState("");
-  const [showCreateGuestBtn, setShowCreateGuestBtn] = useState(false);
-
-  const { guestData } = useGuestList();
-  const { roomListName } = useSelector((state) => state.room);
-
-  // console.log("GuestList", guestData)
-
-  const {
+   const {
     register,
     handleSubmit,
     control,
@@ -27,6 +19,16 @@ export const useCreateReservation = (onSuccess,setActiveTab) => {
     reset,
     watch,
   } = useForm();
+
+  const [message, setMessage] = useState("");
+  const [showCreateGuestBtn, setShowCreateGuestBtn] = useState(false);
+
+  const { guestData } = useGuestList();
+  const { roomListName } = useSelector((state) => state.room);
+  // if (!roomListName) return;
+  // console.log("GuestList", guestData)
+
+ 
 
   const guestName = watch("guestName");
   const guestNrc = watch("guestNrc");
@@ -52,13 +54,13 @@ export const useCreateReservation = (onSuccess,setActiveTab) => {
       setMessage("");
       setShowCreateGuestBtn(false);
     }
-  }, [guestName, guestNrc]);
+  }, [guestName, guestNrc,guestData]);
 
   useEffect(() => {
     dispatch(fetchRoomName());
   }, [dispatch]);
 
-  if (!roomListName) return;
+
 
   const handleNewReservation = async (data) => {
     console.log("data", data);
@@ -86,6 +88,7 @@ export const useCreateReservation = (onSuccess,setActiveTab) => {
         roomId: parseInt(data.roomId),
       };
       await dispatch(createReservation(newReservationPayload)).unwrap();
+      navigate("/dashboard/reservation")
       reset();
       if (onSuccess) onSuccess();
     } catch (error) {
@@ -97,21 +100,19 @@ export const useCreateReservation = (onSuccess,setActiveTab) => {
     navigate("/dashboard/guests_register")
   };
 
-
-
   return {
-    register,
-    handleNewReservation,
-    isSubmitting,
-    errors,
-    handleSubmit,
-    control,
-    roomListName,
-    message,
-    showCreateGuestBtn,
-    handleCreateGuest,
-   
-  
-  
-  };
+  register,
+  handleNewReservation,
+  isSubmitting,
+  errors,
+  handleSubmit,
+  roomListName,
+  control,
+  message,
+  showCreateGuestBtn,
+  handleCreateGuest,
+  navigate
+
+
+  }
 };

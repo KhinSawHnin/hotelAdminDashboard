@@ -2,34 +2,31 @@ import { Controller} from "react-hook-form";
 import DatePicker from "react-datepicker";
 import "react-datepicker/dist/react-datepicker.css";
 import { FaRegCalendarAlt,  FaSpinner } from "react-icons/fa";
+import { useCreateReservation } from "../../bookings/hooks/useCreateReservation"
 
-import { useCreateReservation } from "../hooks/useCreateReservation";
+const NewCreateReservation = () => {
 
-const NewCreateReservation = ({setActiveTab}) => {
   const {
-    register,
-    handleNewReservation,
-    isSubmitting,
-    errors,
-    handleSubmit,
-    roomListName,
-    control,
-    message,
-    showCreateGuestBtn,
-    handleCreateGuest,
-    
-   
-    
-  } = useCreateReservation(() => setActiveTab("reservation"));
+   register,
+  handleNewReservation,
+  isSubmitting,
+  errors,
+  handleSubmit,
+  roomListName,
+  control,
+  message,
+  showCreateGuestBtn,
+  handleCreateGuest,
+   navigate
+  } = useCreateReservation();
 
 
   // console.log(" roomListName", roomListName)
 
   return (
-    <div className="p-4 sm:p-4 md:p-6 lg:p-3 mt-3 w-full flex flex-col md:mt-3 xl:mt-0 xl:pt-0 xl:p-0">
-      {/* <h1 className="text-2xl sm:text-3xl md:text-3xl lg:text-4xl font-bold text-[#C51114] font-serif  ">
-        Make A New Reservation
-      </h1> */}
+     <div className="mx-2 lg:py-0 mt-2  w-full xl:p-4">
+      <div className="p-4 sm:p-4 md:p-6 lg:p-3 mt-3 w-full flex flex-col md:mt-3 xl:mt-0 xl:pt-0 xl:p-0">
+     
       <form
         onSubmit={handleSubmit(handleNewReservation)}
          className="bg-white shadow-xl rounded-2xl p-6 sm:p-8 md:p-10 w-full grid grid-cols-1 md:grid-cols-2 gap-2 md:gap-6 pl-10"      >
@@ -89,7 +86,7 @@ const NewCreateReservation = ({setActiveTab}) => {
           <div className="flex flex-col sm:flex-row sm:items-center gap-4">
             <label className="w-40 text-gray-700">Stay Type</label>
             <select
-              {...register("paymentCondition")}
+              {...register("stayType")}
               className="w-[202px] h-11   rounded-lg p-2 shadow-md border border-gray-200 focus:ring-2 focus:ring-red-300"
             >
               <option value="">Select Stay Type</option>
@@ -239,7 +236,7 @@ const NewCreateReservation = ({setActiveTab}) => {
                       <button
                           type="button" 
                         className="w-[100px] border rounded-md px-6 py-2 text-[#C39596] focus:ring-[#C39596] focus:border-[#C39596] cursor-pointer"
-                        onClick={() => setActiveTab("reservation")}
+                        onClick={() =>navigate("/dashboard/reservation")}
                       >
                         Cancel
                       </button>
@@ -253,6 +250,8 @@ const NewCreateReservation = ({setActiveTab}) => {
                   </div>
       </form>
     </div>
+     </div>
+    
   );
 };
 

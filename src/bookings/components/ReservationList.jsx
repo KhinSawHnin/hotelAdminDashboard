@@ -1,3 +1,4 @@
+
 import React from "react";
 import { useState } from "react";
 import { FaRegCalendarAlt, FaSearch } from "react-icons/fa";
@@ -5,42 +6,40 @@ import ReservationListTable from "./ReservationListTable";
 import { Controller, useForm } from "react-hook-form";
 import DatePicker from "react-datepicker";
 import "react-datepicker/dist/react-datepicker.css";
-import NewCreateReservation from "./NewCreateReservation";
 import { useReservationList } from "../hooks/useReservationList";
+import NewCreateReservation from "../../bookings/components/NewCreateReservation"
+import { Link } from 'react-router-dom';
+const ReservationList = () => {
 
-
-const BookingList = () => {
-
-  const [activeTab, setActiveTab] = useState("reservation");
    const{control}=useReservationList();
 
   return (
-    <div className="p-6 mt-6 w-full">
-      <div className="flex justify-between items-start mb-6 w-full">
+    
+      <div className="flex justify-between items-start mt-6 px-5 pt-6 w-full">
         {/* Tabs */}
         <div className="flex gap-0">
-          <button
-            onClick={() => setActiveTab("reservation")}
+          <Link
+            to={"/dashboard/reservation"}
             className={`px-4 py-1.5 text-md font-medium transition-all rounded-s-lg shadow font-serif ${
-              activeTab === "reservation"
+              location.pathname === "/dashboard/reservation"
                 ? "bg-[#C51114BD] text-white shadow-xl"
                 : "bg-white text-[#b33e3e] shadow-md "
             }`}
           >
             Reservation List
-          </button>
-          <button
-            onClick={() => setActiveTab("make")}
+          </Link>
+          <Link
+            to={"/dashboard/reservation_register"}
             className={`px-4 py-1.5 text-md font-medium transition-all rounded-e-lg shadow font-serif ${
-              activeTab === "make"
+              location.pathname=== "/dashboard/reservation_register"
                 ? "bg-[#C51114BD] text-white shadow-xl "
                 : "bg-white text-[#b33e3e]  shadow-md"
             }`}
           >
              Reservation Register 
-          </button>
+          </Link>
         </div>
-        {activeTab === "reservation"  && (
+        {location.pathname=== "/dashboard/reservation"  && (
           <div className="flex justify-between items-start mb-4">
             <div /> {/* Placeholder for left side */}
             <div className="flex flex-col items-end gap-6">
@@ -103,15 +102,8 @@ const BookingList = () => {
           </div>
         )}
       </div>
-
-      {/* Table */}
-      <div className="py-4">
-        {activeTab === "reservation" && <ReservationListTable />}
-
-        {activeTab === "make" && <NewCreateReservation setActiveTab={setActiveTab}/>}
-      </div>
-    </div>
+    
   );
-};
+}
 
-export default BookingList;
+export default ReservationList
