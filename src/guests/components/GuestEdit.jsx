@@ -27,7 +27,7 @@ const GuestEdit = () => {
          <div className="flex items-center gap-2 text-2xl font-medium font-serif mb-6 ">
         <Link
           to="/dashboard/guests"
-          className="text-2xl font-medium font-serif hover:text-red-500 "
+          className="text-2xl font-medium font-serif hover:text-red-500 underline "
         >
           Guest Update 
         </Link>

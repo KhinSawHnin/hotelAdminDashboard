@@ -1,31 +1,63 @@
 import { useDispatch, useSelector } from "react-redux";
-import { checkoutReservation } from "../../stores/reservationSlice";
-import { useParams } from "react-router-dom";
+import {
+  changeRoom,
+  checkoutReservation,
+  fetchReservationById,
+} from "../../stores/reservationSlice";
+import { useNavigate, useParams } from "react-router-dom";
 import toast from "react-hot-toast";
+import { useState } from "react";
+import { useForm } from "react-hook-form";
 
-export const useCheckoutRoomChange = ()=>{
-     const{id}=useParams();
-   
+export const useCheckoutRoomChange = () => {
+  const { id } = useParams();
+  const navigate = useNavigate();
+  const dispatch = useDispatch();
+  const checkoutData = useSelector((state) => state.reservation.checkoutData);
+  const changeRoomData = useSelector((state) => state.reservation.changeRoomData);
+  const [loading, setLoading] = useState(false);
 
-      const dispatch = useDispatch();
-
-    const checkoutData = useSelector(
-    (state) => state.reservation.checkoutData
-  );
-
-   const handleCheckout = async( checkoutTime) => {
-    const response= await dispatch(checkoutReservation({ id, checkout: checkoutTime })).unwrap();
-    toast.success(response.response);
+  //checkout
+  const handleCheckout = async (checkoutTime) => {
+    try {
+      const response = await dispatch(
+        checkoutReservation({ id, checkout: checkoutTime })
+      ).unwrap();
+      toast.success(response.response);
+      navigate("/dashboard/reservation");
+    } catch (error) {
+      toast.error(error.message);
+    }
   };
-
-
+  //check out
   const onCheckout = () => {
     const checkoutTime = new Date().toISOString();
-    handleCheckout( checkoutTime);
+    handleCheckout(checkoutTime);
   };
-  
+
+  //change room
+
+  const handleChangeRoom = async (id,newRoomId) => {
+    try {
+      setLoading(true);
+       console.log("Changing room for reservation:", id, "to room:", newRoomId);
+      const response = await dispatch(changeRoom({ id, newRoomId })).unwrap();
+      toast.success(response.response);
+      await dispatch(fetchReservationById(id));
+      navigate("/dashboard/reservation");
+    } catch (error) {
+      toast.error(error);
+    } finally {
+      setLoading(false);
+    }
+  };
+
   return {
     onCheckout,
     checkoutData,
+    handleChangeRoom,
+    changeRoomData,
+    loading,
+
   };
-}
+};

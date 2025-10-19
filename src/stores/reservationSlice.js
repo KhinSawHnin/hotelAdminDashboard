@@ -3,7 +3,9 @@ import axios from "axios";
 import { getAuthHeader } from "../utils/getAuthHeader";
 import toast from "react-hot-toast";
 import { getTodayAtNoon } from "../utils/date";
-export const reservationUrl = `${import.meta.env.VITE_API_URL}/reservations/api`;
+export const reservationUrl = `${
+  import.meta.env.VITE_API_URL
+}/reservations/api`;
 
 //fetch all reservation list
 
@@ -26,7 +28,6 @@ export const fetchReservation = createAsyncThunk(
 export const createReservation = createAsyncThunk(
   "reservation/createReservation",
   async (reservationData, { rejectWithValue }) => {
- 
     try {
       const response = await axios.post(`${reservationUrl}`, reservationData, {
         headers: getAuthHeader(),
@@ -48,7 +49,6 @@ export const deleteReservation = createAsyncThunk(
   "reservation/deleteReservation",
   async (id, { rejectWithValue }) => {
     try {
-        
       const response = await axios.delete(`${reservationUrl}/delete/${id}`, {
         headers: getAuthHeader(),
       });
@@ -86,9 +86,13 @@ export const updateReservation = createAsyncThunk(
   "reservation/updateReservation",
   async ({ id, reservationData }, { rejectWithValue }) => {
     try {
-      const response = await axios.put(`${reservationUrl}/update/${id}`, reservationData, {
-        headers: getAuthHeader(),
-      });
+      const response = await axios.put(
+        `${reservationUrl}/update/${id}`,
+        reservationData,
+        {
+          headers: getAuthHeader(),
+        }
+      );
       toast.success(response.data.message);
       return response.data;
     } catch (error) {
@@ -99,28 +103,53 @@ export const updateReservation = createAsyncThunk(
   }
 );
 
-//update checkout 
+//update checkout
 
-export const checkoutReservation=createAsyncThunk(
+export const checkoutReservation = createAsyncThunk(
   "reservation/checkoutReservation",
-  async ({id}, { rejectWithValue }) => {
-  const checkout=getTodayAtNoon();
+  async ({ id }, { rejectWithValue }) => {
+    const checkout = getTodayAtNoon();
 
     try {
-      const response = await axios.put(`${reservationUrl}/checkout/${id}?checkout=${checkout}`,  {}, {
-        headers: getAuthHeader(),
-      });
-      
+      const response = await axios.put(
+        `${reservationUrl}/checkout/${id}?checkout=${checkout}`,
+        {},
+        {
+          headers: getAuthHeader(),
+        }
+      );
+
       return response.data;
     } catch (error) {
       const message = error.response?.data?.message || error.message;
       return rejectWithValue(message);
     }
   }
-)
+);
 
 //update change room
 
+export const changeRoom = createAsyncThunk(
+  "changeRoom/changeRoom",
+  async ({ id, newRoomId }, { rejectWithValue }) => {
+    console.log("API called with:", id, newRoomId);
+
+    try {
+      const response = await axios.put(
+        `${reservationUrl}/${id}/change-room/${newRoomId}`,
+        {},
+        {
+          headers: getAuthHeader(),
+        }
+      );
+      console.log("API response:", response.data);
+      return response.data;
+    } catch (error) {
+      const message = error.response?.data?.message || error.message;
+      return rejectWithValue(message);
+    }
+  }
+);
 
 const reservationSlice = createSlice({
   name: "reservation",
@@ -128,6 +157,7 @@ const reservationSlice = createSlice({
     reservationData: [],
     currentReservation: null,
     checkoutData: null,
+    changeRoomData: null,
     loading: false,
     error: null,
     initialized: false,
@@ -178,7 +208,9 @@ const reservationSlice = createSlice({
         state.currentReservation = action.payload;
 
         const updatedReservation = action.payload;
-        const idx = state.reservationData.findIndex((s) => s.id === updatedReservation.id);
+        const idx = state.reservationData.findIndex(
+          (s) => s.id === updatedReservation.id
+        );
         if (idx !== -1) {
           state.reservationData[idx] = updatedReservation;
         }
@@ -201,23 +233,34 @@ const reservationSlice = createSlice({
         state.loading = false;
         state.error = action.payload;
       })
-      //update checkout 
+      //update checkout
 
-      .addCase(checkoutReservation.pending,(state)=>{
-        state.loading=true;
-        state.error=null;
+      .addCase(checkoutReservation.pending, (state) => {
+        state.loading = true;
+        state.error = null;
       })
-      .addCase(checkoutReservation.fulfilled,(state,action)=>{
-        
-        state.loading=false;
+      .addCase(checkoutReservation.fulfilled, (state, action) => {
+        state.loading = false;
         state.checkoutData = action.payload;
-
       })
-      .addCase(checkoutReservation.rejected,(state,action)=>{
-        state.loading=false;
-        state.error=action.payload;
+      .addCase(checkoutReservation.rejected, (state, action) => {
+        state.loading = false;
+        state.error = action.payload;
       })
 
+      //change room
+      .addCase(changeRoom.pending, (state) => {
+        state.loading = true;
+        state.error = null;
+      })
+      .addCase(changeRoom.fulfilled, (state, action) => {
+        state.loading = false;
+        state.changeRoomData = action.payload;
+      })
+      .addCase(changeRoom.rejected, (state, action) => {
+        state.loading = false;
+        state.error = action.payload;
+      })
 
       //delete the reservation
 
@@ -229,4 +272,5 @@ const reservationSlice = createSlice({
       });
   },
 });
+
 export default reservationSlice.reducer;

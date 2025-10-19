@@ -18,7 +18,14 @@ export const useCreateReservation = (onSuccess) => {
     formState: { isSubmitting, errors },
     reset,
     watch,
-  } = useForm();
+    setValue,
+  } = useForm({
+  defaultValues: {
+    roomId: null,
+  },
+});
+
+
 
   const [message, setMessage] = useState("");
   const [showCreateGuestBtn, setShowCreateGuestBtn] = useState(false);
@@ -111,7 +118,10 @@ export const useCreateReservation = (onSuccess) => {
   message,
   showCreateGuestBtn,
   handleCreateGuest,
-  navigate
+  navigate,
+  setValue,
+   watch
+  
 
 
   }
