@@ -11,16 +11,11 @@ const ReservationDetail = () => {
   const { currentReservation } = useReservationDetail();
 
   const { onCheckout, handleChangeRoom } = useCheckoutRoomChange();
-  const { register, roomListName, watch, setValue } = useCreateReservation();
-  const [showSelect, setShowSelect] = useState(false);
+  const { register, roomListName, watch, setValue , handleChangeRoomClick,   showSelect,closeChangeRoom } = useCreateReservation();
+
 
   const selectedRoom = watch("roomId");
-  useEffect(() => {
-    console.log("selectedRoom:", selectedRoom);
-    console.log("showSelect:", showSelect);
-    console.log("roomListName:", roomListName);
-  }, [selectedRoom, showSelect, roomListName]);
-
+  
   useEffect(() => {
     if (currentReservation?.roomDetails?.no) {
       setValue("roomId", currentReservation?.roomDetails?.no);
@@ -228,7 +223,7 @@ const ReservationDetail = () => {
               {/* Conditional Change Room Section */}
               {!showSelect ? (
                 <button
-                  onClick={() => setShowSelect(true)}
+                    onClick={handleChangeRoomClick}
                   className="px-5 py-2.5 rounded-xl text-sm font-medium text-white 
                  bg-gradient-to-r from-red-500 to-red-600 
                  hover:from-red-600 hover:to-[#C39596] 
@@ -257,7 +252,7 @@ const ReservationDetail = () => {
                   >
                     Confirm
                   </button>
-                  <select
+                  {/* <select
                     {...register("roomId", { valueAsNumber: true })}
                     value={selectedRoom || ""}
                     className="min-w-[180px] h-10 rounded-lg px-3 py-2 border border-gray-300 
@@ -273,10 +268,26 @@ const ReservationDetail = () => {
                           {roomName.name}
                         </option>
                       ))}
-                  </select>
+                  </select> */}
+                   <div className="flex flex-col sm:flex-row sm:items-center gap-4">
+             
+              <select
+                {...register("roomId", { valueAsNumber: true })}
+                className="w-[202px] h-11 rounded-lg p-2 shadow-md border border-gray-200 focus:ring-2 focus:ring-red-300 overflow-y-auto "
+              >
+                <option value="" className="text-black">Select Room</option>
+
+                {Array.isArray(roomListName) &&
+                  roomListName.map((roomName) => (
+                    <option key={roomName.no} value={roomName.no}>
+                      {roomName.name}
+                    </option>
+                  ))}
+              </select>
+            </div>
 
                   <button
-                    onClick={() => setShowSelect(false)}
+                    onClick={closeChangeRoom }
                     className="text-gray-500 text-sm hover:text-red-500 transition-colors duration-300"
                   >
                     <BiX className="size-6" />

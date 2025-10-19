@@ -21,7 +21,7 @@ export const useCreateReservation = (onSuccess) => {
     setValue,
   } = useForm({
   defaultValues: {
-    roomId: null,
+    roomId: "",
   },
 });
 
@@ -29,7 +29,7 @@ export const useCreateReservation = (onSuccess) => {
 
   const [message, setMessage] = useState("");
   const [showCreateGuestBtn, setShowCreateGuestBtn] = useState(false);
-
+  const [showSelect, setShowSelect] = useState(false);
   const { guestData } = useGuestList();
   const { roomListName } = useSelector((state) => state.room);
   // if (!roomListName) return;
@@ -107,6 +107,15 @@ export const useCreateReservation = (onSuccess) => {
     navigate("/dashboard/guests_register")
   };
 
+  const handleChangeRoomClick = () => {
+ setShowSelect(true);
+  setValue("roomId", ""); 
+};
+
+const closeChangeRoom=()=>{
+setShowSelect(false)       
+}
+
   return {
   register,
   handleNewReservation,
@@ -120,7 +129,10 @@ export const useCreateReservation = (onSuccess) => {
   handleCreateGuest,
   navigate,
   setValue,
-   watch
+   watch,
+   handleChangeRoomClick,
+   showSelect, 
+   closeChangeRoom
   
 
 
