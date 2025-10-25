@@ -2,7 +2,6 @@ import React from "react";
 import { useGuestList } from "../hooks/UseGuestsList";
 import GuestListRow from "./GuestListRow";
 import { ImSpinner3 } from "react-icons/im";
-import { BiSolidError } from "react-icons/bi";
 import NotFoundData from "../../common/components/NotFoundData";
 
 const GuestListTable = () => {

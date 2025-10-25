@@ -4,6 +4,7 @@ import { Link, NavLink } from "react-router-dom";
 import CurrentGuestTable from "./CurrentGuestTable";
 import CustomerRecords from "./CustomerRecords";
 
+
 const GuestManager = () => {
   const [activeTab, setActiveTab] = useState("current");
 
@@ -45,18 +46,7 @@ const GuestManager = () => {
                 />
                 <FaSearch className="absolute right-2 top-2 text-[#C51114BD] text-sm" />
               </div>
-              {activeTab === "current" && (
-                <NavLink
-                  to="/dashboard/guests_create"
-                  className={({ isActive }) =>
-                    isActive
-                      ? "text-white bg-red-700"
-                      : "text-[#C39596] text-base font-semibold underline font-serif"
-                  }
-                >
-                  Make a New Guest Here!
-                </NavLink>
-              )}
+             
             </div>
           </div>
         )}

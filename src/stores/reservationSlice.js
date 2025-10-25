@@ -132,7 +132,7 @@ export const checkoutReservation = createAsyncThunk(
 export const changeRoom = createAsyncThunk(
   "changeRoom/changeRoom",
   async ({ id, newRoomId }, { rejectWithValue }) => {
-    console.log("API called with:", id, newRoomId);
+    // console.log("API called with:", id, newRoomId);
 
     try {
       const response = await axios.put(
@@ -142,7 +142,7 @@ export const changeRoom = createAsyncThunk(
           headers: getAuthHeader(),
         }
       );
-      console.log("API response:", response.data);
+      // console.log("API response:", response.data);
       return response.data;
     } catch (error) {
       const message = error.response?.data?.message || error.message;
@@ -168,7 +168,7 @@ const reservationSlice = createSlice({
     builder
       //fetch reservation
       .addCase(fetchReservation.pending, (state, action) => {
-        state.loading = false;
+         state.loading = true;
         state.error = action.payload;
       })
       .addCase(fetchReservation.fulfilled, (state, action) => {
@@ -186,20 +186,20 @@ const reservationSlice = createSlice({
 
       //create reservation
       .addCase(createReservation.pending, (state) => {
-        state.status = "loading";
+         state.loading = true;
       })
       .addCase(createReservation.fulfilled, (state, action) => {
-        state.status = "succeeded";
+       state.loading = false;
         state.reservationData = action.payload;
       })
       .addCase(createReservation.rejected, (state, action) => {
-        state.status = "failed";
+        state.loading = false;
         state.error = action.payload;
       })
       //update the reservation
 
       .addCase(updateReservation.pending, (state, action) => {
-        state.loading = false;
+        state.loading = true;
         state.error = action.payload;
       })
       .addCase(updateReservation.fulfilled, (state, action) => {
@@ -222,7 +222,7 @@ const reservationSlice = createSlice({
 
       //detail by id the reservation
       .addCase(fetchReservationById.pending, (state, action) => {
-        state.loading = false;
+        state.loading = true;
         state.error = action.payload;
       })
       .addCase(fetchReservationById.fulfilled, (state, action) => {

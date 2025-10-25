@@ -6,6 +6,8 @@ import { getAuthHeader } from "../utils/getAuthHeader";
 import toast from "react-hot-toast";
 export const guestUrl = `${import.meta.env.VITE_API_URL}/guests/api`;
 
+export const guestRecordUrl = `${import.meta.env.VITE_API_URL}/guest-records/api/list`;
+
 //fetch all guest list
 
 
@@ -122,10 +124,51 @@ export const updateGuest = createAsyncThunk(
   }
 );
 
+
+//fetch current guest
+
+export const fetchCurrentGuestAll = createAsyncThunk(
+  "guest/fetchCurrentGuestAll",
+  async ({ page , size }, { rejectWithValue }) => {
+    try {
+        
+      const response = await axios.get(`${guestRecordUrl}/all`, {
+        params: { page, size },
+        headers: getAuthHeader(),
+      });
+      return response.data;
+    } catch (error) {
+      return rejectWithValue(error.message);
+    }
+  }
+);
+
+
+//fetch Record guest
+
+export const fetchRecordGuestAll = createAsyncThunk(
+  "guest/fetchRecordGuestAll",
+  async ({ page , size }, { rejectWithValue }) => {
+    try {
+        
+      const response = await axios.get(`${guestRecordUrl}/current`, {
+        params: { page, size },
+        headers: getAuthHeader(),
+      });
+      return response.data;
+    } catch (error) {
+      return rejectWithValue(error.message);
+    }
+  }
+);
+
+
 const guestSlice = createSlice({
   name: "guest",
   initialState: {
     guestData: [],
+    currentGuestData:[],
+    recordGuestData:[],
     currentGuest: null,
     loading: false,
     error: null,
@@ -138,7 +181,7 @@ const guestSlice = createSlice({
 
       //fetch guest
       .addCase(fetchGuest.pending, (state, action) => {
-        state.loading = false;
+        state.loading = true;
         state.error = action.payload;
       })
 
@@ -157,15 +200,16 @@ const guestSlice = createSlice({
       //create guest
 
       .addCase(createGuest.pending, (state) => {
-        state.status = "loading";
+         state.loading = true;
+          state.error = null;
       })
 
       .addCase(createGuest.fulfilled, (state, action) => {
-        state.status = "succeeded";
+         state.loading = false;
         state.guestData = action.payload;
       })
       .addCase(createGuest.rejected, (state, action) => {
-        state.status = "failed";
+         state.loading = false;
         state.error = action.payload;
       })
 
@@ -186,7 +230,7 @@ const guestSlice = createSlice({
 
       //detail by id
       .addCase(fetchGuestById.pending, (state, action) => {
-        state.loading = false;
+        state.loading = true;
         state.error = action.payload || action.error?.message;
       })
 
@@ -201,7 +245,7 @@ const guestSlice = createSlice({
 
       //update guest
       .addCase(updateGuest.pending, (state, action) => {
-        state.loading = false;
+        state.loading = true;
         state.error = action.payload;
       })
       .addCase(updateGuest.fulfilled, (state, action) => {
@@ -227,7 +271,44 @@ const guestSlice = createSlice({
         state.guestData = state.guestData.filter(
           (g) => g.id !== action.meta.arg
         );
-      });
+      })
+
+
+        //fetch all record guest
+      .addCase(fetchCurrentGuestAll.pending, (state, action) => {
+        state.loading =true;
+        state.error = action.payload;
+      })
+
+      .addCase(fetchCurrentGuestAll.fulfilled, (state, action) => {
+        state.loading = false;
+        state.currentGuestData = action.payload?.response?.contents || [];
+        state.totalItems = action.payload.response.totalItems;
+        state.totalPages = action.payload.response.totalPages;
+        state.page = action.payload.response.page;
+      })
+      .addCase(fetchCurrentGuestAll.rejected, (state, action) => {
+        state.loading = false;
+        state.error = action.payload;
+      })
+
+         //fetch  record guest
+      .addCase(fetchRecordGuestAll.pending, (state, action) => {
+        state.loading =true;
+        state.error = action.payload;
+      })
+
+      .addCase(fetchRecordGuestAll.fulfilled, (state, action) => {
+        state.loading = false;
+        state.recordGuestData = action.payload?.response?.contents || [];
+        state.totalItems = action.payload.response.totalItems;
+        state.totalPages = action.payload.response.totalPages;
+        state.page = action.payload.response.page;
+      })
+      .addCase(fetchRecordGuestAll.rejected, (state, action) => {
+        state.loading = false;
+        state.error = action.payload;
+      })
   },
 });
 

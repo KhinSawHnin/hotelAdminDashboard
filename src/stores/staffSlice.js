@@ -136,7 +136,7 @@ const staffSlice = createSlice({
     builder
       //fetch staff
       .addCase(fetchStaff.pending, (state, action) => {
-        state.loading = false;
+        state.loading = true;
         state.error = action.payload;
       })
       .addCase(fetchStaff.fulfilled, (state, action) => {
@@ -154,20 +154,20 @@ const staffSlice = createSlice({
 
       //create staff
       .addCase(createStaff.pending, (state) => {
-        state.status = "loading";
+       state.loading = true;
       })
       .addCase(createStaff.fulfilled, (state, action) => {
-        state.status = "succeeded";
+       state.loading = false;
         state.staffData = action.payload;
       })
       .addCase(createStaff.rejected, (state, action) => {
-        state.status = "failed";
+         state.loading = false;
         state.error = action.payload;
       })
       //update the staff
 
       .addCase(updateStaff.pending, (state, action) => {
-        state.loading = false;
+         state.loading = true;
         state.error = action.payload;
       })
       .addCase(updateStaff.fulfilled, (state, action) => {
@@ -188,7 +188,7 @@ const staffSlice = createSlice({
 
       //detail by id the staff
       .addCase(fetchStaffById.pending, (state, action) => {
-        state.loading = false;
+        state.loading = true;
         state.error = action.payload;
       })
       .addCase(fetchStaffById.fulfilled, (state, action) => {
@@ -202,7 +202,7 @@ const staffSlice = createSlice({
 
       //toogle enabled
       .addCase(toggleStaffEnabled.pending, (state, action) => {
-        state.loading = false;
+         state.loading = true;
         state.error = action.payload;
       })
 
