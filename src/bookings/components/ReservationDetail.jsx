@@ -11,11 +11,18 @@ const ReservationDetail = () => {
   const { currentReservation } = useReservationDetail();
 
   const { onCheckout, handleChangeRoom } = useCheckoutRoomChange();
-  const { register, roomListName, watch, setValue , handleChangeRoomClick,   showSelect,closeChangeRoom } = useCreateReservation();
-
+  const {
+    register,
+    roomListName,
+    watch,
+    setValue,
+    handleChangeRoomClick,
+    showSelect,
+    closeChangeRoom,
+  } = useCreateReservation();
 
   const selectedRoom = watch("roomId");
-  
+
   useEffect(() => {
     if (currentReservation?.roomDetails?.no) {
       setValue("roomId", currentReservation?.roomDetails?.no);
@@ -41,6 +48,96 @@ const ReservationDetail = () => {
           {currentReservation?.guestDetails?.name || "None"}
         </span>
       </div>
+      {/*Action Buttons  */}
+      <div className="flex flex-col sm:flex-row sm:items-center gap-3 justify-end mb-6">
+        {/* Checkout Button */}
+        <button
+          onClick={() => {
+            onCheckout();
+            // console.log("Button clicked, checkoutData:", checkoutData);
+          }}
+          className="px-5 py-2.5 rounded-xl text-sm font-medium text-white cursor-pointer 
+               bg-[#C39596]
+               hover:from-green-600 hover:to-green-700 
+               transition-all duration-300 shadow-md hover:shadow-lg"
+        >
+          Checkout
+        </button>
+        {/* Change Room */}
+        <button
+          onClick={handleChangeRoomClick}
+          className="px-5 py-2.5 rounded-xl text-sm font-medium text-white 
+            bg-gradient-to-r from-red-500 to-red-600 
+            hover:from-red-600 hover:to-[#C39596] 
+            transition-all duration-300 shadow-md hover:shadow-lg cursor-pointer"
+        >
+          Change Room
+        </button>
+
+        {/* Voucher */}
+        <button
+          // onClick={() => {
+          //   onCheckout();
+          //   // console.log("Button clicked, checkoutData:", checkoutData);
+          // }}
+          className="px-5 py-2.5 rounded-xl text-sm font-medium text-white cursor-pointer 
+               bg-blue-600
+               hover:from-green-600 hover:to-green-700 
+               transition-all duration-300 shadow-md hover:shadow-lg"
+        >
+          Voucher
+        </button>
+      </div>
+
+      {/* ======= Popup Modal for Change Room ======= */}
+      {showSelect && (
+        <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50">
+          <div className="bg-white rounded-2xl shadow-2xl p-6 w-[90%] sm:w-[400px] animate-fadeIn relative">
+            {/* Close Button */}
+            <button
+              onClick={closeChangeRoom}
+              className="absolute top-3 right-3 text-gray-500 hover:text-red-500 transition"
+            >
+              <BiX className="size-6" />
+            </button>
+
+            <h2 className="text-lg font-semibold text-gray-800 mb-4 text-center font-serif">
+              Change Room
+            </h2>
+
+            <div className="flex flex-col gap-4">
+              {/* Room Selector */}
+              <select
+                {...register("roomId", { valueAsNumber: true })}
+                className="w-full h-11 rounded-lg p-2 border border-gray-300 shadow-sm focus:ring-2 focus:ring-red-400 focus:border-red-400 transition"
+              >
+                <option value="">Select Room</option>
+                {Array.isArray(roomListName) &&
+                  roomListName.map((roomName) => (
+                    <option key={roomName.no} value={roomName.no}>
+                      {roomName.name}
+                    </option>
+                  ))}
+              </select>
+
+              {/* Confirm Button */}
+              <button
+                onClick={() =>
+                  handleChangeRoom(currentReservation?.id, selectedRoom)
+                }
+                disabled={!selectedRoom}
+                className={`w-full py-2.5 rounded-lg text-sm font-semibold text-white transition-all duration-300 shadow-md ${
+                  selectedRoom
+                    ? "bg-gradient-to-r from-red-500 to-red-600 hover:scale-[1.03]"
+                    : "bg-gray-400 cursor-not-allowed"
+                }`}
+              >
+                Confirm
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* Main Card */}
       <div className="space-y-4 bg-white shadow-2xl py-5 rounded-lg">
@@ -81,24 +178,6 @@ const ReservationDetail = () => {
                 {
                   label: "Registered Staff",
                   value: currentReservation?.registeredStaff || "None",
-                },
-                {
-                  label: "Price Per Night",
-                  value: currentReservation?.pricePerNight || "None",
-                },
-                {
-                  label: "Deposit Amount",
-                  value: currentReservation?.depositAmount || "None",
-                },
-                {
-                  label: "Total Price",
-                  value: currentReservation?.totalPrice || "None",
-                },
-
-                {
-                  label: "Left Price",
-                  value: currentReservation?.leftPrice || "None",
-                  highlight: true,
                 },
               ].map((item, idx) => {
                 // color logic mapping
@@ -141,159 +220,99 @@ const ReservationDetail = () => {
             <div className="space-y-4">
               {[
                 {
-                  label: "Current Status",
-                  value:
-                    currentReservation?.roomDetails?.currentStatus || "None",
-                  highlight: true,
+                  label: "Name",
+                  value: currentReservation?.guestDetails?.name || "None",
                 },
                 {
                   label: "Room No",
                   value: currentReservation?.roomDetails?.no || "None",
                 },
-              ].map((item, idx) => (
-                <div
-                  key={idx}
-                  className="flex justify-between items-center py-3  border-gray-100 last:border-0"
-                >
-                  <span className="text-gray-700 font-medium font-serif">
-                    {item.label}
-                  </span>
-                  {/* <span className="text-black text-base font-serif"> */}
-                  <span
-                    className={`text-base font-serif ${
-                      {
-                        AVAILABLE: "text-green-600 ",
-                        NORMAL_STAY: "text-sky-500 ",
-                        LONG_STAY: "text-yellow-600 ",
-                        IN_SERVICE: "text-pink-600 ",
-                      }[item.value] || "text-black"
-                    }`}
+              ].map((item, idx) => {
+                // color logic mapping
+                const colorClass =
+                  {
+                    NORMAL: "text-sky-500 ",
+                    LONG: "text-yellow-600 ",
+                  }[item.value] ||
+                  (item.highlight ? "text-red-600 font-bold" : "text-black");
+
+                const bgClass = item.highlight
+                  ? "bg-red-50"
+                  : idx >= 6
+                  ? "bg-gray-50"
+                  : "";
+
+                return (
+                  <div
+                    key={idx}
+                    className={`flex justify-between items-center py-2 px-3 rounded-md transition-colors ${bgClass}`}
                   >
-                    {item.value}
-                  </span>
-                </div>
-              ))}
+                    <span className="text-gray-700 font-medium font-serif">
+                      {item.label}
+                    </span>
+                    <span className={`text-base font-serif ${colorClass}`}>
+                      {item.value}
+                    </span>
+                  </div>
+                );
+              })}
             </div>
 
-            <div className="space-y-4">
-              {[
-                {
-                  label: "Name",
-                  value: currentReservation?.guestDetails?.name || "None",
-                },
+            <div className="mt-7">
+              <h2 className="text-base font-serif text-red-600 border-l-4 border-red-400 pl-2 mb-4">
+                Payment
+              </h2>
 
-                {
-                  label: "NRC",
-                  value: currentReservation?.guestDetails?.nrc || "None",
-                },
-              ].map((item, idx) => (
-                <div
-                  key={idx}
-                  className="flex justify-between items-center py-3 border-gray-100 last:border-0"
-                >
-                  <span className="text-gray-700 font-medium font-serif">
-                    {item.label}
-                  </span>
-                  <span
-                    className={`text-black text-base font-serif ${
-                      item.color || ""
-                    }`}
-                  >
-                    {item.value}
-                  </span>
-                </div>
-              ))}
-            </div>
+              <div className="space-y-4">
+                {[
+                  {
+                    label: "Price Per Night",
+                    value: currentReservation?.pricePerNight || "None",
+                  },
+                  {
+                    label: "Deposit Amount",
+                    value: currentReservation?.depositAmount || "None",
+                  },
+                  {
+                    label: "Total Price",
+                    value: currentReservation?.totalPrice || "None",
+                  },
 
-            <div className="flex flex-col sm:flex-row sm:items-center gap-3 justify-end mt-6">
-              {/* Checkout Button */}
-              <button
-                onClick={() => {
-                  onCheckout();
-                  // console.log("Button clicked, checkoutData:", checkoutData);
-                }}
-                className="px-5 py-2.5 rounded-xl text-sm font-medium text-white cursor-pointer 
-               bg-[#C39596]
-               hover:from-green-600 hover:to-green-700 
-               transition-all duration-300 shadow-md hover:shadow-lg"
-              >
-                Checkout
-              </button>
+                  {
+                    label: "Left Price",
+                    value: currentReservation?.leftPrice || "None",
+                    highlight: true,
+                  },
+                ].map((item, idx) => {
+                  // color logic mapping
+                  const colorClass =
+                    {
+                      NORMAL: "text-sky-500 ",
+                      LONG: "text-yellow-600 ",
+                    }[item.value] ||
+                    (item.highlight ? "text-red-600 font-bold" : "text-black");
 
-              {/* Conditional Change Room Section */}
-              {!showSelect ? (
-                <button
-                    onClick={handleChangeRoomClick}
-                  className="px-5 py-2.5 rounded-xl text-sm font-medium text-white 
-                 bg-gradient-to-r from-red-500 to-red-600 
-                 hover:from-red-600 hover:to-[#C39596] 
-                 transition-all duration-300 shadow-md hover:shadow-lg cursor-pointer"
-                >
-                  Change Room
-                </button>
-              ) : (
-                <div
-                  className="flex flex-col sm:flex-row items-center gap-3 
-                 bg-white border border-gray-100 shadow-md rounded-xl 
-                 px-4 py-2 animate-fadeIn"
-                >
-                  <button
-                    onClick={() =>
-                      handleChangeRoom(currentReservation?.id, selectedRoom)
-                    }
-                    disabled={!selectedRoom}
-                    className={`px-4 py-2 rounded-lg text-sm font-semibold text-white 
-                    transition-all duration-300 shadow-md
-                    ${
-                      selectedRoom
-                        ? "bg-gradient-to-r from-red-500 to-red-600 hover:shadow-lg hover:scale-[1.03] cursor-pointer"
-                        : "bg-gray-400 cursor-not-allowed"
-                    }`}
-                  >
-                    Confirm
-                  </button>
-                  {/* <select
-                    {...register("roomId", { valueAsNumber: true })}
-                    value={selectedRoom || ""}
-                    className="min-w-[180px] h-10 rounded-lg px-3 py-2 border border-gray-300 
-                   text-gray-700 bg-gray-50 focus:ring-2 focus:ring-red-400 
-                   focus:border-red-400 transition-all duration-300"
-                  >
-                    <option value="" disabled>
-                      Select Room
-                    </option>
-                    {Array.isArray(roomListName) &&
-                      roomListName.map((roomName) => (
-                        <option key={roomName.no} value={roomName.no}>
-                          {roomName.name}
-                        </option>
-                      ))}
-                  </select> */}
-                   <div className="flex flex-col sm:flex-row sm:items-center gap-4">
-             
-              <select
-                {...register("roomId", { valueAsNumber: true })}
-                className="w-[202px] h-11 rounded-lg p-2 shadow-md border border-gray-200 focus:ring-2 focus:ring-red-300 overflow-y-auto "
-              >
-                <option value="" className="text-black">Select Room</option>
+                  const bgClass = item.highlight
+                    ? "bg-red-50"
+                    : idx >= 6
+                    ? "bg-gray-50"
+                    : "";
 
-                {Array.isArray(roomListName) &&
-                  roomListName.map((roomName) => (
-                    <option key={roomName.no} value={roomName.no}>
-                      {roomName.name}
-                    </option>
-                  ))}
-              </select>
-            </div>
-
-                  <button
-                    onClick={closeChangeRoom }
-                    className="text-gray-500 text-sm hover:text-red-500 transition-colors duration-300"
-                  >
-                    <BiX className="size-6" />
-                  </button>
-                </div>
-              )}
+                  return (
+                    <div
+                      key={idx}
+                      className={`flex justify-between items-center py-2 px-3 rounded-md transition-colors ${bgClass}`}
+                    >
+                      <span className="text-gray-700 font-medium font-serif">
+                        {item.label}
+                      </span>
+                      <span className={`text-base font-serif ${colorClass}`}>
+                        {item.value}
+                      </span>
+                    </div>
+                  );
+                })}
+              </div>
             </div>
           </div>
         </div>

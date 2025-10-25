@@ -132,7 +132,8 @@ setShowSelect(false)
    watch,
    handleChangeRoomClick,
    showSelect, 
-   closeChangeRoom
+   closeChangeRoom,
+   setShowSelect
   
 
 
