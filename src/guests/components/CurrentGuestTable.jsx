@@ -4,13 +4,13 @@ import { useCurrentGuestList } from '../hooks/useCurrentGuestList';
 import { ImSpinner3 } from 'react-icons/im';
 import NotFoundData from "../../common/components/NotFoundData";
 const CurrentGuestTable = () => {
-    const { currentGuestData,
-    loading,
+  
+
+ const {loading,
     error,
     totalPages,
-    totalItems}=useCurrentGuestList();
-
-
+    totalItems,
+    recordGuestData}=useCurrentGuestList();
 
   return (
     <>
@@ -36,18 +36,18 @@ const CurrentGuestTable = () => {
                   <ImSpinner3 className="size-12 animate-spin mx-auto text-[#C51114BD]" />
                 </td>
               </tr>
-            ) : currentGuestData?.length === 0 ? (
+            ) : recordGuestData?.length === 0 ? (
               <tr>
                 <td colSpan="11" className="py-5 text-center text-[#C51114BD]">
                   <NotFoundData />
                 </td>
               </tr>
             ) : (
-              Array.isArray(currentGuestData) &&
-              currentGuestData.map((currentGuest, idx) => (
+               Array.isArray(recordGuestData) &&
+              recordGuestData.map((recordGuest, idx) => (
                 <CurrentGuestRow
-                  currentGuest={currentGuest}
-                  key={currentGuest.id}
+                 recordGuest={recordGuest}
+                  key={recordGuest.id}
                  
                   idx={idx}
                 />
