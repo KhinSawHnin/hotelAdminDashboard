@@ -1,15 +1,14 @@
-import React from 'react'
-import { useEditReservation } from '../hooks/useEditReservation'
-import { Controller} from "react-hook-form";
+import React from "react";
+import { useEditReservation } from "../hooks/useEditReservation";
+import { Controller } from "react-hook-form";
 import DatePicker from "react-datepicker";
 import "react-datepicker/dist/react-datepicker.css";
-import { FaRegCalendarAlt,  FaSpinner } from "react-icons/fa";
-import { Link } from 'react-router-dom';
-import { MdKeyboardDoubleArrowRight } from 'react-icons/md';
+import { FaRegCalendarAlt, FaSpinner } from "react-icons/fa";
+import { Link } from "react-router-dom";
+import { MdKeyboardDoubleArrowRight } from "react-icons/md";
 const ReservationEdit = () => {
-
-    const {
-         register,
+  const {
+    register,
     handleSubmit,
     isSubmitting,
     handleUpdateReservation,
@@ -18,28 +17,30 @@ const ReservationEdit = () => {
     currentReservation,
     isSending,
     control,
-    navigate
-}=useEditReservation();
+    navigate,
+  } = useEditReservation();
   return (
-     <div className="p-4 sm:p-4 md:p-6 lg:p-6 xl:p-6 mt-6 w-full flex flex-col md:mt-3  ">      <div className="flex items-center gap-2 text-2xl font-medium font-serif mb-6 ">
+    <div className="p-4 sm:p-4 md:p-6 lg:p-6 xl:p-6 mt-6 w-full flex flex-col md:mt-3  ">
+      {" "}
+      <div className="flex items-center gap-2 text-2xl font-medium font-serif mb-6 ">
         <div className="flex items-center gap-2 text-2xl font-medium font-serif mb-6 ">
-               <Link
-                 to="/dashboard/guests"
-                 className="text-2xl font-medium font-serif hover:text-red-500 "
-               >
-                 Guest Update 
-               </Link>
-               <MdKeyboardDoubleArrowRight className="text-gray-500 size-6" />
-               <span className="text-gray-500 font-serif">
-                 {currentReservation?.name || "None"}
-               </span>
-             </div>
+          <Link
+            to="/dashboard/guests"
+            className="text-2xl font-medium font-serif hover:text-red-500 "
+          >
+            Guest Update
+          </Link>
+          <MdKeyboardDoubleArrowRight className="text-gray-500 size-6" />
+          <span className="text-gray-500 font-serif">
+            {currentReservation?.name || "None"}
+          </span>
+        </div>
       </div>
       <form
-        onSubmit={handleSubmit( handleUpdateReservation)}
-         className="bg-white shadow-xl rounded-2xl p-6 sm:p-8 md:p-10 w-full grid grid-cols-1 md:grid-cols-2 gap-2 md:gap-6 pl-10"      >
-
-      {/* Popup Message */}
+        onSubmit={handleSubmit(handleUpdateReservation)}
+        className="bg-white shadow-xl rounded-2xl p-6 sm:p-8 md:p-10 w-full grid grid-cols-1 md:grid-cols-2 gap-2 md:gap-6 pl-10"
+      >
+        {/* Popup Message */}
         {/* {message && showCreateGuestBtn && (
           <div className="col-span-2 mt-2 p-3 bg-red-100 text-red-700 border border-red-300 rounded">
             <span className="flex items-center gap-2">{message} 
@@ -54,7 +55,7 @@ const ReservationEdit = () => {
         )} */}
 
         {/* Create Guest Button */}
-        
+
         {/* LEFT COLUMN */}
         <div className="flex flex-col gap-6 font-serif">
           {/* Name */}
@@ -74,7 +75,7 @@ const ReservationEdit = () => {
             <input
               type="text"
               {...register("guestNrc")}
-              placeholder="Please Enter a national ID"
+              placeholder="Please Enter a NRC"
               className="w-[202px] h-11   rounded-lg p-2 shadow-md border border-gray-200 focus:ring-2 focus:ring-red-300"
             />
           </div>
@@ -144,7 +145,6 @@ const ReservationEdit = () => {
             </select>
           </div>
 
-          
           {/* Amount*/}
           <div className="flex flex-col sm:flex-row sm:items-center gap-4">
             <label className="w-40 text-gray-700">Per Night Amount</label>
@@ -162,7 +162,7 @@ const ReservationEdit = () => {
             <input
               type="number"
               {...register("depositAmount", { valueAsNumber: true })}
-              placeholder="Please Enter a Name"
+              placeholder="Please Enter a amount"
               className="w-[202px] h-11   rounded-lg p-2 shadow-md border border-gray-200 focus:ring-2 focus:ring-red-300"
             />
           </div>
@@ -178,27 +178,30 @@ const ReservationEdit = () => {
             />
           </div>
 
-              {/* Confirm Button */}
-         
-                <div className="flex justify-center  gap-4  font-serif ml-12">
-                      <button
-                          type="button" 
-                        className="w-[100px] border rounded-md px-6 py-2 text-[#C39596] focus:ring-[#C39596] focus:border-[#C39596] cursor-pointer"
-                        // onClick={() => setActiveTab("reservation")}
-                      >
-                        Cancel
-                      </button>
-                      <button
-                        type="submit"
-                        className="w-[100px] border  inline-flex justify-center items-center text-center rounded-md px-3 py-2 text-white bg-[#C39596] focus:ring-red-700 focus:border-red-500"
-                      >
-                        Confirm {isSubmitting && <FaSpinner className="animate-spin ml-2  size-6"/>}
-                      </button>
-                    </div>
-                  </div>
+          {/* Confirm Button */}
+
+          <div className="flex justify-center  gap-4  font-serif ml-12">
+            <button
+              type="button"
+              className="w-[100px] border rounded-md px-6 py-2 text-[#C39596] focus:ring-[#C39596] focus:border-[#C39596] cursor-pointer"
+              // onClick={() => setActiveTab("reservation")}
+            >
+              Cancel
+            </button>
+            <button
+              type="submit"
+              className="w-[100px] border  inline-flex justify-center items-center text-center rounded-md px-3 py-2 text-white bg-[#C39596] focus:ring-red-700 focus:border-red-500"
+            >
+              Confirm{" "}
+              {isSubmitting && (
+                <FaSpinner className="animate-spin ml-2  size-6" />
+              )}
+            </button>
+          </div>
+        </div>
       </form>
     </div>
-  )
-}
+  );
+};
 
-export default ReservationEdit
+export default ReservationEdit;

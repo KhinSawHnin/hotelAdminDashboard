@@ -13,9 +13,7 @@ const {register,
   //  const [activeTab, setActiveTab] = useState("");
   return (
     <div className="p-4 sm:p-4 md:p-6 lg:p-6 mt-6 w-full flex flex-col md:mt-3  xl:p-0">
-      {/* <h1 className="text-2xl sm:text-3xl md:text-3xl lg:text-4xl font-bold text-[#C51114] font-serif mb-6  ">
-        Make A New Guest
-      </h1> */}
+  
 
       <form
         onSubmit={handleSubmit(handleNewStaff)}
@@ -59,8 +57,8 @@ const {register,
             <label className="w-full  sm:w-32 text-gray-700">Password</label>
             <input
               type="text"
-              {...register("password")}
-              placeholder="Please Enter joined date"
+              {...register("password", { required: "Password is required" })}
+              placeholder="Please Enter Password"
               className="w-[200px] lg:w-[242px] md:w-[180px] border rounded-lg p-2 shadow-sm focus:ring-2 focus:ring-red-300"
             />
           </div>
@@ -117,8 +115,8 @@ const {register,
             </label>
             <input
               type="text"
-              {...register("position")}
-              placeholder="Please Enter a national ID"
+              {...register("position",{required:"Position is required"})}
+              placeholder="Please Enter a position"
               className="w-[200px] border lg:w-[242px] md:w-[180px]  rounded-lg p-2 shadow-sm focus:ring-2 focus:ring-red-300"
             />
           </div>
@@ -145,7 +143,7 @@ const {register,
             <label className="w-full sm:w-32 text-gray-700">NRC</label>
             <input
               type="text"
-              {...register("nrc")}
+              {...register("nrc",{required:"NRC is required"})}
               placeholder="Please Enter nrc"
               className="w-[200px] lg:w-[242px] md:w-[180px] border rounded-lg p-2 shadow-sm focus:ring-2 focus:ring-red-300"
             />

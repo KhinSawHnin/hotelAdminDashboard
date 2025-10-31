@@ -72,7 +72,7 @@ const StaffDetail = () => {
                     NRC
                   </span>
                   <span className="text-black text-lg font-serif">
-                    {currentStaff?.nrc || "Nan"}
+                    {currentStaff?.nrc || "None"}
                   </span>
                 </div>
               </div>
@@ -90,7 +90,7 @@ const StaffDetail = () => {
                     Date Of Birth
                   </span>
                   <span className="text-black text-lg font-serif">
-                    {currentStaff?.birthDate || "Nan"}
+                    {currentStaff?.birthDate || "None"}
                   </span>
                 </div>
 
@@ -99,7 +99,7 @@ const StaffDetail = () => {
                     Joined Date
                   </span>
                   <span className="text-black text-lg font-serif">
-                    {currentStaff?.joinDate || "Nan"}
+                    {currentStaff?.joinDate || "None"}
                   </span>
                 </div>
 
@@ -108,7 +108,7 @@ const StaffDetail = () => {
                     Address
                   </span>
                   <span className="text-black text-lg font-serif">
-                    {currentStaff?.address || "Nan"}
+                    {currentStaff?.address || "None"}
                   </span>
                 </div>
 

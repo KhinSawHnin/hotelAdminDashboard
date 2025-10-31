@@ -143,7 +143,7 @@ const StaffEdit = () => {
               type="text"
               {...register("position")}
               defaultValue={currentStaff?.position}
-              placeholder="Please Enter a national ID"
+              placeholder="Please Enter a position"
               className="w-[200px] border lg:w-[242px] md:w-[180px]  rounded-lg p-2 shadow-sm focus:ring-2 focus:ring-red-300"
             />
           </div>

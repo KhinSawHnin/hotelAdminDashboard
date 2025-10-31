@@ -64,8 +64,8 @@ const NewCreateReservation = () => {
               <label className="w-40 text-gray-700">NRC</label>
               <input
                 type="text"
-                {...register("guestNrc")}
-                placeholder="Please Enter a national ID"
+                {...register("guestNrc",{required:"NRC is required"})}
+                placeholder="Please Enter a NRC"
                 className="w-[202px] h-11   rounded-lg p-2 shadow-md border border-gray-200 focus:ring-2 focus:ring-red-300"
               />
             </div>
@@ -85,7 +85,7 @@ const NewCreateReservation = () => {
             <div className="flex flex-col sm:flex-row sm:items-center gap-4">
               <label className="w-40 text-gray-700">Stay Type</label>
               <select
-                {...register("stayType")}
+                {...register("stayType",{required:"Type is required"})}
                 className="w-[202px] h-11   rounded-lg p-2 shadow-md border border-gray-200 focus:ring-2 focus:ring-red-300"
               >
                 <option value="">Select Stay Type</option>
@@ -135,74 +135,14 @@ const NewCreateReservation = () => {
               </select>
             </div>
 
-            {/* Payment Method */}
-            {/* <div className="flex flex-col sm:flex-row sm:items-center gap-4">
-            <label className="w-40 text-gray-700">Payment Method</label>
-            <select
-              {...register("paymentMethod")}
-              className="w-[202px] h-11   rounded-lg p-2 shadow-md border border-gray-200 focus:ring-2 focus:ring-red-300"
-            >
-              <option value="">Select Payment</option>
-              <option value="cash">Cash</option>
-              <option value="card">Card</option>
-            </select>
-          </div> */}
-
-            {/* FOC Status */}
-            {/* <div className="flex flex-col sm:flex-row sm:items-center gap-4">
-            <label className="w-40 text-gray-700">FOC Status</label>
-            <div className="flex gap-6">
-              <label className="flex items-center gap-2">
-                <input
-                  type="radio"
-                  value="yes"
-                  {...register("focStatus")}
-                  className="accent-blue-600"
-                />
-                Yes
-              </label>
-              <label className="flex items-center gap-2">
-                <input
-                  type="radio"
-                  value="no"
-                  {...register("focStatus")}
-                  className="accent-blue-600"
-                />
-                No
-              </label>
-            </div>
-          </div> */}
-
-            {/* Select FOC */}
-            {/* <div className="flex flex-col sm:flex-row sm:items-center gap-4">
-            <label className="w-40 text-gray-700">Select FOC</label>
-            <select
-              {...register("focType")}
-              className="w-[202px] h-11   rounded-lg p-2 shadow-md border border-gray-200 focus:ring-2 focus:ring-red-300"
-            >
-              <option value="">Select FOC</option>
-              <option value="vip">VIP</option>
-              <option value="corporate">Corporate</option>
-            </select>
-          </div> */}
-
-            {/* Net Total (disabled) */}
-            {/* <div className="flex flex-col sm:flex-row sm:items-center gap-4">
-            <label className="w-40 text-gray-700">Net Total</label>
-            <input
-              type="text"
-              value="Auto calculation"
-              readOnly
-              className="w-[202px] h-11  bg-gray-400 text-white rounded-lg p-2 shadow-sm cursor-not-allowed"
-            />
-          </div> */}
+           
             {/* Amount*/}
             <div className="flex flex-col sm:flex-row sm:items-center gap-4">
               <label className="w-40 text-gray-700">Per Night Amount</label>
               <input
                 type="number"
                 {...register("pricePerNight", { valueAsNumber: true })}
-                placeholder="Please Enter a Name"
+                placeholder="Please Enter a amount"
                 className="w-[202px] h-11   rounded-lg p-2 shadow-md border border-gray-200 focus:ring-2 focus:ring-red-300"
               />
             </div>
@@ -213,7 +153,7 @@ const NewCreateReservation = () => {
               <input
                 type="number"
                 {...register("depositAmount", { valueAsNumber: true })}
-                placeholder="Please Enter a Name"
+                placeholder="Please Enter a deposit amount "
                 className="w-[202px] h-11   rounded-lg p-2 shadow-md border border-gray-200 focus:ring-2 focus:ring-red-300"
               />
             </div>

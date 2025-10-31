@@ -82,9 +82,9 @@ const GuestEdit = () => {
                 <label className="w-full  sm:w-32 text-gray-700">Phone</label>
                 <input
                   type="phone"
-                  {...register("phone")}
+                  {...register("phone",{required:"Phone is required"})}
                    defaultValue={currentGuest?.phone}
-                  placeholder="Please Enter joined date"
+                  placeholder="Please Enter phone"
                   className="w-[200px] lg:w-[242px] md:w-[180px] border rounded-lg p-2 shadow-sm focus:ring-2 focus:ring-red-300"
                 />
               </div>
@@ -142,9 +142,9 @@ const GuestEdit = () => {
                 </label>
                 <input
                   type="text"
-                  {...register("passport")}
+                  {...register("passport",{required:"Password is required"})}
                    defaultValue={currentGuest?.passport}
-                  placeholder="Please Enter a national ID"
+                  placeholder="Please Enter a Passport"
                   className="w-[200px] border lg:w-[242px] md:w-[180px]  rounded-lg p-2 shadow-sm focus:ring-2 focus:ring-red-300"
                 />
               </div>
@@ -159,7 +159,7 @@ const GuestEdit = () => {
                   {...register("maritalStatus", { required: "maritalStatus is required" })}
                   defaultValue={currentGuest?.maritalStatus }
                   className="w-[200px] border lg:w-[242px] md:w-[180px] rounded-lg p-2 shadow-sm focus:ring-2 focus:ring-red-300"
-                  defaultValue=""
+                  
                 > 
                   <option value="single">Single</option>
                   <option value="married">Married</option>
@@ -172,7 +172,7 @@ const GuestEdit = () => {
                 <label className="w-full sm:w-32 text-gray-700">NRC</label>
                 <input
                   type="text"
-                  {...register("nrc")}
+                  {...register("nrc",{required:"Nrc is required"})}
                    defaultValue={currentGuest?.nrc}
                   placeholder="Please Enter nrc"
                   className="w-[200px] lg:w-[242px] md:w-[180px] border rounded-lg p-2 shadow-sm focus:ring-2 focus:ring-red-300"
@@ -185,9 +185,9 @@ const GuestEdit = () => {
                 </label>
                <input
                   type="text"
-                  {...register("occupation")}
+                  {...register("occupation",{required:" Occupation is required"})}
                    defaultValue={currentGuest?.occupation }
-                  placeholder="Please Enter a national ID"
+                  placeholder="Please Enter a Occupation"
                   className="w-[200px] border lg:w-[242px] md:w-[180px]  rounded-lg p-2 shadow-sm focus:ring-2 focus:ring-red-300"
                 />
               </div>
