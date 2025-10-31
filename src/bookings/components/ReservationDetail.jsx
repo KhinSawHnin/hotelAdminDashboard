@@ -6,6 +6,8 @@ import { formatCreatedAt } from "../../utils/date";
 import { useCheckoutRoomChange } from "../hooks/useCheckoutRoomChange";
 import { useCreateReservation } from "../hooks/useCreateReservation";
 import { BiX } from "react-icons/bi";
+import ReservationVoucherListTable from "./ReservationVoucherListTable";
+import { useReservationVoucherList } from "../hooks/useReservationVoucherList";
 
 const ReservationDetail = () => {
   const { currentReservation } = useReservationDetail();
@@ -28,6 +30,9 @@ const ReservationDetail = () => {
       setValue("roomId", currentReservation?.roomDetails?.no);
     }
   }, [currentReservation, setValue]);
+
+  const {activeStatus, 
+  setActiveStatus}=useReservationVoucherList();
 
   return (
     <div className="p-6 w-full">
@@ -72,20 +77,6 @@ const ReservationDetail = () => {
             transition-all duration-300 shadow-md hover:shadow-lg cursor-pointer"
         >
           Change Room
-        </button>
-
-        {/* Voucher */}
-        <button
-          // onClick={() => {
-          //   onCheckout();
-          //   // console.log("Button clicked, checkoutData:", checkoutData);
-          // }}
-          className="px-5 py-2.5 rounded-xl text-sm font-medium text-white cursor-pointer 
-               bg-blue-600
-               hover:from-green-600 hover:to-green-700 
-               transition-all duration-300 shadow-md hover:shadow-lg"
-        >
-          Voucher
         </button>
       </div>
 
@@ -317,6 +308,43 @@ const ReservationDetail = () => {
           </div>
         </div>
       </div>
+
+      {/* Payment method */}
+      <div>
+  <h2 className="text-2xl font-medium font-serif py-6">Voucher List</h2>
+
+  <div className="flex gap-2">
+   
+
+    {/* Unpaid Button */}
+    <button
+      onClick={() => setActiveStatus("Unpaid")}
+      className={`px-5 py-2.5 rounded-xl text-sm font-medium text-[#C51114BD] cursor-pointer
+        transition-all duration-300 shadow-md hover:shadow-lg
+        ${activeStatus === "Unpaid"
+          ? "bg-[#C51114BD] text-white shadow-xl"
+          : "bg-white text-[#b33e3e] shadow-md "}
+      `}
+    >
+      Unpaid
+    </button>
+     {/* Paid Button */}
+    <button
+      onClick={() => setActiveStatus("Paid")}
+      className={`px-5 py-2.5 rounded-xl text-sm font-medium text-[#C51114BD] cursor-pointer
+        transition-all duration-300 shadow-md hover:shadow-lg
+        ${activeStatus === "Paid"
+          ? "bg-[#C51114BD] text-white shadow-xl"
+          : "bg-white text-[#b33e3e] shadow-md "}
+      `}
+    >
+      Paid
+    </button>
+  </div>
+
+  <ReservationVoucherListTable status={activeStatus} />
+</div>
+
     </div>
   );
 };

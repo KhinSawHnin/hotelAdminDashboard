@@ -7,6 +7,7 @@ import staffReducer from "../stores/staffSlice"
 import guestReducer from "../stores/guestSlice"
 import roomReducer from "./roomSlice";
 import reservationReducer from "./reservationSlice"
+import financeReducer from "./financeSlice"
 const persistConfig={
     key:"root",
     storage,
@@ -16,7 +17,8 @@ const rootReducer = combineReducers({
   staff:staffReducer,
   guest:guestReducer,
   room:roomReducer,
-  reservation:reservationReducer
+  reservation:reservationReducer,
+  finance:financeReducer,
   
 })
 
