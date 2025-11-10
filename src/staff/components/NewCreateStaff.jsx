@@ -41,6 +41,18 @@ const {register,
               className="w-[200px] lg:w-[242px] md:w-[180px] border rounded-lg p-2 shadow-sm focus:ring-2 focus:ring-red-300"
             />
           </div>
+
+            {/* Father Name*/}
+          <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 font-serif">
+            <label className="w-full  sm:w-32 text-gray-700">Father Name</label>
+            <input
+              type="text"
+              {...register("fatherName", { required: "FatherName is required" })}
+              placeholder="Please Enter FatherName"
+              className="w-[200px] lg:w-[242px] md:w-[180px] border rounded-lg p-2 shadow-sm focus:ring-2 focus:ring-red-300"
+            />
+          </div>
+
           {/* Email */}
           <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 font-serif">
             <label className="w-full sm:w-32 text-gray-700">Email</label>
@@ -62,6 +74,22 @@ const {register,
               className="w-[200px] lg:w-[242px] md:w-[180px] border rounded-lg p-2 shadow-sm focus:ring-2 focus:ring-red-300"
             />
           </div>
+
+          
+
+           {/* Phone Number*/}
+          <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 font-serif">
+            <label className="w-full  sm:w-32 text-gray-700">Phone Number</label>
+            <input
+              type="tel"
+              {...register("phoneNumber", { required: "phoneNumber is required" })}
+              placeholder="Please Enter phoneNumber"
+              className="w-[200px] lg:w-[242px] md:w-[180px] border rounded-lg p-2 shadow-sm focus:ring-2 focus:ring-red-300"
+            />
+          </div>
+
+          
+         
         </div>
 
         {/* Right Column */}
@@ -170,6 +198,18 @@ const {register,
               {/* Calendar Icon */}
               <FaRegCalendarAlt className="absolute right-0 md:right-3 xl:right-0 top-1/2 transform -translate-y-1/2 text-gray-500 pointer-events-none" />
             </div>
+          </div>
+
+             {/* Note*/}
+          <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 font-serif">
+            <label className="w-full  sm:w-32 text-gray-700">Note</label>
+           
+               <textarea
+              type="text"
+             {...register("notes", { required: "notes is required" })}
+              placeholder="Please Enter a address"
+              className="w-[200px] lg:w-[242px] md:w-[180px] border rounded-lg p-2  shadow-sm focus:ring-2 focus:ring-red-300"
+            />
           </div>
            {/* Confirm Button */}
           <div className="flex justify-center  gap-4 mt-4 font-serif">

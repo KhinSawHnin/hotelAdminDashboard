@@ -18,6 +18,8 @@ const StaffEdit = () => {
      navigate
      }=useEditStaff();
 
+     console.log("    currentStaff", currentStaff)
+
     
   return (
     <div className="p-4 sm:p-4 md:p-6 lg:p-6 xl:p-6 mt-6 w-full flex flex-col md:mt-3  ">
@@ -63,6 +65,20 @@ const StaffEdit = () => {
               className="w-[200px] lg:w-[242px] md:w-[180px] border rounded-lg p-2 shadow-sm focus:ring-2 focus:ring-red-300"
             />
           </div>
+
+              {/*Father Name */}
+          <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 ">
+            <label className="w-full sm:w-32 text-gray-700 font-serif">
+              Father Name
+            </label>
+            <input
+              type="text"
+              {...register("fatherName", { required: " Father Name is required" })}
+              defaultValue={currentStaff?.fatherName}
+              placeholder="Please Enter a  Father Name"
+              className="w-[200px] lg:w-[242px] md:w-[180px] border rounded-lg p-2 shadow-sm focus:ring-2 focus:ring-red-300"
+            />
+          </div>
           {/* Email */}
           <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 font-serif">
             <label className="w-full sm:w-32 text-gray-700">Email</label>
@@ -74,17 +90,36 @@ const StaffEdit = () => {
               className="w-[200px] lg:w-[242px] md:w-[180px] border rounded-lg p-2 shadow-sm focus:ring-2 focus:ring-red-300"
             />
           </div>
-           {/* NRC */}
-          <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 font-serif">
-            <label className="w-full sm:w-32 text-gray-700">NRC</label>
+
+            {/*PassWord */}
+          {/* <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 ">
+            <label className="w-full sm:w-32 text-gray-700 font-serif">
+              Password
+            </label>
             <input
               type="text"
-              {...register("nrc")}
-                defaultValue={currentStaff?.nrc}
-              placeholder="Please Enter nrc"
+              {...register("password", { required: " Password is required" })}
+              defaultValue={currentStaff?.password}
+              placeholder="Please Enter a  Password"
+              className="w-[200px] lg:w-[242px] md:w-[180px] border rounded-lg p-2 shadow-sm focus:ring-2 focus:ring-red-300"
+            />
+          </div> */}
+
+               {/*Phone Number */}
+          <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 ">
+            <label className="w-full sm:w-32 text-gray-700 font-serif">
+              Phone Number
+            </label>
+            <input
+              type="tel"
+              {...register("phoneNumber", { required: " PhoneNumber is required" })}
+              defaultValue={currentStaff?.phoneNumber}
+              placeholder="Please Enter a  PhoneNumber"
               className="w-[200px] lg:w-[242px] md:w-[180px] border rounded-lg p-2 shadow-sm focus:ring-2 focus:ring-red-300"
             />
           </div>
+
+      
           
         </div>
 
@@ -166,6 +201,18 @@ const StaffEdit = () => {
             </select>
           </div>
 
+               {/* NRC */}
+          <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 font-serif">
+            <label className="w-full sm:w-32 text-gray-700">NRC</label>
+            <input
+              type="text"
+              {...register("nrc")}
+                defaultValue={currentStaff?.nrc}
+              placeholder="Please Enter nrc"
+              className="w-[200px] lg:w-[242px] md:w-[180px] border rounded-lg p-2 shadow-sm focus:ring-2 focus:ring-red-300"
+            />
+          </div>
+
          
           {/* Joined Date */}
           <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 font-serif">
@@ -190,6 +237,20 @@ const StaffEdit = () => {
               <FaRegCalendarAlt className="absolute right-0 md:right-3 xl:right-0 top-1/2 transform -translate-y-1/2 text-gray-500 pointer-events-none" />
             </div>
           </div>
+
+          
+               {/* Notes*/}
+          <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 font-serif">
+            <label className="w-full sm:w-32 text-gray-700">Notes</label>
+            <input
+              type="text"
+              {...register("notes")}
+                defaultValue={currentStaff?.notes}
+              placeholder="Please Enter Notes"
+              className="w-[200px] lg:w-[242px] md:w-[180px] border rounded-lg p-2 shadow-sm focus:ring-2 focus:ring-red-300"
+            />
+          </div>
+
            {/* Confirm Button */}
           <div className="flex justify-center  gap-4 mt-4 font-serif">
             <button

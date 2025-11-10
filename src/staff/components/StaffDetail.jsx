@@ -8,6 +8,8 @@ import { BsToggleOff, BsToggleOn } from "react-icons/bs";
 const StaffDetail = () => {
   const { currentStaff, handleToggleEnable, toggled } = useStaffDetail();
 
+ 
+
   return (
     <div className="p-6 w-full ">
       <div className="flex items-center gap-2 text-2xl font-medium font-serif mb-6 ">
@@ -40,6 +42,14 @@ const StaffDetail = () => {
                     {currentStaff?.name || "None"}
                   </span>
                 </div>
+                <div className="flex justify-between py-2">
+                  <span className="text-gray-700 font-medium font-serif">
+                    Father Name
+                  </span>
+                  <span className="text-black text-lg font-serif">
+                    {currentStaff?.fatherName || "None"}
+                  </span>
+                </div>
 
                 <div className="flex justify-between py-2">
                   <span className="text-gray-700 font-medium font-serif">
@@ -47,6 +57,15 @@ const StaffDetail = () => {
                   </span>
                   <span className="text-black text-lg font-serif">
                     {currentStaff?.email || "None"}
+                  </span>
+                </div>
+
+                  <div className="flex justify-between py-2">
+                  <span className="text-gray-700 font-medium font-serif">
+                    Phone
+                  </span>
+                  <span className="text-black text-lg font-serif">
+                    {currentStaff?.phoneNumber|| "None"}
                   </span>
                 </div>
 
@@ -67,14 +86,7 @@ const StaffDetail = () => {
                     {currentStaff?.role || "None"}
                   </span>
                 </div>
-                <div className="flex justify-between py-2">
-                  <span className="text-gray-700 font-medium font-serif">
-                    NRC
-                  </span>
-                  <span className="text-black text-lg font-serif">
-                    {currentStaff?.nrc || "None"}
-                  </span>
-                </div>
+               
               </div>
             </div>
           </div>
@@ -109,6 +121,23 @@ const StaffDetail = () => {
                   </span>
                   <span className="text-black text-lg font-serif">
                     {currentStaff?.address || "None"}
+                  </span>
+                </div>
+                 <div className="flex justify-between py-2">
+                  <span className="text-gray-700 font-medium font-serif">
+                    NRC
+                  </span>
+                  <span className="text-black text-lg font-serif">
+                    {currentStaff?.nrc || "None"}
+                  </span>
+                </div>
+
+                  <div className="flex justify-between py-2">
+                  <span className="text-gray-700 font-medium font-serif">
+                    Notes
+                  </span>
+                  <span className="text-black text-lg font-serif">
+                    {currentStaff?.notes || "None"}
                   </span>
                 </div>
 
