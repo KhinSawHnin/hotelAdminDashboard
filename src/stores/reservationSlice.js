@@ -34,6 +34,7 @@ export const createReservation = createAsyncThunk(
       });
 
       toast.success(response.data.message);
+        console.log("API response:", response.data);
       return response.data;
     } catch (error) {
       const message = error.response?.data?.message || error.message;

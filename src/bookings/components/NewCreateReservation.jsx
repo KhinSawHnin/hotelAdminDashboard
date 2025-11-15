@@ -5,6 +5,7 @@ import { FaRegCalendarAlt, FaSpinner } from "react-icons/fa";
 import { useCreateReservation } from "../../bookings/hooks/useCreateReservation";
 
 import { IoIosRemoveCircleOutline, IoMdPersonAdd } from "react-icons/io";
+import {  getDateTime } from "../../utils/date";
 
 const NewCreateReservation = () => {
   const {
@@ -16,15 +17,16 @@ const NewCreateReservation = () => {
     roomListName,
     control,
     message,
-
     navigate,
     fields,
     append,
     remove,
   } = useCreateReservation();
 
-  console.log(" roomListName", roomListName);
-
+  // console.log(" roomListName", roomListName);
+  //  console.log(getToday("2025-11-22")); 
+  //  console.log(getDateTime(""))
+// console.log("filed",fields.name)
   return (
     <div className="mx-2 lg:py-0 mt-2 w-full xl:p-4">
       <div className="p-4 sm:p-4 md:p-6 lg:p-3 mt-3 w-full flex flex-col md:mt-3 xl:mt-0 xl:pt-0 xl:p-0">
@@ -112,14 +114,19 @@ const NewCreateReservation = () => {
                     render={({ field }) => (
                       <DatePicker
                         placeholderText="Select Date & Time"
-                        selected={field.value}
-                        onChange={(date) => field.onChange(date)}
+                       selected={field.value ? new Date(field.value) : null} 
+                       onChange={(date) => {
+                         console.log("Raw selected date:", date)
+                        console.log("Formatted date:", getDateTime(date));
+                       field.onChange(getDateTime(date)); // save formatted string
+                        
+                        }}
                         showTimeSelect
                         showTimeSelectSide//ui side by side
                         timeFormat="HH:mm"
                         timeIntervals={15}//15 min
                         dateFormat="yyyy-MM-dd HH:mm"
-                         minDate={new Date()} //  past dates are disabled
+                         minDate={new Date()}//  past dates are disabled
                         className="w-[202px] h-11 rounded-lg p-2 shadow-md border border-gray-200 
                           focus:ring-2 focus:ring-red-300"
                       /> 
@@ -170,6 +177,7 @@ const NewCreateReservation = () => {
                   {...register("pricePerNight", { valueAsNumber: true })}
                   placeholder="Please Enter a amount"
                   className="w-[202px] h-11   rounded-lg p-2 shadow-md border border-gray-200 focus:ring-2 focus:ring-red-300"
+                  readOnly
                 />
               </div>
 
