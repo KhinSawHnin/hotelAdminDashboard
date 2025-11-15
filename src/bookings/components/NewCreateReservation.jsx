@@ -126,7 +126,7 @@ const NewCreateReservation = () => {
                         timeFormat="HH:mm"
                         timeIntervals={15}//15 min
                         dateFormat="yyyy-MM-dd HH:mm"
-                         minDate={new Date()}//  past dates are disabled
+                        //  minDate={new Date()}//  past dates are disabled
                         className="w-[202px] h-11 rounded-lg p-2 shadow-md border border-gray-200 
                           focus:ring-2 focus:ring-red-300"
                       /> 

@@ -1,22 +1,29 @@
 import { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { useParams } from "react-router-dom";
-import { fetchReservationVoucherById } from "../../stores/financeSlice";
+import { fetchReservationVoucherById, fetchSelectedVouchers } from "../../stores/financeSlice";
 
 export const useReservationVoucherList = () => {
   const { id } = useParams();
   const dispatch = useDispatch();
 
-  const { financeData, loading } = useSelector((state) => state.finance);
+  const { financeData, loading,selectedVouchers, loadingPayment } = useSelector((state) => state.finance);
+
 
   const [activeStatus, setActiveStatus] = useState("Unpaid");
+  
   const [selectedIds, setSelectedIds] = useState([]);
+
+  const [showPaymentModal, setShowPaymentModal] = useState(false);
+
 
   const [isDeleting, setIsDeleting] = useState(false);
 
+  // Fetch voucher list based on reservationId and status
   useEffect(() => {
-    dispatch(fetchReservationVoucherById({ reservationId: id }));
-  }, [dispatch, id]);
+    const isPaid = activeStatus === "Paid";
+    dispatch(fetchReservationVoucherById({ reservationId: id,isPaid }));
+  }, [dispatch, id,activeStatus]);
 
   // Toggle a single row checkbox
   const handleCheckboxChange = (id) => {
@@ -37,6 +44,18 @@ export const useReservationVoucherList = () => {
     }
   };
 
+    // Payment button click -> fetch selected vouchers
+  const handlePaymentClick = async () => {
+    
+    try {
+      await dispatch(fetchSelectedVouchers(selectedIds)).unwrap();
+      setShowPaymentModal(true);
+    } catch (err) {
+      console.error( err);
+    }
+  };
+
+
   return {
     financeData,
     loading,
@@ -46,5 +65,10 @@ export const useReservationVoucherList = () => {
     handleSelectAll,
     handleCheckboxChange,
     isDeleting,
+    showPaymentModal, 
+    setShowPaymentModal,
+    handlePaymentClick,
+    selectedVouchers,
+    loadingPayment
   };
 };

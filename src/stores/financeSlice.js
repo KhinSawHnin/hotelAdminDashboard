@@ -1,17 +1,17 @@
 
 
-//fetch all voucher list
+//fetch all voucher list po
 
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
 import axios from "axios";
 import { getAuthHeader } from "../utils/getAuthHeader";
-export const voucherUrl = `${import.meta.env.VITE_API_URL}/vouchers/api`;
+export const voucherUrl = `${import.meta.env.VITE_API_URL}/finance/api/vouchers`;
 
 export const fetchReservationVoucherById = createAsyncThunk(
   "finance/fetchReservationVoucherById ",
-  async ({ page = 0, size = 10, reservationId }, { rejectWithValue }) => {
+  async ({ page = 0, size = 10, reservationId,isPaid = true }, { rejectWithValue }) => {
     try {
-      const response = await axios.get(`${voucherUrl}/${reservationId}`, {
+      const response = await axios.get(`${voucherUrl}/${reservationId}/${isPaid}`, {
         params: { page, size },
         headers: getAuthHeader(),
       });
@@ -22,11 +22,33 @@ export const fetchReservationVoucherById = createAsyncThunk(
   }
 );
 
+//select voucher for payment by po
+export const fetchSelectedVouchers = createAsyncThunk(
+  "finance/fetchSelectedVouchers",
+  async (voucherNo, { rejectWithValue }) => {
+    try {
+      const response = await axios.post(`${voucherUrl}/selected`, voucherNo,
+         {
+        
+        headers: getAuthHeader(),
+      });
+      console.log("Response API",response.data)
+      return response.data 
+    } catch (err) {
+      return rejectWithValue(err.response?.data || err.message);
+    }
+  }
+);
+
+//
+
 const financeSlice = createSlice({
   name: "finance",
   initialState: {
     financeData: [],
     loading: false,
+    selectedVouchers: [], // for payment popup
+    loadingPayment: false,
     error: null,
     initialized: false,
   },
@@ -45,6 +67,19 @@ const financeSlice = createSlice({
       })
       .addCase(fetchReservationVoucherById.rejected, ( state,action) => {
         state.loading = false;
+        state.error = action.payload;
+      })
+       // Selected vouchers
+      .addCase(fetchSelectedVouchers.pending, (state) => {
+        state.loadingPayment = true;
+        state.error = null;
+      })
+      .addCase(fetchSelectedVouchers.fulfilled, (state, action) => {
+        state.loadingPayment = false;
+        state.selectedVouchers = action.payload.response || [];
+      })
+      .addCase(fetchSelectedVouchers.rejected, (state, action) => {
+        state.loadingPayment = false;
         state.error = action.payload;
       });
   },

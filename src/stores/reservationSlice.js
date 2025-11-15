@@ -29,14 +29,12 @@ export const createReservation = createAsyncThunk(
   "reservation/createReservation",
   async (reservationData, { rejectWithValue }) => {
     try {
-       console.log("Reservation Data to send:", reservationData);
+       
       const response = await axios.post(`${reservationUrl}`, reservationData, {
         headers: getAuthHeader(),
       });
-     
-      console.log("API response:", response.data);
+      console.log("getAuthHeader",getAuthHeader())
       toast.success(response.data.message);
-       
       return response.data;
     } catch (error) {
       console.error("Full error:", error);

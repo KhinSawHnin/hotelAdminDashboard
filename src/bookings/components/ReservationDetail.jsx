@@ -6,8 +6,7 @@ import { formatCreatedAt } from "../../utils/date";
 import { useCheckoutRoomChange } from "../hooks/useCheckoutRoomChange";
 import { useCreateReservation } from "../hooks/useCreateReservation";
 import { BiX } from "react-icons/bi";
-import ReservationVoucherListTable from "./ReservationVoucherListTable";
-import { useReservationVoucherList } from "../hooks/useReservationVoucherList";
+
 
 const ReservationDetail = () => {
   const { currentReservation } = useReservationDetail();
@@ -31,7 +30,7 @@ const ReservationDetail = () => {
     }
   }, [currentReservation, setValue]);
 
-  const { activeStatus, setActiveStatus } = useReservationVoucherList();
+ 
 
   return (
     <div className="p-6 w-full">
@@ -308,53 +307,7 @@ const ReservationDetail = () => {
         </div>
       </div>
 
-      {/* Payment method */}
-      <div>
-        <h2 className="text-2xl font-medium font-serif py-6">Voucher List</h2>
-
-        <div className="flex justify-between items-start  w-full">
-          {/* Tabs */}
-          <div className="flex gap-0">
-            {/* Unpaid Button */}
-            <button
-              onClick={() => setActiveStatus("Unpaid")}
-              className={`px-4 py-1.5 text-md font-medium transition-all rounded-s-lg shadow font-serif
-        ${
-          activeStatus === "Unpaid"
-            ? "bg-[#C51114BD] text-white shadow-xl"
-            : "bg-white text-[#b33e3e] shadow-md "
-        }
-      `}
-            >
-              Unpaid
-            </button>
-            {/* Paid Button */}
-            <button
-              onClick={() => setActiveStatus("Paid")}
-              className={`px-4 py-1.5 text-md font-medium transition-all rounded-e-lg shadow font-serif
-        ${
-          activeStatus === "Paid"
-            ? "bg-[#C51114BD] text-white shadow-xl"
-            : "bg-white text-[#b33e3e] shadow-md "
-        }
-      `}
-            >
-              Paid
-            </button>
-          </div>
-
-          <div>
-            <button
-              onClick={() => setActiveStatus("Unpaid")}
-              className={`px-4 py-1.5 text-md font-medium transition-all rounded-lg  font-serif bg-[#C39596] text-white shadow-xl  
-      `}
-            >
-              Payment
-            </button>
-          </div>
-        </div>
-        <ReservationVoucherListTable status={activeStatus} />
-      </div>
+     
     </div>
   );
 };
