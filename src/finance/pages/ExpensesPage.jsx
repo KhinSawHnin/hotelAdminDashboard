@@ -1,12 +1,12 @@
 import React from 'react'
-import Expenses from '../components/Expenses'
 import Container from '../../common/components/Container'
+import ExpenseTab from '../components/ExpenseTab'
 
 const ExpensesPage = () => {
   return (
      <section>
       <Container>
-          <Expenses/>
+          <ExpenseTab/>
       </Container>
        
     </section>
