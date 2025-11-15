@@ -63,26 +63,7 @@ export const useReservationVoucherList = () => {
     }
   };
 
-  //payment create
-
-  // const handleCreatePayment=async(data)=>{
-  //  const totalAmount = selectedVouchers
-  //     .filter(v => selectedIds.includes(v.voucherNo))
-  //     .reduce((sum, v) => sum + v.price, 0);
-
-  //     const createPaymentPayload = {
-  //     paymentDate: new Date().toISOString().split("T")[0], 
-  //     amount: totalAmount,
-  //     paymentMethod: data.paymentMethod,
-  //     notes: data.note || "",
-  //     reservationId: selectedVouchers[0]?.reservationId, 
-  //     voucherIds: selectedIds, // your selected voucher UUIDs
-  //   };
-  //   console.log("FINAL PAYLOAD:", createPaymentPayload);
-  //   await dispatch(createPayment(createPaymentPayload)).unwrap();
-  //    reset();
-  //   setShowPaymentModal(false);
-  //   };
+ 
 
     const handleCreatePayment = async (formData) => {
     console.log("formData is:",formData)

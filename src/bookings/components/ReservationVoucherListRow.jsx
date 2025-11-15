@@ -4,16 +4,18 @@ import { Link } from 'react-router-dom';
 import { TbListDetails } from 'react-icons/tb';
 import { BiEdit, BiTrash } from 'react-icons/bi';
 
-const ReservationVoucherListRow = ({voucher,idx,selectedIds,handleCheckboxChange,isDeleting}) => {
+const ReservationVoucherListRow = ({voucher,idx,selectedIds,handleCheckboxChange,isDeleting,activeStatus}) => {
   return (
     <tr className={`hover:bg-gray-100 h-[50px] text-black`}>
           {/* Checkbox column */}
         <td className="p-4 text-start">
+           {activeStatus === "Unpaid" && (
           <input
             type="checkbox"
              checked={selectedIds.includes(voucher.voucherNo)}
           onChange={() => handleCheckboxChange(voucher.voucherNo)}
           />
+            )}
         </td>
          <td className="p-4 font-serif">{idx + 1}</td>
          

@@ -67,16 +67,18 @@ const ReservationVoucherListTable = () => {
             </button>
           </div>
 
-          <div>
-            <button
-              onClick={handlePaymentClick}
-              disabled={selectedIds.length === 0}
-              className={`px-4 py-1.5 text-md font-medium transition-all rounded-lg  font-serif bg-[#C39596] text-white shadow-xl  
-      `}
-            >
-              Payment
-            </button>
-          </div>
+          {activeStatus === "Unpaid" && (
+  <div>
+    <button
+      onClick={handlePaymentClick}
+      disabled={selectedIds.length === 0}
+      className="px-4 py-1.5 text-md font-medium transition-all rounded-lg font-serif bg-[#C39596] text-white shadow-xl"
+    >
+      Payment
+    </button>
+  </div>
+)}
+
         </div>
 
         {/* voucher popup */}
@@ -95,6 +97,7 @@ const ReservationVoucherListTable = () => {
               <thead>
                 <tr className="bg-[#C51114BD] text-white text-left rounded-lg px-4 font-serif">
                   <th className="px-4  font-serif">
+                    {activeStatus === "Unpaid" && (
                     <input
                       type="checkbox"
                       className="size-3.5"
@@ -104,6 +107,7 @@ const ReservationVoucherListTable = () => {
                       }
                       onChange={() => handleSelectAll(financeData)}
                     />
+                      )}
                   </th>
                   <th className="p-3 font-serif">No.</th>
                   <th className="p-3 font-serif">Voucher No.</th>
@@ -130,6 +134,7 @@ const ReservationVoucherListTable = () => {
                       idx={idx}
                       selectedIds={selectedIds}
                       handleCheckboxChange={handleCheckboxChange}
+                      activeStatus={activeStatus}
                     />
                   ))
                 ) : (
