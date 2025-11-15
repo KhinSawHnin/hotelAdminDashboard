@@ -26,7 +26,7 @@ const StaffDetail = () => {
       </div>
       <div className="space-y-4 bg-white shadow-2xl py-5  rounded-lg ">
         {/* Top Info Section */}
-        <div className="flex justify-between mb-6">
+        <div className="flex justify-between mb-6 divide-x divide-gray-600">
           {/* Staff Properties */}
           <div className="w-1/2 px-6">
             <h2 className="text-base font-serif  text-red-600 border-l-4 border-red-400 pl-2 mb-4">

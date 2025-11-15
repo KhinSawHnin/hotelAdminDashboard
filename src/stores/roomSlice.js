@@ -43,9 +43,13 @@ export const fetchRoomById = createAsyncThunk(
 
 export const fetchRoomName = createAsyncThunk(
   "roomName/fetchRoomName",
-  async (_, { rejectWithValue }) => {
+  async (type, { rejectWithValue }) => {
     try {
-      const response = await axios.get(`${roomUrl}/select-list`, {
+      let url = `${roomUrl}/select-list`;
+       if (type === "SECTION") {
+        url = `${roomUrl}/select-list/double`;
+      }
+      const response = await axios.get(url, {
         headers: getAuthHeader(),
       });
 

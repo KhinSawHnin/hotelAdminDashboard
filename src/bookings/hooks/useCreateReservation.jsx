@@ -6,6 +6,7 @@ import { useEffect, useState } from "react";
 import { fetchRoomName } from "../../stores/roomSlice";
 import { useGuestList } from "../../guests/hooks/UseGuestsList";
 import { useNavigate } from "react-router-dom";
+import { useFieldArray } from "react-hook-form";
 
 export const useCreateReservation = (onSuccess) => {
   const dispatch = useDispatch();
@@ -22,19 +23,26 @@ export const useCreateReservation = (onSuccess) => {
   } = useForm({
   defaultValues: {
     roomId: "",
+     relations: [
+        { name: "", phone: "", relation: "" }
+      ]
   },
 });
 
-
+const { fields, append, remove } = useFieldArray({
+  control,
+  name: "relations",
+});
 
   const [message, setMessage] = useState("");
-  const [showCreateGuestBtn, setShowCreateGuestBtn] = useState(false);
+  // const [showCreateGuestBtn, setShowCreateGuestBtn] = useState(false);
   const [showSelect, setShowSelect] = useState(false);
   const { guestData } = useGuestList();
   const { roomListName } = useSelector((state) => state.room);
   // if (!roomListName) return;
   // console.log("GuestList", guestData)
 
+  const roomType = watch("stayType");
  
 
   const guestName = watch("guestName");
@@ -44,7 +52,7 @@ export const useCreateReservation = (onSuccess) => {
   useEffect(() => {
     if (!guestName || !guestNrc) {
       setMessage("");
-      setShowCreateGuestBtn(false);
+      // setShowCreateGuestBtn(false);
       return;
     }
 
@@ -55,18 +63,19 @@ export const useCreateReservation = (onSuccess) => {
     );
 
     if (!exists) {
-      setMessage("Guest does not exist! Please ");
-      setShowCreateGuestBtn(true);
+      setMessage("Guest does not exist! New guest will be created ");
+      // setShowCreateGuestBtn(true);
     } else {
       setMessage("");
-      setShowCreateGuestBtn(false);
+      // setShowCreateGuestBtn(false);
     }
   }, [guestName, guestNrc,guestData]);
 
-  useEffect(() => {
-    dispatch(fetchRoomName());
-  }, [dispatch]);
-
+ useEffect(() => {
+    if (roomType) {
+      dispatch(fetchRoomName(roomType));
+    }
+  }, [roomType, dispatch]);
 
 
   const handleNewReservation = async (data) => {
@@ -79,8 +88,8 @@ export const useCreateReservation = (onSuccess) => {
     );
 
     if (!exists) {
-      setMessage("Guest does not exist! Please create a new guest.");
-      setShowCreateGuestBtn(true);
+      setMessage("Guest does not exist! New guest will be created");
+      // setShowCreateGuestBtn(true);
       return;
     }
 
@@ -103,9 +112,9 @@ export const useCreateReservation = (onSuccess) => {
     }
   };
 
- const handleCreateGuest = () => {
-    navigate("/dashboard/guests_register")
-  };
+//  const handleCreateGuest = () => {
+//     navigate("/dashboard/guests_register")
+//   };
 
   const handleChangeRoomClick = () => {
  setShowSelect(true);
@@ -125,15 +134,16 @@ setShowSelect(false)
   roomListName,
   control,
   message,
-  showCreateGuestBtn,
-  handleCreateGuest,
   navigate,
   setValue,
    watch,
    handleChangeRoomClick,
    showSelect, 
    closeChangeRoom,
-   setShowSelect
+   setShowSelect,
+   fields,        
+  append,        
+  remove
   
 
 

@@ -19,3 +19,33 @@
     display: none;             /* Chrome, Safari */
   }
 }
+/* Better side-by-side layout */
+.react-datepicker {
+  display: flex !important;
+  flex-direction: row !important;
+  padding: 8px;
+}
+
+/* Calendar width */
+.react-datepicker__month-container {
+  width: 250px !important;
+}
+
+/* Time column style */
+.react-datepicker__time-container {
+  width: 90px !important;
+  border-left: 1px solid #ddd !important;
+}
+
+.react-datepicker__time-box {
+  width: 90px !important;
+}
+
+.react-datepicker__time-list {
+  height: 250px !important;
+}
+
+/* Align header */
+.react-datepicker__header {
+  padding-top: 6px !important;
+}

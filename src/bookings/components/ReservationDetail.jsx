@@ -31,8 +31,7 @@ const ReservationDetail = () => {
     }
   }, [currentReservation, setValue]);
 
-  const {activeStatus, 
-  setActiveStatus}=useReservationVoucherList();
+  const { activeStatus, setActiveStatus } = useReservationVoucherList();
 
   return (
     <div className="p-6 w-full">
@@ -132,7 +131,7 @@ const ReservationDetail = () => {
 
       {/* Main Card */}
       <div className="space-y-4 bg-white shadow-2xl py-5 rounded-lg">
-        <div className="flex justify-between mb-6">
+        <div className="flex justify-between mb-6 divide-x divide-gray-600">
           {/* Left Column */}
           <div className="w-1/2 px-6">
             <h2 className="text-base font-serif text-red-600 border-l-4 border-red-400 pl-2 mb-4">
@@ -311,40 +310,51 @@ const ReservationDetail = () => {
 
       {/* Payment method */}
       <div>
-  <h2 className="text-2xl font-medium font-serif py-6">Voucher List</h2>
+        <h2 className="text-2xl font-medium font-serif py-6">Voucher List</h2>
 
-  <div className="flex gap-2">
-   
-
-    {/* Unpaid Button */}
-    <button
-      onClick={() => setActiveStatus("Unpaid")}
-      className={`px-5 py-2.5 rounded-xl text-sm font-medium text-[#C51114BD] cursor-pointer
-        transition-all duration-300 shadow-md hover:shadow-lg
-        ${activeStatus === "Unpaid"
-          ? "bg-[#C51114BD] text-white shadow-xl"
-          : "bg-white text-[#b33e3e] shadow-md "}
+        <div className="flex justify-between items-start  w-full">
+          {/* Tabs */}
+          <div className="flex gap-0">
+            {/* Unpaid Button */}
+            <button
+              onClick={() => setActiveStatus("Unpaid")}
+              className={`px-4 py-1.5 text-md font-medium transition-all rounded-s-lg shadow font-serif
+        ${
+          activeStatus === "Unpaid"
+            ? "bg-[#C51114BD] text-white shadow-xl"
+            : "bg-white text-[#b33e3e] shadow-md "
+        }
       `}
-    >
-      Unpaid
-    </button>
-     {/* Paid Button */}
-    <button
-      onClick={() => setActiveStatus("Paid")}
-      className={`px-5 py-2.5 rounded-xl text-sm font-medium text-[#C51114BD] cursor-pointer
-        transition-all duration-300 shadow-md hover:shadow-lg
-        ${activeStatus === "Paid"
-          ? "bg-[#C51114BD] text-white shadow-xl"
-          : "bg-white text-[#b33e3e] shadow-md "}
+            >
+              Unpaid
+            </button>
+            {/* Paid Button */}
+            <button
+              onClick={() => setActiveStatus("Paid")}
+              className={`px-4 py-1.5 text-md font-medium transition-all rounded-e-lg shadow font-serif
+        ${
+          activeStatus === "Paid"
+            ? "bg-[#C51114BD] text-white shadow-xl"
+            : "bg-white text-[#b33e3e] shadow-md "
+        }
       `}
-    >
-      Paid
-    </button>
-  </div>
+            >
+              Paid
+            </button>
+          </div>
 
-  <ReservationVoucherListTable status={activeStatus} />
-</div>
-
+          <div>
+            <button
+              onClick={() => setActiveStatus("Unpaid")}
+              className={`px-4 py-1.5 text-md font-medium transition-all rounded-lg  font-serif bg-[#C39596] text-white shadow-xl  
+      `}
+            >
+              Payment
+            </button>
+          </div>
+        </div>
+        <ReservationVoucherListTable status={activeStatus} />
+      </div>
     </div>
   );
 };

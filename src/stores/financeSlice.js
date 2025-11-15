@@ -35,15 +35,15 @@ const financeSlice = createSlice({
   extraReducers: (builder) => {
     builder
 
-      .addCase(fetchReservationVoucherById.pending, (state, action) => {
-        state.loading = true;
-        state.error = action.payload;
-      })
+      .addCase(fetchReservationVoucherById.pending, (state) => {
+      state.loading = true;
+      state.error = null; 
+    })
       .addCase(fetchReservationVoucherById.fulfilled, (state, action) => {
         state.loading = false;
-        state.financeData = action.payload.response.contents;
+        state.financeData = action.payload.response.contents || [];
       })
-      .addCase(fetchReservationVoucherById.rejected, (action, state) => {
+      .addCase(fetchReservationVoucherById.rejected, ( state,action) => {
         state.loading = false;
         state.error = action.payload;
       });
