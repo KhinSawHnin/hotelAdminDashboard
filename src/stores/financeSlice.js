@@ -5,7 +5,9 @@
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
 import axios from "axios";
 import { getAuthHeader } from "../utils/getAuthHeader";
+import toast from "react-hot-toast";
 export const voucherUrl = `${import.meta.env.VITE_API_URL}/finance/api/vouchers`;
+export const paymentUrl = `${import.meta.env.VITE_API_URL}/finance/api/payment/create`;
 
 export const fetchReservationVoucherById = createAsyncThunk(
   "finance/fetchReservationVoucherById ",
@@ -32,7 +34,8 @@ export const fetchSelectedVouchers = createAsyncThunk(
         
         headers: getAuthHeader(),
       });
-      console.log("Response API",response.data)
+      // console.log("Response API",response.data)
+     
       return response.data 
     } catch (err) {
       return rejectWithValue(err.response?.data || err.message);
@@ -40,7 +43,25 @@ export const fetchSelectedVouchers = createAsyncThunk(
   }
 );
 
-//
+//payment create for po
+
+export const createPayment = createAsyncThunk(
+  "payment/createPayment",
+  async (payload, { rejectWithValue }) => {
+    try {
+      
+      
+      const response = await axios.post(`${paymentUrl}`, payload,{
+         headers: getAuthHeader(),
+      });
+       toast.success(response.data.message);
+        console.log("Sending payload:", response.data);
+      return response.data;
+    } catch (err) {
+      return rejectWithValue(err.response?.data );
+    }
+  }
+);
 
 const financeSlice = createSlice({
   name: "finance",
@@ -49,6 +70,7 @@ const financeSlice = createSlice({
     loading: false,
     selectedVouchers: [], // for payment popup
     loadingPayment: false,
+    paymentData: null,
     error: null,
     initialized: false,
   },
@@ -80,6 +102,20 @@ const financeSlice = createSlice({
       })
       .addCase(fetchSelectedVouchers.rejected, (state, action) => {
         state.loadingPayment = false;
+        state.error = action.payload;
+      })
+
+      // Create Payment 
+       .addCase(createPayment.pending, (state) => {
+         state.loading = true;
+          state.error = null; 
+      })
+      .addCase(createPayment.fulfilled, (state, action) => {
+        state.loading = false;
+        state.paymentData = action.payload;
+      })
+      .addCase(createPayment.rejected, (state, action) => {
+       state.loading = false;
         state.error = action.payload;
       });
   },
