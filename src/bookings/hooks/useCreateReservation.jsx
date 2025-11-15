@@ -40,24 +40,24 @@ export const calculatePrice = (basePrice, guestCount, discount = 0) => {
         : guestCount === 3
         ? 40000 + 15000
         : 0
-      : basePrice === 43000
+      : basePrice === 48000
       ? guestCount === 1
-        ? 40000
+        ? 43000
         : guestCount === 2
         ? 48000
         : guestCount === 3
-        ? 60000
+        ? 48000+12000
         : guestCount === 4
-        ? 70000
+        ? 48000+22000
         : 0
       : basePrice;
 
   return price - discount;
 };
 
-// Example usage:
-console.log(calculatePrice(24000, 2, 5000)); // 24000 + 15000 - 5000 = 34000
-console.log(calculatePrice(43000, 3, 10000)); // 60000 - 10000 = 50000
+
+// console.log(calculatePrice(24000, 2, 5000)); // 24000 + 15000 - 5000 = 34000
+// console.log(calculatePrice(43000, 3, 10000)); // 60000 - 10000 = 50000
 
 export const useCreateReservation = (onSuccess) => {
   const dispatch = useDispatch();
@@ -144,29 +144,17 @@ const { fields, append, remove } = useFieldArray({
   const handleNewReservation = async (data) => {
     console.log("data", data);
 
-    const exists = guestData.find(
-      (guest) =>
-        guest.name.toLowerCase() === data.guestName.toLowerCase() &&
-        guest.nrc === data.guestNrc
-    );
-
-    if (!exists) {
-      setMessage("Guest does not exist! New guest will be created");
-      // setShowCreateGuestBtn(true);
-      return;
-    }
-
+    
     try {
       const newReservationPayload = {
         ...data,
-        // checkInTime: new Date(data.checkInTime).toISOString(),
-        // checkInTime: new Date(data.checkInTime).toISOString().split("T")[0],
          checkInTime: getDateTime(data.checkInTime),
         pricePerNight: parseInt(data.pricePerNight),
         depositAmount: parseInt(data.depositAmount),
         noOfGuests: parseInt(data.noOfGuests),
         roomId: parseInt(data.roomId),
       };
+        
       await dispatch(createReservation(newReservationPayload)).unwrap();
       navigate("/dashboard/reservation")
       reset();
