@@ -1,12 +1,13 @@
 import { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { useParams } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
 import { createPayment, fetchReservationVoucherById, fetchSelectedVouchers } from "../../stores/financeSlice";
 import { useForm } from "react-hook-form";
 
 export const useReservationVoucherList = () => {
   const { id } = useParams();
   const dispatch = useDispatch();
+  const navigate=useNavigate();
 
     const {
       register,
@@ -88,16 +89,23 @@ export const useReservationVoucherList = () => {
       voucherIds
     };
 
-    console.log("Payload sent to API:", payload);
+    // console.log("Payload sent to API:", payload);
 
     // Dispatch redux thunk
     await dispatch(createPayment(payload)).unwrap();
-
+     
+     
+    setSelectedIds([]);
     reset(); 
     setShowPaymentModal(false);
-
+    const isPaid = activeStatus === "Paid";
+    dispatch(fetchReservationVoucherById({ reservationId: selectedVouchers[0]?.reservationId, isPaid }));
+     navigate(`/dashboard/reservation`)
+      
   } catch (err) {
     console.error(err);
+
+    
   } 
 };
 

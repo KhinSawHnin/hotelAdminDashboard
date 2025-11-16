@@ -4,6 +4,7 @@ import ReservationVoucherListRow from "./ReservationVoucherListRow";
 import { ImSpinner3 } from "react-icons/im";
 import NotFoundData from "../../common/components/NotFoundData";
 import PaymentCreateVoucher from "./PaymentCreateVoucher";
+import Pagination from "../../common/components/Pagination";
 const ReservationVoucherListTable = () => {
   const {
     financeData,
@@ -152,7 +153,7 @@ const ReservationVoucherListTable = () => {
           </div>
         </div>
         <div className="flex justify-end items-center p-3 text-sm">
-          <span>{`<< < 1 out of 1 > >>`}</span>
+          <Pagination />
         </div>
       </div>
     </>
