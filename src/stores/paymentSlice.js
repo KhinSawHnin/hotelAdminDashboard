@@ -1,0 +1,53 @@
+export const paymentUrl = `${import.meta.env.VITE_API_URL}/finance/api/payment`;
+
+import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
+import axios from "axios";
+import { getAuthHeader } from "../utils/getAuthHeader";
+import toast from "react-hot-toast";
+
+export const fetchPayment = createAsyncThunk(
+  "paymentList/fetchPayment",
+  async (_, { rejectWithValue }) => {
+    try {
+      const response = await axios.get(`${paymentUrl}/list`, {
+        headers: getAuthHeader(),
+      });
+      console.log("response data",response.data)
+return response.data;
+    } catch (error) {
+      return rejectWithValue(error);
+    }
+    
+  })
+
+const paymentSlice = createSlice({
+  name: "payment",
+  initialState: {
+    paymentList: [],
+    loading: false,
+    error: null,
+    initialized: false,
+    totalPages: 0,
+    totalItems:0
+  },
+  reducers: {},
+
+  extraReducers: (builder) => {
+    builder
+      .addCase(fetchPayment.pending, (state) => {
+        state.loading = true;
+        state.error = null;
+      })
+      .addCase(fetchPayment.fulfilled, (state, action) => {
+        state.loading = false;
+        state.paymentList = action.payload.response.contents || [];
+        state.totalPages = action.payload.response.totalPages || 0;
+        state.totalItems = action.payload.response.totalItems || 0;
+      })
+      .addCase(fetchPayment.rejected, (state, action) => {
+        state.loading = false;
+        state.error = action.payload
+    })
+  }
+})
+export default paymentSlice.reducer;

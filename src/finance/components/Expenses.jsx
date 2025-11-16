@@ -1,8 +1,59 @@
 import React from 'react'
-
+import useExpense from '../hooks/useExpense'
+import { ImSpinner3 } from "react-icons/im";
 const Expenses = () => {
+  const {
+    expenses,
+    loading,
+    error,
+  } = useExpense();
+
   return (
-    <div>Expenses</div>
+    <>
+      <h2 className="font-serif text-xl font-semibold text-[#C51114BD] p-5">Expense List</h2>
+      <div className="overflow-x-auto shadow-md rounded p-4 bg-white my-4">
+        
+        <table className="w-full text-sm table-auto border-collapse  rounded-lg ">
+            
+          <thead>
+            <tr className="bg-[#C51114BD] text-white text-left rounded-lg px-4 font-serif">
+              <th className="p-3 font-serif">No.</th>
+              <th className="p-3 font-serif">Date</th>
+              <th className="p-3 font-serif">Title</th>
+              <th className="p-3 font-serif">Type</th>
+              <th className="p-3 font-serif">Amount</th>
+              <th className="p-3 font-serif">Notes</th>
+              
+            </tr>
+          </thead>
+          <tbody>
+            {loading ? (
+              <tr>
+                <td colSpan={8} className="py-6">
+                  <div className="flex justify-center">
+                    <ImSpinner3 className="size-12" />
+                  </div>
+                </td>
+              </tr>
+            ) : (
+                <>
+                  {expenses?.map((expense, i)=>(
+                    <tr key={i} className="hover:bg-gray-100 h-[50px] text-black">
+                      <td className="p-4 font-serif">{i + 1}</td>
+                      <td className="p-4 font-serif">{expense.date}</td>
+                      <td className="p-4 font-serif">{expense.title}</td>
+                      <td className="p-4 font-serif">{expense.type}</td>
+                      <td className="p-4 font-serif">{expense.amount}</td>
+                       <td className="p-4 font-serif">{expense.notes}</td>
+                      </tr>
+                  ))}
+              </>
+
+            )}
+          </tbody>
+        </table>
+      </div>
+    </>
   )
 }
 
