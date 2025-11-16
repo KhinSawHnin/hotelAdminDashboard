@@ -42,7 +42,7 @@ const NewCreateReservation = () => {
           )}
 
           {/* LEFT + RIGHT COLUMNS  */}
-          <div className="col-span-2 border-b pb-4 grid grid-cols-1 md:grid-cols-2 gap-10">
+          <div className="col-span-2 pb-4 grid grid-cols-1 md:grid-cols-2 gap-10">
             {/* LEFT COLUMN */}
             <div className="flex flex-col gap-6 font-serif">
               {/* Name */}
@@ -217,20 +217,20 @@ const NewCreateReservation = () => {
 
           {/* RELATIONS SECTION */}
           <div className="flex flex-col gap-6 font-serif ">
-            <div className="flex items-center gap-3 mb-2">
-              <h3 className="font-semibold text-lg font-serif  pb-1">
+            <div className="flex items-center justify-between  mb-2 border-b  mr-28">
+              <h3 className="font-semibold text-lg font-serif  pb-1 mb-2">
                 Relations
               </h3>
               <button
                 type="button"
                 onClick={() => append({ name: "", phone: "", relation: "" })}
-                className=" text-[#C39596] underline flex items-center gap-1"
+                className=" text-[#C39596] underline flex items-center gap-1 mb-2"
               >
-                <IoMdPersonAdd size={22} />
+                <IoMdPersonAdd size={30} />
               </button>
             </div>
 
-            {fields.map((item, index) => (
+            {fields.length > 0 && fields.map((item, index) => (
               <div
                 key={item.id}
                 className="grid grid-cols-1 md:grid-cols-4 gap-10 mb-4 items-center"
@@ -256,7 +256,7 @@ const NewCreateReservation = () => {
                 <button
                   type="button"
                   onClick={() => remove(index)}
-                  className="text-red-500 underline flex justify-between w-[202px] pl-20 "
+                  className="text-red-500 underline flex justify-between w-[202px] ml-24 "
                 >
                   <IoIosRemoveCircleOutline size={30} />
                 </button>
@@ -265,7 +265,7 @@ const NewCreateReservation = () => {
           </div>
 
           {/* BUTTONS */}
-          <div className="col-span-2 flex justify-end pr-28 gap-4 mt-6 font-serif">
+          <div className="col-span-2 flex justify-end pr-28 gap-4 mt-6 font-serif mr-5">
             <button
               type="button"
               onClick={() => navigate("/dashboard/reservation")}

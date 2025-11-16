@@ -11,6 +11,8 @@ import { getDateTime } from "../../utils/date";
 
 
 export const calculatePrice = (basePrice, guestCount, discount = 0) => {
+
+  
   const price =
     basePrice === 24000
       ? guestCount === 1
@@ -75,7 +77,7 @@ export const useCreateReservation = (onSuccess) => {
   defaultValues: {
     roomId: "",
      relations: [
-        { name: "", phone: "", relation: "" }
+        // { name: "", phone: "", relation: "" }
       ]
   },
 });
@@ -92,6 +94,7 @@ const { fields, append, remove } = useFieldArray({
   const { roomListName } = useSelector((state) => state.room);
   // if (!roomListName) return;
   // console.log("GuestList", guestData)
+  console.log("roomListName:",roomListName)
 
   const roomType = watch("stayType");
   const guestName = watch("guestName");
@@ -196,8 +199,8 @@ setShowSelect(false)
    closeChangeRoom,
    setShowSelect,
    fields,        
-  append,        
-  remove
+   append,        
+   remove
   
 
 
