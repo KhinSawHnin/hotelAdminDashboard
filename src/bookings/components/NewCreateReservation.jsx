@@ -12,7 +12,6 @@ const NewCreateReservation = () => {
     register,
     handleNewReservation,
     isSubmitting,
-    errors,
     handleSubmit,
     roomListName,
     control,
