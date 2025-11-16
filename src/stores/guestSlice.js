@@ -129,7 +129,7 @@ export const updateGuest = createAsyncThunk(
 
 export const fetchCurrentGuestAll = createAsyncThunk(
   "guest/fetchCurrentGuestAll",
-  async ({ page , size }, { rejectWithValue }) => {
+  async ({ page = 0, size = 10 }, { rejectWithValue }) => {
     try {
         
       const response = await axios.get(`${guestRecordUrl}/all`, {
@@ -148,7 +148,7 @@ export const fetchCurrentGuestAll = createAsyncThunk(
 
 export const fetchRecordGuestAll = createAsyncThunk(
   "guest/fetchRecordGuestAll",
-  async ({ page , size }, { rejectWithValue }) => {
+  async ({ page = 0, size = 10 }, { rejectWithValue }) => {
     try {
         
       const response = await axios.get(`${guestRecordUrl}/current`, {
@@ -169,6 +169,9 @@ const guestSlice = createSlice({
     guestData: [],
     currentGuestData:[],
     recordGuestData:[],
+    totalItems: 0,
+    totalPages: 0,
+    currentPage: 1,
     currentGuest: null,
     loading: false,
     error: null,
@@ -190,6 +193,7 @@ const guestSlice = createSlice({
         state.guestData = action.payload.response.contents || [];
         state.totalItems = action.payload.response.totalItems;
         state.totalPages = action.payload.response.totalPages;
+        state.totalPages = action.payload.response.currentPage ;
         state.page = action.payload.response.page;
       })
       .addCase(fetchGuest.rejected, (state, action) => {

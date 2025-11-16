@@ -14,6 +14,9 @@ export const useReservationList = () => {
 
  const [isDeleting, setIsDeleting] = useState(false);
 
+   const [currentPage, setCurrentPage] = useState(1);
+const [page, setPage] = useState(0);
+  const [size, setSize] = useState(1);
 
  const handleDelete=async(rId)=>{
     //   console.log("handleDelete called with id:", sId);
@@ -36,8 +39,8 @@ export const useReservationList = () => {
     } = useForm();
 
   useEffect(() => {
-    dispatch(fetchReservation({ page: 0, size: 10 }));
-  }, [dispatch]);
+    dispatch(fetchReservation({ page, size }));
+  }, [dispatch,page, size]);
 
   return {
     reservationData,
@@ -45,6 +48,10 @@ export const useReservationList = () => {
     error,
     totalPages,
     totalItems,
+    setPage,
+    size,
+    setSize,
+    currentPage:page,
     handleDelete,
     isDeleting,
     control

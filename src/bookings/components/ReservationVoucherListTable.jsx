@@ -19,8 +19,15 @@ const ReservationVoucherListTable = () => {
     handlePaymentClick,
     selectedVouchers,
     loadingPayment,
-    
+    setPage,
+    size,
+    setSize,
+    currentPage:page,
+    totalPages,
+    totalItems,  
   } = useReservationVoucherList();
+
+
   // console.log("financeData is", financeData);
   // const filteredData = financeData?.filter((voucher) =>
   //   status === "Paid" ? voucher.isPaid : !voucher.isPaid
@@ -133,6 +140,7 @@ const ReservationVoucherListTable = () => {
                       voucher={voucher}
                       key={voucher.id}
                       idx={idx}
+                      no={page * size + idx + 1}
                       selectedIds={selectedIds}
                       handleCheckboxChange={handleCheckboxChange}
                       activeStatus={activeStatus}
@@ -152,9 +160,16 @@ const ReservationVoucherListTable = () => {
             </table>
           </div>
         </div>
-        <div className="flex justify-end items-center p-3 text-sm">
-          <Pagination />
-        </div>
+         <div className="mt-2">
+           <Pagination
+              currentPage={page} // 0-based page index
+              totalPages={totalPages} // total page count
+              size={size} // items per page
+              totalItems={totalItems} // total count of items
+              handlePageChange={setPage} // page click handler
+              handleLimitChange={setSize} // dropdown change handler
+            />
+          </div>
       </div>
     </>
   );

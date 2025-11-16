@@ -3,12 +3,17 @@ import { useGuestList } from "../hooks/UseGuestsList";
 import GuestListRow from "./GuestListRow";
 import { ImSpinner3 } from "react-icons/im";
 import NotFoundData from "../../common/components/NotFoundData";
+import Pagination from "../../common/components/Pagination";
 
 const GuestListTable = () => {
   const {
     guestData,
     loading,
     error,
+    setPage,
+    size,
+    setSize,
+    currentPage:page,
     totalPages,
     totalItems,
     handleDelete,
@@ -61,7 +66,14 @@ const GuestListTable = () => {
         </table>
       </div>
       <div className="flex justify-end items-center p-3 text-sm">
-        <span>{`<< < 1 out of 1 > >>`}</span>
+         <Pagination
+            currentPage={page} // 0-based page index
+            totalPages={totalPages} // total page count
+            size={size} // items per page
+            totalItems={totalItems} // total count of items
+            handlePageChange={setPage} // page click handler
+            handleLimitChange={setSize} // dropdown change handler
+          />
       </div>
       </div>
     </>

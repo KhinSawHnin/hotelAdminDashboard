@@ -11,22 +11,11 @@ import {
 const Pagination = ({
   currentPage = 0,      // 0-based
   totalPages = 1,       // total page count
-  size = 10,            // items per page
   totalItems = 0,       // total item count
   handlePageChange,
-  handleLimitChange,
+ 
 }) => {
-  const [limit, setLimit] = useState(size);
-  const pageLimits = [5,10,12, 15, 20, 50, 100];
-
-  // const from = totalItems === 0 ? 0 : currentPage * limit + 1;
-  // const to = Math.min((currentPage + 1) * limit, totalItems);
-
-  const handleLimitSelect = (e) => {
-    const newLimit = parseInt(e.target.value, 10);
-    setLimit(newLimit);
-    handleLimitChange(newLimit);
-  };
+  
 
   return (
     <div className="flex justify-between items-center flex-wrap gap-4">
@@ -35,7 +24,7 @@ const Pagination = ({
       </span>
 
       <div className="flex flex-wrap items-center gap-4">
-    
+        
 
         <span className="text-sm text-stone-700 ">
           Page <b>{currentPage + 1}</b> of <b>{totalPages}</b>
@@ -44,7 +33,10 @@ const Pagination = ({
         <div className="inline-flex">
           <button
             disabled={currentPage === 0}
-            onClick={() => handlePageChange(0)}
+            onClick={() => {
+    console.log("Go to first page");
+    handlePageChange(0);
+  }}
             className="flex items-center justify-center size-10 border-y border-l border-stone-200 disabled:opacity-50 disabled:pointer-events-none"
           >
             <LuChevronsLeft />

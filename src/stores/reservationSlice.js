@@ -11,10 +11,11 @@ export const reservationUrl = `${
 
 export const fetchReservation = createAsyncThunk(
   "reservation/fetchReservation",
-  async ({ page = 0, size = 10 }, { rejectWithValue }) => {
+  async (params = {}, { rejectWithValue }) => {
     try {
+       const { page = 0, size = 10 } = params;
       const response = await axios.get(`${reservationUrl}/list`, {
-        params: { page, size },
+       params: size ? { page, size } : { page },
         headers: getAuthHeader(),
       });
       return response.data;
@@ -33,11 +34,11 @@ export const createReservation = createAsyncThunk(
       const response = await axios.post(`${reservationUrl}`, reservationData, {
         headers: getAuthHeader(),
       });
-      console.log("getAuthHeader",getAuthHeader())
+      // console.log("getAuthHeader",getAuthHeader())
       toast.success(response.data.message);
       return response.data;
     } catch (error) {
-      console.error("Full error:", error);
+      // console.error("Full error:", error);
       const message = error.response?.data?.message || error.message;
       toast.error(message);
       return rejectWithValue(message);
@@ -157,6 +158,9 @@ const reservationSlice = createSlice({
   name: "reservation",
   initialState: {
     reservationData: [],
+    totalItems: 0,
+    totalPages: 0,
+    currentPage: 1,
     currentReservation: null,
     checkoutData: null,
     changeRoomData: null,
@@ -178,6 +182,7 @@ const reservationSlice = createSlice({
         state.reservationData = action.payload.response.contents || [];
         state.totalItems = action.payload.response.totalItems;
         state.totalPages = action.payload.response.totalPages;
+        state.totalPages = action.payload.response.currentPage ;
         state.page = action.payload.response.page;
       })
 

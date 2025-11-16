@@ -4,6 +4,7 @@ import { bouncy } from "ldrs";
 import StaffListRow from "./StaffListRow";
 import { ImSpinner3 } from "react-icons/im";
 import NotFoundData from "../../common/components/NotFoundData";
+import Pagination from "../../common/components/Pagination";
 
 bouncy.register();
 const StaffListTable = () => {
@@ -11,10 +12,13 @@ const StaffListTable = () => {
     staffData,
     loading,
     error,
-    totalPages,
-    totalItems,
     handleDelete,
     isDeleting,
+    setPage,
+    size,
+    currentPage:page,
+    totalPages,
+    totalItems,
   } = useStaffList();
 
   return (
@@ -57,9 +61,16 @@ const StaffListTable = () => {
           </tbody>
         </table>
       </div>
-      <div className="flex justify-end items-center p-3 text-sm">
-        <span>{`<< < 1 out of 1 > >>`}</span>
-      </div>
+      <div className="mt-8">
+            <Pagination
+              currentPage={page} // 0-based page index
+              totalPages={totalPages} // total page count
+              size={size} // items per page
+              totalItems={totalItems} // total count of items
+              handlePageChange={setPage} // page click handler
+              
+            />
+          </div>
     </>
   );
 };

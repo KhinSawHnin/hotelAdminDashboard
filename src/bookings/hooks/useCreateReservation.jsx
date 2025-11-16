@@ -4,7 +4,7 @@ import { useForm } from "react-hook-form";
 import { createReservation } from "../../stores/reservationSlice";
 import { useEffect, useState } from "react";
 import { fetchRoomName } from "../../stores/roomSlice";
-import { useGuestList } from "../../guests/hooks/UseGuestsList";
+import { useGuestList } from "../../guests/hooks/useGuestsList";
 import { useNavigate } from "react-router-dom";
 import { useFieldArray } from "react-hook-form";
 import { getDateTime } from "../../utils/date";
@@ -94,7 +94,7 @@ const { fields, append, remove } = useFieldArray({
   const { roomListName } = useSelector((state) => state.room);
   // if (!roomListName) return;
   // console.log("GuestList", guestData)
-  console.log("roomListName:",roomListName)
+  // console.log("roomListName:",roomListName)
 
   const roomType = watch("stayType");
   const guestName = watch("guestName");

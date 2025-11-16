@@ -16,7 +16,7 @@ export const useReservationVoucherList = () => {
       reset,
     } = useForm()
 
-  const { financeData, loading,selectedVouchers, loadingPayment } = useSelector((state) => state.finance);
+  const { financeData, loading,selectedVouchers, loadingPayment ,totalPages, totalItems} = useSelector((state) => state.finance);
 
 
   const [activeStatus, setActiveStatus] = useState("Unpaid");
@@ -28,11 +28,19 @@ export const useReservationVoucherList = () => {
 
   const [isDeleting, setIsDeleting] = useState(false);
 
+    const [page, setPage] = useState(0);
+  const [size, setSize] = useState(10);
+ 
+
   // Fetch voucher list based on reservationId and status
   useEffect(() => {
     const isPaid = activeStatus === "Paid";
-    dispatch(fetchReservationVoucherById({ reservationId: id,isPaid }));
-  }, [dispatch, id,activeStatus]);
+    dispatch(fetchReservationVoucherById({ reservationId: id,isPaid,page,size }));
+
+  }, [dispatch, id,activeStatus,page, size]);
+
+ 
+
 
   // Toggle a single row checkbox
   const handleCheckboxChange = (id) => {
@@ -63,7 +71,7 @@ export const useReservationVoucherList = () => {
       console.error( err);
     }
   };
-
+ 
  
 
     const handleCreatePayment = async (formData) => {
@@ -99,7 +107,7 @@ export const useReservationVoucherList = () => {
     reset(); 
     setShowPaymentModal(false);
     const isPaid = activeStatus === "Paid";
-    dispatch(fetchReservationVoucherById({ reservationId: selectedVouchers[0]?.reservationId, isPaid }));
+    dispatch(fetchReservationVoucherById({ reservationId: selectedVouchers[0]?.reservationId, isPaid,page,size }));
      navigate(`/dashboard/reservation`)
       
   } catch (err) {
@@ -107,7 +115,7 @@ export const useReservationVoucherList = () => {
 
     
   } 
-};
+};  
 
 
   return {
@@ -126,6 +134,13 @@ export const useReservationVoucherList = () => {
     loadingPayment,
     register,
     handleSubmit,
-   handleCreatePayment
+    handleCreatePayment,
+    setPage,
+    size,
+    setSize,
+    currentPage:page,
+    totalPages,
+    totalItems,
+    
   };
 };
