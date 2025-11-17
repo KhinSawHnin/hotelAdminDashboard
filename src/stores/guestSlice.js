@@ -187,7 +187,7 @@ const guestSlice = createSlice({
         state.guestData = action.payload.response.contents || [];
         state.totalItems = action.payload.response.totalItems;
         state.totalPages = action.payload.response.totalPages;
-        state.currentPage = action.payload.response.currentPage ;
+        state.currentPage = action.payload.response.currentPage;
         state.page = action.payload.response.page;
       })
       .addCase(fetchGuest.rejected, (state, action) => {
@@ -282,6 +282,7 @@ const guestSlice = createSlice({
         state.currentGuestData = action.payload?.response?.contents || [];
         state.totalItems = action.payload.response.totalItems;
         state.totalPages = action.payload.response.totalPages;
+        state.currentPage = action.payload.response.currentPage ;;
         state.page = action.payload.response.page;
       })
       .addCase(fetchCurrentGuestAll.rejected, (state, action) => {
@@ -300,6 +301,7 @@ const guestSlice = createSlice({
         state.recordGuestData = action.payload?.response?.contents || [];
         state.totalItems = action.payload.response.totalItems;
         state.totalPages = action.payload.response.totalPages;
+        state.currentPage = action.payload.response.currentPage ;
         state.page = action.payload.response.page;
       })
       .addCase(fetchRecordGuestAll.rejected, (state, action) => {

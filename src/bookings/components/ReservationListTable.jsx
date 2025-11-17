@@ -57,6 +57,7 @@ const ReservationListTable = () => {
                 <ReservationListRow
                   reservation={reservation}
                   key={reservation.id}
+                  no={page * size + idx + 1}
                   handleDelete={handleDelete}
                   isDeleting={isDeleting}
                   idx={idx}

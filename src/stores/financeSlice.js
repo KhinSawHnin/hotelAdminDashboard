@@ -90,9 +90,9 @@ const financeSlice = createSlice({
       .addCase(fetchReservationVoucherById.fulfilled, (state, action) => {
         state.loading = false;
         state.financeData = action.payload.response.contents || [];
-        state.totalItems = action.payload.response.totalItems;
+       state.totalItems = action.payload.response.totalItems;
         state.totalPages = action.payload.response.totalPages;
-        state.currentPage = action.payload.response.currentPage ;
+        state.currentPage = action.payload.response.currentPage;
         
       })
       .addCase(fetchReservationVoucherById.rejected, ( state,action) => {

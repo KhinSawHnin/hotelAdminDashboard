@@ -13,10 +13,11 @@ const CurrentGuestTable = () => {
     totalItems,
     setPage,
     size,
-    setSize,
     currentPage:page,
-    recordGuestData}=useCurrentGuestList();
+    recordGuestData
+  }=useCurrentGuestList();
 
+  
   return (
     <>
     
@@ -53,7 +54,7 @@ const CurrentGuestTable = () => {
                 <CurrentGuestRow
                  recordGuest={recordGuest}
                   key={recordGuest.id}
-                 
+                 no={page * size + idx + 1}
                   idx={idx}
                 />
               ))
@@ -61,16 +62,16 @@ const CurrentGuestTable = () => {
           </tbody>
         </table>
       </div>
-      <div className="flex justify-end items-center p-3 text-sm">
-        <Pagination
-            currentPage={page} // 0-based page index
-            totalPages={totalPages} // total page count
-            size={size} // items per page
-            totalItems={totalItems} // total count of items
-            handlePageChange={setPage} // page click handler
-            handleLimitChange={setSize} // dropdown change handler
-          />
-      </div>
+       <div className="mt-2">
+           <Pagination
+              currentPage={page} // 0-based page index
+              totalPages={totalPages} // total page count
+              size={size} // items per page
+              totalItems={totalItems} // total count of items
+              handlePageChange={setPage} // page click handler
+              
+            />
+          </div>
     
     </>
   )

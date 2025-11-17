@@ -12,7 +12,6 @@ const GuestListTable = () => {
     error,
     setPage,
     size,
-    setSize,
     currentPage:page,
     totalPages,
     totalItems,
@@ -57,6 +56,7 @@ const GuestListTable = () => {
                   key={guest.id}
                   guest={guest}
                   idx={idx}
+                  no={page * size + idx + 1}
                   handleDelete={handleDelete}
                   isDeleting={isDeleting}
                 />
@@ -65,16 +65,16 @@ const GuestListTable = () => {
           </tbody>
         </table>
       </div>
-      <div className="flex justify-end items-center p-3 text-sm">
-         <Pagination
-            currentPage={page} // 0-based page index
-            totalPages={totalPages} // total page count
-            size={size} // items per page
-            totalItems={totalItems} // total count of items
-            handlePageChange={setPage} // page click handler
-            handleLimitChange={setSize} // dropdown change handler
-          />
-      </div>
+     <div className="mt-2">
+           <Pagination
+              currentPage={page} // 0-based page index
+              totalPages={totalPages} // total page count
+              size={size} // items per page
+              totalItems={totalItems} // total count of items
+              handlePageChange={setPage} // page click handler
+              
+            />
+          </div>
       </div>
     </>
   );

@@ -148,7 +148,7 @@ const staffSlice = createSlice({
         state.staffData = action.payload.response.contents || [];
         state.totalItems = action.payload.response.totalItems;
         state.totalPages = action.payload.response.totalPages;
-        state.currentPage = action.payload.response.currentPage ;
+        state.currentPage = action.payload.response.currentPage;
         state.page = action.payload.response.page;
       })
 

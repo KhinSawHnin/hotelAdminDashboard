@@ -16,7 +16,7 @@ export const useReservationList = () => {
 
    const [currentPage, setCurrentPage] = useState(1);
 const [page, setPage] = useState(0);
-  const [size, setSize] = useState(1);
+  const [size, setSize] = useState(10);
 
  const handleDelete=async(rId)=>{
     //   console.log("handleDelete called with id:", sId);
