@@ -5,23 +5,31 @@ import { fetchDashboard } from '../../stores/dashboardSlice';
 
 const useDashboard = () => {
 
-  const data = {
-    labels: ["Red", "Blue", "Yellow", "Green"],
+ 
+    const dispatch=useDispatch();
+    const dashboardList =useSelector((state)=>state.dashboard.dashboardList);
+    const loading=useSelector((state)=>state.dashboard.loading);
+useEffect(()=>{
+    dispatch(fetchDashboard({}))
+}, [dispatch])
+  const stayingData =dashboardList?.rooms?.longStayRooms + dashboardList?.rooms?.normalStayRooms + dashboardList?.rooms?.sectionRooms
+   const data = {
+    labels: ["Available","Booking", "Staying","In Service"],
     datasets: [
       {
-        label: "Votes",
-        data: [12, 19, 3, 5],
+        label: "Rooms",
+        data: [dashboardList?.rooms?.availableRooms,dashboardList?.rooms?.bookingRooms, stayingData, 5],
         backgroundColor: [
-          "rgba(255, 99, 132, 0.7)",
-          "rgba(54, 162, 235, 0.7)",
-          "rgba(255, 206, 86, 0.7)",
-          "rgba(75, 192, 192, 0.7)",
+          "#22c55e",
+          "#eab308",
+          "#3b82f6",
+          "#ec4899",
         ],
         borderColor: [
-          "rgba(255, 99, 132, 1)",
-          "rgba(54, 162, 235, 1)",
-          "rgba(255, 206, 86, 1)",
-          "rgba(75, 192, 192, 1)",
+          "#22c55e",
+          "#eab308",
+          "#3b82f6",
+          "#ec4899",
         ],
         borderWidth: 1,
       },
@@ -30,18 +38,39 @@ const useDashboard = () => {
 
   const options = {
     cutout: "50%", // This makes it a donut instead of a pie
+    radius: 100,
+      maintainAspectRatio: false,
     plugins: {
+      tooltip: {
+      callbacks: {
+        label: function (context) {
+          const label = context.label;
+          const total = context.raw;
+
+          // Only customize tooltip for "Staying"
+          if (label === "Staying") {
+            const longStay = dashboardList?.rooms?.longStayRooms || 0;
+            const normalStay = dashboardList?.rooms?.normalStayRooms || 0;
+            const sectionStay = dashboardList?.rooms?.sectionRooms || 0;
+
+            return [
+              `Staying: ${total}`,
+              `  • Long Stay: ${longStay}`,
+              `  • Normal Stay: ${normalStay}`,
+              `  • Section: ${sectionStay}`
+            ];
+          }
+
+         
+          return `${label}: ${total}`;
+        }
+      }
+    },
       legend: {
         position: "right",
       },
     },
   };
-    const dispatch=useDispatch();
-    const dashboardList =useSelector((state)=>state.dashboard.dashboardList);
-    const loading=useSelector((state)=>state.dashboard.loading);
-useEffect(()=>{
-    dispatch(fetchDashboard({}))
-},[dispatch])
 
   return{
     dashboardList,

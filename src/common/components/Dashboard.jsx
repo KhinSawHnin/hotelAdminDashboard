@@ -10,6 +10,7 @@ import {
   Tooltip,
   Legend,
 } from "chart.js";
+ChartJS.register(ArcElement, Tooltip, Legend);
 const Dashboard = () => {
   const { dashboardList,loading,data,options}=useDashboard();
   console.log("dashboard",dashboardList)
@@ -22,14 +23,14 @@ const Dashboard = () => {
   return (
     <div className='m-5'>
       <div className="flex justify-between mb-5">
-        <div className="bg-red-500 rounded-lg items-center justify-center shadow-md hover:bg-red-400 text-white flex flex-col gap-4 w-1/4 py-2">
+        <div className="bg-red-500 rounded-lg items-center justify-center shadow-md hover:bg-red-400 text-white flex flex-col gap-4 w-1/4 ">
           <div className="flex justify-center items-center gap-10">
              <IoIosPeople className='size-12'/>
              <h1 className="font-semibold text-2xl">{dashboardList?.noOfCheckins}</h1>
           </div>
          <h2 className="font-semibold text-2xl font-serif">No. of check-ins</h2>
         </div>
-        <div className="bg-regal-pink rounded-lg items-center justify-center shadow-md hover:bg-red-400 text-white flex flex-col gap-4 w-1/4 py-2">
+        <div className="bg-regal-pink rounded-lg items-center justify-center shadow-md hover:bg-pink-300 text-white flex flex-col gap-4 w-1/4 ">
           <div className="flex justify-center items-center gap-10">
              <TbReportMoney className='size-12'/>
              <h1 className="font-semibold text-2xl">{dashboardList?.dailyIncome}</h1>
@@ -37,8 +38,11 @@ const Dashboard = () => {
          <h2 className="font-semibold text-2xl font-serif">Today Revenue</h2>
         </div>
         {/* donut chart */}
-        <Doughnut data={data} options={options} />
-
+        <div className="w-2/5 flex justify-center items-center">
+        <div className="w-[350px] h-[200px]">
+          <Doughnut data={data} options={options} />
+        </div>
+          </div>
       </div>
         
   <div className="bg-white  shadow-2xl py-5 px-4 sm:px-6 lg:px-8 3xl:px-16 max-w-[1920px] mx-auto rounded-lg">

@@ -34,7 +34,7 @@ const PaymentList = () => {
               </div>
             </td>
           </tr>
-          ) : paymentList.length >0?(
+          ) : paymentList.length >0? (
             <>
               {paymentList?.map((payment, i) => (
                 <tr key={i} className="hover:bg-gray-100 h-[50px] text-black">
