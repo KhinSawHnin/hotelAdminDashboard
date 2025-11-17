@@ -17,8 +17,8 @@ const PaymentCreateVoucher = ({
   } = useReservationVoucherList();
         // console.log("selectedVouchers, is",selectedVouchers)
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center   bg-black/50 backdrop-blur-sm">
-      <div className="bg-white rounded-lg  p-6">
+    <div className="fixed inset-0 z-50 flex items-center justify-center   bg-black/50 backdrop-blur-sm ">
+      <div className="bg-white rounded-lg  p-6 ">
         <h2 className="text-xl font-semibold mb-4">Pay for daily vouchers</h2>
 
         {loadingPayment ? (
@@ -26,8 +26,8 @@ const PaymentCreateVoucher = ({
             <ImSpinner3 className="animate-spin text-[#C51114BD] size-12" />
           </div>
         ) : (
-          <div className="max-h-60 overflow-y-auto">
-            <table className="w-full text-sm border-collapse bg-white shadow-md rounded-lg">
+          <div className="max-h-100 overflow-y-auto">
+            <table className="w-full text-sm border-collapse bg-white shadow-md rounded-lg ">
               <thead className="bg-[#C51114BD] text-white text-left sticky top-0 z-20">
                 <tr>
                   <th className="p-3 font-serif">Voucher No</th>
@@ -63,8 +63,8 @@ const PaymentCreateVoucher = ({
               </tbody>
             </table>
             {/* Total Price above buttons */}
-            <div className="flex justify-end mt-4 font-semibold text-gray-800 text-lg">
-              <span className="font-serif">
+            <div className="flex justify-end  font-semibold text-gray-800 text-lg sticky bottom-0 z-10">
+              <span className="font-serif bg-gray-200 p-2 border ">
                 Total:
                 {selectedVouchers
                   .filter((v) => selectedIds.includes(v.voucherNo))
@@ -117,41 +117,7 @@ const PaymentCreateVoucher = ({
               </div>
             </form>
 
-        {/* <div className="flex items-center gap-4">
-          <div className="flex flex-col sm:flex-row sm:items-start gap-2">
-            <label className="w-40 text-gray-700">Payment Method</label>
-            <select
-              {...register("paymentMethod", { required: "Type is required" })}
-              className="w-[202px] h-11   rounded-lg p-2 shadow-md border border-gray-200 focus:ring-2 focus:ring-red-300"
-            >
-              <option value="">Select Pay Method</option>
-
-              <option value="CASH">Cash</option>
-              <option value="KPAY">KPay</option>
-            </select>
-          </div>
-         
-          <div className="flex flex-col sm:flex-row sm:items-start gap-2 mt-2">
-            <label className="w-40 text-gray-700">Note</label>
-            <textarea
-              {...register("note")}
-              placeholder="Write Something..."
-              className="w-[202px] min-h-[60px] rounded-lg p-2 shadow-md border"
-            />
-          </div>
-        </div> */}
-
-        {/* <div className="flex justify-end gap-3 mt-4">
-          <button
-            onClick={() => setShowPaymentModal(false)}
-            className="px-4 py-2 bg-gray-300 rounded hover:bg-gray-400"
-          >
-            Cancel
-          </button>
-          <button className="px-4 py-2 bg-[#C51114BD] text-white rounded hover:bg-[#C39596]">
-            Confirm
-          </button>
-        </div> */}
+        
       </div>
     </div>
   );

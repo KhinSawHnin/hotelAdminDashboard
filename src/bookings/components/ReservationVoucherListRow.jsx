@@ -4,7 +4,7 @@ import { Link } from 'react-router-dom';
 import { TbListDetails } from 'react-icons/tb';
 import { BiEdit, BiTrash } from 'react-icons/bi';
 
-const ReservationVoucherListRow = ({voucher,idx,selectedIds,handleCheckboxChange,isDeleting,activeStatus,no}) => {
+const ReservationVoucherListRow = ({voucher,selectedIds,handleCheckboxChange,isDeleting,activeStatus,no}) => {
   return (
     <tr className={`hover:bg-gray-100 h-[50px] text-black`}>
           {/* Checkbox column */}
