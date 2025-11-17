@@ -267,7 +267,7 @@ const ReservationDetail = () => {
                     label: "Total Price",
                     value: currentReservation?.totalPrice || "None",
                     highlight: true,
-                    color: "text-gray-500",
+                    color: "text-black",
                   },
 
                   {

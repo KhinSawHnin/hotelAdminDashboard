@@ -1,7 +1,6 @@
 import React from 'react'
 import { formatCreatedAt } from '../../utils/date';
 import { Link } from 'react-router-dom';
-import { TbListDetails } from 'react-icons/tb';
 import { BiEdit, BiTrash } from 'react-icons/bi';
 
 const ReservationVoucherListRow = ({voucher,selectedIds,handleCheckboxChange,isDeleting,activeStatus,no}) => {
@@ -30,18 +29,14 @@ const ReservationVoucherListRow = ({voucher,selectedIds,handleCheckboxChange,isD
          <td className="p-4 font-serif">{voucher.price || "None"}</td>
    
          <td className="p-4 font-serif flex gap-4">
-           <Link
-             to={`/dashboard/voucher_detail/${voucher.id}`}
-             className="hover:scale-110 transition-transform duration-150"
-           >
-             <TbListDetails className="size-5 text-yellow-600" />
-           </Link>
+          
            <Link
              to={`/dashboard/voucher_edit/${voucher.id}`}
              className="hover:scale-110 transition-transform duration-150"
            >
              <BiEdit className="size-5 text-blue-600" />
            </Link>
+           {activeStatus === "Paid" && (
            <button
             //  onClick={() => {
             //    handleDelete(voucher.id);
@@ -49,6 +44,7 @@ const ReservationVoucherListRow = ({voucher,selectedIds,handleCheckboxChange,isD
              className="hover:scale-110 transition-transform duration-150"
            >
              {/* <BiTrash className="size-6 text-red-600" /> */}
+              
              <div className="flex items-center gap-3">
                {isDeleting ? (
                  <l-bouncy size="20" speed="1.75" color="red"></l-bouncy>
@@ -58,7 +54,9 @@ const ReservationVoucherListRow = ({voucher,selectedIds,handleCheckboxChange,isD
                  </>
                )}
              </div>
+            
            </button>
+             )}
          </td>
        </tr>
   )

@@ -7,7 +7,6 @@ import { Controller, useForm } from "react-hook-form";
 import DatePicker from "react-datepicker";
 import "react-datepicker/dist/react-datepicker.css";
 import { useReservationList } from "../hooks/useReservationList";
-import NewCreateReservation from "../../bookings/components/NewCreateReservation"
 import { Link } from 'react-router-dom';
 const ReservationList = () => {
 
@@ -90,11 +89,11 @@ const ReservationList = () => {
               <FaRegCalendarAlt className="absolute right-0 md:right-3 xl:right-0 top-1/2 transform -translate-y-1/2 text-gray-500 pointer-events-none" />
             </div>
              </div>
-              <select className="w-[100px]  rounded-md px-3 py-2 text-white focus:ring-red-700 focus:border-red-700 font-serif bg-[#C51114BD] ">
+              {/* <select className="w-[100px]  rounded-md px-3 py-2 text-white focus:ring-red-700 focus:border-red-700 font-serif bg-[#C51114BD] ">
                  <option className="bg-gray-300 text-black">Daily</option>
                   <option className="bg-gray-300 text-black">Weekly</option>
                   <option className="bg-gray-300 text-black">Yearly</option>
-              </select>
+              </select> */}
             </div>
 
              </div>

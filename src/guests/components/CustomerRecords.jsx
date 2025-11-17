@@ -6,7 +6,8 @@ import NotFoundData from "../../common/components/NotFoundData";
 import Pagination from '../../common/components/Pagination';
 
 const CustomerRecords = () => {
-  const { currentGuestData,
+  const { 
+    currentGuestData,
     loading,
     error,
     totalPages,
