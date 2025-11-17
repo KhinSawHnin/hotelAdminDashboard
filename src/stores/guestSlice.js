@@ -1,15 +1,14 @@
-
-
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
 import axios from "axios";
 import { getAuthHeader } from "../utils/getAuthHeader";
 import toast from "react-hot-toast";
 export const guestUrl = `${import.meta.env.VITE_API_URL}/guests/api`;
 
-export const guestRecordUrl = `${import.meta.env.VITE_API_URL}/guest-records/api/list`;
+export const guestRecordUrl = `${
+  import.meta.env.VITE_API_URL
+}/guest-records/api/list`;
 
 //fetch all guest list
-
 
 export const fetchGuest = createAsyncThunk(
   "guest/fetchGuest",
@@ -124,14 +123,12 @@ export const updateGuest = createAsyncThunk(
   }
 );
 
-
 //fetch current guest
 
 export const fetchCurrentGuestAll = createAsyncThunk(
   "guest/fetchCurrentGuestAll",
   async ({ page = 0, size = 10 }, { rejectWithValue }) => {
     try {
-        
       const response = await axios.get(`${guestRecordUrl}/all`, {
         params: { page, size },
         headers: getAuthHeader(),
@@ -143,14 +140,12 @@ export const fetchCurrentGuestAll = createAsyncThunk(
   }
 );
 
-
 //fetch Record guest
 
 export const fetchRecordGuestAll = createAsyncThunk(
   "guest/fetchRecordGuestAll",
   async ({ page = 0, size = 10 }, { rejectWithValue }) => {
     try {
-        
       const response = await axios.get(`${guestRecordUrl}/current`, {
         params: { page, size },
         headers: getAuthHeader(),
@@ -162,13 +157,12 @@ export const fetchRecordGuestAll = createAsyncThunk(
   }
 );
 
-
 const guestSlice = createSlice({
   name: "guest",
   initialState: {
     guestData: [],
-    currentGuestData:[],
-    recordGuestData:[],
+    currentGuestData: [],
+    recordGuestData: [],
     totalItems: 0,
     totalPages: 0,
     currentPage: 1,
@@ -193,7 +187,7 @@ const guestSlice = createSlice({
         state.guestData = action.payload.response.contents || [];
         state.totalItems = action.payload.response.totalItems;
         state.totalPages = action.payload.response.totalPages;
-        state.totalPages = action.payload.response.currentPage ;
+        state.currentPage = action.payload.response.currentPage ;
         state.page = action.payload.response.page;
       })
       .addCase(fetchGuest.rejected, (state, action) => {
@@ -204,16 +198,16 @@ const guestSlice = createSlice({
       //create guest
 
       .addCase(createGuest.pending, (state) => {
-         state.loading = true;
-          state.error = null;
+        state.loading = true;
+        state.error = null;
       })
 
       .addCase(createGuest.fulfilled, (state, action) => {
-         state.loading = false;
+        state.loading = false;
         state.guestData = action.payload;
       })
       .addCase(createGuest.rejected, (state, action) => {
-         state.loading = false;
+        state.loading = false;
         state.error = action.payload;
       })
 
@@ -240,7 +234,7 @@ const guestSlice = createSlice({
 
       .addCase(fetchGuestById.fulfilled, (state, action) => {
         state.loading = false;
-        state.currentGuest= action.payload.response;
+        state.currentGuest = action.payload.response;
       })
       .addCase(fetchGuestById.rejected, (state, action) => {
         state.loading = false;
@@ -277,10 +271,9 @@ const guestSlice = createSlice({
         );
       })
 
-
-        //fetch all record guest
+      //fetch all record guest
       .addCase(fetchCurrentGuestAll.pending, (state, action) => {
-        state.loading =true;
+        state.loading = true;
         state.error = action.payload;
       })
 
@@ -296,9 +289,9 @@ const guestSlice = createSlice({
         state.error = action.payload;
       })
 
-         //fetch  record guest
+      //fetch  record guest
       .addCase(fetchRecordGuestAll.pending, (state, action) => {
-        state.loading =true;
+        state.loading = true;
         state.error = action.payload;
       })
 
@@ -312,7 +305,7 @@ const guestSlice = createSlice({
       .addCase(fetchRecordGuestAll.rejected, (state, action) => {
         state.loading = false;
         state.error = action.payload;
-      })
+      });
   },
 });
 

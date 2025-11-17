@@ -10,7 +10,7 @@ export const fetchStaff = createAsyncThunk(
   "staff/fetchStaff",
   async (params = {}, { rejectWithValue }) => {
     try {
-       const { page = 0, size = 1 } = params;
+       const { page = 0, size = 10 } = params;
       const response = await axios.get(`${staffUrl}/list`, {
         params: size ? { page, size } : { page },
         headers: getAuthHeader(),
@@ -148,7 +148,7 @@ const staffSlice = createSlice({
         state.staffData = action.payload.response.contents || [];
         state.totalItems = action.payload.response.totalItems;
         state.totalPages = action.payload.response.totalPages;
-        state.totalPages = action.payload.response.currentPage ;
+        state.currentPage = action.payload.response.currentPage ;
         state.page = action.payload.response.page;
       })
 

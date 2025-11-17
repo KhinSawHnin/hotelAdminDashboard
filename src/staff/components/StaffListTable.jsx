@@ -19,6 +19,7 @@ const StaffListTable = () => {
     currentPage:page,
     totalPages,
     totalItems,
+  
   } = useStaffList();
 
   return (
@@ -55,20 +56,20 @@ const StaffListTable = () => {
             ) : (
              Array.isArray(staffData) &&
               staffData.map((staff,idx) => (
-               <StaffListRow staff={staff} key={staff.id}  handleDelete={handleDelete} isDeleting={isDeleting} idx={idx}/>
+               <StaffListRow staff={staff} key={staff.id}  handleDelete={handleDelete} isDeleting={isDeleting} idx={idx} no={page * size + idx + 1}/>
               ))
             )}
           </tbody>
         </table>
       </div>
-      <div className="mt-8">
+      <div className="mt-2">
             <Pagination
               currentPage={page} // 0-based page index
               totalPages={totalPages} // total page count
               size={size} // items per page
               totalItems={totalItems} // total count of items
               handlePageChange={setPage} // page click handler
-              
+            
             />
           </div>
     </>

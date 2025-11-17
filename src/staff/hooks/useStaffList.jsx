@@ -8,6 +8,7 @@ export const useStaffList = () => {
   
 
   const { staffData, loading, error, totalPages, totalItems } =useSelector(state => state.staff);
+  console.log("totalPage",totalPages)
 
  const [isDeleting, setIsDeleting] = useState(false);
 
@@ -24,7 +25,7 @@ export const useStaffList = () => {
        try{
         setIsDeleting(true);
         await dispatch(deleteStaff(sId)).unwrap();
-       dispatch(fetchStaff({ page: currentPage - 1, size: 10 }));
+       dispatch(fetchStaff({page:currentPage-1,size: 10 }));
        } catch (err) {
       console.error("Delete failed:", err);
     } finally {
@@ -53,6 +54,6 @@ export const useStaffList = () => {
     currentPage:page,
     totalPages,
     totalItems,
-    setCurrentPage
+    
   };
 };

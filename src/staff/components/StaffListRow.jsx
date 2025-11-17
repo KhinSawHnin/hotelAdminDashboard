@@ -3,14 +3,14 @@ import { BiEdit, BiTrash } from "react-icons/bi";
 import { TbListDetails } from "react-icons/tb";
 import { Link } from "react-router-dom";
 import image from "../../assets/images.png";
-const StaffListRow = ({ staff, isDeleting, handleDelete,idx }) => {
+const StaffListRow = ({ staff, isDeleting, handleDelete,no }) => {
   return (
-    <tr
+    <tr 
       className={`hover:bg-gray-100 h-[50px] ${
         staff.enabled ? "text-black" : "text-gray-400 italic"
       }`}
     >
-      <td className="p-4 font-serif">{idx+1}</td>
+      <td className="p-4 font-serif">{no}</td>
       <td className="p-4 font-serif">
         <img src={staff.image || image} className="size-8 rounded-full" />
       </td>
