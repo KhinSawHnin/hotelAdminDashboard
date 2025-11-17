@@ -8,10 +8,10 @@ const RoomsList = () => {
  
 
   const floors = {
-    FOURTH: "4th Floor",
-    FIFTH: "5th Floor",
-    SEVENTH: "7th Floor",
-    EIGHTH: "8th Floor",
+    fourth: "4th Floor",
+    fifth: "5th Floor",
+    seventh: "7th Floor",
+    eighth: "8th Floor",
   };
 
 
@@ -57,28 +57,36 @@ const RoomsList = () => {
               {selectedRoom} is not found!
             </div>
           ) : (
-            Object.entries(roomData?.response || {}).map(([key, room], i) => {
-              return (
-                <div key={key}>
-                  {Object.entries(floors).map((floor, index) => {
-                    const floorName = floor[0];
-                    const filteredRooms = room?.filter(
-                      (r) => r.floor === floorName
-                    );
-
+            Object.entries(roomData?.response || {}).
+            filter(([key]) => Object.keys(floors).includes(key))
+          .map(([floorName, rooms]) => {
+            // const filteredRooms = rooms; 
+              // return (
+              //   <div key={key}>
+              //     {Object.entries(floors).map((floor, index) => {
+              //       const floorName = floor[0];
+              //       console.log("room",room)
+              //       let filteredRooms
+              //       if(key === "fourth" || key ==="fifth" || key === "seventh" || key==="eighth"){
+              //      filteredRooms = room?.filter(
+              //         (r) => r.floor === floorName
+              //       );
+              //     }
+              //     x
+              //     console.log("rooms",filteredRooms)
                     return (
-                      filteredRooms.length > 0 && (
+                      rooms.length > 0 && (
                         <div
-                          key={index}
+                          key={floorName}
                           className="flex flex-col md:flex-row items-center gap-4 mb-4"
                         >
                           {" "}
                           {/* Unique key for each floor */}
                           <div className="w-full md:w-24 font-semibold text-left md:text-right font-serif">
-                            {floor[1]}
+                             {floors[floorName]}
                           </div>
                           <div className="grid grid-cols-5 sm:grid-cols-10 gap-2 py-3 w-full font-serif">
-                            {filteredRooms.map((r, index) => {
+                            {rooms.map((r, index) => {
                               return (
                                 <Link
                                   to={`/dashboard/rooms-detail/${r.no}`}
@@ -107,11 +115,10 @@ const RoomsList = () => {
                         </div>
                       )
                     );
-                  })}
-                </div>
-              );
-            })
-          )}
+                 
+                  }))
+}
+                
         </div>
       </div>
     </>

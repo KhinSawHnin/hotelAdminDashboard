@@ -12,11 +12,13 @@ const useRoomDetailData = () => {
         dispatch(fetchRoomById({id}))
     },[dispatch,id])
 
+    
  
   return {
     roomData,
     loading,
-  
+    dispatch,
+    id
   }
 }
 

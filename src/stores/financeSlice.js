@@ -8,6 +8,7 @@ import { getAuthHeader } from "../utils/getAuthHeader";
 import toast from "react-hot-toast";
 export const voucherUrl = `${import.meta.env.VITE_API_URL}/finance/api/vouchers`;
 export const paymentUrl = `${import.meta.env.VITE_API_URL}/finance/api/payment/create`;
+export const balanceUrl = `${import.meta.env.VITE_API_URL}/finance/api/balance`;
 
 export const fetchReservationVoucherById = createAsyncThunk(
   "finance/fetchReservationVoucherById ",
@@ -50,7 +51,6 @@ export const createPayment = createAsyncThunk(
   async (payload, { rejectWithValue }) => {
     try {
       
-      
       const response = await axios.post(`${paymentUrl}`, payload,{
          headers: getAuthHeader(),
       });
@@ -63,12 +63,30 @@ export const createPayment = createAsyncThunk(
   }
 );
 
+
+// fetch balance sheet data
+
+export const fetchBalanceSheet =createAsyncThunk(
+  "balance/fetchBalanceSheet",
+  async({year,month},{rejectWithValue})=>{
+    try{
+      const response =await axios.get(`${balanceUrl}/${year}/${month}`,{
+        params:{year,month},
+        headers: getAuthHeader()
+      });
+      return response.data;
+    }catch(err){
+      return rejectWithValue(err.response?.data )
+    }
+  }
+)
 const financeSlice = createSlice({
   name: "finance",
   initialState: {
     financeData: [],
     loading: false,
     selectedVouchers: [], // for payment popup
+    balanceSheet:{},
     loadingPayment: false,
     paymentData: null,
     error: null,
@@ -117,7 +135,20 @@ const financeSlice = createSlice({
       .addCase(createPayment.rejected, (state, action) => {
        state.loading = false;
         state.error = action.payload;
-      });
+      })
+
+      .addCase(fetchBalanceSheet.pending,(state)=>{
+        state.loading=true;
+        state.error=null;
+      })
+      .addCase(fetchBalanceSheet.fulfilled,(state,action)=>{
+        state.loading=false;
+        state.balanceSheet=action.payload.response || {}; 
+      })
+      .addCase(fetchBalanceSheet.rejected,(state,action)=>{
+        state.loading =false;
+        state.error=action.payload;
+      })
   },
 });
 export default financeSlice.reducer;

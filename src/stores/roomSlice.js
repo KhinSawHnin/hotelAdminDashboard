@@ -60,6 +60,43 @@ export const fetchRoomName = createAsyncThunk(
   }
 );
 
+//change room status 
+export const changeRoomStatus =createAsyncThunk(
+  "roomStatus/changeRoomStatus",
+  async({id,status},{rejectWithValue})=>{
+    try{
+      const response =await axios.patch(`${roomUrl}/change-status/${id}/${status}`,{},
+        {
+          headers:getAuthHeader()
+        }
+      )
+      toast.success(response.data.message)
+      return response.data
+    }catch(err){
+      toast.error(err.response.data.message)
+      return rejectWithValue(err)
+    }
+  }
+)
+
+//change room price
+export const changeRoomPrice =createAsyncThunk(
+  "roomPrice/changeRoomPrice",
+  async({id,price},{rejectWithValue})=>{
+    try{
+      const response=await axios.patch(`${roomUrl}/change-price/${id}`,{},{
+        params:{price},
+        headers:getAuthHeader()
+      })
+      toast.success(response.data.message);
+      return response.data;
+    }catch (err){
+      toast.error(err.response.data.message);
+      return rejectWithValue(err)
+    }
+  }
+)
+
 
 const roomSlice = createSlice({
   name: "room",
@@ -69,6 +106,8 @@ const roomSlice = createSlice({
     roomListName:{},
     loading: false,
     error: null,
+    roomStatus:null,
+    roomPrice:null,
     initialized: false,
   },
   reducers: {},
@@ -113,6 +152,33 @@ const roomSlice = createSlice({
       .addCase(fetchRoomName.rejected, (state, action) => {
         state.loading = false;
         state.error = action.payload;
+      })
+
+      .addCase(changeRoomStatus.pending,(state)=>{
+        state.loading=true;
+        state.error=null;
+      })
+      .addCase(changeRoomStatus.fulfilled,(state,action)=>{
+        state.loading=false;
+        state.roomStatus=action.payload;
+      })
+      .addCase(changeRoomStatus.rejected,(state,action)=>{
+        state.loading=false;
+        state.error=action.payload
+      })
+
+      //change room price
+      .addCase(changeRoomPrice.pending,(state)=>{
+        state.loading=true;
+        state.error=null;
+      })
+      .addCase(changeRoomPrice.fulfilled,(state,action)=>{
+        state.loading=false;
+        state.roomPrice=action.payload;
+      })
+      .addCase(changeRoomPrice.rejected,(state,action)=>{
+        state.loading=false;
+        state.error=action.payload;
       })
   },
 });

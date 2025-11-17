@@ -1,6 +1,7 @@
 import React from 'react'
-import usePaymentList from '../hooks/usePaymentList'
+import usePaymentList from '../hooks/usePaymentList';
 import { ImSpinner3 } from "react-icons/im";
+import NotFoundData from "../../common/components/NotFoundData";
 const PaymentList = () => {
   const {paymentList,loading,
     error, } = usePaymentList();
@@ -33,7 +34,7 @@ const PaymentList = () => {
               </div>
             </td>
           </tr>
-          ) : (
+          ) : paymentList.length >0?(
             <>
               {paymentList?.map((payment, i) => (
                 <tr key={i} className="hover:bg-gray-100 h-[50px] text-black">
@@ -48,7 +49,8 @@ const PaymentList = () => {
                 </tr>
               ))}
             </>
-          )}
+          ): ( <td colSpan={8} className="py-6">
+              <div className="flex justify-center"><NotFoundData/></div></td>)}
 
         </tbody>
       </table>

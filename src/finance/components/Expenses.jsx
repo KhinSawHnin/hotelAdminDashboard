@@ -1,6 +1,7 @@
 import React from 'react'
 import useExpense from '../hooks/useExpense'
 import { ImSpinner3 } from "react-icons/im";
+import NotFoundData from '../../common/components/NotFoundData';
 const Expenses = () => {
   const {
     expenses,
@@ -35,7 +36,7 @@ const Expenses = () => {
                   </div>
                 </td>
               </tr>
-            ) : (
+            ) : expenses?.length >0 ?(
                 <>
                   {expenses?.map((expense, i)=>(
                     <tr key={i} className="hover:bg-gray-100 h-[50px] text-black">
@@ -49,7 +50,8 @@ const Expenses = () => {
                   ))}
               </>
 
-            )}
+            ):(<td colSpan={8} className="py-6">
+              <div className="flex justify-center"><NotFoundData/></div></td>)}
           </tbody>
         </table>
       </div>
