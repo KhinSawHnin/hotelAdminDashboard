@@ -2,9 +2,14 @@ import React from 'react'
 import usePaymentList from '../hooks/usePaymentList';
 import { ImSpinner3 } from "react-icons/im";
 import NotFoundData from "../../common/components/NotFoundData";
+import Pagination from '../../common/components/Pagination';
 const PaymentList = () => {
   const {paymentList,loading,
-    error, } = usePaymentList();
+    error,totalItems,
+    totalPages,
+    page,
+    setPage,
+    size } = usePaymentList();
   console.log("payment list",paymentList)
   return (
     <>
@@ -55,6 +60,16 @@ const PaymentList = () => {
         </tbody>
       </table>
       </div>
+       <div className="mt-2">
+            <Pagination
+              currentPage={page} // 0-based page index
+              totalPages={totalPages} // total page count
+              size={size} // items per page
+              totalItems={totalItems} // total count of items
+              handlePageChange={setPage} // page click handler
+            
+            />
+          </div>
       </>
   )
 }

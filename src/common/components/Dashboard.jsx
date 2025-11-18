@@ -23,7 +23,7 @@ const Dashboard = () => {
   return (
     <div className='m-5'>
       <div className="flex justify-between items-center my-5 mt-10">
-        <div className="bg-red-500 py-2 rounded-lg items-center justify-center shadow-md hover:bg-red-400 text-white flex flex-col gap-4 w-1/4 ">
+        <div className="bg-red-700 py-2 rounded-lg items-center justify-center shadow-md hover:bg-red-400 text-white flex flex-col gap-4 w-1/4 ">
           <div className="flex justify-center items-center gap-10">
              <IoIosPeople className='size-12'/>
              <h1 className="font-semibold text-2xl">{dashboardList?.noOfCheckins}</h1>
@@ -61,7 +61,7 @@ const Dashboard = () => {
                           <div className="w-full md:w-24 font-semibold text-left md:text-right font-serif">
                              {floors[floorName]}
                           </div>
-                          <div className="grid grid-cols-5 sm:grid-cols-10 gap-2 py-3 w-full font-serif">
+                          <div className="grid grid-cols-5 sm:grid-cols-9 gap-2 py-3 w-full font-serif">
                             {rooms.map((r, index) => {
                               return (
                                 // <Link
@@ -69,17 +69,18 @@ const Dashboard = () => {
                                 //   key={r.no}
                                 // >
                                   <div key={r.no}
-                                    className={`h-10 md:h-12 lg:h-14 rounded px-2 py-2 text-center text-2xl text-white font-medium shadow flex items-center justify-center 
+                                    className={`h-10 md:h-12 lg:h-14 rounded px-2 transition duration-200 hover:scale-105 hover:shadow-lg py-2 text-center text-2xl text-white font-medium shadow flex items-center justify-center 
                           ${
                             r.currentStatus === "AVAILABLE"
-                              ? "bg-green-500"
+                              ? "bg-regal-pink"
                               : r.currentStatus === "NORMAL_STAY"
                               ? "bg-blue-500"
                               : r.currentStatus === "LONG_STAY"
                               ? "bg-yellow-500"
                               : r.currentStatus === "IN_SERVICE"
-                              ? "bg-pink-500"
-                              : "bg-gray-400"
+                              ? "bg-[#ea88b2]"
+                              : r.currentStatus ==="BOOKING"? "bg-indigo-500"
+                              :"bg-gray-400"
                           }`}
                                   >
                                     {r.no}

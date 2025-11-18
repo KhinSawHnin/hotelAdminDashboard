@@ -3,11 +3,17 @@ import useExpense from '../hooks/useExpense'
 import { ImSpinner3 } from "react-icons/im";
 import NotFoundData from '../../common/components/NotFoundData';
 import { BiEdit,BiTrash } from 'react-icons/bi';
+import Pagination from '../../common/components/Pagination';
 const Expenses = () => {
   const {
     expenses,
     loading,
     error,
+    totalItems,
+    totalPages,
+    
+    size,
+     page,setPage
   } = useExpense();
 
   return (
@@ -61,7 +67,18 @@ const Expenses = () => {
               <div className="flex justify-center"><NotFoundData/></div></td>)}
           </tbody>
         </table>
+         
       </div>
+      <div className="mt-2">
+            <Pagination
+              currentPage={page} // 0-based page index
+              totalPages={totalPages} // total page count
+              size={size} // items per page
+              totalItems={totalItems} // total count of items
+              handlePageChange={setPage} // page click handler
+            
+            />
+          </div>
     </>
   )
 }

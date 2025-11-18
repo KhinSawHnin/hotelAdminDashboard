@@ -4,6 +4,7 @@ import useRoomList from "../hooks/useRoomList";
 import { ImSpinner3 } from "react-icons/im";
 import { BiSolidError } from "react-icons/bi";
 import NotFoundData from "../../common/components/NotFoundData";
+import Pagination from "../../common/components/Pagination";
 const RoomsList = () => {
   const navigate = useNavigate();
 
@@ -14,7 +15,11 @@ const RoomsList = () => {
   //   eighth: "8th Floor",
   // };
 
-  const { roomData, loading, selectedRoom, handleChange, status } =
+  const { roomData, loading,totalItems,
+    totalPages,
+    size,
+    page,
+    setPage, } =
     useRoomList();
 
   console.log("roomData", roomData);
@@ -45,9 +50,9 @@ const RoomsList = () => {
                   </div>
                 </td>
               </tr>
-            ) : roomData?.response?.contents?.length > 0 ? (
+            ) : roomData?.length > 0 ? (
               <>
-                {roomData?.response?.contents?.map((room, i) => (
+                {roomData?.map((room, i) => (
                   <tr
                     key={i}
                     className="hover:bg-gray-100 h-[50px] text-black"
@@ -63,10 +68,12 @@ const RoomsList = () => {
                       <span
                         className={`px-2 py-1 rounded-lg ${
                           room.currentStatus === "AVAILABLE"
-                            ? "bg-green-500"
+                            ? "bg-regal-pink"
                             : room.currentStatus === "IN_SERVICE"
-                            ? "bg-pink-500"
-                            : "bg-blue-500"
+                            ? "bg-[#ea88b2]"
+                            : room.currentStatus === "NORMAL_STAY" ?"bg-blue-500"
+                            : room.currentStatus === "LONG_STAY"? "bg-yellow-500"
+                            : "bg-gray-500"
                         }`}
                       >
                         {room.currentStatus}
@@ -86,6 +93,16 @@ const RoomsList = () => {
           </tbody>
         </table>
       </div>
+      <div className="mt-2">
+            <Pagination
+              currentPage={page} // 0-based page index
+              totalPages={totalPages} // total page count
+              size={size} // items per page
+              totalItems={totalItems} // total count of items
+              handlePageChange={setPage} // page click handler
+            
+            />
+          </div>
     </>
   );
 };

@@ -8,10 +8,10 @@ import { getAuthHeader } from "../utils/getAuthHeader";
 import toast from "react-hot-toast";
 export const fetchRooms = createAsyncThunk(
   "roomList/fetchRooms",
-  async ({ status }, { rejectWithValue }) => {
+  async ({ page = 0, size = 10 }, { rejectWithValue }) => {
     try {
       const response = await axios.get(`${roomUrl}/list`, {
-        params: { status },
+         params: { page, size },
         headers: getAuthHeader(),
       });
 
@@ -109,6 +109,8 @@ const roomSlice = createSlice({
     roomStatus:null,
     roomPrice:null,
     initialized: false,
+    totalItems:0,
+    totalPages:0,
   },
   reducers: {},
 
@@ -120,7 +122,9 @@ const roomSlice = createSlice({
       })
       .addCase(fetchRooms.fulfilled, (state, action) => {
         state.loading = false;
-        state.roomData = action.payload || [];
+        state.roomData = action.payload.response.contents || [];
+        state.totalItems=action.payload.response.totalItems;
+        state.totalPages=action.payload.response.totalPages;
       })
       .addCase(fetchRooms.rejected, (state, action) => {
         state.loading = false;

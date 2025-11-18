@@ -18,18 +18,21 @@ useEffect(()=>{
     datasets: [
       {
         label: "Rooms",
-        data: [dashboardList?.rooms?.availableRooms,dashboardList?.rooms?.bookingRooms, stayingData, dashboardList?.rooms?.serviceRooms],
+        data: [dashboardList?.rooms?.availableRooms,
+          dashboardList?.rooms?.bookingRooms,
+           stayingData, 
+          dashboardList?.rooms?.serviceRooms],
         backgroundColor: [
-          "#22c55e",
-          "#eab308",
+          "#C39596",
+          "#6366f1",
           "#3b82f6",
-          "#ec4899",
+          "#ea88b2",
         ],
         borderColor: [
-          "#22c55e",
-          "#eab308",
+          "#C39596",
+          "#6366f1",
           "#3b82f6",
-          "#ec4899",
+          "#ea88b2",
         ],
         borderWidth: 1,
       },
