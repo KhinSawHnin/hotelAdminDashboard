@@ -43,7 +43,7 @@ const PaymentList = () => {
             <>
               {paymentList?.map((payment, i) => (
                 <tr key={i} className="hover:bg-gray-100 h-[50px] text-black">
-                  <td className="p-4 font-serif">{i + 1}</td>
+                  <td className="p-4 font-serif">{page*size+i + 1}</td>
                   <td className="p-4 font-serif">{payment.paymentDate}</td>
                   <td className="p-4 font-serif">{payment.guestName}</td>
                   <td className="p-4 font-serif">{payment.roomNo}</td>

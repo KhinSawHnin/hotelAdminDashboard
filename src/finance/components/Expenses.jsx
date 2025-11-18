@@ -46,34 +46,23 @@ const Expenses = () => {
                   </div>
                 </td>
               </tr>
-            ) : expenses?.length > 0 ? (
-              <>
-                {expenses?.map((expense, i) => (
-                  <tr key={i} className="hover:bg-gray-100 h-[50px] text-black">
-                    <td className="p-4 font-serif">{i + 1}</td>
-                    <td className="p-4 font-serif">{expense.date}</td>
-                    <td className="p-4 font-serif">{expense.title}</td>
-                    <td className="p-4 font-serif">{expense.type}</td>
-                    <td className="p-4 font-serif">{expense.amount}</td>
-                    <td className="p-4 font-serif">{expense.notes}</td>
-                    <td className="p-4 font-serif">
-                      <div className="flex gap-4">
-                        <Link to={`/dashboard/balance_expenseEdit/${expense.id}`}><BiEdit className="size-5 text-blue-600" /></Link>
-                        <button type="button" onClick={()=>handleDelete(expense.id)}>
-                          <div className="flex items-center gap-3">
-                                      {isDeleting ? (
-                                        <l-bouncy size="20" speed="1.75" color="red"></l-bouncy>
-                                      ) : (
-                                        <>
-                                          <BiTrash className="size-5 text-red-600" />
-                                        </>
-                                      )}
-                                    </div>
-                          </button>
-                      </div>
-                    </td>
-                  </tr>
-                ))}
+            ) : expenses?.length >0 ?(
+                <>
+                  {expenses?.map((expense, i)=>(
+                    <tr key={i} className="hover:bg-gray-100 h-[50px] text-black">
+                      <td className="p-4 font-serif">{page*size+i + 1}</td>
+                      <td className="p-4 font-serif">{expense.date}</td>
+                      <td className="p-4 font-serif">{expense.title}</td>
+                      <td className="p-4 font-serif">{expense.type}</td>
+                      <td className="p-4 font-serif">{expense.amount}</td>
+                       <td className="p-4 font-serif">{expense.notes}</td>
+                       <td className="p-4 font-serif">
+                        <div className="flex gap-4">
+                        <BiEdit className="size-5 text-blue-600" />
+                        <BiTrash className="size-5 text-red-600" />
+                        </div></td>
+                      </tr>
+                  ))}
               </>
             ) : (
               <td colSpan={8} className="py-6">

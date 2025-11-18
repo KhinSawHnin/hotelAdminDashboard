@@ -20,6 +20,7 @@ const NewCreateReservation = () => {
     fields,
     append,
     remove,
+    errors
   } = useCreateReservation();
 
   // console.log(" roomListName", roomListName);
@@ -47,69 +48,112 @@ const NewCreateReservation = () => {
               {/* Name */}
               <div className="flex flex-col sm:flex-row sm:items-center gap-4">
                 <label className="w-40 text-gray-700">Guest Name</label>
+                    <div className="flex flex-col">
                 <input
                   type="text"
                   {...register("guestName", { required: "Name is required" })}
                   placeholder="Please Enter a Name"
                   className="w-[202px] h-11   rounded-lg p-2 shadow-md border border-gray-200 focus:ring-2 focus:ring-red-300"
                 />
+                {errors.guestName && (
+                  <span className="text-red-600 text-sm">
+                    {errors.guestName.message}
+                  </span>
+                )}
+                </div>
               </div>
 
               {/* NRC */}
               <div className="flex flex-col sm:flex-row sm:items-center gap-4">
                 <label className="w-40 text-gray-700">NRC</label>
+                <div className="flex flex-col">
                 <input
                   type="text"
                   {...register("guestNrc", { required: "NRC is required" })}
                   placeholder="Please Enter a NRC"
                   className="w-[202px] h-11   rounded-lg p-2 shadow-md border border-gray-200 focus:ring-2 focus:ring-red-300"
                 />
+                {errors.guestNrc && (
+                  <span className="text-red-600 text-sm">
+                    {errors.guestNrc.message}
+                  </span>
+                )}
+                </div>
               </div>
 
               {/* phone */}
               <div className="flex flex-col sm:flex-row sm:items-center gap-4">
                 <label className="w-40 text-gray-700">Phone</label>
+                <div className="flex flex-col">
                 <input
                   type="text"
                   {...register("phone", { required: "Phone No is required" })}
                   placeholder="Please Enter a Phone"
                   className="w-[202px] h-11   rounded-lg p-2 shadow-md border border-gray-200 focus:ring-2 focus:ring-red-300"
                 />
+             
+                {errors.phone && (
+                  <span className="text-red-600 text-sm">
+                    {errors.phone.message}
+                  </span>
+                )}
+               
+                </div>
               </div>
 
               {/* No. of Guest */}
-              <div className="flex flex-col sm:flex-row sm:items-center gap-4">
-                <label className="w-40 text-gray-700">No. of Guests</label>
-                <input
-                  type="number"
-                  {...register("noOfGuests", { valueAsNumber: true })}
-                  placeholder="Please Guest Number"
+              
+               <div className="flex flex-col sm:flex-row sm:items-center gap-4">
+                <label className="w-40 text-gray-700">No of Guests</label>
+                  <div className="flex flex-col">
+                <select
+                  {...register("noOfGuests", { required: "Guest is required" ,  valueAsNumber: true,})}
                   className="w-[202px] h-11   rounded-lg p-2 shadow-md border border-gray-200 focus:ring-2 focus:ring-red-300"
-                />
+                >
+                  <option value="" >No of Guests</option>
+                  <option value="1">1</option>
+                  <option value="2">2</option>
+                  <option value="3">3</option>
+                  <option value="4">4</option>
+                </select>
+                {errors.noOfGuests && (
+                  <span className="text-red-600 text-sm">
+                    {errors.noOfGuests.message}
+                  </span>
+                )}
+                </div>
               </div>
 
               {/* stayType */}
               <div className="flex flex-col sm:flex-row sm:items-center gap-4">
                 <label className="w-40 text-gray-700">Stay Type</label>
+                <div className="flex flex-col">
                 <select
                   {...register("stayType", { required: "Type is required" })}
                   className="w-[202px] h-11   rounded-lg p-2 shadow-md border border-gray-200 focus:ring-2 focus:ring-red-300"
                 >
                   <option value="">Select Stay Type</option>
-
                   <option value="SECTION">SECTION</option>
                   <option value="NORMAL">NORMAL</option>
                   <option value="LONG">LONG STAY</option>
                 </select>
+                {errors.stayType && (
+                  <span className="text-red-600 text-sm">
+                    {errors.stayType.message}
+                  </span>
+                )}
+                </div>
               </div>
 
               {/* Check-in / Check-out Dates */}
               <div className="flex flex-col sm:flex-row sm:items-center gap-4">
                 <label className="w-40 text-gray-700">Check in Date</label>
+                 <div className="flex flex-col">
                 <div className="relative">
                   <Controller
                     name="checkInTime"
                     control={control}
+                    rules={{ required: "Date  is required" }}
                     render={({ field }) => (
                       <DatePicker
                         placeholderText="Select Date & Time"
@@ -135,6 +179,12 @@ const NewCreateReservation = () => {
                   <FaRegCalendarAlt className="absolute right-3 top-3 text-gray-500" />
                  
                 </div>
+                {errors.checkInTime && (
+                  <span className="text-red-600 text-sm">
+                    {errors.checkInTime.message}
+                  </span>
+                )}
+                </div>
               </div>
             </div>
 
@@ -143,8 +193,9 @@ const NewCreateReservation = () => {
               {/* Available Rooms */}
               <div className="flex flex-col sm:flex-row sm:items-center gap-4">
                 <label className="w-40 text-gray-700">Available Rooms</label>
+                 <div className="flex flex-col">
                 <select
-                  {...register("roomId", { valueAsNumber: true })}
+                  {...register("roomId", { valueAsNumber: true ,required: "Room is required"})}
                   className="w-[202px] h-11 rounded-lg p-2 shadow-md border border-gray-200 focus:ring-2 focus:ring-red-300 overflow-y-auto "
                 >
                   <option value="">Select Room</option>
@@ -156,6 +207,12 @@ const NewCreateReservation = () => {
                       </option>
                     ))}
                 </select>
+                {errors.roomId && (
+                  <span className="text-red-600 text-sm">
+                    {errors.roomId.message}
+                  </span>
+                )}
+                </div>
               </div>
 
               {/*Discount Amount*/}
@@ -172,6 +229,7 @@ const NewCreateReservation = () => {
               {/* Amount*/}
               <div className="flex flex-col sm:flex-row sm:items-center gap-4">
                 <label className="w-40 text-gray-700">Per Night Amount</label>
+                
                 <input
                   type="number"
                   {...register("pricePerNight", { valueAsNumber: true })}
@@ -179,6 +237,7 @@ const NewCreateReservation = () => {
                   className="w-[202px] h-11   rounded-lg p-2 shadow-md border border-gray-200 focus:ring-2 focus:ring-red-300"
                   readOnly
                 />
+                
               </div>
 
               {/* Amount*/}
@@ -195,12 +254,19 @@ const NewCreateReservation = () => {
               {/* Staff Name */}
               <div className="flex flex-col sm:flex-row sm:items-center gap-4">
                 <label className="w-40 text-gray-700">Staff Name</label>
+                <div className="flex flex-col">
                 <input
                   type="text"
-                  {...register("staffName")}
+                  {...register("staffName", {required: "Room is required"})}
                   placeholder="Please Enter a Name"
                   className="w-[202px] h-11   rounded-lg p-2 shadow-md border border-gray-200 focus:ring-2 focus:ring-red-300"
                 />
+                {errors.staffName && (
+                  <span className="text-red-600 text-sm">
+                    {errors.staffName.message}
+                  </span>
+                )}
+                </div>
               </div>
 
               {/* Note */}
@@ -276,7 +342,7 @@ const NewCreateReservation = () => {
 
             <button
               type="submit"
-              className="w-[100px] border rounded-md px-6 py-2 text-white bg-[#C39596]"
+              className="w-[100px] border inline-flex rounded-md px-6 py-2 text-white bg-[#C39596]"
             >
               Confirm
               {isSubmitting && (
