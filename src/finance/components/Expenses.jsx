@@ -48,7 +48,7 @@ const Expenses = () => {
                 <>
                   {expenses?.map((expense, i)=>(
                     <tr key={i} className="hover:bg-gray-100 h-[50px] text-black">
-                      <td className="p-4 font-serif">{i + 1}</td>
+                      <td className="p-4 font-serif">{page*size+i + 1}</td>
                       <td className="p-4 font-serif">{expense.date}</td>
                       <td className="p-4 font-serif">{expense.title}</td>
                       <td className="p-4 font-serif">{expense.type}</td>

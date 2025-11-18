@@ -129,7 +129,7 @@ const Sidebar = ({ isOpen, onClose }) => {
     
      {
       icon: <IoMdListBox className="size-5" />,
-      name: "Guests Lists",
+      name: "Reservation List",
       path: "/dashboard/reservation",
     },
     {

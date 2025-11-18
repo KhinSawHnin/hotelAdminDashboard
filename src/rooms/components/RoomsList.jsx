@@ -60,7 +60,7 @@ const RoomsList = () => {
                       navigate(`/dashboard/rooms-detail/${room.no}`)
                     }
                   >
-                    <td className="p-4 font-serif">{i + 1}</td>
+                    <td className="p-4 font-serif">{page*size +i + 1}</td>
                     <td className="p-4 font-serif">{room.basePrice}</td>
                     <td className="p-4 font-serif">{room.capacity}</td>
                     <td className="p-4 font-serif">{room.floor}</td>
