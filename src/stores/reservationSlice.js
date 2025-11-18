@@ -7,10 +7,29 @@ export const reservationUrl = `${
   import.meta.env.VITE_API_URL
 }/reservations/api`;
 
-//fetch all reservation list
+//fetch all reservation list//current
 
 export const fetchReservation = createAsyncThunk(
   "reservation/fetchReservation",
+  async (params = {}, { rejectWithValue }) => {
+    try {
+       const { page = 0, size = 10 } = params;
+      const response = await axios.get(`${reservationUrl}/list/current`, {
+       params: size ? { page, size } : { page },
+        headers: getAuthHeader(),
+      });
+      return response.data;
+    } catch (error) {
+      return rejectWithValue(error.message);
+    }
+  }
+);
+
+//fetch record reservation List//all api
+
+
+export const fetchReservationRecords = createAsyncThunk(
+  "reservation/fetchReservationRecords",
   async ({ page = 0, size = 10 }, { rejectWithValue }) => {
     try {
       const response = await axios.get(`${reservationUrl}/list`, {
@@ -33,11 +52,11 @@ export const createReservation = createAsyncThunk(
       const response = await axios.post(`${reservationUrl}`, reservationData, {
         headers: getAuthHeader(),
       });
-      console.log("getAuthHeader",getAuthHeader())
+      // console.log("getAuthHeader",getAuthHeader())
       toast.success(response.data.message);
       return response.data;
     } catch (error) {
-      console.error("Full error:", error);
+      // console.error("Full error:", error);
       const message = error.response?.data?.message || error.message;
       toast.error(message);
       return rejectWithValue(message);
@@ -157,6 +176,10 @@ const reservationSlice = createSlice({
   name: "reservation",
   initialState: {
     reservationData: [],
+    reservationRecordData: [],
+    totalItems: 0,
+    totalPages: 0,
+    currentPage: 1,
     currentReservation: null,
     checkoutData: null,
     changeRoomData: null,
@@ -178,10 +201,30 @@ const reservationSlice = createSlice({
         state.reservationData = action.payload.response.contents || [];
         state.totalItems = action.payload.response.totalItems;
         state.totalPages = action.payload.response.totalPages;
+        state.currentPage = action.payload.response.currentPage;
         state.page = action.payload.response.page;
       })
 
       .addCase(fetchReservation.rejected, (state, action) => {
+        state.loading = false;
+        state.error = action.payload;
+      })
+
+      //fetch reservation record
+      .addCase(fetchReservationRecords.pending, (state, action) => {
+         state.loading = true;
+        state.error = action.payload;
+      })
+
+      .addCase(fetchReservationRecords.fulfilled, (state, action) => {
+          state.loading = false;
+        state.reservationRecordData = action.payload.response.contents || [];
+        state.totalItems = action.payload.response.totalItems;
+        state.totalPages = action.payload.response.totalPages;
+        state.currentPage = action.payload.response.currentPage;
+        state.page = action.payload.response.page;
+      })
+        .addCase(fetchReservationRecords.rejected, (state, action) => {
         state.loading = false;
         state.error = action.payload;
       })

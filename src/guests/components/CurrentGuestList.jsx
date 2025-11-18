@@ -21,7 +21,7 @@ const GuestManager = () => {
                 : "bg-white text-[#b33e3e] shadow-md "
             }`}
           >
-            Current Customers
+            Current Guest
           </button>
           <button
             onClick={() => setActiveTab("records")}
@@ -31,7 +31,7 @@ const GuestManager = () => {
                 : "bg-white text-[#b33e3e]  shadow-md"
             }`}
           >
-            Customer Records
+            All Guest Records
           </button>
         </div>
         {(activeTab === "current" || activeTab === "records") && (

@@ -3,6 +3,7 @@ import CurrentGuestRow from './CurrentGuestRow';
 import { useCurrentGuestList } from '../hooks/useCurrentGuestList';
 import { ImSpinner3 } from 'react-icons/im';
 import NotFoundData from "../../common/components/NotFoundData";
+import Pagination from '../../common/components/Pagination';
 const CurrentGuestTable = () => {
   
 
@@ -10,8 +11,13 @@ const CurrentGuestTable = () => {
     error,
     totalPages,
     totalItems,
-    recordGuestData}=useCurrentGuestList();
+    setPage,
+    size,
+    currentPage:page,
+    recordGuestData
+  }=useCurrentGuestList();
 
+  
   return (
     <>
     
@@ -48,7 +54,7 @@ const CurrentGuestTable = () => {
                 <CurrentGuestRow
                  recordGuest={recordGuest}
                   key={recordGuest.id}
-                 
+                 no={page * size + idx + 1}
                   idx={idx}
                 />
               ))
@@ -56,9 +62,16 @@ const CurrentGuestTable = () => {
           </tbody>
         </table>
       </div>
-      <div className="flex justify-end items-center p-3 text-sm">
-        <span>{`<< < 1 out of 1 > >>`}</span>
-      </div>
+       <div className="mt-2">
+           <Pagination
+              currentPage={page} // 0-based page index
+              totalPages={totalPages} // total page count
+              size={size} // items per page
+              totalItems={totalItems} // total count of items
+              handlePageChange={setPage} // page click handler
+              
+            />
+          </div>
     
     </>
   )

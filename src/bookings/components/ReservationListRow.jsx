@@ -4,11 +4,11 @@ import { BiEdit, BiTrash } from "react-icons/bi";
 import { TbListDetails } from "react-icons/tb";
 import { formatCreatedAt } from "../../utils/date";
 
-const ReservationListRow = ({ reservation, isDeleting, handleDelete, idx }) => {
+const ReservationListRow = ({ reservation, isDeleting, handleDelete,no }) => {
 
   return (
     <tr className={`hover:bg-gray-100 h-[50px] text-black`}>
-      <td className="p-4 font-serif">{idx + 1}</td>
+      <td className="p-4 font-serif">{no}</td>
 
       <td className="p-4 font-serif">{reservation.guestName || "None"}</td>
       {/* <td className="p-4 font-serif">{reservation.email || "None"}</td> */}

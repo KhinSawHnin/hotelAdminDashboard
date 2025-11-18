@@ -11,10 +11,11 @@ export const paymentUrl = `${import.meta.env.VITE_API_URL}/finance/api/payment/c
 
 export const fetchReservationVoucherById = createAsyncThunk(
   "finance/fetchReservationVoucherById ",
-  async ({ page = 0, size = 10, reservationId,isPaid = true }, { rejectWithValue }) => {
+  async ({ params = {}, reservationId,isPaid = true }, { rejectWithValue }) => {
     try {
+      const { page = 0, size = 10 } = params;
       const response = await axios.get(`${voucherUrl}/${reservationId}/${isPaid}`, {
-        params: { page, size },
+      params: size ? { page, size } : { page },
         headers: getAuthHeader(),
       });
       return response.data;
@@ -67,6 +68,9 @@ const financeSlice = createSlice({
   name: "finance",
   initialState: {
     financeData: [],
+    totalItems: 0,
+    totalPages: 0,
+    currentPage: 1,
     loading: false,
     selectedVouchers: [], // for payment popup
     loadingPayment: false,
@@ -86,6 +90,10 @@ const financeSlice = createSlice({
       .addCase(fetchReservationVoucherById.fulfilled, (state, action) => {
         state.loading = false;
         state.financeData = action.payload.response.contents || [];
+       state.totalItems = action.payload.response.totalItems;
+        state.totalPages = action.payload.response.totalPages;
+        state.currentPage = action.payload.response.currentPage;
+        
       })
       .addCase(fetchReservationVoucherById.rejected, ( state,action) => {
         state.loading = false;

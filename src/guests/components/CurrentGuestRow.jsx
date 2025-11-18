@@ -1,12 +1,12 @@
 import React from 'react'
 import { formatCreatedAt } from '../../utils/date';
 
-const CurrentGuestRow = ({recordGuest, idx}) => {
+const CurrentGuestRow = ({recordGuest,no}) => {
 
   return (
    <>
     <tr className={`hover:bg-gray-100 h-[50px] text-black`}>
-      <td className="p-4 font-serif">{idx + 1}</td>
+      <td className="p-4 font-serif">{no}</td>
 
       <td className="p-4 font-serif">{recordGuest.guestName || "None"}</td>
       {/* <td className="p-4 font-serif">{recordGuest.email || "None"}</td> */}

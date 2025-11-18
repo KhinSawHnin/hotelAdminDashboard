@@ -16,11 +16,16 @@ export const useGuestList = () => {
   const [searchInput, setSearchInput] = useState(params.get("query") || "");
   const searchRef = useRef();
 
-  const { guestData, loading, error, totalPages, totalItems } = useSelector(
+  const { guestData, loading, error, totalPages, totalItems ,currentPage} = useSelector(
     (state) => state.guest
   );
 
+
   const [isDeleting, setIsDeleting] = useState(false);
+
+  
+  const [page, setPage] = useState(0);
+  const [size, setSize] = useState(10); 
 
   const handleDelete = async (guestId) => {
     if (!guestId) return;
@@ -28,7 +33,7 @@ export const useGuestList = () => {
     try {
       setIsDeleting(true);
       await dispatch(deleteGuest(guestId)).unwrap();
-      dispatch(fetchGuest({}));
+      dispatch(fetchGuest({ page: currentPage - 1, size: 10 }));
     } catch (error) {
       console.error("Delete failed:", error);
     } finally {
@@ -37,8 +42,8 @@ export const useGuestList = () => {
   };
 
   useEffect(() => {
-    dispatch(fetchGuest({}));
-  }, [dispatch]);
+    dispatch(fetchGuest({ page, size }));
+  }, [dispatch,page, size]);
 
   //for search
 
@@ -82,8 +87,6 @@ export const useGuestList = () => {
     guestData,
     loading,
     error,
-    totalPages,
-    totalItems,
     handleDelete,
     isDeleting,
     searchRef,
@@ -91,6 +94,12 @@ export const useGuestList = () => {
     clearSearchInput,
     searchInput,
     params,
-    handleInputChange
+    handleInputChange,
+    setPage,
+    size,
+    setSize,
+    currentPage:page,
+    totalPages,
+    totalItems,
   };
 };

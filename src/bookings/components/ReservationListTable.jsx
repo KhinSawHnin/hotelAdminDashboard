@@ -5,6 +5,7 @@ import { useReservationList } from "../hooks/useReservationList";
 import ReservationListRow from "./ReservationListRow";
 import NotFoundData from "../../common/components/NotFoundData";
 import { ImSpinner3 } from "react-icons/im";
+import Pagination from "../../common/components/Pagination";
 
 const ReservationListTable = () => {
   const {
@@ -15,6 +16,10 @@ const ReservationListTable = () => {
     totalItems,
     handleDelete,
     isDeleting,
+    setPage,
+    size,
+    setSize,
+    currentPage:page,
   } = useReservationList();
 
   return (
@@ -52,6 +57,7 @@ const ReservationListTable = () => {
                 <ReservationListRow
                   reservation={reservation}
                   key={reservation.id}
+                  no={page * size + idx + 1}
                   handleDelete={handleDelete}
                   isDeleting={isDeleting}
                   idx={idx}
@@ -61,8 +67,15 @@ const ReservationListTable = () => {
           </tbody>
         </table>
       </div>
-      <div className="flex justify-end items-center p-3 text-sm">
-        <span>{`<< < 1 out of 1 > >>`}</span>
+      <div className="mt-2">
+          <Pagination
+            currentPage={page} // 0-based page index
+            totalPages={totalPages} // total page count
+            size={size} // items per page
+            totalItems={totalItems} // total count of items
+            handlePageChange={setPage} // page click handler
+            handleLimitChange={setSize} // dropdown change handler
+          />
       </div>
      </div>
       

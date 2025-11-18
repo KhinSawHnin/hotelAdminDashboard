@@ -8,10 +8,11 @@ export const staffUrl = `${import.meta.env.VITE_API_URL}/users/api`;
 
 export const fetchStaff = createAsyncThunk(
   "staff/fetchStaff",
-  async ({ page = 0, size = 10 }, { rejectWithValue }) => {
+  async (params = {}, { rejectWithValue }) => {
     try {
+       const { page = 0, size = 10 } = params;
       const response = await axios.get(`${staffUrl}/list`, {
-        params: { page, size },
+        params: size ? { page, size } : { page },
         headers: getAuthHeader(),
       });
       return response.data;
@@ -125,6 +126,9 @@ const staffSlice = createSlice({
   name: "staff",
   initialState: {
     staffData: [],
+    totalItems: 0,
+    totalPages: 0,
+    currentPage: 1,
     currentStaff: null,
     loading: false,
     error: null,
@@ -144,6 +148,7 @@ const staffSlice = createSlice({
         state.staffData = action.payload.response.contents || [];
         state.totalItems = action.payload.response.totalItems;
         state.totalPages = action.payload.response.totalPages;
+        state.currentPage = action.payload.response.currentPage;
         state.page = action.payload.response.page;
       })
 

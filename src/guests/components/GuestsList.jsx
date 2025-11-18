@@ -3,9 +3,10 @@ import { FaSearch } from "react-icons/fa";
 import { Link, NavLink } from "react-router-dom";
 import GuestListTable from "./GuestListTable";
 import NewCreateCustomer from "./NewCreateCustomer";
-import { useGuestList } from "../hooks/UseGuestsList";
+
 import { HiX } from "react-icons/hi";
 import GuestsListPage from "../pages/GuestsListPage";
+import { useGuestList } from "../hooks/useGuestsList";
 // import guestGuestTable from "./guestGuestTable";
 // import Customerregister from "./Customerregister";
 const GuestsList = () => {
