@@ -9,7 +9,8 @@ import roomReducer from "./roomSlice";
 import reservationReducer from "./reservationSlice"
 import financeReducer from "./financeSlice"
 import paymentReducer from "./paymentSlice";
-import expenseReducer from "./expenseSlice"
+import expenseReducer from "./expenseSlice";
+import dashboardReducer from "./dashboardSlice"
 const persistConfig={
     key:"root",
     storage,
@@ -23,6 +24,7 @@ const rootReducer = combineReducers({
   finance:financeReducer,
   payment: paymentReducer,
   expense:expenseReducer,
+  dashboard:dashboardReducer,
 })
 
 const persistedReducer =persistReducer(persistConfig,rootReducer);

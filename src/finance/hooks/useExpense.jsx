@@ -1,19 +1,51 @@
-import React, { useEffect } from 'react'
+import React, { useEffect, useState } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
-import { fetchExpense } from '../../stores/expenseSlice';
+import { fetchExpense, storeExpense } from '../../stores/expenseSlice';
+import { useForm } from 'react-hook-form';
+import toast from 'react-hot-toast';
+import { useNavigate } from 'react-router-dom';
 
-const useExpense = () => {
+const useExpense = (onSuccess) => {
   const dispatch = useDispatch();
+  const navigate =useNavigate();
+  const [size, setSize] = useState(10); 
+  const [page, setPage] = useState(0);
+  
   const expenses = useSelector((state) => state.expense.expenseList || []);
   const loading = useSelector((state) => state.expense.loading);
   const error = useSelector((state) => state.expense.error);
+  const totalPages =useSelector((state)=>state.expense.totalPages);
+  const totalItems =useSelector((state)=>state.expense.totalItems);
+  
+  const {register,handleSubmit,formState:{errors,isSubmitting}}=useForm();
+  console.log("total pages expense",totalPages)
   useEffect(() => {
-    dispatch(fetchExpense([]));
-  },[dispatch])
+    dispatch(fetchExpense({page:page,size: 10 }));
+  },[dispatch,page,size])
+
+  const onSubmit=async(data)=>{
+    try{
+        await dispatch(storeExpense(data)).unwrap();
+        if (onSuccess) onSuccess();
+    }
+    catch(err){
+      return err
+    }
+  }
   return {
     expenses,
     loading,
     error,
+    register,
+    handleSubmit,
+    errors,
+    isSubmitting,
+    onSubmit,
+    totalItems,
+    totalPages,
+    
+    size,
+    page,setPage
   }
 }
 
