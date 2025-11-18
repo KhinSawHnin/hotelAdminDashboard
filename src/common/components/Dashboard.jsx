@@ -22,15 +22,15 @@ const Dashboard = () => {
   };
   return (
     <div className='m-5'>
-      <div className="flex justify-between mb-5">
-        <div className="bg-red-500 rounded-lg items-center justify-center shadow-md hover:bg-red-400 text-white flex flex-col gap-4 w-1/4 ">
+      <div className="flex justify-between items-center my-5 mt-10">
+        <div className="bg-red-500 py-2 rounded-lg items-center justify-center shadow-md hover:bg-red-400 text-white flex flex-col gap-4 w-1/4 ">
           <div className="flex justify-center items-center gap-10">
              <IoIosPeople className='size-12'/>
              <h1 className="font-semibold text-2xl">{dashboardList?.noOfCheckins}</h1>
           </div>
          <h2 className="font-semibold text-2xl font-serif">No. of check-ins</h2>
         </div>
-        <div className="bg-regal-pink rounded-lg items-center justify-center shadow-md hover:bg-pink-300 text-white flex flex-col gap-4 w-1/4 ">
+        <div className="bg-regal-pink py-2 rounded-lg items-center justify-center shadow-md hover:bg-pink-300 text-white flex flex-col gap-4 w-1/4 ">
           <div className="flex justify-center items-center gap-10">
              <TbReportMoney className='size-12'/>
              <h1 className="font-semibold text-2xl">{dashboardList?.dailyIncome}</h1>
@@ -64,11 +64,11 @@ const Dashboard = () => {
                           <div className="grid grid-cols-5 sm:grid-cols-10 gap-2 py-3 w-full font-serif">
                             {rooms.map((r, index) => {
                               return (
-                                <Link
-                                  to={`/dashboard/rooms-detail/${r.no}`}
-                                  key={r.no}
-                                >
-                                  <div
+                                // <Link
+                                //   to={`/dashboard/rooms-detail/${r.no}`}
+                                //   key={r.no}
+                                // >
+                                  <div key={r.no}
                                     className={`h-10 md:h-12 lg:h-14 rounded px-2 py-2 text-center text-2xl text-white font-medium shadow flex items-center justify-center 
                           ${
                             r.currentStatus === "AVAILABLE"
@@ -84,7 +84,7 @@ const Dashboard = () => {
                                   >
                                     {r.no}
                                   </div>
-                                </Link>
+                                // </Link>
                               );
                             })}
                           </div>

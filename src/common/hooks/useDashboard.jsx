@@ -18,7 +18,7 @@ useEffect(()=>{
     datasets: [
       {
         label: "Rooms",
-        data: [dashboardList?.rooms?.availableRooms,dashboardList?.rooms?.bookingRooms, stayingData, 5],
+        data: [dashboardList?.rooms?.availableRooms,dashboardList?.rooms?.bookingRooms, stayingData, dashboardList?.rooms?.serviceRooms],
         backgroundColor: [
           "#22c55e",
           "#eab308",
@@ -39,7 +39,8 @@ useEffect(()=>{
   const options = {
     cutout: "50%", // This makes it a donut instead of a pie
     radius: 100,
-      maintainAspectRatio: false,
+    responsive: true,
+    maintainAspectRatio: false,
     plugins: {
       tooltip: {
       callbacks: {
