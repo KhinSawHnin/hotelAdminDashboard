@@ -78,7 +78,8 @@ export const useCreateReservation = (onSuccess) => {
     roomId: "",
      relations: [
         // { name: "", phone: "", relation: "" }
-      ]
+      ],
+      discountAmount: 0,
   },
 });
 
