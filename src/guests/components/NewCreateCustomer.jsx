@@ -40,12 +40,17 @@ const NewCreateCustomer = () => {
                 <label className="w-full sm:w-32 text-gray-700 font-serif">
                   Name
                 </label>
-                <input
+                <div className="flex flex-col ">
+                  <input
                   type="text"
                   {...register("name", { required: "Name is required" })}
                   placeholder="Please Enter a Name"
                   className="w-[200px] lg:w-[242px] md:w-[180px] border rounded-lg p-2 shadow-sm focus:ring-2 focus:ring-red-300"
                 />
+                {errors.name && <p className="text-red-500">{errors.name.message}</p>}
+                </div>
+                
+                
               </div>
               {/* Email */}
               <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 font-serif">
@@ -61,12 +66,15 @@ const NewCreateCustomer = () => {
               {/* Phone*/}
               <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 font-serif">
                 <label className="w-full  sm:w-32 text-gray-700">Phone</label>
+                <div className="flex flex-col ">
                 <input
                   type="phone"
                   {...register("phone", { required: "Phone is required" })}
                   placeholder="Please Enter phone"
                   className="w-[200px] lg:w-[242px] md:w-[180px] border rounded-lg p-2 shadow-sm focus:ring-2 focus:ring-red-300"
                 />
+                {errors.phone && <p className="text-red-500">{errors.phone.message}</p>}
+                </div>
               </div>
             </div>
     
@@ -78,6 +86,7 @@ const NewCreateCustomer = () => {
                 <label className="w-full sm:w-32 text-gray-700 font-serif">
                   Address
                 </label>
+                <div className="flex flex-col ">
                 <textarea
                   type="text"
                   {...register("address", { required: "Address is required" })}
@@ -89,16 +98,19 @@ const NewCreateCustomer = () => {
                     {errors.address.message}
                   </span>
                 )}
+                </div>
               </div>
               {/* Date of Birth */}
               <div className="flex flex-col sm:flex-row sm:items-center gap-2 lg:gap-8 xl:gap-14 sm:gap-4">
                 <label className="text-base text-gray-700 font-serif">
                   Date of Birth
                 </label>
+                 <div className="flex flex-col">
                 <div className="relative w-48 ">
                   <Controller
                     name="birthDate"
                     control={control}
+                    rules={{ required: "Date of Birth is required" }}
                     render={({ field }) => (
                       <DatePicker
                         placeholderText="Select Date"
@@ -111,6 +123,12 @@ const NewCreateCustomer = () => {
                   />
                   {/* Calendar Icon */}
                   <FaRegCalendarAlt className="absolute right-0 md:right-3 xl:right-0 top-1/2 transform -translate-y-1/2 text-gray-500 pointer-events-none" />
+                </div>
+                {errors.birthDate && (
+                  <span className="text-red-500 text-xs mt-1 sm:mt-0">
+                    {errors.birthDate.message}
+                  </span>
+                )}
                 </div>
               </div>
     
@@ -147,24 +165,33 @@ const NewCreateCustomer = () => {
               {/* NRC */}
               <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 font-serif">
                 <label className="w-full sm:w-32 text-gray-700">NRC</label>
+                 <div className="flex flex-col">
                 <input
                   type="text"
                   {...register("nrc", { required: "Nrc is required" })}
                   placeholder="Please Enter nrc"
                   className="w-[200px] lg:w-[242px] md:w-[180px] border rounded-lg p-2 shadow-sm focus:ring-2 focus:ring-red-300"
                 />
+                {errors.nrc && (
+                  <span className="text-red-500 text-xs mt-1 sm:mt-0">
+                    {errors.nrc.message}
+                  </span>
+                )}
+                </div>
               </div>
               {/* occupation */}
               <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 font-serif">
                 <label className="w-full  sm:w-32 text-gray-700">
                   Occupation
                 </label>
+                
                <input
                   type="text"
                   {...register("occupation")}
                   placeholder="Please Enter a Occupation"
                   className="w-[200px] border lg:w-[242px] md:w-[180px]  rounded-lg p-2 shadow-sm focus:ring-2 focus:ring-red-300"
                 />
+               
               </div>
                {/* Confirm Button */}
               <div className="flex justify-center  gap-4 mt-4 font-serif">
