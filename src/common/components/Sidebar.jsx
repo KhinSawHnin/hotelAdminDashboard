@@ -15,6 +15,8 @@ import expensesIcon from "../../assets/fly-money.svg";
 import refundIcon from "../../assets/gridicons_refund.svg";
 import payment from "../../assets/payment.svg";
 import { FaAngleDown, FaAngleUp } from "react-icons/fa";
+import { HiBookOpen } from "react-icons/hi";
+import { IoMdListBox } from "react-icons/io";
 
 const Sidebar = ({ isOpen, onClose }) => {
   const location = useLocation();
@@ -39,6 +41,7 @@ const Sidebar = ({ isOpen, onClose }) => {
            : path === "/dashboard/reservation"
         ? currentPath === "/dashboard/reservation" ||
         currentPath.startsWith("/dashboard/reservation_register") ||
+          currentPath.startsWith("/dashboard/reservation_records") ||
           currentPath.startsWith("/dashboard/reservation_edit") ||
           currentPath.startsWith("/dashboard/reservation_detail")
         : path === "/dashboard/staff"
@@ -64,6 +67,10 @@ const Sidebar = ({ isOpen, onClose }) => {
   //finance
   const [open, setOpen] = useState(false);
   const handleOpen = () => setOpen(!open);
+
+  //reservation
+  const [reservationOpen, setReservationOpen] = useState(false);
+  const handleReservationOpen = () => setReservationOpen(!reservationOpen);
 
   useEffect(() => {
     if (currentPath.startsWith("/dashboard/balance_sheet")) {
@@ -117,6 +124,21 @@ const Sidebar = ({ isOpen, onClose }) => {
     },
   ];
 
+   //reservation
+  const reservationSubmenu = [
+    
+     {
+      icon: <IoMdListBox className="size-5" />,
+      name: "Guests Lists",
+      path: "/dashboard/reservation",
+    },
+    {
+      icon: <HiBookOpen className="size-5" />,
+      name: "Records",
+      path: "/dashboard/reservation_records",
+    },
+  ];
+
   return (
     <>
       {/* Overlay for mobile */}
@@ -155,13 +177,50 @@ const Sidebar = ({ isOpen, onClose }) => {
             <TbChartHistogram className="w-6 h-6" />
             <span className="text-sm md:text-xl">Dashboard</span>
           </Link>
-          <Link
+
+          {/* //reservation */}
+                  <div className="flex flex-col">
+            {/* Finance main button */}
+            <button
+              onClick={handleReservationOpen}
+              className={`${link("/dashboard/reservation", {
+                matchPrefix: true,
+              })} rounded-t-lg`}
+            >
+              <BsEnvelopePlus className="w-6 h-6" />
+              <span className="text-sm md:text-xl xl:text-lg">Reservation</span>
+              <span className="ml-auto">
+                {reservationOpen ? <FaAngleUp /> : <FaAngleDown />}
+              </span>
+            </button>
+
+            {/* Finance submenu */}
+            {reservationOpen && (
+              <div className="flex flex-col bg-white rounded-lg overflow-hidden ">
+                {reservationSubmenu.map((item) => (
+                  <Link
+                    key={item.path}
+                    to={item.path}
+                    className={`pl-6 py-2 text-sm transition-colors flex items-center gap-2 border-b  ${
+                      currentPath === item.path
+                        ? "bg-gray-200 text-red-700"
+                        : "text-red-700 hover:bg-red-100"
+                    }`}
+                  >
+                    {item.icon}
+                    <span className="text-lg">{item.name}</span>
+                  </Link>
+                ))}
+              </div>
+            )}
+          </div>
+          {/* <Link
             to="/dashboard/reservation"
             className={link("/dashboard/reservation")}
           >
             <BsEnvelopePlus className="w-6 h-6" />
             <span className="text-sm md:text-xl">Reservation</span>
-          </Link>
+          </Link> */}
           <Link to="/dashboard/rooms" className={link("/dashboard/rooms")}>
             <MdOutlineBedroomParent className="w-6 h-6" />
             <span className="text-sm md:text-xl">Rooms</span>

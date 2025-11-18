@@ -133,6 +133,7 @@ const NewCreateReservation = () => {
                   />
 
                   <FaRegCalendarAlt className="absolute right-3 top-3 text-gray-500" />
+                 
                 </div>
               </div>
             </div>

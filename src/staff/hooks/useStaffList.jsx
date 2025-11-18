@@ -8,9 +8,15 @@ export const useStaffList = () => {
   
 
   const { staffData, loading, error, totalPages, totalItems } =useSelector(state => state.staff);
+  console.log("totalPage",totalPages)
 
  const [isDeleting, setIsDeleting] = useState(false);
 
+
+
+  const [page, setPage] = useState(0);
+  const [size, setSize] = useState(10); 
+  const [currentPage, setCurrentPage] = useState(1);
 
  const handleDelete=async(sId)=>{
     //   console.log("handleDelete called with id:", sId);
@@ -19,7 +25,7 @@ export const useStaffList = () => {
        try{
         setIsDeleting(true);
         await dispatch(deleteStaff(sId)).unwrap();
-       dispatch(fetchStaff({ page:0, size: 12 }));
+       dispatch(fetchStaff({page:currentPage-1,size: 10 }));
        } catch (err) {
       console.error("Delete failed:", err);
     } finally {
@@ -30,16 +36,24 @@ export const useStaffList = () => {
 
 
   useEffect(() => {
-    dispatch(fetchStaff({ page: 0, size: 10 }));
-  }, [dispatch]);
+    dispatch(fetchStaff({ page, size }));
+  }, [dispatch,page, size]);
+
+
+
 
   return {
     staffData,
     loading,
     error,
+    handleDelete,
+    isDeleting,
+    setPage,
+    size,
+    setSize,
+    currentPage:page,
     totalPages,
     totalItems,
-    handleDelete,
-    isDeleting
+    
   };
 };

@@ -7,7 +7,6 @@ import { useCheckoutRoomChange } from "../hooks/useCheckoutRoomChange";
 import { useCreateReservation } from "../hooks/useCreateReservation";
 import { BiX } from "react-icons/bi";
 
-
 const ReservationDetail = () => {
   const { currentReservation } = useReservationDetail();
 
@@ -29,8 +28,6 @@ const ReservationDetail = () => {
       setValue("roomId", currentReservation?.roomDetails?.no);
     }
   }, [currentReservation, setValue]);
-
- 
 
   return (
     <div className="p-6 w-full">
@@ -257,32 +254,40 @@ const ReservationDetail = () => {
                   {
                     label: "Price Per Night",
                     value: currentReservation?.pricePerNight || "None",
+                    highlight: true,
+                    color: "text-blue-600",
                   },
                   {
                     label: "Deposit Amount",
                     value: currentReservation?.depositAmount || "None",
+                    highlight: true,
+                    color: "text-[#C39596]"
                   },
                   {
                     label: "Total Price",
                     value: currentReservation?.totalPrice || "None",
+                    highlight: true,
+                    color: "text-black",
                   },
 
                   {
                     label: "Left Price",
                     value: currentReservation?.leftPrice || "None",
                     highlight: true,
+                    color: "text-red-600",
                   },
                 ].map((item, idx) => {
                   // color logic mapping
                   const colorClass =
-                    {
-                      NORMAL: "text-sky-500 ",
-                      LONG: "text-yellow-600 ",
-                    }[item.value] ||
-                    (item.highlight ? "text-red-600 font-bold" : "text-black");
+                    item.highlight && item.color
+                      ? `${item.color} font-bold text-xl`
+                      : {
+                          NORMAL: "text-sky-500",
+                          LONG: "text-yellow-600",
+                        }[item.value] || "text-black";
 
                   const bgClass = item.highlight
-                    ? "bg-red-50"
+                    ? "bg-red-10"
                     : idx >= 6
                     ? "bg-gray-50"
                     : "";
@@ -306,8 +311,6 @@ const ReservationDetail = () => {
           </div>
         </div>
       </div>
-
-     
     </div>
   );
 };

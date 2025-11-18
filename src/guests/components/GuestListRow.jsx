@@ -3,10 +3,10 @@ import { Link } from "react-router-dom";
 import { BiEdit, BiTrash } from "react-icons/bi";
 import { TbListDetails } from "react-icons/tb";
 
-const GuestListRow = ({ guest, isDeleting, handleDelete, idx }) => {
+const GuestListRow = ({ guest, isDeleting, handleDelete,no }) => {
   return (
     <tr className={`hover:bg-gray-100 h-[50px] text-black`}>
-      <td className="p-3 font-serif">{idx + 1}</td>
+      <td className="p-3 font-serif">{no}</td>
       <td className="p-3 font-serif text-nowrap">{guest.name || "None"}</td>
       <td className="p-3 font-serif text-nowrap">{guest.phone || "None"}</td>
 
