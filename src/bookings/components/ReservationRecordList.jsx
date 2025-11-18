@@ -10,11 +10,9 @@ const ReservationRecordList = () => {
     <div className="flex justify-between items-start mt-6 px-5 pt-6 w-full">
       {/* Tabs */}
       <div className="flex gap-0">
-        <button
-          className={`px-4 py-1.5 text-md font-medium transition-all rounded-lg  font-serif bg-[#C51114BD] text-white shadow-xl`}
-        >
-          Records Reservation
-        </button>
+        <h2 className="font-semibold  text-[#C51114BD] text-xl">
+          Reservation Records
+        </h2>
       </div>
 
       <div className="flex justify-between items-start mb-4">

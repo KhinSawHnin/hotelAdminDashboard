@@ -34,28 +34,45 @@ const {register,
             <label className="w-full sm:w-32 text-gray-700 font-serif">
               Name
             </label>
-            <input
+             <div className="flex flex-col">
+              <input
               type="text"
               {...register("name", { required: "Name is required" })}
               placeholder="Please Enter a Name"
               className="w-[200px] lg:w-[242px] md:w-[180px] border rounded-lg p-2 shadow-sm focus:ring-2 focus:ring-red-300"
             />
+            {errors.name && (
+              <span className="text-red-500 text-xs mt-1 sm:mt-0">
+                {errors.name.message}
+              </span>
+            )}
+             </div>
+            
           </div>
 
             {/* Father Name*/}
           <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 font-serif">
             <label className="w-full  sm:w-32 text-gray-700">Father Name</label>
-            <input
+            <div className="flex flex-col">
+               <input
               type="text"
-              {...register("fatherName", { required: "FatherName is required" })}
+              {...register("fatherName", { required: "Father Name is required" })}
               placeholder="Please Enter FatherName"
               className="w-[200px] lg:w-[242px] md:w-[180px] border rounded-lg p-2 shadow-sm focus:ring-2 focus:ring-red-300"
             />
+            {errors.fatherName && (
+              <span className="text-red-500 text-xs mt-1 sm:mt-0">
+                {errors.fatherName.message}
+              </span>
+            )}
+            </div>
+           
           </div>
 
           {/* Email */}
           <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 font-serif">
             <label className="w-full sm:w-32 text-gray-700">Email</label>
+            
             <input
               type="email"
               {...register("email", { required: "Email is required" })}
@@ -67,12 +84,20 @@ const {register,
           {/* Password*/}
           <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 font-serif">
             <label className="w-full  sm:w-32 text-gray-700">Password</label>
-            <input
+               <div className="flex flex-col">
+                <input
               type="text"
               {...register("password", { required: "Password is required" })}
               placeholder="Please Enter Password"
               className="w-[200px] lg:w-[242px] md:w-[180px] border rounded-lg p-2 shadow-sm focus:ring-2 focus:ring-red-300"
             />
+            {errors.password && (
+              <span className="text-red-500 text-xs mt-1 sm:mt-0">
+                {errors.password.message}
+              </span>
+            )}
+               </div>
+            
           </div>
 
           
@@ -80,12 +105,20 @@ const {register,
            {/* Phone Number*/}
           <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 font-serif">
             <label className="w-full  sm:w-32 text-gray-700">Phone Number</label>
-            <input
+            <div className="flex flex-col">
+              <input
               type="tel"
               {...register("phoneNumber", { required: "phoneNumber is required" })}
               placeholder="Please Enter phoneNumber"
               className="w-[200px] lg:w-[242px] md:w-[180px] border rounded-lg p-2 shadow-sm focus:ring-2 focus:ring-red-300"
             />
+            {errors.phoneNumber && (
+              <span className="text-red-500 text-xs mt-1 sm:mt-0">
+                {errors.phoneNumber.message}
+              </span>
+            )}
+            </div>
+            
           </div>
 
           
@@ -100,7 +133,8 @@ const {register,
             <label className="w-full sm:w-32 text-gray-700 font-serif">
               Address
             </label>
-            <textarea
+             <div className="flex flex-col">
+              <textarea
               type="text"
               {...register("address", { required: "Address is required" })}
               placeholder="Please Enter a address"
@@ -111,13 +145,16 @@ const {register,
                 {errors.address.message}
               </span>
             )}
+             </div>
+            
           </div>
           {/* Date of Birth */}
           <div className="flex flex-col sm:flex-row sm:items-center gap-2 lg:gap-8 xl:gap-14 sm:gap-4">
             <label className="text-base text-gray-700 font-serif">
               Date of Birth
             </label>
-            <div className="relative w-48 ">
+            <div className="flex flex-col">
+              <div className="relative w-48 ">
               <Controller
                 name="birthDate"
                 control={control}
@@ -134,6 +171,13 @@ const {register,
               {/* Calendar Icon */}
               <FaRegCalendarAlt className="absolute right-0 md:right-3 xl:right-0 top-1/2 transform -translate-y-1/2 text-gray-500 pointer-events-none" />
             </div>
+            {errors.birthDate && (
+              <span className="text-red-500 text-xs mt-1 sm:mt-0">
+                {errors.birthDate.message}
+              </span>
+            )}
+            </div>
+            
           </div>
 
           {/* Position*/}
@@ -141,12 +185,20 @@ const {register,
             <label className="w-full  sm:w-32 text-gray-700 font-serif">
               Position
             </label>
-            <input
+            <div className="flex flex-col">
+              <input
               type="text"
               {...register("position",{required:"Position is required"})}
               placeholder="Please Enter a position"
               className="w-[200px] border lg:w-[242px] md:w-[180px]  rounded-lg p-2 shadow-sm focus:ring-2 focus:ring-red-300"
             />
+            {errors.position && (
+              <span className="text-red-500 text-xs mt-1 sm:mt-0">
+                {errors.position.message}
+              </span>
+            )}
+            </div>
+            
           </div>
           {/* role */}
           
@@ -154,7 +206,8 @@ const {register,
             <label className="w-full sm:w-32 text-gray-700 font-serif">
               Role
             </label>
-            <select
+            <div className="flex flex-col">
+              <select
               {...register("role", { required: "Role is required" })}
               className="w-[200px] border lg:w-[242px] md:w-[180px] rounded-lg p-2 shadow-sm focus:ring-2 focus:ring-red-300"
               defaultValue=""
@@ -164,17 +217,32 @@ const {register,
               <option value="MANAGER">Manager</option>
               <option value="STAFF">Staff</option>
             </select>
+            {errors.role && (
+              <span className="text-red-500 text-xs mt-1 sm:mt-0">
+                {errors.role.message}
+              </span>
+            )}
+            </div>
+            
           </div>
 
           {/* NRC */}
           <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 font-serif">
             <label className="w-full sm:w-32 text-gray-700">NRC</label>
-            <input
+            <div className="flex flex-col">
+               <input
               type="text"
               {...register("nrc",{required:"NRC is required"})}
               placeholder="Please Enter nrc"
               className="w-[200px] lg:w-[242px] md:w-[180px] border rounded-lg p-2 shadow-sm focus:ring-2 focus:ring-red-300"
             />
+            {errors.nrc && (
+              <span className="text-red-500 text-xs mt-1 sm:mt-0">
+                {errors.nrc.message}
+              </span>
+            )}
+            </div>
+           
           </div>
           {/* Joined Date */}
           <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 font-serif">
