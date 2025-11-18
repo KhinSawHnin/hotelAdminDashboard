@@ -17,10 +17,17 @@ import payment from "../../assets/payment.svg";
 import { FaAngleDown, FaAngleUp } from "react-icons/fa";
 import { HiBookOpen } from "react-icons/hi";
 import { IoMdListBox } from "react-icons/io";
+import useToggleMenus from "../hooks/useToggleMenu";
 
-const Sidebar = ({ isOpen, onClose }) => {
+const Sidebar = ({  onClose }) => {
   const location = useLocation();
   const currentPath = location.pathname;
+
+    const { toggleMenu, isOpen } = useToggleMenus();
+   
+// useEffect(() => {
+//   resetMenus(); 
+// }, [location.pathname]);
 
   const link = (path) => {
     // Finance submenu paths
@@ -61,20 +68,11 @@ const Sidebar = ({ isOpen, onClose }) => {
         : "text-red-700 bg-white hover:bg-red-700 hover:text-white"
     }`;
   };
-  //guest
-  const [guestOpen, setGuestOpen] = useState(false);
-  const handleGuestOpen = () => setGuestOpen(!guestOpen);
-  //finance
-  const [open, setOpen] = useState(false);
-  const handleOpen = () => setOpen(!open);
-
-  //reservation
-  const [reservationOpen, setReservationOpen] = useState(false);
-  const handleReservationOpen = () => setReservationOpen(!reservationOpen);
+ 
 
   useEffect(() => {
     if (currentPath.startsWith("/dashboard/balance_sheet")) {
-      setOpen(true);
+      isOpen(true);
     }
   }, [currentPath]);
 
@@ -99,7 +97,7 @@ const Sidebar = ({ isOpen, onClose }) => {
     },
     {
       icon: <img src={payment} alt="Refund" className="w-5 h-5 inline mr-2" />,
-      name: "Payment List",
+      name: "Income",
       path: "/dashboard/balance_payment",
     },
     {
@@ -182,7 +180,8 @@ const Sidebar = ({ isOpen, onClose }) => {
                   <div className="flex flex-col">
             {/* Finance main button */}
             <button
-              onClick={handleReservationOpen}
+              // onClick={handleReservationOpen}
+               onClick={() => toggleMenu("reservation")} // use hook toggleMenu
               className={`${link("/dashboard/reservation", {
                 matchPrefix: true,
               })} rounded-t-lg`}
@@ -190,12 +189,12 @@ const Sidebar = ({ isOpen, onClose }) => {
               <BsEnvelopePlus className="w-6 h-6" />
               <span className="text-sm md:text-xl xl:text-lg">Reservation</span>
               <span className="ml-auto">
-                {reservationOpen ? <FaAngleUp /> : <FaAngleDown />}
+                {isOpen("reservation") ? <FaAngleUp /> : <FaAngleDown />}
               </span>
             </button>
 
             {/* Finance submenu */}
-            {reservationOpen && (
+            {isOpen("reservation") && (
               <div className="flex flex-col bg-white rounded-lg overflow-hidden ">
                 {reservationSubmenu.map((item) => (
                   <Link
@@ -214,13 +213,7 @@ const Sidebar = ({ isOpen, onClose }) => {
               </div>
             )}
           </div>
-          {/* <Link
-            to="/dashboard/reservation"
-            className={link("/dashboard/reservation")}
-          >
-            <BsEnvelopePlus className="w-6 h-6" />
-            <span className="text-sm md:text-xl">Reservation</span>
-          </Link> */}
+         
           <Link to="/dashboard/rooms" className={link("/dashboard/rooms")}>
             <MdOutlineBedroomParent className="w-6 h-6" />
             <span className="text-sm md:text-xl">Rooms</span>
@@ -230,7 +223,7 @@ const Sidebar = ({ isOpen, onClose }) => {
           <div className="flex flex-col">
             {/* Finance main button */}
             <button
-              onClick={handleGuestOpen}
+               onClick={() => toggleMenu("guest")} // use hook toggleMenu
               className={`${link("/dashboard/guests", {
                 matchPrefix: true,
               })} rounded-t-lg`}
@@ -238,12 +231,12 @@ const Sidebar = ({ isOpen, onClose }) => {
               <FaPeopleRoof className="w-6 h-6" />
               <span className="text-sm md:text-xl xl:text-lg">Guests Info</span>
               <span className="ml-auto">
-                {guestOpen ? <FaAngleUp /> : <FaAngleDown />}
+                {isOpen("guest") ? <FaAngleUp /> : <FaAngleDown />}
               </span>
             </button>
 
             {/* Finance submenu */}
-            {guestOpen && (
+            {isOpen("guest") && (
               <div className="flex flex-col bg-white rounded-lg overflow-hidden ">
                 {guestSubmenu.map((item) => (
                   <Link
@@ -267,7 +260,7 @@ const Sidebar = ({ isOpen, onClose }) => {
           <div className="flex flex-col">
             {/* Finance main button */}
             <button
-              onClick={handleOpen}
+              onClick={() => toggleMenu("finance")}
               className={`${link("/dashboard/finance", {
                 matchPrefix: true,
               })} rounded-t-lg`}
@@ -275,12 +268,12 @@ const Sidebar = ({ isOpen, onClose }) => {
               <TbReportMoney className="w-6 h-6" />
               <span className="text-sm md:text-xl">Finance</span>
               <span className="ml-auto">
-                {open ? <FaAngleUp /> : <FaAngleDown />}
+                {isOpen("finance") ? <FaAngleUp /> : <FaAngleDown />}
               </span>
             </button>
 
             {/* Finance submenu */}
-            {open && (
+            {isOpen("finance")  && (
               <div className="flex flex-col bg-white rounded-lg overflow-hidden ">
                 {financeSubmenu.map((item) => (
                   <Link

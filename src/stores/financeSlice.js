@@ -8,7 +8,7 @@ import { getAuthHeader } from "../utils/getAuthHeader";
 import toast from "react-hot-toast";
 export const voucherUrl = `${import.meta.env.VITE_API_URL}/finance/api/vouchers`;
 export const paymentUrl = `${import.meta.env.VITE_API_URL}/finance/api/payment/create`;
-export const balanceUrl = `${import.meta.env.VITE_API_URL}/finance/api/balance`;
+export const balanceUrl = `${import.meta.env.VITE_API_URL}/finance/api`;
 
 export const fetchReservationVoucherById = createAsyncThunk(
   "finance/fetchReservationVoucherById ",
@@ -71,7 +71,7 @@ export const fetchBalanceSheet =createAsyncThunk(
   "balance/fetchBalanceSheet",
   async({year,month},{rejectWithValue})=>{
     try{
-      const response =await axios.get(`${balanceUrl}/${year}/${month}`,{
+      const response =await axios.get(`${balanceUrl}/balance/${year}/${month}`,{
         params:{year,month},
         headers: getAuthHeader()
       });
@@ -81,10 +81,44 @@ export const fetchBalanceSheet =createAsyncThunk(
     }
   }
 )
+
+//create refund 
+export const storeRefund =createAsyncThunk(
+  "refund/storeRefund",
+  async({id,data},{rejectWithValue})=>{
+    try{
+      const response =await axios.post(`${balanceUrl}/refund/${id}`,data,{
+        headers: getAuthHeader()
+      })
+      toast.success(response.data.message);
+      return response.data;
+    }catch(err){
+      toast.error(err.response.data.message);
+      return rejectWithValue(err);
+    }
+  }
+)
+
+//fetch refund list
+export const fetchRefundList =createAsyncThunk(
+  "refund/fetchRefundList",
+  async({ page = 0, size = 10 },{rejectWithValue})=>{
+    try{
+      const response =await axios.get(`${balanceUrl}/refund/list`,{
+        params:{page,size},
+        headers:getAuthHeader()
+      })
+      return response.data;
+    }catch(err){
+      return rejectWithValue(err);
+    }
+  }
+)
 const financeSlice = createSlice({
   name: "finance",
   initialState: {
     financeData: [],
+    refundList:[],
     totalItems: 0,
     totalPages: 0,
     currentPage: 1,
@@ -156,6 +190,32 @@ const financeSlice = createSlice({
       .addCase(fetchBalanceSheet.rejected,(state,action)=>{
         state.loading =false;
         state.error=action.payload;
+      })
+
+      // store refund
+      .addCase(storeRefund.pending,(state)=>{
+        state.loading=true;
+        state.error=null;
+      })
+      .addCase(storeRefund.fulfilled,(state,action)=>{
+        state.loading=false;
+        state.refundList=action.payload;
+      })
+      .addCase(storeRefund.rejected,(state,action)=>{
+        state.loading=false;
+        state.error=action.payload;
+      })
+      
+      //fetch refund
+      .addCase(fetchRefundList.pending,(state)=>{
+        state.loading=true;
+        state.error=null;
+      })
+      .addCase(fetchRefundList.fulfilled,(state,action)=>{
+        state.loading=false;
+        state.refundList=action.payload.response.contents || [];
+        state.totalItems=action.payload.response.totalItems;
+        state.totalPages=action.payload.response.totalPages;
       })
   },
 });
