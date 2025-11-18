@@ -1,11 +1,19 @@
 import React from 'react'
 import useExpense from '../hooks/useExpense'
 import { ImSpinner3 } from "react-icons/im";
+import NotFoundData from '../../common/components/NotFoundData';
+import { BiEdit,BiTrash } from 'react-icons/bi';
+import Pagination from '../../common/components/Pagination';
 const Expenses = () => {
   const {
     expenses,
     loading,
     error,
+    totalItems,
+    totalPages,
+    
+    size,
+     page,setPage
   } = useExpense();
 
   return (
@@ -23,6 +31,7 @@ const Expenses = () => {
               <th className="p-3 font-serif">Type</th>
               <th className="p-3 font-serif">Amount</th>
               <th className="p-3 font-serif">Notes</th>
+              <th className="p-3 font-serif">Action</th>
               
             </tr>
           </thead>
@@ -35,7 +44,7 @@ const Expenses = () => {
                   </div>
                 </td>
               </tr>
-            ) : (
+            ) : expenses?.length >0 ?(
                 <>
                   {expenses?.map((expense, i)=>(
                     <tr key={i} className="hover:bg-gray-100 h-[50px] text-black">
@@ -45,14 +54,31 @@ const Expenses = () => {
                       <td className="p-4 font-serif">{expense.type}</td>
                       <td className="p-4 font-serif">{expense.amount}</td>
                        <td className="p-4 font-serif">{expense.notes}</td>
+                       <td className="p-4 font-serif">
+                        <div className="flex gap-4">
+                        <BiEdit className="size-5 text-blue-600" />
+                        <BiTrash className="size-5 text-red-600" />
+                        </div></td>
                       </tr>
                   ))}
               </>
 
-            )}
+            ):(<td colSpan={8} className="py-6">
+              <div className="flex justify-center"><NotFoundData/></div></td>)}
           </tbody>
         </table>
+         
       </div>
+      <div className="mt-2">
+            <Pagination
+              currentPage={page} // 0-based page index
+              totalPages={totalPages} // total page count
+              size={size} // items per page
+              totalItems={totalItems} // total count of items
+              handlePageChange={setPage} // page click handler
+            
+            />
+          </div>
     </>
   )
 }

@@ -1,9 +1,15 @@
 import React from 'react'
-import usePaymentList from '../hooks/usePaymentList'
+import usePaymentList from '../hooks/usePaymentList';
 import { ImSpinner3 } from "react-icons/im";
+import NotFoundData from "../../common/components/NotFoundData";
+import Pagination from '../../common/components/Pagination';
 const PaymentList = () => {
   const {paymentList,loading,
-    error, } = usePaymentList();
+    error,totalItems,
+    totalPages,
+    page,
+    setPage,
+    size } = usePaymentList();
   console.log("payment list",paymentList)
   return (
     <>
@@ -33,7 +39,7 @@ const PaymentList = () => {
               </div>
             </td>
           </tr>
-          ) : (
+          ) : paymentList.length >0? (
             <>
               {paymentList?.map((payment, i) => (
                 <tr key={i} className="hover:bg-gray-100 h-[50px] text-black">
@@ -48,11 +54,22 @@ const PaymentList = () => {
                 </tr>
               ))}
             </>
-          )}
+          ): ( <td colSpan={8} className="py-6">
+              <div className="flex justify-center"><NotFoundData/></div></td>)}
 
         </tbody>
       </table>
       </div>
+       <div className="mt-2">
+            <Pagination
+              currentPage={page} // 0-based page index
+              totalPages={totalPages} // total page count
+              size={size} // items per page
+              totalItems={totalItems} // total count of items
+              handlePageChange={setPage} // page click handler
+            
+            />
+          </div>
       </>
   )
 }

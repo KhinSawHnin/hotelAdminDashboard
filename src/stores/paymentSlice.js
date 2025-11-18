@@ -7,9 +7,10 @@ import toast from "react-hot-toast";
 
 export const fetchPayment = createAsyncThunk(
   "paymentList/fetchPayment",
-  async (_, { rejectWithValue }) => {
+  async ({ page = 0, size = 10 }, { rejectWithValue }) => {
     try {
       const response = await axios.get(`${paymentUrl}/list`, {
+         params: { page, size },
         headers: getAuthHeader(),
       });
       console.log("response data",response.data)

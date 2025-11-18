@@ -1,119 +1,108 @@
 import React, { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import useRoomList from "../hooks/useRoomList";
 import { ImSpinner3 } from "react-icons/im";
 import { BiSolidError } from "react-icons/bi";
-
+import NotFoundData from "../../common/components/NotFoundData";
+import Pagination from "../../common/components/Pagination";
 const RoomsList = () => {
- 
+  const navigate = useNavigate();
 
-  const floors = {
-    FOURTH: "4th Floor",
-    FIFTH: "5th Floor",
-    SEVENTH: "7th Floor",
-    EIGHTH: "8th Floor",
-  };
+  // const floors = {
+  //   fourth: "4th Floor",
+  //   fifth: "5th Floor",
+  //   seventh: "7th Floor",
+  //   eighth: "8th Floor",
+  // };
 
-
-  const { roomData, loading, selectedRoom, handleChange, status } =
+  const { roomData, loading,totalItems,
+    totalPages,
+    size,
+    page,
+    setPage, } =
     useRoomList();
 
-    console.log("roomData",roomData)
+  console.log("roomData", roomData);
 
   return (
     <>
-      <div className="p-6 w-full">
-        <div className="flex justify-between items-center pb-6 font-serif">
-          <h1 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl 3xl:text-5xl font-medium  hover:text-red-500 ">
-            Room Overview
-          </h1>
-          <select
-            value={selectedRoom}
-            onChange={handleChange}
-            name=""
-            id=""
-            className="w-1/10 py-2 px-2 border  text-white bg-red-500 rounded-md shadow-sm focus:outline-none focus:ring-2  "
-          >
-            <option value="" className="bg-gray-500">
-              Select
-            </option>
-            {Object.entries(status).map(([key, value]) => (
-              <option key={key} value={value} className="bg-gray-500">
-                {value}
-              </option>
-            ))}
-          </select>
-        </div>
-        <div className="bg-white  shadow-2xl py-5 px-4 sm:px-6 lg:px-8 3xl:px-16 max-w-[1920px] mx-auto rounded-lg">
-          {loading ? (
-            <div className="flex justify-center">
-              <ImSpinner3 className="size-12" />
-            </div>
-          ) : Object.values(roomData?.response || {}).every(
-              (room) => !room || room.length === 0
-            ) ? (
-            <div className="text-center flex flex-col gap-6 items-center justify-center text-2xl text-gray-500 py-20">
-              <BiSolidError className="size-12" />
-              {selectedRoom} is not found!
-            </div>
-          ) : (
-            Object.entries(roomData?.response || {}).map(([key, room], i) => {
-              return (
-                <div key={key}>
-                  {Object.entries(floors).map((floor, index) => {
-                    const floorName = floor[0];
-                    const filteredRooms = room?.filter(
-                      (r) => r.floor === floorName
-                    );
-
-                    return (
-                      filteredRooms.length > 0 && (
-                        <div
-                          key={index}
-                          className="flex flex-col md:flex-row items-center gap-4 mb-4"
-                        >
-                          {" "}
-                          {/* Unique key for each floor */}
-                          <div className="w-full md:w-24 font-semibold text-left md:text-right font-serif">
-                            {floor[1]}
-                          </div>
-                          <div className="grid grid-cols-5 sm:grid-cols-10 gap-2 py-3 w-full font-serif">
-                            {filteredRooms.map((r, index) => {
-                              return (
-                                <Link
-                                  to={`/dashboard/rooms-detail/${r.no}`}
-                                  key={r.no}
-                                >
-                                  <div
-                                    className={`h-10 md:h-12 lg:h-14 rounded px-2 py-2 text-center text-2xl text-white font-medium shadow flex items-center justify-center 
-                          ${
-                            r.currentStatus === "AVAILABLE"
-                              ? "bg-green-500"
-                              : r.currentStatus === "NORMAL_STAY"
-                              ? "bg-blue-500"
-                              : r.currentStatus === "LONG_STAY"
-                              ? "bg-yellow-500"
-                              : r.currentStatus === "IN_SERVICE"
-                              ? "bg-pink-500"
-                              : "bg-gray-400"
-                          }`}
-                                  >
-                                    {r.no}
-                                  </div>
-                                </Link>
-                              );
-                            })}
-                          </div>
-                        </div>
-                      )
-                    );
-                  })}
+      <h2 className="font-serif text-xl font-semibold text-[#C51114BD] p-5">
+        Room List
+      </h2>
+      <div className="overflow-x-auto shadow-md rounded p-4 bg-white my-4">
+        <table className="w-full text-sm table-auto border-collapse  rounded-lg ">
+          <thead>
+            <tr className="bg-[#C51114BD] text-white text-left rounded-lg px-4 font-serif">
+              <th className="p-3 font-serif">No.</th>
+              <th className="p-3 font-serif">Price</th>
+              <th className="p-3 font-serif">Capacity</th>
+              <th className="p-3 font-serif">Floor</th>
+              <th className="p-3 font-serif">Status</th>
+              <th className="p-3 font-serif">Room No.</th>
+            </tr>
+          </thead>
+          <tbody>
+            {loading ? (
+              <tr>
+                <td colSpan={8} className="py-6">
+                  <div className="flex justify-center">
+                    <ImSpinner3 className="size-12" />
+                  </div>
+                </td>
+              </tr>
+            ) : roomData?.length > 0 ? (
+              <>
+                {roomData?.map((room, i) => (
+                  <tr
+                    key={i}
+                    className="hover:bg-gray-100 h-[50px] text-black"
+                    onClick={() =>
+                      navigate(`/dashboard/rooms-detail/${room.no}`)
+                    }
+                  >
+                    <td className="p-4 font-serif">{i + 1}</td>
+                    <td className="p-4 font-serif">{room.basePrice}</td>
+                    <td className="p-4 font-serif">{room.capacity}</td>
+                    <td className="p-4 font-serif">{room.floor}</td>
+                    <td className="p-4 font-serif text-white">
+                      <span
+                        className={`px-2 py-1 rounded-lg ${
+                          room.currentStatus === "AVAILABLE"
+                            ? "bg-regal-pink"
+                            : room.currentStatus === "IN_SERVICE"
+                            ? "bg-[#ea88b2]"
+                            : room.currentStatus === "NORMAL_STAY" ?"bg-blue-500"
+                            : room.currentStatus === "LONG_STAY"? "bg-yellow-500"
+                            : "bg-gray-500"
+                        }`}
+                      >
+                        {room.currentStatus}
+                      </span>
+                    </td>
+                    <td className="p-4 font-serif">{room.no}</td>
+                  </tr>
+                ))}
+              </>
+            ) : (
+              <td colSpan={8} className="py-6">
+                <div className="flex justify-center">
+                  <NotFoundData />
                 </div>
-              );
-            })
-          )}
-        </div>
+              </td>
+            )}
+          </tbody>
+        </table>
       </div>
+      <div className="mt-2">
+            <Pagination
+              currentPage={page} // 0-based page index
+              totalPages={totalPages} // total page count
+              size={size} // items per page
+              totalItems={totalItems} // total count of items
+              handlePageChange={setPage} // page click handler
+            
+            />
+          </div>
     </>
   );
 };

@@ -1,0 +1,86 @@
+import React from 'react'
+import { useDispatch, useSelector } from 'react-redux'
+import { useEffect } from 'react';
+import { fetchDashboard } from '../../stores/dashboardSlice';
+
+const useDashboard = () => {
+
+ 
+    const dispatch=useDispatch();
+    const dashboardList =useSelector((state)=>state.dashboard.dashboardList);
+    const loading=useSelector((state)=>state.dashboard.loading);
+useEffect(()=>{
+    dispatch(fetchDashboard({}))
+}, [dispatch])
+  const stayingData =dashboardList?.rooms?.longStayRooms + dashboardList?.rooms?.normalStayRooms + dashboardList?.rooms?.sectionRooms
+   const data = {
+    labels: ["Available","Booking", "Staying","In Service"],
+    datasets: [
+      {
+        label: "Rooms",
+        data: [dashboardList?.rooms?.availableRooms,
+          dashboardList?.rooms?.bookingRooms,
+           stayingData, 
+          dashboardList?.rooms?.serviceRooms],
+        backgroundColor: [
+          "#C39596",
+          "#6366f1",
+          "#3b82f6",
+          "#ea88b2",
+        ],
+        borderColor: [
+          "#C39596",
+          "#6366f1",
+          "#3b82f6",
+          "#ea88b2",
+        ],
+        borderWidth: 1,
+      },
+    ],
+  };
+
+  const options = {
+    cutout: "50%", // This makes it a donut instead of a pie
+    radius: 100,
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: {
+      tooltip: {
+      callbacks: {
+        label: function (context) {
+          const label = context.label;
+          const total = context.raw;
+
+          // Only customize tooltip for "Staying"
+          if (label === "Staying") {
+            const longStay = dashboardList?.rooms?.longStayRooms || 0;
+            const normalStay = dashboardList?.rooms?.normalStayRooms || 0;
+            const sectionStay = dashboardList?.rooms?.sectionRooms || 0;
+
+            return [
+              `Staying: ${total}`,
+              `  • Long Stay: ${longStay}`,
+              `  • Normal Stay: ${normalStay}`,
+              `  • Section: ${sectionStay}`
+            ];
+          }
+
+         
+          return `${label}: ${total}`;
+        }
+      }
+    },
+      legend: {
+        position: "right",
+      },
+    },
+  };
+
+  return{
+    dashboardList,
+    loading,
+    data,options
+  }
+}
+
+export default useDashboard
