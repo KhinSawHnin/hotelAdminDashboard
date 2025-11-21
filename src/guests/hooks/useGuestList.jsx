@@ -6,11 +6,12 @@ import {
   guestUrl,
   searchGuest,
 } from "../../stores/guestSlice";
-import { useSearchParams } from "react-router-dom";
+import { useNavigate, useSearchParams } from "react-router-dom";
 import { debounce } from "lodash";
+
 export const useGuestList = () => {
   const dispatch = useDispatch();
-
+   const navigate=useNavigate();
   const [params, setParams] = useSearchParams();
   const [fetchUrl, setFetchUrl] = useState();
   const [searchInput, setSearchInput] = useState(params.get("query") || "");

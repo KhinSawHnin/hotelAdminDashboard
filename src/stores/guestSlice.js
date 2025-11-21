@@ -73,9 +73,11 @@ export const deleteGuest = createAsyncThunk(
   async (id, { rejectWithValue }) => {
     try {
       const response = await axios.delete(`${guestUrl}/delete/${id}`, {
+
         headers: getAuthHeader(),
       });
       toast.success(response.data.message);
+      console.log("responsr",response.data)
       return response.data;
     } catch (error) {
       const message = error.response?.data?.message || error.message;
@@ -169,8 +171,8 @@ export const fetchChangeStatusGuest = createAsyncThunk(
           : status === "WARNING"
           ? "WARNING"
           : "BLACKLIST";
-      console.log("status raw:", status); // user input
-      console.log("action mapped:", action);
+      // console.log("status raw:", status); // user input
+      // console.log("action mapped:", action);
       const response = await axios.put(
         `${guestUrl}/change-status/${id}/${action}`,
         null,
@@ -179,7 +181,7 @@ export const fetchChangeStatusGuest = createAsyncThunk(
           headers: getAuthHeader(),
         }
       );
-      console.log("status result is response", response.data);
+      // console.log("status result is response", response.data);
       return response.data;
     } catch (error) {
       const message = error.response?.data?.message || error.message;

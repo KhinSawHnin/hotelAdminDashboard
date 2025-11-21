@@ -7,7 +7,7 @@ const GuestListRow = ({ guest, isDeleting, handleDelete,no }) => {
     const rowClass = guest.status === "BLACKLIST"
     ? "text-red-500 italic"
     : guest.status === "WARNING"
-    ? "text-yellow-500 font-medium"
+    ? "text-yellow-700 font-medium"
     : "text-black";
   return (
     <tr className={`hover:bg-gray-100 h-[50px] ${rowClass}`}>
