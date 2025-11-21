@@ -4,10 +4,11 @@ import { useForm } from "react-hook-form";
 import { createReservation } from "../../stores/reservationSlice";
 import { useEffect, useState } from "react";
 import { fetchRoomName } from "../../stores/roomSlice";
-import { useGuestList } from "../../guests/hooks/useGuestsList";
+
 import { useNavigate } from "react-router-dom";
 import { useFieldArray } from "react-hook-form";
 import { getDateTime } from "../../utils/date";
+import { useGuestList } from "../../guests/hooks/useGuestList";
 
 
 export const calculatePrice = (basePrice, guestCount, discount = 0) => {
@@ -164,7 +165,7 @@ const { fields, append, remove } = useFieldArray({
       reset();
       if (onSuccess) onSuccess();
     } catch (error) {
-      console.error("Registration error:", error);
+      console.error(error);
     }
   };
 
