@@ -77,7 +77,7 @@ export const useCreateReservation = (onSuccess) => {
   } = useForm({
   defaultValues: {
     roomId: "",
-     relations: [
+     contacts: [
         // { name: "", phone: "", relation: "" }
       ],
       discountAmount: 0,
@@ -86,7 +86,7 @@ export const useCreateReservation = (onSuccess) => {
 
 const { fields, append, remove } = useFieldArray({
   control,
-  name: "relations",
+  name: "contacts",
 });
 
   const [message, setMessage] = useState("");

@@ -302,19 +302,19 @@ const NewCreateReservation = () => {
                 className="grid grid-cols-1 md:grid-cols-4 gap-10 mb-4 items-center"
               >
                 <input
-                  {...register(`relations.${index}.name`)}
+                  {...register(`contacts.${index}.name`)}
                   placeholder="Name"
                   className="w-[202px] h-11   rounded-lg p-2 shadow-md border border-gray-200 focus:ring-2 focus:ring-red-300"
                 />
 
                 <input
-                  {...register(`relations.${index}.phone`)}
+                  {...register(`contacts.${index}.phone`)}
                   placeholder="Phone"
                   className="w-[202px] h-11   rounded-lg p-2 shadow-md border border-gray-200 focus:ring-2 focus:ring-red-300"
                 />
 
                 <input
-                  {...register(`relations.${index}.relation`)}
+                  {...register(`contacts.${index}.relation`)}
                   placeholder="Relation"
                   className="w-[202px] h-11   rounded-lg p-2 shadow-md border border-gray-200 focus:ring-2 focus:ring-red-300"
                 />

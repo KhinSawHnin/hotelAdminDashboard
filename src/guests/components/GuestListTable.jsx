@@ -18,6 +18,7 @@ const GuestListTable = () => {
     totalItems,
     handleDelete,
     isDeleting,
+
   } = useGuestList();
 
   return (
@@ -33,6 +34,7 @@ const GuestListTable = () => {
               <th className="p-3 font-serif">NRC</th>
               <th className="p-3 font-serif">Occupation</th>
               <th className="p-3 font-serif">Passport</th>
+              <th className="p-3 font-serif">Status</th>
               <th className="p-3 font-serif">Action</th>
             </tr>
           </thead>

@@ -18,7 +18,8 @@ const GuestEdit = () => {
     currentGuest,
     isSending,
     control,
-    navigate
+    navigate,
+    handleStatusChange
   }=useEditGuest();
 
   return (
@@ -211,6 +212,7 @@ const GuestEdit = () => {
             </div>
               
           </form>
+  
         </div>
   )
 }
