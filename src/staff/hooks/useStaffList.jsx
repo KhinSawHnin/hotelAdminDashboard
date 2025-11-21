@@ -1,22 +1,23 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { deleteStaff, fetchStaff } from "../../stores/staffSlice";
+import { deleteStaff, fetchStaff, fetchStaffSearch, staffUrl } from "../../stores/staffSlice";
+import { debounce } from "lodash";
+import {  useSearchParams } from "react-router-dom";
 
 
 export const useStaffList = () => {
-  const dispatch = useDispatch();
-  
+   const dispatch = useDispatch();
+   const [params, setParams]=useSearchParams();
+   const [fetchUrl,setFetchUrl]=useState();
+   const searchRef=useRef();
+   const { staffData, loading, error, totalPages, totalItems } =useSelector(state => state.staff);
+   
 
-  const { staffData, loading, error, totalPages, totalItems } =useSelector(state => state.staff);
-  console.log("totalPage",totalPages)
-
- const [isDeleting, setIsDeleting] = useState(false);
-
-
-
+  const [isDeleting, setIsDeleting] = useState(false);
   const [page, setPage] = useState(0);
   const [size, setSize] = useState(10); 
-  const [currentPage, setCurrentPage] = useState(1);
+  const [currentPage,setCurrentPage]=useState(1)
+ 
 
  const handleDelete=async(sId)=>{
     //   console.log("handleDelete called with id:", sId);
@@ -32,6 +33,36 @@ export const useStaffList = () => {
       setIsDeleting(false);
     }
   };
+
+  //search
+
+  const handleStaffSearch=debounce((e)=>{
+    if(e.target.value){
+      // console.log("first",e.target.value)
+      setParams({query:e.target.value});
+      setFetchUrl(`${staffUrl}/search?query=${e.target.value}`)
+    }else{
+      setParams({});
+      setFetchUrl(`${staffUrl}/list`);
+    }
+  },1000)
+
+  useEffect(()=>{
+    const searchQuery=params.get("query");
+
+    if(searchQuery){
+      dispatch(fetchStaffSearch({page:0,size:10,query:searchQuery}));
+    }else{
+      dispatch(fetchStaff({ page: currentPage - 1, size: 10 }));
+    }
+  },[params,dispatch]);
+
+  const clearSearch=()=>{
+    searchRef.current.value="";
+    setParams({});
+    setCurrentPage(0)
+     setFetchUrl(`${staffUrl}/list`);
+  }
 
 
 
@@ -54,6 +85,10 @@ export const useStaffList = () => {
     currentPage:page,
     totalPages,
     totalItems,
+    handleStaffSearch,
+    clearSearch,
+    params,
+    searchRef
     
   };
 };

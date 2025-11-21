@@ -1,9 +1,10 @@
 import React from "react";
-import { useGuestList } from "../hooks/UseGuestsList";
+
 import GuestListRow from "./GuestListRow";
 import { ImSpinner3 } from "react-icons/im";
 import NotFoundData from "../../common/components/NotFoundData";
 import Pagination from "../../common/components/Pagination";
+import { useGuestList } from "../hooks/useGuestList";
 
 const GuestListTable = () => {
   const {
@@ -17,6 +18,7 @@ const GuestListTable = () => {
     totalItems,
     handleDelete,
     isDeleting,
+
   } = useGuestList();
 
   return (
@@ -32,6 +34,7 @@ const GuestListTable = () => {
               <th className="p-3 font-serif">NRC</th>
               <th className="p-3 font-serif">Occupation</th>
               <th className="p-3 font-serif">Passport</th>
+              <th className="p-3 font-serif">Status</th>
               <th className="p-3 font-serif">Action</th>
             </tr>
           </thead>

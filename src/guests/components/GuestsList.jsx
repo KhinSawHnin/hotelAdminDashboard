@@ -1,19 +1,18 @@
 import { useState } from "react";
 import { FaSearch } from "react-icons/fa";
-import { Link, NavLink } from "react-router-dom";
-import GuestListTable from "./GuestListTable";
-import NewCreateCustomer from "./NewCreateCustomer";
+import { Link } from "react-router-dom";
 
 import { HiX } from "react-icons/hi";
-import GuestsListPage from "../pages/GuestsListPage";
-import { useGuestList } from "../hooks/useGuestsList";
+import { useGuestList } from "../hooks/useGuestList";
+
+
+
 // import guestGuestTable from "./guestGuestTable";
 // import Customerregister from "./Customerregister";
 const GuestsList = () => {
 
 
-  const { searchRef, clearSearchInput, searchInput, handleInputChange } =
-    useGuestList();
+  const { searchRef, clearSearchInput, searchInput, handleInputChange } =useGuestList();
 
   return (
     <div className="flex justify-between  items-start mt-6 px-5 pt-6  w-full">

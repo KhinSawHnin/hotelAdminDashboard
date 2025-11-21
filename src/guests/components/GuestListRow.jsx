@@ -4,8 +4,13 @@ import { BiEdit, BiTrash } from "react-icons/bi";
 import { TbListDetails } from "react-icons/tb";
 
 const GuestListRow = ({ guest, isDeleting, handleDelete,no }) => {
+    const rowClass = guest.status === "BLACKLIST"
+    ? "text-red-500 italic"
+    : guest.status === "WARNING"
+    ? "text-yellow-700 font-medium"
+    : "text-black";
   return (
-    <tr className={`hover:bg-gray-100 h-[50px] text-black`}>
+    <tr className={`hover:bg-gray-100 h-[50px] ${rowClass}`}>
       <td className="p-3 font-serif">{no}</td>
       <td className="p-3 font-serif text-nowrap">{guest.name || "None"}</td>
       <td className="p-3 font-serif text-nowrap">{guest.phone || "None"}</td>
@@ -16,6 +21,7 @@ const GuestListRow = ({ guest, isDeleting, handleDelete,no }) => {
       </td>
 
       <td className="p-3 font-serif text-nowrap">{guest.passport || "None"}</td>
+       <td className="p-3 font-serif text-nowrap">{guest.status || "None"}</td>
 
       <td className="p-4 font-serif flex gap-3">
         <Link

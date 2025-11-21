@@ -1,22 +1,48 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { useParams } from "react-router-dom"
-import { fetchGuestById } from "../../stores/guestSlice";
+import { useNavigate, useParams } from "react-router-dom";
+import {
+  fetchChangeStatusGuest,
+  fetchGuest,
+  fetchGuestById,
+} from "../../stores/guestSlice";
+import toast from "react-hot-toast";
 
+export const useGuestDetail = () => {
+  const { id } = useParams();
 
-export const useGuestDetail=()=>{
-    const {id}=useParams();
+  const dispatch = useDispatch();
+  const navigate = useNavigate();
 
-    const dispatch=useDispatch();
+  const currentGuest = useSelector((state) => state.guest?.currentGuest);
+  const [isSending, setIsSending] = useState(false);
+  useEffect(() => {
+    dispatch(fetchGuestById(id));
+  }, [dispatch, id]);
 
-    const currentGuest=useSelector((state)=> state.guest?.currentGuest);
+  //for status change
+  const handleStatusChange = async (id, status) => {
+    if (!id) return;
+    try {
+      setIsSending(true);
 
-    useEffect(()=>{
-        dispatch(fetchGuestById(id))
-    },[dispatch,id]);
+      const updatedStatus = await dispatch(
+        fetchChangeStatusGuest({ id, status })
+      ).unwrap();
 
-    return{
-    currentGuest
-
+      await dispatch(fetchGuest({ page: 0, size: 10 })).unwrap();
+      toast.success(updatedStatus.message);
+      navigate("/dashboard/guests");
+    } catch (error) {
+      console.error("Status change error:", error);
+    } finally {
+      setIsSending(false);
     }
-}
+  };
+
+  return {
+    currentGuest,
+    handleStatusChange,
+    isSending,
+  };
+};

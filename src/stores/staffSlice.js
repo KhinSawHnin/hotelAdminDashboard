@@ -2,6 +2,7 @@ import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
 import axios from "axios";
 import { getAuthHeader } from "../utils/getAuthHeader";
 import toast from "react-hot-toast";
+
 export const staffUrl = `${import.meta.env.VITE_API_URL}/users/api`;
 
 //fetch all staff list
@@ -122,6 +123,31 @@ export const toggleStaffEnabled = createAsyncThunk(
   }
 );
 
+//search  staff
+
+export const fetchStaffSearch=createAsyncThunk(
+  "staff/fetchStaffSearch",
+  async (params = {}, { rejectWithValue }) => {
+    try{
+    const { page = 0, size, query } = params;
+    const requestParams={page};
+    if (size) requestParams.size = size;
+      if (query) requestParams.query = query;
+
+      const response = await axios.get(query ? `${staffUrl}/search` : `${staffUrl}/list`, {
+        params: requestParams,
+        headers: getAuthHeader(),
+      });
+
+      // console.log("search",response.data)
+      return response.data;
+    }catch(error){
+      return rejectWithValue(error.response.data);
+
+    }
+  }
+)
+
 const staffSlice = createSlice({
   name: "staff",
   initialState: {
@@ -222,6 +248,25 @@ const staffSlice = createSlice({
         if (idx !== -1) state.staffData[idx] = action.payload;
       })
       .addCase(toggleStaffEnabled.rejected, (state, action) => {
+        state.loading = false;
+        state.error = action.payload;
+      })
+
+      //search staff
+
+      .addCase(fetchStaffSearch.pending, (state, action) => {
+        state.loading = true;
+        state.error = action.payload;
+      })
+      .addCase(fetchStaffSearch.fulfilled, (state, action) => {
+        state.loading = false;
+        state.staffData = action.payload.response.contents || [];
+        state.totalItems = action.payload.response.totalItems;
+        state.totalPages = action.payload.response.totalPages;
+        state.currentPage = action.payload.response.currentPage;
+        state.page = action.payload.response.page;
+      })
+      .addCase(fetchStaffSearch.rejected, (state, action) => {
         state.loading = false;
         state.error = action.payload;
       })

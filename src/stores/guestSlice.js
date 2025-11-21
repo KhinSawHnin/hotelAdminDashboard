@@ -73,9 +73,11 @@ export const deleteGuest = createAsyncThunk(
   async (id, { rejectWithValue }) => {
     try {
       const response = await axios.delete(`${guestUrl}/delete/${id}`, {
+
         headers: getAuthHeader(),
       });
       toast.success(response.data.message);
+      console.log("responsr",response.data)
       return response.data;
     } catch (error) {
       const message = error.response?.data?.message || error.message;
@@ -153,6 +155,38 @@ export const fetchRecordGuestAll = createAsyncThunk(
       return response.data;
     } catch (error) {
       return rejectWithValue(error.message);
+    }
+  }
+);
+
+//guest status
+
+export const fetchChangeStatusGuest = createAsyncThunk(
+  "guest/fetchChangeStatusGuest",
+  async ({ id, status, page = 0, size = 10 }, { rejectWithValue }) => {
+    try {
+      const action =
+        status === "GOOD"
+          ? "GOOD"
+          : status === "WARNING"
+          ? "WARNING"
+          : "BLACKLIST";
+      // console.log("status raw:", status); // user input
+      // console.log("action mapped:", action);
+      const response = await axios.put(
+        `${guestUrl}/change-status/${id}/${action}`,
+        null,
+        {
+          params: { page, size },
+          headers: getAuthHeader(),
+        }
+      );
+      // console.log("status result is response", response.data);
+      return response.data;
+    } catch (error) {
+      const message = error.response?.data?.message || error.message;
+      toast.error(message);
+      return rejectWithValue(message);
     }
   }
 );
@@ -282,7 +316,7 @@ const guestSlice = createSlice({
         state.currentGuestData = action.payload?.response?.contents || [];
         state.totalItems = action.payload.response.totalItems;
         state.totalPages = action.payload.response.totalPages;
-        state.currentPage = action.payload.response.currentPage ;;
+        state.currentPage = action.payload.response.currentPage;
         state.page = action.payload.response.page;
       })
       .addCase(fetchCurrentGuestAll.rejected, (state, action) => {
@@ -301,10 +335,33 @@ const guestSlice = createSlice({
         state.recordGuestData = action.payload?.response?.contents || [];
         state.totalItems = action.payload.response.totalItems;
         state.totalPages = action.payload.response.totalPages;
-        state.currentPage = action.payload.response.currentPage ;
+        state.currentPage = action.payload.response.currentPage;
         state.page = action.payload.response.page;
       })
       .addCase(fetchRecordGuestAll.rejected, (state, action) => {
+        state.loading = false;
+        state.error = action.payload;
+      })
+
+      //status change
+
+      .addCase(fetchChangeStatusGuest.pending, (state, action) => {
+        state.loading = true;
+        state.error = action.payload;
+      })
+
+      .addCase(fetchChangeStatusGuest.fulfilled, (state, action) => {
+        state.loading = false;
+        state.currentGuest = action.payload;
+
+        if (Array.isArray(state.guestData)) {
+          const idx = state.guestData.findIndex(
+            (s) => s.id === action.payload.id
+          );
+          if (idx !== -1) state.guestData[idx] = action.payload;
+        }
+      })
+      .addCase(fetchChangeStatusGuest.rejected, (state, action) => {
         state.loading = false;
         state.error = action.payload;
       });

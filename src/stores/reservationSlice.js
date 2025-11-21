@@ -52,7 +52,7 @@ export const createReservation = createAsyncThunk(
       const response = await axios.post(`${reservationUrl}`, reservationData, {
         headers: getAuthHeader(),
       });
-      // console.log("getAuthHeader",getAuthHeader())
+      console.log("getAuthHeader",getAuthHeader())
       toast.success(response.data.message);
       return response.data;
     } catch (error) {
