@@ -6,6 +6,7 @@ import { formatCreatedAt } from "../../utils/date";
 import { useCheckoutRoomChange } from "../hooks/useCheckoutRoomChange";
 import { useCreateReservation } from "../hooks/useCreateReservation";
 import { BiX } from "react-icons/bi";
+import RefundPopup from "../../finance/components/RefundPopup";
 
 const ReservationDetail = () => {
   const { currentReservation } = useReservationDetail();
@@ -19,6 +20,8 @@ const ReservationDetail = () => {
     handleChangeRoomClick,
     showSelect,
     closeChangeRoom,
+    open,
+   setOpen
   } = useCreateReservation();
 
   const selectedRoom = watch("roomId");
@@ -49,7 +52,7 @@ const ReservationDetail = () => {
         </span>
       </div>
       {/*Action Buttons  */}
-      <div className="flex flex-col sm:flex-row sm:items-center gap-3 justify-end mb-6">
+      <div className="flex flex-col font-serif sm:flex-row sm:items-center gap-3 justify-end mb-6">
         {/* Checkout Button */}
         <button
           onClick={() => {
@@ -73,7 +76,15 @@ const ReservationDetail = () => {
         >
           Change Room
         </button>
+        <button  onClick={()=>setOpen(true)}
+         className="px-5 py-2.5 rounded-xl text-sm font-medium text-white 
+            bg-gradient-to-r from-sky-500 to-sky-600 
+            hover:from-sky-600 hover:to-[#C39596] 
+            transition-all duration-300 shadow-md hover:shadow-lg cursor-pointer">Refund</button>
       </div>
+      {open && (
+        <RefundPopup setOpen={setOpen} deposit={currentReservation?.depositAmount} />
+      )}
 
       {/* ======= Popup Modal for Change Room ======= */}
       {showSelect && (

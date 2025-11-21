@@ -65,7 +65,7 @@ export const calculatePrice = (basePrice, guestCount, discount = 0) => {
 export const useCreateReservation = (onSuccess) => {
   const dispatch = useDispatch();
   const navigate=useNavigate();
-
+  const [open,setOpen]=useState(false);
    const {
     register,
     handleSubmit,
@@ -202,7 +202,9 @@ setShowSelect(false)
    setShowSelect,
    fields,        
    append,        
-   remove
+   remove,
+   open,
+   setOpen
   
 
 
