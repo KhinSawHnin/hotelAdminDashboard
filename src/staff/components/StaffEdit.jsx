@@ -18,7 +18,7 @@ const StaffEdit = () => {
      navigate
      }=useEditStaff();
 
-     console.log("    currentStaff", currentStaff)
+    //  console.log("    currentStaff", currentStaff)
 
     
   return (

@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useForm } from "react-hook-form";
+import { useFieldArray, useForm } from "react-hook-form";
 import { useDispatch, useSelector } from "react-redux";
 import { useNavigate, useParams } from "react-router-dom";
 import {
@@ -14,7 +14,7 @@ export const useEditReservation = () => {
   const navigate = useNavigate();
 
   const [isSending, setIsSending] = useState(false);
-
+  const { roomListName } = useSelector((state) => state.room);
   const currentReservation = useSelector(
     (state) => state.reservation.currentReservation
   );
@@ -25,18 +25,38 @@ export const useEditReservation = () => {
     setValue,
     control,
     formState: { isSubmitting, errors },
-  } = useForm({ defaultValues: {checkInTime: null } });
+  } = useForm({ defaultValues: { checkInTime: null, contacts: [] ,roomId:" "} });
+
+  const { fields, append, remove } = useFieldArray({
+    control,
+    name: "contacts",
+  });
 
   useEffect(() => {
     if (currentReservation) {
       setValue(
-        " checkInTime",
-        currentReservation. checkInTime
-          ? new Date(currentReservation. checkInTime)
+        "checkInTime",
+        currentReservation.checkInTime
+          ? new Date(currentReservation.checkInTime)
           : null
       );
+       setValue("roomId", currentReservation.roomDetails.no);
+      setValue("pricePerNight", currentReservation.pricePerNight);
+      setValue("depositAmount", currentReservation.depositAmount);
+      setValue("noOfGuests", currentReservation.noOfGuests);
+      setValue("stayType", currentReservation.stayType);
+      setValue("guestName", currentReservation.guestDetails?.name);
+      setValue("guestNrc", currentReservation.guestDetails?.nrc);
+      setValue("phone", currentReservation.guestDetails?.phoneList?.[0] || "");
+      setValue("discountAmount", currentReservation?.discountAmount || 0);
+      setValue("staffName", currentReservation.staffDetails?.name || "None");
+      setValue("note", currentReservation.note || "None");
+      setValue("contacts", currentReservation.contacts || [],);
+      
+     
+   
     }
-  }, [currentReservation, setValue]);
+  }, [currentReservation, setValue, append]);
 
   //fetch staff by id
   useEffect(() => {
@@ -46,6 +66,7 @@ export const useEditReservation = () => {
   }, [id, dispatch]);
 
   const handleUpdateReservation = async (data) => {
+    console.log("reservation update",data)
     try {
       setIsSending(true);
       const ReservationPayload = {
@@ -55,6 +76,8 @@ export const useEditReservation = () => {
         depositAmount: parseInt(data.depositAmount),
         noOfGuests: parseInt(data.noOfGuests),
         roomId: parseInt(data.roomId),
+        discountAmount: parseInt(data.discountAmount),
+        
       };
       await dispatch(
         updateReservation({ id, ReservationData: ReservationPayload })
@@ -79,5 +102,9 @@ export const useEditReservation = () => {
     isSending,
     control,
     navigate,
+    roomListName,
+    fields,
+    append,
+    remove,
   };
 };

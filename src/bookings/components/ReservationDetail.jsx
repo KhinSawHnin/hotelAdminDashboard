@@ -32,7 +32,7 @@ const ReservationDetail = () => {
     }
   }, [currentReservation, setValue]);
 
-  console.log(" currentReservation is :", currentReservation);
+  // console.log(" currentReservation is :", currentReservation);
 
   return (
     <div className="p-6 w-full">
@@ -227,9 +227,9 @@ const ReservationDetail = () => {
                     key={contact.id || index}
                     className="py-2 px-3 rounded-md bg-gray-50"
                   >
-                    <div className=" flex justify-between gap-5">
+                    <div className=" flex justify-between gap-5 items-center">
                       <p className="text-gray-700 font-medium font-serif">
-                        {contact.name} ({contact.relation})
+                        {contact.name} 
                       </p>
                       
                       <p className="text-gray-600 font-serif text-sm">
