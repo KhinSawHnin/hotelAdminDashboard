@@ -6,6 +6,7 @@ import "react-datepicker/dist/react-datepicker.css";
 import { FaRegCalendarAlt, FaSpinner } from "react-icons/fa";
 import { Link } from "react-router-dom";
 import { MdKeyboardDoubleArrowRight } from "react-icons/md";
+import { IoIosRemoveCircleOutline, IoMdPersonAdd } from "react-icons/io";
 const ReservationEdit = () => {
   const {
     register,
@@ -18,189 +19,336 @@ const ReservationEdit = () => {
     isSending,
     control,
     navigate,
+    roomListName,
+    fields,
+    append,
+    remove,
   } = useEditReservation();
+
+  
+
   return (
     <div className="p-4 sm:p-4 md:p-6 lg:p-6 xl:p-6 mt-6 w-full flex flex-col md:mt-3  ">
-      {" "}
-      <div className="flex items-center gap-2 text-2xl font-medium font-serif mb-6 ">
-        <div className="flex items-center gap-2 text-2xl font-medium font-serif mb-6 ">
+        <div className="flex items-center gap-2 text-2xl font-medium font-serif mb-3 ">
           <Link
-            to="/dashboard/guests"
+            to="/dashboard/reservation"
             className="text-2xl font-medium font-serif hover:text-red-500 "
           >
-            Guest Update
+            Reservation Update
           </Link>
           <MdKeyboardDoubleArrowRight className="text-gray-500 size-6" />
           <span className="text-gray-500 font-serif">
-            {currentReservation?.name || "None"}
+            {currentReservation?.guestDetails?.name || "None"}
           </span>
         </div>
-      </div>
-      <form
-        onSubmit={handleSubmit(handleUpdateReservation)}
-        className="bg-white shadow-xl rounded-2xl p-6 sm:p-8 md:p-10 w-full grid grid-cols-1 md:grid-cols-2 gap-2 md:gap-6 pl-10"
-      >
-        {/* Popup Message */}
-        {/* {message && showCreateGuestBtn && (
-          <div className="col-span-2 mt-2 p-3 bg-red-100 text-red-700 border border-red-300 rounded">
-            <span className="flex items-center gap-2">{message} 
-              <button
-            type="button"
-            onClick={handleCreateGuest}
-            className="  text-center  rounded cursor-pointer underline"
+      
+        <div className="p-4 sm:p-4 md:p-6 lg:p-3 mt-3 w-full flex flex-col md:mt-3 xl:mt-0 xl:pt-0 xl:p-0">
+          <form
+            onSubmit={handleSubmit(handleUpdateReservation)}
+            className="bg-white shadow-xl rounded-2xl p-6 sm:p-8 md:p-10 w-full grid grid-cols-1 gap-6 pl-10"
           >
-            Create New Guest
-          </button></span>
-          </div>
-        )} */}
+            {/* LEFT + RIGHT COLUMNS  */}
+            <div className="col-span-2 pb-4 grid grid-cols-1 md:grid-cols-2 gap-10">
+              {/* LEFT COLUMN */}
+              <div className="flex flex-col gap-6 font-serif">
+                {/* Name */}
+                <div className="flex flex-col sm:flex-row sm:items-center gap-4">
+                  <label className="w-40 text-gray-700">Guest Name</label>
+                  <div className="flex flex-col">
+                    <input
+                      type="text"
+                      {...register("guestName", {
+                        required: "Name is required",
+                      })}
+                      placeholder="Please Enter a Name"
+                      className="w-[202px] h-11   rounded-lg p-2 shadow-md border border-gray-200 focus:ring-2 focus:ring-red-300"
+                    />
+                    {errors.guestName && (
+                      <span className="text-red-600 text-sm">
+                        {errors.guestName.message}
+                      </span>
+                    )}
+                  </div>
+                </div>
 
-        {/* Create Guest Button */}
+                {/* NRC */}
+                <div className="flex flex-col sm:flex-row sm:items-center gap-4">
+                  <label className="w-40 text-gray-700">NRC</label>
+                  <div className="flex flex-col">
+                    <input
+                      type="text"
+                      {...register("guestNrc", { required: "NRC is required" })}
+                      placeholder="Please Enter a NRC"
+                      className="w-[202px] h-11   rounded-lg p-2 shadow-md border border-gray-200 focus:ring-2 focus:ring-red-300"
+                    />
+                    {errors.guestNrc && (
+                      <span className="text-red-600 text-sm">
+                        {errors.guestNrc.message}
+                      </span>
+                    )}
+                  </div>
+                </div>
 
-        {/* LEFT COLUMN */}
-        <div className="flex flex-col gap-6 font-serif">
-          {/* Name */}
-          <div className="flex flex-col sm:flex-row sm:items-center gap-4">
-            <label className="w-40 text-gray-700">Guest Name</label>
-            <input
-              type="text"
-              {...register("guestName", { required: "Name is required" })}
-              placeholder="Please Enter a Name"
-              className="w-[202px] h-11   rounded-lg p-2 shadow-md border border-gray-200 focus:ring-2 focus:ring-red-300"
-            />
-          </div>
+                {/* phone */}
+                <div className="flex flex-col sm:flex-row sm:items-center gap-4">
+                  <label className="w-40 text-gray-700">Phone</label>
+                  <div className="flex flex-col">
+                    <input
+                      type="text"
+                      {...register("phone", {
+                        required: "Phone No is required",
+                      })}
+                      placeholder="Please Enter a Phone"
+                      className="w-[202px] h-11   rounded-lg p-2 shadow-md border border-gray-200 focus:ring-2 focus:ring-red-300"
+                    />
 
-          {/* NRC */}
-          <div className="flex flex-col sm:flex-row sm:items-center gap-4">
-            <label className="w-40 text-gray-700">NRC</label>
-            <input
-              type="text"
-              {...register("guestNrc")}
-              placeholder="Please Enter a NRC"
-              className="w-[202px] h-11   rounded-lg p-2 shadow-md border border-gray-200 focus:ring-2 focus:ring-red-300"
-            />
-          </div>
+                    {errors.phone && (
+                      <span className="text-red-600 text-sm">
+                        {errors.phone.message}
+                      </span>
+                    )}
+                  </div>
+                </div>
 
-          {/* No. of Guest */}
-          <div className="flex flex-col sm:flex-row sm:items-center gap-4">
-            <label className="w-40 text-gray-700">No. of Guests</label>
-            <input
-              type="number"
-              {...register("noOfGuests", { valueAsNumber: true })}
-              placeholder="Please Guest Number"
-              className="w-[202px] h-11   rounded-lg p-2 shadow-md border border-gray-200 focus:ring-2 focus:ring-red-300"
-            />
-          </div>
+                {/* No. of Guest */}
 
-          {/* stayType */}
-          <div className="flex flex-col sm:flex-row sm:items-center gap-4">
-            <label className="w-40 text-gray-700">Stay Type</label>
-            <select
-              {...register("paymentCondition")}
-              className="w-[202px] h-11   rounded-lg p-2 shadow-md border border-gray-200 focus:ring-2 focus:ring-red-300"
-            >
-              <option value="">Select Stay Type</option>
-              <option value="NORMAL">NORMAL</option>
-              <option value="LONG">LONG STAY</option>
-            </select>
-          </div>
+                <div className="flex flex-col sm:flex-row sm:items-center gap-4">
+                  <label className="w-40 text-gray-700">No of Guests</label>
+                  <div className="flex flex-col">
+                    <select
+                      {...register("noOfGuests", {
+                        required: "Guest is required",
+                        valueAsNumber: true,
+                      })}
+                      className="w-[202px] h-11   rounded-lg p-2 shadow-md border border-gray-200 focus:ring-2 focus:ring-red-300"
+                    >
+                      <option value="">No of Guests</option>
+                      <option value="1">1</option>
+                      <option value="2">2</option>
+                      <option value="3">3</option>
+                      <option value="4">4</option>
+                    </select>
+                    {errors.noOfGuests && (
+                      <span className="text-red-600 text-sm">
+                        {errors.noOfGuests.message}
+                      </span>
+                    )}
+                  </div>
+                </div>
 
-          {/* Check-in / Check-out Dates */}
-          <div className="flex flex-col sm:flex-row sm:items-center gap-4">
-            <label className="w-40 text-gray-700">Check in Date</label>
-            <div className="relative">
-              <Controller
-                name="checkInTime"
-                control={control}
-                render={({ field }) => (
-                  <DatePicker
-                    placeholderText="Select Date"
-                    selected={field.value}
-                    onChange={(date) => field.onChange(date)}
+                {/* stayType */}
+                <div className="flex flex-col sm:flex-row sm:items-center gap-4">
+                  <label className="w-40 text-gray-700">Stay Type</label>
+                  <div className="flex flex-col">
+                    <select
+                      {...register("stayType", {
+                        required: "Type is required",
+                      })}
+                      className="w-[202px] h-11   rounded-lg p-2 shadow-md border border-gray-200 focus:ring-2 focus:ring-red-300"
+                    >
+                      <option value="">Select Stay Type</option>
+                      <option value="SECTION">SECTION</option>
+                      <option value="NORMAL">NORMAL</option>
+                      <option value="LONG">LONG STAY</option>
+                    </select>
+                    {errors.stayType && (
+                      <span className="text-red-600 text-sm">
+                        {errors.stayType.message}
+                      </span>
+                    )}
+                  </div>
+                </div>
+
+                {/* Check-in / Check-out Dates */}
+                
+                <div className="flex flex-col sm:flex-row sm:items-center gap-4">
+                  <label className="w-40 text-gray-700">Check in Date</label>
+                  <div className="relative">
+                    <Controller
+                      name="checkInTime"
+                      control={control}
+                      render={({ field }) => (
+                        <DatePicker
+                          placeholderText="Select Date"
+                          selected={field.value}
+                          onChange={(date) => field.onChange(date)}
+                          className="w-[202px] h-11   rounded-lg p-2 shadow-md border border-gray-200 focus:ring-2 focus:ring-red-300"
+                        />
+                      )}
+                    />
+                    <FaRegCalendarAlt className="absolute right-3 top-3 text-gray-500" />
+                  </div>
+                </div>
+              </div>
+
+              {/* RIGHT COLUMN */}
+              <div className="flex flex-col gap-6 font-serif">
+                {/* Available Rooms */}
+                <div className="flex flex-col sm:flex-row sm:items-center gap-4">
+                  <label className="w-40 text-gray-700">Available Rooms</label>
+                  <div className="flex flex-col">
+                    <select
+                      {...register("roomId", { valueAsNumber: true })}
+                      className="w-[202px] h-11 rounded-lg p-2 shadow-md border border-gray-200 focus:ring-2 focus:ring-red-300 overflow-y-auto "
+                    >
+                      <option value="">Select Room</option>
+
+                      {Array.isArray(roomListName) &&
+                        roomListName.map((roomName) => (
+                          <option key={roomName.no} value={roomName.no}>
+                           Room {roomName.n}
+                          </option>
+                        ))}
+                    </select>
+                    {errors.roomId && (
+                      <span className="text-red-600 text-sm">
+                        {errors.roomId.message}
+                      </span>
+                    )}
+                  </div>
+                </div>
+
+                {/*Discount Amount*/}
+                <div className="flex flex-col sm:flex-row sm:items-center gap-4">
+                  <label className="w-40 text-gray-700">Discount Amount</label>
+                  <input
+                    type="number"
+                    {...register("discountAmount", { valueAsNumber: true })}
+                    placeholder="Please Enter a discount amount"
                     className="w-[202px] h-11   rounded-lg p-2 shadow-md border border-gray-200 focus:ring-2 focus:ring-red-300"
                   />
-                )}
-              />
-              <FaRegCalendarAlt className="absolute right-3 top-3 text-gray-500" />
+                </div>
+
+                {/* Amount*/}
+                <div className="flex flex-col sm:flex-row sm:items-center gap-4">
+                  <label className="w-40 text-gray-700">Per Night Amount</label>
+
+                  <input
+                    type="number"
+                    {...register("pricePerNight", { valueAsNumber: true })}
+                    placeholder="Please Enter a amount"
+                    className="w-[202px] h-11   rounded-lg p-2 shadow-md border border-gray-200 focus:ring-2 focus:ring-red-300"
+                    readOnly
+                  />
+                </div>
+
+                {/* Amount*/}
+                <div className="flex flex-col sm:flex-row sm:items-center gap-4">
+                  <label className="w-40 text-gray-700">Deposit Amount</label>
+                  <input
+                    type="number"
+                    {...register("depositAmount", { valueAsNumber: true })}
+                    placeholder="Please Enter a deposit amount "
+                    className="w-[202px] h-11   rounded-lg p-2 shadow-md border border-gray-200 focus:ring-2 focus:ring-red-300"
+                  />
+                </div>
+
+                {/* Staff Name */}
+                <div className="flex flex-col sm:flex-row sm:items-center gap-4">
+                  <label className="w-40 text-gray-700">Staff Name</label>
+                  <div className="flex flex-col">
+                    <input
+                      type="text"
+                      {...register("staffName", {
+                        required: "Room is required",
+                      })}
+                      placeholder="Please Enter a Name"
+                      className="w-[202px] h-11   rounded-lg p-2 shadow-md border border-gray-200 focus:ring-2 focus:ring-red-300"
+                    />
+                    {errors.staffName && (
+                      <span className="text-red-600 text-sm">
+                        {errors.staffName.message}
+                      </span>
+                    )}
+                  </div>
+                </div>
+
+                {/* Note */}
+                <div className="flex flex-col sm:flex-row sm:items-start gap-4">
+                  <label className="w-40 text-gray-700">Note</label>
+                  <textarea
+                    {...register("note")}
+                    placeholder="Write Something..."
+                    className="w-[202px] min-h-[60px] rounded-lg p-2 shadow-md border"
+                  />
+                </div>
+              </div>
             </div>
-          </div>
+
+            {/* RELATIONS SECTION */}
+            <div className="flex flex-col gap-6 font-serif ">
+              <div className="flex items-center justify-between  mb-2 border-b  mr-28">
+                <h3 className="font-semibold text-lg font-serif  pb-1 mb-2">
+                  Relations
+                </h3>
+                <button
+                  type="button"
+                  onClick={() => append({ name: "", phone: "", relation: "" })}
+                  className=" text-[#C39596] underline flex items-center gap-1 mb-2"
+                >
+                  <IoMdPersonAdd size={30} />
+                </button>
+              </div>
+
+              {fields.length > 0 &&
+                fields.map((item, index) => (
+                  <div
+                    key={item.id}
+                    className="grid grid-cols-1 md:grid-cols-4 gap-10 mb-4 items-center"
+                  >
+                    <input
+                      {...register(`contacts.${index}.name`)}
+                      placeholder="Name"
+                      className="w-[202px] h-11   rounded-lg p-2 shadow-md border border-gray-200 focus:ring-2 focus:ring-red-300"
+                    />
+
+                    <input
+                      {...register(`contacts.${index}.phone`)}
+                      placeholder="Phone"
+                      className="w-[202px] h-11   rounded-lg p-2 shadow-md border border-gray-200 focus:ring-2 focus:ring-red-300"
+                    />
+
+                    <input
+                      {...register(`contacts.${index}.relation`)}
+                      placeholder="Relation"
+                      className="w-[202px] h-11   rounded-lg p-2 shadow-md border border-gray-200 focus:ring-2 focus:ring-red-300"
+                    />
+
+                    <button
+                      type="button"
+                      onClick={() => remove(index)}
+                      className="text-red-500 underline flex justify-between w-[202px] ml-24 "
+                    >
+                      <IoIosRemoveCircleOutline size={30} />
+                    </button>
+                  </div>
+                ))}
+            </div>
+
+            {/* BUTTONS */}
+            <div className="col-span-2 flex justify-end pr-28 gap-4 mt-6 font-serif mr-5">
+              <button
+                type="button"
+                onClick={() => navigate("/dashboard/reservation")}
+                className="w-[100px] border rounded-md px-6 py-2 text-[#C39596]"
+              >
+                Cancel
+              </button>
+
+              <button
+                type="submit"
+                className="w-[100px] border inline-flex rounded-md px-6 py-2 text-white bg-[#C39596]"
+              >
+                Confirm
+                {isSubmitting && (
+                  <FaSpinner className="animate-spin ml-2 size-6" />
+                )}
+              </button>
+            </div>
+          </form>
         </div>
-
-        {/* RIGHT COLUMN */}
-        <div className="flex flex-col gap-6 font-serif">
-          {/* Available Rooms */}
-          <div className="flex flex-col sm:flex-row sm:items-center gap-4">
-            <label className="w-40 text-gray-700">Available Rooms</label>
-            <select
-              {...register("roomId", { valueAsNumber: true })}
-              className="w-[202px] h-11 rounded-lg p-2 shadow-md border border-gray-200 focus:ring-2 focus:ring-red-300 overflow-y-auto "
-            >
-              <option value="">Select Room</option>
-
-              {/* {Array.isArray(roomListName) &&
-              roomListName.map((roomName) => (
-                <option key={roomName.no} value={roomName.no}>
-                  {roomName.name}
-                </option>
-              ))} */}
-            </select>
-          </div>
-
-          {/* Amount*/}
-          <div className="flex flex-col sm:flex-row sm:items-center gap-4">
-            <label className="w-40 text-gray-700">Per Night Amount</label>
-            <input
-              type="number"
-              {...register("pricePerNight", { valueAsNumber: true })}
-              placeholder="Please Enter a Name"
-              className="w-[202px] h-11   rounded-lg p-2 shadow-md border border-gray-200 focus:ring-2 focus:ring-red-300"
-            />
-          </div>
-
-          {/* Amount*/}
-          <div className="flex flex-col sm:flex-row sm:items-center gap-4">
-            <label className="w-40 text-gray-700">Deposit Amount</label>
-            <input
-              type="number"
-              {...register("depositAmount", { valueAsNumber: true })}
-              placeholder="Please Enter a amount"
-              className="w-[202px] h-11   rounded-lg p-2 shadow-md border border-gray-200 focus:ring-2 focus:ring-red-300"
-            />
-          </div>
-
-          {/* Staff Name */}
-          <div className="flex flex-col sm:flex-row sm:items-center gap-4">
-            <label className="w-40 text-gray-700">Staff Name</label>
-            <input
-              type="text"
-              {...register("staffName")}
-              placeholder="Please Enter a Name"
-              className="w-[202px] h-11   rounded-lg p-2 shadow-md border border-gray-200 focus:ring-2 focus:ring-red-300"
-            />
-          </div>
-
-          {/* Confirm Button */}
-
-          <div className="flex justify-center  gap-4  font-serif ml-12">
-            <button
-              type="button"
-              className="w-[100px] border rounded-md px-6 py-2 text-[#C39596] focus:ring-[#C39596] focus:border-[#C39596] cursor-pointer"
-              // onClick={() => setActiveTab("reservation")}
-            >
-              Cancel
-            </button>
-            <button
-              type="submit"
-              className="w-[100px] border  inline-flex justify-center items-center text-center rounded-md px-3 py-2 text-white bg-[#C39596] focus:ring-red-700 focus:border-red-500"
-            >
-              Confirm{" "}
-              {isSubmitting && (
-                <FaSpinner className="animate-spin ml-2  size-6" />
-              )}
-            </button>
-          </div>
-        </div>
-      </form>
-    </div>
+      </div>
+    
   );
 };
 

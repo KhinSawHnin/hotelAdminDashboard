@@ -174,8 +174,9 @@ const { fields, append, remove } = useFieldArray({
 //   };
 
   const handleChangeRoomClick = () => {
- setShowSelect(true);
-  setValue("roomId", ""); 
+    setValue("roomId"); 
+   setShowSelect(true);
+  // 
 };
 
 const closeChangeRoom=()=>{

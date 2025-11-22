@@ -21,7 +21,7 @@ const ReservationDetail = () => {
     showSelect,
     closeChangeRoom,
     open,
-   setOpen
+    setOpen,
   } = useCreateReservation();
 
   const selectedRoom = watch("roomId");
@@ -31,6 +31,8 @@ const ReservationDetail = () => {
       setValue("roomId", currentReservation?.roomDetails?.no);
     }
   }, [currentReservation, setValue]);
+
+  // console.log(" currentReservation is :", currentReservation);
 
   return (
     <div className="p-6 w-full">
@@ -76,14 +78,21 @@ const ReservationDetail = () => {
         >
           Change Room
         </button>
-        <button  onClick={()=>setOpen(true)}
-         className="px-5 py-2.5 rounded-xl text-sm font-medium text-white 
+        <button
+          onClick={() => setOpen(true)}
+          className="px-5 py-2.5 rounded-xl text-sm font-medium text-white 
             bg-gradient-to-r from-sky-500 to-sky-600 
             hover:from-sky-600 hover:to-[#C39596] 
-            transition-all duration-300 shadow-md hover:shadow-lg cursor-pointer">Refund</button>
+            transition-all duration-300 shadow-md hover:shadow-lg cursor-pointer"
+        >
+          Refund
+        </button>
       </div>
       {open && (
-        <RefundPopup setOpen={setOpen} deposit={currentReservation?.depositAmount} />
+        <RefundPopup
+          setOpen={setOpen}
+          deposit={currentReservation?.depositAmount}
+        />
       )}
 
       {/* ======= Popup Modal for Change Room ======= */}
@@ -206,6 +215,38 @@ const ReservationDetail = () => {
                 );
               })}
             </div>
+
+            <div className="space-y-2 mt-4">
+              <h2 className="text-base font-serif text-red-600 border-l-4 border-red-400 pl-2 mb-4">
+                Contacts
+              </h2>
+
+              {currentReservation?.contacts?.length > 0 ? (
+                currentReservation.contacts.map((contact, index) => (
+                  <div
+                    key={contact.id || index}
+                    className="py-2 px-3 rounded-md bg-gray-50"
+                  >
+                    <div className=" flex justify-between gap-5 items-center">
+                      <p className="text-gray-700 font-medium font-serif">
+                        {contact.name} 
+                      </p>
+                      
+                      <p className="text-gray-600 font-serif text-sm">
+                        {contact.phone}
+                      </p>
+                      <p className="text-gray-700 font-medium font-serif">
+                       {contact.relation}
+                      </p>
+                    </div>
+                  </div>
+                ))
+              ) : (
+                <p className="text-gray-500 text-sm font-serif">
+                  No contacts available
+                </p>
+              )}
+            </div>
           </div>
 
           {/* Right Column */}
@@ -272,7 +313,7 @@ const ReservationDetail = () => {
                     label: "Deposit Amount",
                     value: currentReservation?.depositAmount || "None",
                     highlight: true,
-                    color: "text-[#C39596]"
+                    color: "text-[#C39596]",
                   },
                   {
                     label: "Total Price",

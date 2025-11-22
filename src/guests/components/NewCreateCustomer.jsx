@@ -76,12 +76,27 @@ const NewCreateCustomer = () => {
                 {errors.phone && <p className="text-red-500">{errors.phone.message}</p>}
                 </div>
               </div>
+               {/* occupation */}
+              <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 font-serif">
+                <label className="w-full  sm:w-32 text-gray-700">
+                  Occupation
+                </label>
+                
+               <input
+                  type="text"
+                  {...register("occupation")}
+                  placeholder="Please Enter a Occupation"
+                  className="w-[200px] border lg:w-[242px] md:w-[180px]  rounded-lg p-2 shadow-sm focus:ring-2 focus:ring-red-300"
+                />
+               
+              </div>
+               
             </div>
     
             {/* Right Column */}
     
             <div className="flex flex-col gap-2 sm:gap-6">
-              {/* Address */}
+             {/* Address */}
               <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4">
                 <label className="w-full sm:w-32 text-gray-700 font-serif">
                   Address
@@ -179,20 +194,18 @@ const NewCreateCustomer = () => {
                 )}
                 </div>
               </div>
-              {/* occupation */}
-              <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 font-serif">
-                <label className="w-full  sm:w-32 text-gray-700">
-                  Occupation
-                </label>
-                
-               <input
-                  type="text"
-                  {...register("occupation")}
-                  placeholder="Please Enter a Occupation"
-                  className="w-[200px] border lg:w-[242px] md:w-[180px]  rounded-lg p-2 shadow-sm focus:ring-2 focus:ring-red-300"
-                />
-               
-              </div>
+             
+                {/* Note*/}
+          <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 font-serif">
+            <label className="w-full  sm:w-32 text-gray-700">Note</label>
+
+            <textarea
+              type="text"
+              {...register("notes", { required: "notes is required" })}
+              placeholder="Please Enter a address"
+              className="w-[200px] lg:w-[242px] md:w-[180px] border rounded-lg p-2  shadow-sm focus:ring-2 focus:ring-red-300"
+            />
+          </div>
                {/* Confirm Button */}
               <div className="flex justify-center  gap-4 mt-4 font-serif">
                 <button
