@@ -83,6 +83,8 @@ const GuestDetail = () => {
                   value: currentGuest?.maritalStatus || "None",
                 },
                 { label: "Address", value: currentGuest?.address || "None" },
+
+                { label: "Notes", value: currentGuest?.notes || "None" },
               ].map((item, idx) => (
                 <div
                   key={idx}
