@@ -6,7 +6,7 @@ import { useNavigate, useParams } from 'react-router-dom';
 const useExpenseUpdate = () => {
     const navigate=useNavigate();
     const {register,handleSubmit,formState:{errors,isSubmitting}}=useForm();
-    const currentExpense=useSelector((state)=>state.expense.currentExpense.response);
+    const currentExpense=useSelector((state)=>state.expense?.currentExpense?.response);
     const {id}=useParams();
     const dispatch =useDispatch();
     useEffect(()=>{

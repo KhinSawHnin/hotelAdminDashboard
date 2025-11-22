@@ -58,8 +58,8 @@ const Expenses = () => {
                        <td className="p-4 font-serif">{expense.notes}</td>
                        <td className="p-4 font-serif">
                         <div className="flex gap-4">
-                        <BiEdit className="size-5 text-blue-600" />
-                        <BiTrash className="size-5 text-red-600" />
+                        <Link to={`/dashboard/balance_expenseEdit/${expense.id}`}><BiEdit className="size-5 text-blue-600" /></Link>
+                        <button type="button" onClick={()=>handleDelete(expense.id)}><BiTrash className="size-5 text-red-600" /></button>
                         </div></td>
                       </tr>
                   ))}
