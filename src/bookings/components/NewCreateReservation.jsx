@@ -3,7 +3,6 @@ import DatePicker from "react-datepicker";
 import "react-datepicker/dist/react-datepicker.css";
 import { FaRegCalendarAlt, FaSpinner } from "react-icons/fa";
 import { useCreateReservation } from "../../bookings/hooks/useCreateReservation";
-
 import { IoIosRemoveCircleOutline, IoMdPersonAdd } from "react-icons/io";
 import {  getDateTime } from "../../utils/date";
 
