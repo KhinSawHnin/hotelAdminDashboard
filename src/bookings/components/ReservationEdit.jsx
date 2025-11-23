@@ -244,6 +244,7 @@ const ReservationEdit = () => {
                 <input
                   type="number"
                   {...register("pricePerNight", { valueAsNumber: true })}
+                  disabled
                   defaultValue={currentReservation?.pricePerNight}
                   placeholder="Please Enter a amount"
                   className="w-[202px] h-11   rounded-lg p-2 shadow-md border border-gray-200 focus:ring-2 focus:ring-red-300"

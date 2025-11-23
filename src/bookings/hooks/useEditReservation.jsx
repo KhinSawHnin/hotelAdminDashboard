@@ -8,6 +8,7 @@ import {
   updateReservation,
 } from "../../stores/reservationSlice";
 import { getDateTime } from "../../utils/date";
+import { calculatePrice } from "./useCreateReservation";
 
 export const useEditReservation = () => {
   const { id } = useParams();
@@ -50,13 +51,31 @@ export const useEditReservation = () => {
 
 
 const roomId = watch("roomId");
+const guestCount = watch("noOfGuests") || 1;
+const discountAmount = watch("discountAmount") || 0;
 
-//   useEffect(() => {
-//     if (currentReservation?.roomDetails?.no) {
-//       setValue("roomId", currentReservation?.roomDetails?.no);
-//       setValue("contacts", currentReservation.contacts || []);
-//     }
-//   }, [currentReservation, setValue]);
+useEffect(() => {
+  if (!roomListName || !roomListName.length) return;
+
+  const id = Number(roomId);
+  const guests = Number(guestCount);
+
+  if (!id) {
+    setValue("pricePerNight", 0);
+    return;
+  }
+
+  const selectedRoom = roomListName.find((r) => Number(r.no) === id);
+  if (!selectedRoom) {
+    setValue("pricePerNight", 0);
+    return;
+  }
+
+  const finalPrice = calculatePrice(selectedRoom.price, guests, discountAmount);
+  setValue("pricePerNight", finalPrice);
+}, [roomId, guestCount, discountAmount, roomListName, setValue]);
+
+
 useEffect(() => {
   if (currentReservation) {
     reset({
