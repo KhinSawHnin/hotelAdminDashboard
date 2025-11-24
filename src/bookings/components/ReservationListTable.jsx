@@ -19,7 +19,8 @@ const ReservationListTable = () => {
     setPage,
     size,
     setSize,
-    currentPage:page,
+    currentPage: page,
+    authData
   } = useReservationList();
 
   return (
@@ -61,6 +62,7 @@ const ReservationListTable = () => {
                   handleDelete={handleDelete}
                   isDeleting={isDeleting}
                   idx={idx}
+                  authData={authData}
                 />
               ))
             )}

@@ -4,7 +4,7 @@ import { BiEdit, BiTrash } from "react-icons/bi";
 import { TbListDetails } from "react-icons/tb";
 import { FaRegCircle } from "react-icons/fa";
 
-const GuestListRow = ({ guest, isDeleting, handleDelete, no }) => {
+const GuestListRow = ({ guest, isDeleting, handleDelete, no, authData }) => {
   const rowClass =
     guest.status === "BLACKLIST"
       ? "text-red-500 italic"
@@ -43,29 +43,33 @@ const GuestListRow = ({ guest, isDeleting, handleDelete, no }) => {
         >
           <TbListDetails className="size-5 text-yellow-600" />
         </Link>
+        {authData.response.role !== "STAFF" && (
         <Link
           to={`/dashboard/guests_edit/${guest.id}`}
           className="hover:scale-110 transition-transform duration-150"
         >
           <BiEdit className="size-5 text-blue-600" />
         </Link>
-        <button
-          onClick={() => {
-            handleDelete(guest.id);
-          }}
-          className="hover:scale-110 transition-transform duration-150"
-        >
-          {/* <BiTrash className="size-6 text-red-600" /> */}
-          <div className="flex items-center gap-3">
-            {isDeleting ? (
-              <l-bouncy size="20" speed="1.75" color="red"></l-bouncy>
-            ) : (
-              <>
-                <BiTrash className="size-5 text-red-600" />
-              </>
-            )}
-          </div>
-        </button>
+        )}
+        {authData.response.role !== "STAFF" && (
+          <button
+            onClick={() => {
+              handleDelete(guest.id);
+            }}
+            className="hover:scale-110 transition-transform duration-150"
+          >
+            {/* <BiTrash className="size-6 text-red-600" /> */}
+            <div className="flex items-center gap-3">
+              {isDeleting ? (
+                <l-bouncy size="20" speed="1.75" color="red"></l-bouncy>
+              ) : (
+                <>
+                  <BiTrash className="size-5 text-red-600" />
+                </>
+              )}
+            </div>
+          </button>
+        )}
       </td>
     </tr>
   );

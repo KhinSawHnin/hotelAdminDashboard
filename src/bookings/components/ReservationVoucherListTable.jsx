@@ -26,7 +26,7 @@ const ReservationVoucherListTable = () => {
     totalPages,
     totalItems,  
   } = useReservationVoucherList();
-
+const authData = JSON.parse(localStorage.getItem("authData") || "{}");
 
   // console.log("financeData is", financeData);
   // const filteredData = financeData?.filter((voucher) =>
@@ -76,14 +76,16 @@ const ReservationVoucherListTable = () => {
           </div>
 
           {activeStatus === "Unpaid" && (
-  <div>
+            <div>
+          {authData?.response?.role !== "STAFF" && (  
     <button
       onClick={handlePaymentClick}
       disabled={selectedIds.length === 0}
       className="px-4 py-1.5 text-md font-medium transition-all rounded-lg font-serif bg-[#C39596] text-white shadow-xl"
     >
       Payment
-    </button>
+                </button>
+                )}  
   </div>
 )}
 
@@ -123,7 +125,7 @@ const ReservationVoucherListTable = () => {
                   <th className="p-3 font-serif">Guest Name</th>
                   <th className="p-3 font-serif">Room No.</th>
                   <th className="p-3 font-serif">Price</th>
-                  <th className="p-3 font-serif">Action</th>
+                  {activeStatus === "Unpaid" && (<th className="p-3 font-serif">Action</th>)}
                 </tr>
               </thead>
               <tbody>
@@ -144,6 +146,7 @@ const ReservationVoucherListTable = () => {
                       selectedIds={selectedIds}
                       handleCheckboxChange={handleCheckboxChange}
                       activeStatus={activeStatus}
+                      authData={authData}
                     />
                   ))
                 ) : (

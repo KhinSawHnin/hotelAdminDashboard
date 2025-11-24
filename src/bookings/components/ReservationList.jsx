@@ -11,7 +11,7 @@ import { Link } from 'react-router-dom';
 const ReservationList = () => {
 
    const{control}=useReservationList();
-
+   const authData = JSON.parse(localStorage.getItem("authData") || "{}");
   return (
     
       <div className="flex justify-between items-start mt-6 px-5 pt-6 w-full">
@@ -27,8 +27,9 @@ const ReservationList = () => {
           >
             Reservation List
           </Link>
+          
           <Link
-            to={"/dashboard/reservation_register"}
+             to={authData.response.role !== "STAFF" ? "/dashboard/reservation_register" : "#"}
             className={`px-4 py-1.5 text-md font-medium transition-all rounded-e-lg shadow font-serif ${
               location.pathname=== "/dashboard/reservation_register"
                 ? "bg-[#C51114BD] text-white shadow-xl "
@@ -37,6 +38,7 @@ const ReservationList = () => {
           >
              Reservation Register 
           </Link>
+          
         </div>
         {location.pathname=== "/dashboard/reservation"  && (
           <div className="flex justify-between items-start mb-4">

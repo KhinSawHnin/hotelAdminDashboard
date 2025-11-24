@@ -13,7 +13,7 @@ export const useReservationList = () => {
 //   console.log("reservationData",reservationData)
 
  const [isDeleting, setIsDeleting] = useState(false);
-
+const authData = JSON.parse(localStorage.getItem("authData") || "{}");
    const [currentPage, setCurrentPage] = useState(1);
 const [page, setPage] = useState(0);
   const [size, setSize] = useState(10);
@@ -54,6 +54,7 @@ const [page, setPage] = useState(0);
     currentPage:page,
     handleDelete,
     isDeleting,
-    control
+    control,
+    authData
   };
 };

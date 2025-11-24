@@ -24,7 +24,7 @@ const Sidebar = ({  onClose }) => {
   const currentPath = location.pathname;
 
     const { toggleMenu, isOpen } = useToggleMenus();
-   
+   const authData = JSON.parse(localStorage.getItem("authData") || "{}");
 // useEffect(() => {
 //   resetMenus(); 
 // }, [location.pathname]);
@@ -257,8 +257,10 @@ const Sidebar = ({  onClose }) => {
           </div>
 
           {/* Finance Dropdown */}
+          {authData.response.role!=="STAFF" && (
           <div className="flex flex-col">
             {/* Finance main button */}
+            
             <button
               onClick={() => toggleMenu("finance")}
               className={`${link("/dashboard/finance", {
@@ -271,9 +273,10 @@ const Sidebar = ({  onClose }) => {
                 {isOpen("finance") ? <FaAngleUp /> : <FaAngleDown />}
               </span>
             </button>
-
+            
             {/* Finance submenu */}
             {isOpen("finance")  && (
+              
               <div className="flex flex-col bg-white rounded-lg overflow-hidden ">
                 {financeSubmenu.map((item) => (
                   <Link
@@ -292,11 +295,13 @@ const Sidebar = ({  onClose }) => {
               </div>
             )}
           </div>
-
+            )}
+            {authData.response.role!=="STAFF" && (
           <Link to="/dashboard/staff" className={link("/dashboard/staff")}>
             <PiUserListLight className="w-6 h-6" />
             <span className="text-sm md:text-xl">Staff</span>
           </Link>
+            )}
         </div>
 
         {/* Logout (mobile/tablet) */}

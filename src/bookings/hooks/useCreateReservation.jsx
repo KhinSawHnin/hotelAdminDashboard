@@ -209,11 +209,7 @@ export const calculatePrice = (basePrice, guestCount = 1, discount = 0) => {
 export const useCreateReservation = (onSuccess) => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
-  const { guestData } = useGuestList();
-  const { roomListName } = useSelector((s) => s.room || { roomListName: [] });
-
-  const [open, setOpen] = useState(false);
-  const [message, setMessage] = useState("");
+  
 
   const {
     register,
@@ -234,10 +230,20 @@ export const useCreateReservation = (onSuccess) => {
     },
   });
 
-  const { fields, append, remove } = useFieldArray({
-    control,
-    name: "contacts",
-  });
+
+const { fields, append, remove } = useFieldArray({
+  control,
+  name: "contacts",
+});
+  const authData = JSON.parse(localStorage.getItem("authData") || "{}");
+  const [message, setMessage] = useState("");
+  // const [showCreateGuestBtn, setShowCreateGuestBtn] = useState(false);
+  const [showSelect, setShowSelect] = useState(false);
+  const { guestData } = useGuestList();
+  const { roomListName } = useSelector((state) => state.room);
+  // if (!roomListName) return;
+  // console.log("GuestList", guestData)
+  // console.log("roomListName:",roomListName)
 
   // --- Watched fields ---
   const roomType = watch("stayType");
@@ -324,24 +330,29 @@ export const useCreateReservation = (onSuccess) => {
 
  
   return {
-   register,
-    handleNewReservation,
-    isSubmitting,
-    errors,
-    handleSubmit,
-    roomListName,
-    control,
-    message,
-    navigate,
-    setValue,
-    watch,
-    fields,
-    append,
-    remove,
-    open,
-    setOpen,
-    dispatch
-  };
+  register,
+  handleNewReservation,
+  isSubmitting,
+  errors,
+  handleSubmit,
+  roomListName,
+  control,
+  message,
+  navigate,
+  setValue,
+   watch,
+   showSelect, 
+   setShowSelect,
+   fields,        
+   append,        
+   remove,
+   open,
+
+   authData,
+  
+
+
+  }
 };
 
 
