@@ -117,7 +117,7 @@ const ExpenseUpdate = () => {
                   <button
                     type="button"
                     className="bg-white  px-4 py-1 border text-[#C39596] focus:ring-[#C39596] focus:border-[#C39596] border-[#C39596]-500 rounded-lg"
-                    // onClick={() => setActiveTab("expense")}
+                     onClick={() => setActiveTab("expense")}
                   >
                     Cancel
                   </button>

@@ -88,7 +88,7 @@ const { fields, append, remove } = useFieldArray({
   control,
   name: "contacts",
 });
-
+  const authData = JSON.parse(localStorage.getItem("authData") || "{}");
   const [message, setMessage] = useState("");
   // const [showCreateGuestBtn, setShowCreateGuestBtn] = useState(false);
   const [showSelect, setShowSelect] = useState(false);
@@ -205,7 +205,8 @@ setShowSelect(false)
    append,        
    remove,
    open,
-   setOpen
+    setOpen,
+   authData,
   
 
 
