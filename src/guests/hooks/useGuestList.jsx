@@ -16,7 +16,7 @@ export const useGuestList = () => {
   const [fetchUrl, setFetchUrl] = useState();
   const [searchInput, setSearchInput] = useState(params.get("query") || "");
   const searchRef = useRef();
-
+   const authData = JSON.parse(localStorage.getItem("authData") || "{}");
   const { guestData, loading, error, totalPages, totalItems ,currentPage} = useSelector(
     (state) => state.guest
   );
@@ -102,5 +102,6 @@ export const useGuestList = () => {
     currentPage:page,
     totalPages,
     totalItems,
+    authData,
   };
 };
