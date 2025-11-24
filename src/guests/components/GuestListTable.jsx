@@ -18,7 +18,7 @@ const GuestListTable = () => {
     totalItems,
     handleDelete,
     isDeleting,
-
+    authData,
   } = useGuestList();
 
   return (
@@ -62,6 +62,7 @@ const GuestListTable = () => {
                   no={page * size + idx + 1}
                   handleDelete={handleDelete}
                   isDeleting={isDeleting}
+                  authData={authData}
                 />
               ))
             )}

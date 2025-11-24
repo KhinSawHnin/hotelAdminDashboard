@@ -12,8 +12,8 @@ import { useGuestList } from "../hooks/useGuestList";
 const GuestsList = () => {
 
 
-  const { searchRef, clearSearchInput, searchInput, handleInputChange } =useGuestList();
-
+  const { searchRef, clearSearchInput, searchInput, handleInputChange,authData, } =useGuestList();
+ 
   return (
     <div className="flex justify-between  items-start mt-6 px-5 pt-6  w-full">
       {/* Tabs */}
@@ -30,8 +30,8 @@ const GuestsList = () => {
           Guests List
         </Link>
         <Link
-          to={"/dashboard/guests_register"}
-          
+         
+          to={authData.response.role !== "STAFF" ? "/dashboard/guests_register" : "#"}
           className={`px-4 py-1.5 text-md font-medium transition-all rounded-e-lg shadow font-serif ${
             location.pathname === "/dashboard/guests_register"
               ? "bg-[#C51114BD] text-white shadow-xl "

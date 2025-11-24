@@ -5,7 +5,7 @@ import { MdKeyboardDoubleArrowRight } from "react-icons/md";
 
 const GuestDetail = () => {
   const { currentGuest, handleStatusChange, isSending } = useGuestDetail();
-
+const authData = JSON.parse(localStorage.getItem("authData") || "{}");
   return (
     <div className="p-6 w-full">
       {/* Header */}
@@ -99,6 +99,7 @@ const GuestDetail = () => {
                 </div>
               ))}
             </div>
+            {authData?.response.role !== "STAFF" && (
             <div className="flex gap-2 mt-6">
               <button
                 disabled={isSending}
@@ -123,7 +124,8 @@ const GuestDetail = () => {
               >
                 BLACKLIST
               </button>
-            </div>
+              </div>
+              )}
           </div>
         </div>
       </div>

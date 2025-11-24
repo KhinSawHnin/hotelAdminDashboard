@@ -31,6 +31,7 @@ const RoomDetail = () => {
     await dispatch(changeRoomStatus({ id, status })).unwrap();
     await dispatch(fetchRoomById({ id })).unwrap();
   };
+   const authData = JSON.parse(localStorage.getItem("authData") || "{}");
   return (
     <>
       <div className="p-4 w-full ">
@@ -178,6 +179,8 @@ const RoomDetail = () => {
             <hr className="m-6 border-gray-300" />
 
             {/* Change Room Status */}
+            {authData.response.role !== "STAFF" && (
+            <div>
             <div className="px-6">
               <h2 className="text-base font-serif  text-red-600 border-l-4 border-red-400 pl-2 mb-8 ">
                 Change Room Status
@@ -213,6 +216,8 @@ const RoomDetail = () => {
                 </button>
               )}
             </div>
+            </div>
+            )}
           </div>
         )}
       </div>

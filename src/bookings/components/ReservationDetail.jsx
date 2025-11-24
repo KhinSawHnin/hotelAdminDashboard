@@ -22,6 +22,7 @@ const ReservationDetail = () => {
     closeChangeRoom,
     open,
     setOpen,
+    authData
   } = useCreateReservation();
 
   const selectedRoom = watch("roomId");
@@ -54,6 +55,7 @@ const ReservationDetail = () => {
         </span>
       </div>
       {/*Action Buttons  */}
+      {authData?.response?.role !== "STAFF" && (
       <div className="flex flex-col font-serif sm:flex-row sm:items-center gap-3 justify-end mb-6">
         {/* Checkout Button */}
         <button
@@ -87,7 +89,8 @@ const ReservationDetail = () => {
         >
           Refund
         </button>
-      </div>
+        </div>
+        )}
       {open && (
         <RefundPopup
           setOpen={setOpen}
