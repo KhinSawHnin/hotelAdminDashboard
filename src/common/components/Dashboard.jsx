@@ -21,85 +21,86 @@ const Dashboard = () => {
     eighth: "8th Floor",
   };
   return (
-    <div className='m-5'>
-      <div className="flex justify-between items-center my-5 mt-10">
-        <div className="bg-red-700 py-2 rounded-lg items-center justify-center shadow-md hover:bg-red-400 text-white flex flex-col gap-4 w-1/4 ">
-          <div className="flex justify-center items-center gap-10">
-             <IoIosPeople className='size-12'/>
-             <h1 className="font-semibold text-2xl">{dashboardList?.noOfCheckins}</h1>
-          </div>
-         <h2 className="font-semibold text-2xl font-serif">No. of check-ins</h2>
-        </div>
-        <div className="bg-regal-pink py-2 rounded-lg items-center justify-center shadow-md hover:bg-pink-300 text-white flex flex-col gap-4 w-1/4 ">
-          <div className="flex justify-center items-center gap-10">
-             <TbReportMoney className='size-12'/>
-             <h1 className="font-semibold text-2xl">{dashboardList?.dailyIncome}</h1>
-          </div>
-         <h2 className="font-semibold text-2xl font-serif">Today Revenue</h2>
-        </div>
-        {/* donut chart */}
-        <div className="w-2/5 flex justify-center items-center">
-        <div className="w-[350px] h-[200px]">
-          <Doughnut data={data} options={options} />
-        </div>
-          </div>
-      </div>
+  //   <div className='m-5'>
+  //     <div className="flex justify-between items-center my-5 mt-10">
+  //       <div className="bg-red-700 py-2 rounded-lg items-center justify-center shadow-md hover:bg-red-400 text-white flex flex-col gap-4 w-1/4 ">
+  //         <div className="flex justify-center items-center gap-10">
+  //            <IoIosPeople className='size-12'/>
+  //            <h1 className="font-semibold text-2xl">{dashboardList?.noOfCheckins}</h1>
+  //         </div>
+  //        <h2 className="font-semibold text-2xl font-serif">No. of check-ins</h2>
+  //       </div>
+  //       <div className="bg-regal-pink py-2 rounded-lg items-center justify-center shadow-md hover:bg-pink-300 text-white flex flex-col gap-4 w-1/4 ">
+  //         <div className="flex justify-center items-center gap-10">
+  //            <TbReportMoney className='size-12'/>
+  //            <h1 className="font-semibold text-2xl">{dashboardList?.dailyIncome}</h1>
+  //         </div>
+  //        <h2 className="font-semibold text-2xl font-serif">Today Revenue</h2>
+  //       </div>
+  //       {/* donut chart */}
+  //       <div className="w-2/5 flex justify-center items-center">
+  //       <div className="w-[350px] h-[200px]">
+  //         <Doughnut data={data} options={options} />
+  //       </div>
+  //         </div>
+  //     </div>
         
-  <div className="bg-white  shadow-2xl py-5 px-4 sm:px-6 lg:px-8 3xl:px-16 max-w-[1920px] mx-auto rounded-lg">
-    {
-      Object.entries(dashboardList?.rooms || {}).
-            filter(([key]) => Object.keys(floors).includes(key))
-          .map(([floorName, rooms]) => {
-            return (
-                      rooms.length > 0 && (
-                        <div
-                          key={floorName}
-                          className="flex flex-col md:flex-row items-center gap-4 mb-4"
-                        >
-                          {" "}
-                          {/* Unique key for each floor */}
-                          <div className="w-full md:w-24 font-semibold text-left md:text-right font-serif">
-                             {floors[floorName]}
-                          </div>
-                          <div className="grid grid-cols-5 sm:grid-cols-9 gap-2 py-3 w-full font-serif">
-                            {rooms.map((r, index) => {
-                              return (
-                                // <Link
-                                //   to={`/dashboard/rooms-detail/${r.no}`}
-                                //   key={r.no}
-                                // >
-                                  <div key={r.no}
-                                    className={`h-10 md:h-12 lg:h-14 rounded px-2 transition duration-200 hover:scale-105 hover:shadow-lg py-2 text-center text-2xl text-white font-medium shadow flex items-center justify-center 
-                          ${
-                            r.currentStatus === "AVAILABLE"
-                              ? "bg-regal-pink"
-                              : r.currentStatus === "NORMAL_STAY"
-                              ? "bg-blue-500"
-                              : r.currentStatus === "LONG_STAY"
-                              ? "bg-yellow-500"
-                              : r.currentStatus === "IN_SERVICE"
-                              ? "bg-[#ea88b2]"
-                              : r.currentStatus ==="BOOKING"? "bg-indigo-500"
-                              :"bg-gray-400"
-                          }`}
-                                  >
-                                    {r.no}
-                                  </div>
-                                // </Link>
-                              );
-                            })}
-                          </div>
-                        </div>
-                      )
-                    );
+  // <div className="bg-white  shadow-2xl py-5 px-4 sm:px-6 lg:px-8 3xl:px-16 max-w-[1920px] mx-auto rounded-lg">
+  //   {
+  //     Object.entries(dashboardList?.rooms || {}).
+  //           filter(([key]) => Object.keys(floors).includes(key))
+  //         .map(([floorName, rooms]) => {
+  //           return (
+  //                     rooms.length > 0 && (
+  //                       <div
+  //                         key={floorName}
+  //                         className="flex flex-col md:flex-row items-center gap-4 mb-4"
+  //                       >
+  //                         {" "}
+  //                         {/* Unique key for each floor */}
+  //                         <div className="w-full md:w-24 font-semibold text-left md:text-right font-serif">
+  //                            {floors[floorName]}
+  //                         </div>
+  //                         <div className="grid grid-cols-5 sm:grid-cols-9 gap-2 py-3 w-full font-serif">
+  //                           {rooms.map((r, index) => {
+  //                             return (
+  //                               // <Link
+  //                               //   to={`/dashboard/rooms-detail/${r.no}`}
+  //                               //   key={r.no}
+  //                               // >
+  //                                 <div key={r.no}
+  //                                   className={`h-10 md:h-12 lg:h-14 rounded px-2 transition duration-200 hover:scale-105 hover:shadow-lg py-2 text-center text-2xl text-white font-medium shadow flex items-center justify-center 
+  //                         ${
+  //                           r.currentStatus === "AVAILABLE"
+  //                             ? "bg-regal-pink"
+  //                             : r.currentStatus === "NORMAL_STAY"
+  //                             ? "bg-blue-500"
+  //                             : r.currentStatus === "LONG_STAY"
+  //                             ? "bg-yellow-500"
+  //                             : r.currentStatus === "IN_SERVICE"
+  //                             ? "bg-[#ea88b2]"
+  //                             : r.currentStatus ==="BOOKING"? "bg-indigo-500"
+  //                             :"bg-gray-400"
+  //                         }`}
+  //                                 >
+  //                                   {r.no}
+  //                                 </div>
+  //                               // </Link>
+  //                             );
+  //                           })}
+  //                         </div>
+  //                       </div>
+  //                     )
+  //                   );
                  
-                  }
+  //                 }
                 
-              )
-    }
-  </div>
+  //             )
+  //   }
+  // </div>
 
-    </div>
+  //   </div>
+  <h1>Hello</h1>
   )
 }
 
