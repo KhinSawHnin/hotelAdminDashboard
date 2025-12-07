@@ -30,7 +30,7 @@ const NewCreateStaff = ({ setActiveTab }) => {
           </div>
 
           {/* Name */}
-          <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 ">
+          <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 md:gap-20 lg:gap-4 xl:gap-4 ">
             <label className="w-full sm:w-32 lg:w-14 xl:w-28  md:w-36 text-gray-700 font-serif">
               Name
             </label>
@@ -39,7 +39,7 @@ const NewCreateStaff = ({ setActiveTab }) => {
                 type="text"
                 {...register("name", { required: "Name is required" })}
                 placeholder="Please Enter a Name"
-                className="w-[200px] lg:w-[200px]  md:w-[210px] xl:w-[250px]  border rounded-lg p-2 shadow-sm focus:ring-2 focus:ring-red-300"
+                className="w-[200px] lg:w-[200px]  md:w-[250px] xl:w-[250px]  border rounded-lg p-2 shadow-sm focus:ring-2 focus:ring-red-300"
               />
               {errors.name && (
                 <span className="text-red-500 text-xs mt-1 sm:mt-0">
@@ -50,7 +50,7 @@ const NewCreateStaff = ({ setActiveTab }) => {
           </div>
 
           {/* Father Name*/}
-          <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 font-serif">
+          <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 md:gap-20 lg:gap-4 xl:gap-4 font-serif">
             <label className="w-full sm:w-32 lg:w-14 xl:w-28 md:w-36 text-gray-700">Father Name</label>
             <div className="flex flex-col">
               <input
@@ -59,7 +59,7 @@ const NewCreateStaff = ({ setActiveTab }) => {
                   required: "Father Name is required",
                 })}
                 placeholder="Please Enter FatherName"
-                className="w-[200px] lg:w-[200px]  md:w-[210px] xl:w-[250px]  border rounded-lg p-2 shadow-sm focus:ring-2 focus:ring-red-300"
+                className="w-[200px] lg:w-[200px]  md:w-[250px] xl:w-[250px]  border rounded-lg p-2 shadow-sm focus:ring-2 focus:ring-red-300"
               />
               {errors.fatherName && (
                 <span className="text-red-500 text-xs mt-1 sm:mt-0">
@@ -70,26 +70,26 @@ const NewCreateStaff = ({ setActiveTab }) => {
           </div>
 
           {/* Email */}
-          <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 font-serif">
+          <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 md:gap-20 lg:gap-4 xl:gap-4 font-serif">
             <label className="w-full sm:w-32 lg:w-14 xl:w-28 md:w-36 text-gray-700">Email</label>
 
             <input
               type="email"
               {...register("email", { required: "Email is required" })}
               placeholder="Please Enter an Email"
-              className="w-[200px] lg:w-[200px]  md:w-[210px] xl:w-[250px]  border rounded-lg p-2 shadow-sm focus:ring-2 focus:ring-red-300"
+              className="w-[200px] lg:w-[200px]  md:w-[250px] xl:w-[250px]  border rounded-lg p-2 shadow-sm focus:ring-2 focus:ring-red-300"
             />
           </div>
 
           {/* Password*/}
-          <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 font-serif">
+          <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 md:gap-20 lg:gap-4 xl:gap-4 font-serif">
             <label className="w-full sm:w-32 lg:w-14 xl:w-28 md:w-36 text-gray-700">Password</label>
             <div className="flex flex-col">
               <input
                 type="text"
                 {...register("password", { required: "Password is required" })}
                 placeholder="Please Enter Password"
-                className="w-[200px] lg:w-[200px]  md:w-[210px] xl:w-[250px]  border rounded-lg p-2 shadow-sm focus:ring-2 focus:ring-red-300"
+                className="w-[200px] lg:w-[200px]  md:w-[250px] xl:w-[250px]  border rounded-lg p-2 shadow-sm focus:ring-2 focus:ring-red-300"
               />
               {errors.password && (
                 <span className="text-red-500 text-xs mt-1 sm:mt-0">
@@ -100,7 +100,7 @@ const NewCreateStaff = ({ setActiveTab }) => {
           </div>
 
           {/* Phone Number*/}
-          <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 font-serif">
+          <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 md:gap-20 lg:gap-4 xl:gap-4 font-serif">
             <label className="w-full sm:w-32 lg:w-14 xl:w-28 md:w-36 text-gray-700">
               Phone Number
             </label>
@@ -111,7 +111,7 @@ const NewCreateStaff = ({ setActiveTab }) => {
                   required: "phoneNumber is required",
                 })}
                 placeholder="Please Enter phoneNumber"
-                className="w-[200px] lg:w-[200px]  md:w-[210px] xl:w-[250px]  border rounded-lg p-2 shadow-sm focus:ring-2 focus:ring-red-300"
+                className="w-[200px] lg:w-[200px]  md:w-[250px] xl:w-[250px]  border rounded-lg p-2 shadow-sm focus:ring-2 focus:ring-red-300"
               />
               {errors.phoneNumber && (
                 <span className="text-red-500 text-xs mt-1 sm:mt-0">
@@ -126,7 +126,7 @@ const NewCreateStaff = ({ setActiveTab }) => {
 
         <div className="flex flex-col gap-2 sm:gap-6 lg:pt-4 md:items-center md:pl-6 xl:items-start">
           {/* Address */}
-          <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4">
+          <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 md:gap-20 lg:gap-4 xl:gap-4">
             <label className="w-full sm:w-32 lg:w-14 xl:w-28 md:w-36 text-gray-700 font-serif">
               Address
             </label>
@@ -135,7 +135,7 @@ const NewCreateStaff = ({ setActiveTab }) => {
                 type="text"
                 {...register("address", { required: "Address is required" })}
                 placeholder="Please Enter a address"
-                className="w-[200px] lg:w-[200px]  md:w-[210px] xl:w-[250px]  border rounded-lg p-2  shadow-sm focus:ring-2 focus:ring-red-300"
+                className="w-[200px] lg:w-[200px]  md:w-[250px] xl:w-[250px]  border rounded-lg p-2  shadow-sm focus:ring-2 focus:ring-red-300"
               />
               {errors.address && (
                 <span className="text-red-500 text-xs mt-1 sm:mt-0">
@@ -145,12 +145,10 @@ const NewCreateStaff = ({ setActiveTab }) => {
             </div>
           </div>
           {/* Date of Birth */}
-          <div className="flex flex-col sm:flex-row sm:items-center gap-2  xl:gap-14 sm:gap-4">
-            <label className="w-full sm:w-32 lg:w-14 xl:w-18  md:w-36 text-base text-gray-700 font-serif lg:text-sm">
-              Date of Birth
-            </label>
+         <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 md:gap-20 lg:gap-4 xl:gap-4 font-serif">
+            <label className="w-full sm:w-32 lg:w-14 xl:w-28 md:w-36  text-gray-700">Date of Birth</label>
             <div className="flex flex-col">
-              <div className="relative">
+              <div className="relative  ">
                 <Controller
                   name="birthDate"
                   control={control}
@@ -161,7 +159,7 @@ const NewCreateStaff = ({ setActiveTab }) => {
                       selected={field.value}
                       onChange={(date) => field.onChange(date)}
                       dateFormat="MM/dd/yyyy"
-                      className="w-[200px] lg:w-[200px]  md:w-[210px] xl:w-[250px]  border rounded-lg p-2 shadow-sm focus:ring-2 focus:ring-red-300"
+                      className="w-[200px] lg:w-[200px]  md:w-[250px] xl:w-[250px]  border rounded-lg p-2 shadow-sm focus:ring-2 focus:ring-red-300"
                     />
                   )}
                 />
@@ -178,7 +176,7 @@ const NewCreateStaff = ({ setActiveTab }) => {
           </div>
 
           {/* Position*/}
-          <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4">
+          <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 md:gap-20 lg:gap-4 xl:gap-4">
             <label className="w-full sm:w-32 lg:w-14 xl:w-28 md:w-36 text-gray-700 font-serif">
               Position
             </label>
@@ -187,7 +185,7 @@ const NewCreateStaff = ({ setActiveTab }) => {
                 type="text"
                 {...register("position", { required: "Position is required" })}
                 placeholder="Please Enter a position"
-                className="w-[200px] lg:w-[200px]  md:w-[210px] xl:w-[250px]  border rounded-lg p-2 shadow-sm focus:ring-2 focus:ring-red-300"
+                className="w-[200px] lg:w-[200px]  md:w-[250px] xl:w-[250px]  border rounded-lg p-2 shadow-sm focus:ring-2 focus:ring-red-300"
               />
               {errors.position && (
                 <span className="text-red-500 text-xs mt-1 sm:mt-0">
@@ -198,14 +196,14 @@ const NewCreateStaff = ({ setActiveTab }) => {
           </div>
           {/* role */}
 
-          <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4">
+          <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 md:gap-20 lg:gap-4 xl:gap-4">
             <label className="w-full sm:w-32 lg:w-14 xl:w-28 md:w-36 text-gray-700 font-serif">
               Role
             </label>
             <div className="flex flex-col">
               <select
                 {...register("role", { required: "Role is required" })}
-                className="w-[200px] lg:w-[200px]  md:w-[210px] xl:w-[250px]  border rounded-lg p-2 shadow-sm focus:ring-2 focus:ring-red-300"
+                className="w-[200px] lg:w-[200px]  md:w-[250px] xl:w-[250px]  border rounded-lg p-2 shadow-sm focus:ring-2 focus:ring-red-300"
                 defaultValue=""
               >
                 {" "}
@@ -226,14 +224,14 @@ const NewCreateStaff = ({ setActiveTab }) => {
           </div>
 
           {/* NRC */}
-          <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 font-serif">
+          <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 md:gap-20 lg:gap-4 xl:gap-4 font-serif">
             <label className="w-full sm:w-32 lg:w-14 xl:w-28 md:w-36 text-gray-700">NRC</label>
             <div className="flex flex-col">
               <input
                 type="text"
                 {...register("nrc", { required: "NRC is required" })}
                 placeholder="Please Enter nrc"
-                className="w-[200px] lg:w-[200px]  md:w-[210px] xl:w-[250px]  border rounded-lg p-2 shadow-sm focus:ring-2 focus:ring-red-300"
+                className="w-[200px] lg:w-[200px]  md:w-[250px] xl:w-[250px]  border rounded-lg p-2 shadow-sm focus:ring-2 focus:ring-red-300"
               />
               {errors.nrc && (
                 <span className="text-red-500 text-xs mt-1 sm:mt-0">
@@ -243,7 +241,7 @@ const NewCreateStaff = ({ setActiveTab }) => {
             </div>
           </div>
           {/* Joined Date */}
-          <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 font-serif">
+          <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 md:gap-20 lg:gap-4 xl:gap-4 font-serif">
             <label className="w-full sm:w-32 lg:w-14 xl:w-28 md:w-36  text-gray-700">Joined Date</label>
             <div className="flex flex-col">
               <div className="relative  ">
@@ -257,7 +255,7 @@ const NewCreateStaff = ({ setActiveTab }) => {
                       selected={field.value}
                       onChange={(date) => field.onChange(date)}
                       dateFormat="MM/dd/yyyy"
-                      className="w-[200px] lg:w-[200px]  md:w-[210px] xl:w-[250px]  border rounded-lg p-2 shadow-sm focus:ring-2 focus:ring-red-300"
+                      className="w-[200px] lg:w-[200px]  md:w-[250px] xl:w-[250px]  border rounded-lg p-2 shadow-sm focus:ring-2 focus:ring-red-300"
                     />
                   )}
                 />
@@ -273,18 +271,18 @@ const NewCreateStaff = ({ setActiveTab }) => {
           </div>
 
           {/* Note*/}
-          <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 font-serif">
+          <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 md:gap-20 lg:gap-4 xl:gap-4 font-serif">
             <label className="w-full sm:w-32 lg:w-14 xl:w-28 md:w-36  text-gray-700">Note</label>
 
             <textarea
               type="text"
               {...register("notes", { required: "notes is required" })}
               placeholder="Please Enter a address"
-              className="w-[200px] lg:w-[200px]  md:w-[210px] xl:w-[250px]  border rounded-lg p-2  shadow-sm focus:ring-2 focus:ring-red-300"
+              className="w-[200px] lg:w-[200px]  md:w-[250px] xl:w-[250px]  border rounded-lg p-2  shadow-sm focus:ring-2 focus:ring-red-300"
             />
           </div>
           {/* Confirm Button */}
-          <div className="flex xl:gap-32 lg:gap-20 md:gap-40  justify-start items-center py-5 ">
+          <div className="flex xl:gap-32 lg:gap-20 md:gap-48  justify-start items-center py-5 ">
              <div className=""></div>
               <div className="flex gap-4 lg:gap-2">
             <button
