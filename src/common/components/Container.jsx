@@ -6,6 +6,7 @@ const Container = ({ children, className }) => {
         px-4             
         max-w-full
         mx-auto
+         
         ${className || ""}
       `}
     >
