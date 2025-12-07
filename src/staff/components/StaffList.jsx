@@ -11,7 +11,7 @@ const StaffList = () => {
   const { handleStaffSearch, clearSearch, params, searchRef } = useStaffList();
 
   return (
-    <div className="p-6 mt-6  xl:mt-6  lg:pt-2 lg:mt-4 2xl:mt-6 2xl:p-6 xl:p-6 lg:p-6 ">
+    <div className="p-6 mt-6  xl:mt-6  lg:pt-2 lg:mt-4 2xl:mt-6 2xl:p-6 xl:p-3 lg:p-3 ">
       {/* Top Section */}
       <div className="flex justify-between  items-start lg:items-center lg:w-[80%] md:w-[85%] xl:items-start xl:w-full w-[90%] ">
         {/* Tabs */}
@@ -67,7 +67,7 @@ const StaffList = () => {
       </div>
 
       {/* Table */}
-      <div className="py-4 md:py-0 lg:py-5 xl:py-4 2xl:py-4 lg:w-[90%] xl:w-full md:w-[88%]  ">
+      <div className="py-4 md:py-0 lg:py-5 xl:py-4 2xl:py-4 lg:w-[100%] xl:w-full md:w-[88%]  ">
         {activeTab === "staff" && <StaffListTable />}
 
         {activeTab === "register" && (

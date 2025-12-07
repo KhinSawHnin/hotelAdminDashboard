@@ -289,7 +289,7 @@ const NewCreateReservation = () => {
               <button
                 type="button"
                 onClick={() => append({ name: "", phone: "", relation: "" })}
-                className=" text-[#C39596] underline flex items-center gap-1 mb-2"
+                className=" text-[var(--color-regal-pink)] underline flex items-center gap-1 mb-2"
               >
                 <IoMdPersonAdd size={30} />
               </button>

@@ -165,7 +165,7 @@ const Sidebar = () => {
       <div
         className={`fixed lg:static top-0 left-0 h-screen flex flex-col bg-regal-pink font-serif
     transition-transform duration-300 ease-in-out z-[100]
-    w-[60%] sm:w-[40%] md:w-[45%] lg:w-[35%] xl:w-[27%] 2xl:w-[20%]
+    w-[60%] sm:w-[40%] md:w-[45%] lg:w-[30%] xl:w-[27%] 2xl:w-[20%]
           ${
             sidebarOpen ? "translate-x-0" : "-translate-x-full"
           } lg:translate-x-0`}

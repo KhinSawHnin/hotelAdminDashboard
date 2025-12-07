@@ -3,10 +3,8 @@ const Container = ({ children, className }) => {
     <div
       className={`
         w-full
-        px-4             
-        max-w-full
+        px-4
         mx-auto
-         
         ${className || ""}
       `}
     >
