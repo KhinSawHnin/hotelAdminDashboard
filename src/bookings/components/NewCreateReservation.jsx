@@ -4,7 +4,7 @@ import "react-datepicker/dist/react-datepicker.css";
 import { FaRegCalendarAlt, FaSpinner } from "react-icons/fa";
 import { useCreateReservation } from "../../bookings/hooks/useCreateReservation";
 import { IoIosRemoveCircleOutline, IoMdPersonAdd } from "react-icons/io";
-import {  getDateTime } from "../../utils/date";
+import { getDateTime } from "../../utils/date";
 
 const NewCreateReservation = () => {
   const {
@@ -19,13 +19,28 @@ const NewCreateReservation = () => {
     fields,
     append,
     remove,
-    errors
+    errors,
+    getGuestLimit,
+    watch,
   } = useCreateReservation();
 
+  // const guestLimit = getGuestLimit(roomListName.price);
+  const selectedRoomId = watch("roomId");
+
+  const selectedRoom = Array.isArray(roomListName)
+    ? roomListName.find((room) => Number(room.no) === Number(selectedRoomId))
+    : null;
+
+  const price = Number(selectedRoom?.price);
+  // console.log("Converted price:", price);
+
+  const guestLimit = getGuestLimit(price);
+  // console.log("guestLimit:", guestLimit);
+
   // console.log(" roomListName", roomListName);
-  //  console.log(getToday("2025-11-22")); 
+  //  console.log(getToday("2025-11-22"));
   //  console.log(getDateTime(""))
-// console.log("filed",fields.name)
+  // console.log("filed",fields.name)
   return (
     <div className="mx-2 lg:py-0 mt-2 w-full xl:p-4">
       <div className="p-4 sm:p-4 md:p-6 lg:p-3 mt-3 w-full flex flex-col md:mt-3 xl:mt-0 xl:pt-0 xl:p-0">
@@ -47,18 +62,18 @@ const NewCreateReservation = () => {
               {/* Name */}
               <div className="flex flex-col sm:flex-row sm:items-center gap-4">
                 <label className="w-40 text-gray-700">Guest Name</label>
-                    <div className="flex flex-col">
-                <input
-                  type="text"
-                  {...register("guestName", { required: "Name is required" })}
-                  placeholder="Please Enter a Name"
-                  className="w-[202px] h-11   rounded-lg p-2 shadow-md border border-gray-200 focus:ring-2 focus:ring-red-300"
-                />
-                {errors.guestName && (
-                  <span className="text-red-600 text-sm">
-                    {errors.guestName.message}
-                  </span>
-                )}
+                <div className="flex flex-col">
+                  <input
+                    type="text"
+                    {...register("guestName", { required: "Name is required" })}
+                    placeholder="Please Enter a Name"
+                    className="w-[202px] h-11   rounded-lg p-2 shadow-md border border-gray-200 focus:ring-2 focus:ring-red-300"
+                  />
+                  {errors.guestName && (
+                    <span className="text-red-600 text-sm">
+                      {errors.guestName.message}
+                    </span>
+                  )}
                 </div>
               </div>
 
@@ -66,17 +81,17 @@ const NewCreateReservation = () => {
               <div className="flex flex-col sm:flex-row sm:items-center gap-4">
                 <label className="w-40 text-gray-700">NRC</label>
                 <div className="flex flex-col">
-                <input
-                  type="text"
-                  {...register("guestNrc", { required: "NRC is required" })}
-                  placeholder="Please Enter a NRC"
-                  className="w-[202px] h-11   rounded-lg p-2 shadow-md border border-gray-200 focus:ring-2 focus:ring-red-300"
-                />
-                {errors.guestNrc && (
-                  <span className="text-red-600 text-sm">
-                    {errors.guestNrc.message}
-                  </span>
-                )}
+                  <input
+                    type="text"
+                    {...register("guestNrc", { required: "NRC is required" })}
+                    placeholder="Please Enter a NRC"
+                    className="w-[202px] h-11   rounded-lg p-2 shadow-md border border-gray-200 focus:ring-2 focus:ring-red-300"
+                  />
+                  {errors.guestNrc && (
+                    <span className="text-red-600 text-sm">
+                      {errors.guestNrc.message}
+                    </span>
+                  )}
                 </div>
               </div>
 
@@ -84,42 +99,46 @@ const NewCreateReservation = () => {
               <div className="flex flex-col sm:flex-row sm:items-center gap-4">
                 <label className="w-40 text-gray-700">Phone</label>
                 <div className="flex flex-col">
-                <input
-                  type="text"
-                  {...register("phone", { required: "Phone No is required" })}
-                  placeholder="Please Enter a Phone"
-                  className="w-[202px] h-11   rounded-lg p-2 shadow-md border border-gray-200 focus:ring-2 focus:ring-red-300"
-                />
-             
-                {errors.phone && (
-                  <span className="text-red-600 text-sm">
-                    {errors.phone.message}
-                  </span>
-                )}
-               
+                  <input
+                    type="text"
+                    {...register("phone", { required: "Phone No is required" })}
+                    placeholder="Please Enter a Phone"
+                    className="w-[202px] h-11   rounded-lg p-2 shadow-md border border-gray-200 focus:ring-2 focus:ring-red-300"
+                  />
+
+                  {errors.phone && (
+                    <span className="text-red-600 text-sm">
+                      {errors.phone.message}
+                    </span>
+                  )}
                 </div>
               </div>
 
               {/* No. of Guest */}
-              
-               <div className="flex flex-col sm:flex-row sm:items-center gap-4">
+
+              <div className="flex flex-col sm:flex-row sm:items-center gap-4">
                 <label className="w-40 text-gray-700">No of Guests</label>
-                  <div className="flex flex-col">
-                <select
-                  {...register("noOfGuests", { required: "Guest is required" ,  valueAsNumber: true,})}
-                  className="w-[202px] h-11   rounded-lg p-2 shadow-md border border-gray-200 focus:ring-2 focus:ring-red-300"
-                >
-                  <option value="" >No of Guests</option>
-                  <option value="1">1</option>
-                  <option value="2">2</option>
-                  <option value="3">3</option>
-                  <option value="4">4</option>
-                </select>
-                {errors.noOfGuests && (
-                  <span className="text-red-600 text-sm">
-                    {errors.noOfGuests.message}
-                  </span>
-                )}
+                <div className="flex flex-col">
+                  <select
+                    {...register("noOfGuests", {
+                      required: "Guest is required",
+                      valueAsNumber: true,
+                    })}
+                    className="w-[202px] h-11   rounded-lg p-2 shadow-md border border-gray-200 focus:ring-2 focus:ring-red-300"
+                  >
+                    <option value="">No of Guests</option>
+
+                    {[1, 2, 3, 4].map((n) => (
+                      <option key={n} value={n} disabled={n > guestLimit}>
+                        {n}
+                      </option>
+                    ))}
+                  </select>
+                  {errors.noOfGuests && (
+                    <span className="text-red-600 text-sm">
+                      {errors.noOfGuests.message}
+                    </span>
+                  )}
                 </div>
               </div>
 
@@ -127,62 +146,60 @@ const NewCreateReservation = () => {
               <div className="flex flex-col sm:flex-row sm:items-center gap-4">
                 <label className="w-40 text-gray-700">Stay Type</label>
                 <div className="flex flex-col">
-                <select
-                  {...register("stayType", { required: "Type is required" })}
-                  className="w-[202px] h-11   rounded-lg p-2 shadow-md border border-gray-200 focus:ring-2 focus:ring-red-300"
-                >
-                  <option value="">Select Stay Type</option>
-                  <option value="SECTION">SECTION</option>
-                  <option value="NORMAL">NORMAL</option>
-                  <option value="LONG">LONG STAY</option>
-                </select>
-                {errors.stayType && (
-                  <span className="text-red-600 text-sm">
-                    {errors.stayType.message}
-                  </span>
-                )}
+                  <select
+                    {...register("stayType", { required: "Type is required" })}
+                    className="w-[202px] h-11   rounded-lg p-2 shadow-md border border-gray-200 focus:ring-2 focus:ring-red-300"
+                  >
+                    <option value="">Select Stay Type</option>
+                    <option value="SECTION">SECTION</option>
+                    <option value="NORMAL">NORMAL</option>
+                    <option value="LONG">LONG STAY</option>
+                  </select>
+                  {errors.stayType && (
+                    <span className="text-red-600 text-sm">
+                      {errors.stayType.message}
+                    </span>
+                  )}
                 </div>
               </div>
 
               {/* Check-in / Check-out Dates */}
               <div className="flex flex-col sm:flex-row sm:items-center gap-4">
                 <label className="w-40 text-gray-700">Check in Date</label>
-                 <div className="flex flex-col">
-                <div className="relative">
-                  <Controller
-                    name="checkInTime"
-                    control={control}
-                    rules={{ required: "Date  is required" }}
-                    render={({ field }) => (
-                      <DatePicker
-                        placeholderText="Select Date & Time"
-                       selected={field.value ? new Date(field.value) : null} 
-                       onChange={(date) => {
-                         console.log("Raw selected date:", date)
-                        console.log("Formatted date:", getDateTime(date));
-                       field.onChange(getDateTime(date)); // save formatted string
-                        
-                        }}
-                        showTimeSelect
-                        showTimeSelectSide//ui side by side
-                        timeFormat="HH:mm"
-                        timeIntervals={15}//15 min
-                        dateFormat="yyyy-MM-dd HH:mm"
-                        //  minDate={new Date()}//  past dates are disabled
-                        className="w-[202px] h-11 rounded-lg p-2 shadow-md border border-gray-200 
+                <div className="flex flex-col">
+                  <div className="relative">
+                    <Controller
+                      name="checkInTime"
+                      control={control}
+                      rules={{ required: "Date  is required" }}
+                      render={({ field }) => (
+                        <DatePicker
+                          placeholderText="Select Date & Time"
+                          selected={field.value ? new Date(field.value) : null}
+                          onChange={(date) => {
+                            console.log("Raw selected date:", date);
+                            console.log("Formatted date:", getDateTime(date));
+                            field.onChange(getDateTime(date)); // save formatted string
+                          }}
+                          showTimeSelect
+                          showTimeSelectSide //ui side by side
+                          timeFormat="HH:mm"
+                          timeIntervals={15} //15 min
+                          dateFormat="yyyy-MM-dd HH:mm"
+                          //  minDate={new Date()}//  past dates are disabled
+                          className="w-[202px] h-11 rounded-lg p-2 shadow-md border border-gray-200 
                           focus:ring-2 focus:ring-red-300"
-                      /> 
-                    )}
-                  />
+                        />
+                      )}
+                    />
 
-                  <FaRegCalendarAlt className="absolute right-3 top-3 text-gray-500" />
-                 
-                </div>
-                {errors.checkInTime && (
-                  <span className="text-red-600 text-sm">
-                    {errors.checkInTime.message}
-                  </span>
-                )}
+                    <FaRegCalendarAlt className="absolute right-3 top-3 text-gray-500" />
+                  </div>
+                  {errors.checkInTime && (
+                    <span className="text-red-600 text-sm">
+                      {errors.checkInTime.message}
+                    </span>
+                  )}
                 </div>
               </div>
             </div>
@@ -192,25 +209,28 @@ const NewCreateReservation = () => {
               {/* Available Rooms */}
               <div className="flex flex-col sm:flex-row sm:items-center gap-4">
                 <label className="w-40 text-gray-700">Available Rooms</label>
-                 <div className="flex flex-col">
-                <select
-                  {...register("roomId", { valueAsNumber: true ,required: "Room is required"})}
-                  className="w-[202px] h-11 rounded-lg p-2 shadow-md border border-gray-200 focus:ring-2 focus:ring-red-300 overflow-y-auto "
-                >
-                  <option value="">Select Room</option>
+                <div className="flex flex-col">
+                  <select
+                    {...register("roomId", {
+                      valueAsNumber: true,
+                      required: "Room is required",
+                    })}
+                    className="w-[202px] h-11 rounded-lg p-2 shadow-md border border-gray-200 focus:ring-2 focus:ring-red-300 overflow-y-auto "
+                  >
+                    <option value="">Select Room</option>
 
-                  {Array.isArray(roomListName) &&
-                    roomListName.map((roomName) => (
-                      <option key={roomName.no} value={roomName.no}>
-                        {roomName.name}
-                      </option>
-                    ))}
-                </select>
-                {errors.roomId && (
-                  <span className="text-red-600 text-sm">
-                    {errors.roomId.message}
-                  </span>
-                )}
+                    {Array.isArray(roomListName) &&
+                      roomListName.map((roomName) => (
+                        <option key={roomName.no} value={roomName.no}>
+                          {roomName.name}
+                        </option>
+                      ))}
+                  </select>
+                  {errors.roomId && (
+                    <span className="text-red-600 text-sm">
+                      {errors.roomId.message}
+                    </span>
+                  )}
                 </div>
               </div>
 
@@ -228,7 +248,7 @@ const NewCreateReservation = () => {
               {/* Amount*/}
               <div className="flex flex-col sm:flex-row sm:items-center gap-4">
                 <label className="w-40 text-gray-700">Per Night Amount</label>
-                
+
                 <input
                   type="number"
                   {...register("pricePerNight", { valueAsNumber: true })}
@@ -236,7 +256,6 @@ const NewCreateReservation = () => {
                   className="w-[202px] h-11   rounded-lg p-2 shadow-md border border-gray-200 focus:ring-2 focus:ring-red-300"
                   readOnly
                 />
-                
               </div>
 
               {/* Amount*/}
@@ -254,17 +273,17 @@ const NewCreateReservation = () => {
               <div className="flex flex-col sm:flex-row sm:items-center gap-4">
                 <label className="w-40 text-gray-700">Staff Name</label>
                 <div className="flex flex-col">
-                <input
-                  type="text"
-                  {...register("staffName", {required: "Room is required"})}
-                  placeholder="Please Enter a Name"
-                  className="w-[202px] h-11   rounded-lg p-2 shadow-md border border-gray-200 focus:ring-2 focus:ring-red-300"
-                />
-                {errors.staffName && (
-                  <span className="text-red-600 text-sm">
-                    {errors.staffName.message}
-                  </span>
-                )}
+                  <input
+                    type="text"
+                    {...register("staffName", { required: "Room is required" })}
+                    placeholder="Please Enter a Name"
+                    className="w-[202px] h-11   rounded-lg p-2 shadow-md border border-gray-200 focus:ring-2 focus:ring-red-300"
+                  />
+                  {errors.staffName && (
+                    <span className="text-red-600 text-sm">
+                      {errors.staffName.message}
+                    </span>
+                  )}
                 </div>
               </div>
 
@@ -295,38 +314,39 @@ const NewCreateReservation = () => {
               </button>
             </div>
 
-            {fields.length > 0 && fields.map((item, index) => (
-              <div
-                key={item.id}
-                className="grid grid-cols-1 md:grid-cols-4 gap-10 mb-4 items-center"
-              >
-                <input
-                  {...register(`contacts.${index}.name`)}
-                  placeholder="Name"
-                  className="w-[202px] h-11   rounded-lg p-2 shadow-md border border-gray-200 focus:ring-2 focus:ring-red-300"
-                />
-
-                <input
-                  {...register(`contacts.${index}.phone`)}
-                  placeholder="Phone"
-                  className="w-[202px] h-11   rounded-lg p-2 shadow-md border border-gray-200 focus:ring-2 focus:ring-red-300"
-                />
-
-                <input
-                  {...register(`contacts.${index}.relation`)}
-                  placeholder="Relation"
-                  className="w-[202px] h-11   rounded-lg p-2 shadow-md border border-gray-200 focus:ring-2 focus:ring-red-300"
-                />
-
-                <button
-                  type="button"
-                  onClick={() => remove(index)}
-                  className="text-red-500 underline flex justify-between w-[202px] ml-24 "
+            {fields.length > 0 &&
+              fields.map((item, index) => (
+                <div
+                  key={item.id}
+                  className="grid grid-cols-1 md:grid-cols-4 gap-10 mb-4 items-center"
                 >
-                  <IoIosRemoveCircleOutline size={30} />
-                </button>
-              </div>
-            ))}
+                  <input
+                    {...register(`contacts.${index}.name`)}
+                    placeholder="Name"
+                    className="w-[202px] h-11   rounded-lg p-2 shadow-md border border-gray-200 focus:ring-2 focus:ring-red-300"
+                  />
+
+                  <input
+                    {...register(`contacts.${index}.phone`)}
+                    placeholder="Phone"
+                    className="w-[202px] h-11   rounded-lg p-2 shadow-md border border-gray-200 focus:ring-2 focus:ring-red-300"
+                  />
+
+                  <input
+                    {...register(`contacts.${index}.relation`)}
+                    placeholder="Relation"
+                    className="w-[202px] h-11   rounded-lg p-2 shadow-md border border-gray-200 focus:ring-2 focus:ring-red-300"
+                  />
+
+                  <button
+                    type="button"
+                    onClick={() => remove(index)}
+                    className="text-red-500 underline flex justify-between w-[202px] ml-24 "
+                  >
+                    <IoIosRemoveCircleOutline size={30} />
+                  </button>
+                </div>
+              ))}
           </div>
 
           {/* BUTTONS */}

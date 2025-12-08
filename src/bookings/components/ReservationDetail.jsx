@@ -12,7 +12,7 @@ import { fetchRoomName } from "../../stores/roomSlice";
 const ReservationDetail = () => {
   const { currentReservation, showSelect,
     closeChangeRoom,
-    handleChangeRoomClick } = useReservationDetail();
+    handleChangeRoomClick,setSelectedRoom ,selectedRoom} = useReservationDetail();
 
   const { onCheckout, handleChangeRoom } = useCheckoutRoomChange();
   const {
@@ -26,9 +26,13 @@ const ReservationDetail = () => {
     authData
   } = useCreateReservation();
 
- 
+  
+const roomId = Number(watch("roomId"));
+useEffect(() => {
+  setSelectedRoom(roomId);
+}, [roomId]);
+// console.log("selectedRoom:", selectedRoom);
 
-  const selectedRoom = watch("roomId");
 
   useEffect(() => {
     if (currentReservation?.roomDetails?.no) {
@@ -41,7 +45,6 @@ const ReservationDetail = () => {
     dispatch(fetchRoomName(currentReservation.stayType));
   }
 }, [showSelect]);
-
 
 
   return (
@@ -127,9 +130,11 @@ const ReservationDetail = () => {
               {/* Room Selector */}
               <select
                 {...register("roomId", { valueAsNumber: true })}
+                  value={selectedRoom ?? ""}
+                   onChange={(e) => setSelectedRoom(Number(e.target.value))}
                 className="w-full h-11 rounded-lg p-2 border border-gray-300 shadow-sm focus:ring-2 focus:ring-red-400 focus:border-red-400 transition"
               >
-                <option value="">Select Room</option>
+                {/* <option value="">Select Room</option> */}
                 {Array.isArray(roomListName) &&
                   roomListName.map((roomName) => (
                     <option key={roomName.no} value={Number(roomName.no)}>

@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect } from "react";
 import { useEditReservation } from "../hooks/useEditReservation";
 import { Controller } from "react-hook-form";
 import DatePicker from "react-datepicker";
@@ -22,10 +22,8 @@ const ReservationEdit = () => {
     fields,
     append,
     remove,
-    watch,
+   
   } = useEditReservation();
-
-  console.log("currentReservation is",currentReservation)
 
   return (
     <div className="p-4 sm:p-4 md:p-6 lg:p-6 xl:p-6 mt-6 w-full flex flex-col md:mt-3  ">
@@ -212,16 +210,25 @@ const ReservationEdit = () => {
                 <label className="w-40 text-gray-700">Available Rooms</label>
 
                 <div className="flex flex-col">
-                  <p className="w-[202px] h-11 rounded-lg p-2 shadow-md border border-gray-200 bg-gray-100 flex items-center">
-                    {roomListName?.find(
-                      (room) => room.no === Number(watch("roomId"))
-                    )?.name }
-                  </p>
-
-                  <input
-                    type="hidden"
+                  <select
                     {...register("roomId", { valueAsNumber: true })}
-                  />
+                    className="
+        w-[202px] h-11 rounded-lg p-2 shadow-md 
+        border border-gray-200 
+        focus:ring-2 focus:ring-red-300 
+        appearance-none   /* HIDE select arrow */
+        bg-gray-100 text-gray-500 cursor-not-allowed /* DISABLED STYLE */
+      "
+                    disabled /* MAKE SELECT DISABLED */
+                  >
+                    {/* <option value="">Select Room</option> */}
+                    {Array.isArray(roomListName) &&
+                      roomListName.map((roomName) => (
+                        <option key={roomName.no} value={Number(roomName.no)}>
+                          {roomName.name}
+                        </option>
+                      ))}
+                  </select>
                 </div>
               </div>
 

@@ -16,10 +16,14 @@ export const useEditReservation = () => {
   const navigate = useNavigate();
 
   const [isSending, setIsSending] = useState(false);
-  const { roomListName } = useSelector((state) => state.room);
+const { roomListName } = useSelector((state) => state.room);
   const currentReservation = useSelector(
     (state) => state.reservation.currentReservation
   );
+
+  
+
+
 
   const {
     register,
@@ -48,14 +52,13 @@ export const useEditReservation = () => {
   });
 
   
+const roomId = Number(watch("roomId"));
 
-
-const roomId = watch("roomId");
 const guestCount = watch("noOfGuests") || 1;
 const discountAmount = watch("discountAmount") || 0;
 
 useEffect(() => {
-  if (!roomListName || !roomListName.length) return;
+  if (!roomListName   || !roomListName  .length) return;
 
   const id = Number(roomId);
   const guests = Number(guestCount);
@@ -73,7 +76,7 @@ useEffect(() => {
 
   const finalPrice = calculatePrice(selectedRoom.price, guests, discountAmount);
   setValue("pricePerNight", finalPrice);
-}, [roomId, guestCount, discountAmount, roomListName, setValue]);
+}, [roomId, guestCount, discountAmount, roomListName  , setValue]);
 
 
 useEffect(() => {
@@ -106,9 +109,9 @@ useEffect(() => {
   }, [id, dispatch]);
 
   const handleUpdateReservation = async (data) => {
-    console.log("reservation update data",getDateTime(data.checkInTime))
+    // console.log("reservation update data",getDateTime(data.checkInTime))
 
-     console.log("reservation update data",(data))
+   
     
     
     try {
@@ -137,22 +140,22 @@ useEffect(() => {
     }
   };
 
+
   return {
-    register,
+     register,
     handleSubmit,
     isSubmitting,
     handleUpdateReservation,
     errors,
-    setValue,
     currentReservation,
-    isSending,
     control,
     navigate,
     roomListName,
     fields,
     append,
     remove,
-    watch,
-    roomId
+    isSending
+  
+   
   };
 };
