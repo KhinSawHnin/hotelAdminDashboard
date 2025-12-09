@@ -18,10 +18,15 @@ const StaffListTable = () => {
     currentPage: page,
     totalPages,
     totalItems,
+    
   } = useStaffList();
+   
+  
+
 
   return (
     <>
+   
       <div className=" overflow-x-auto shadow-md rounded mb-4">
         <table className="table-auto w-full text-sm text-left  ">
           <thead>
