@@ -11,34 +11,34 @@ const StaffListTable = () => {
   const {
     staffData,
     loading,
-    error,
     handleDelete,
     isDeleting,
     setPage,
     size,
-    currentPage:page,
+    currentPage: page,
     totalPages,
     totalItems,
-    
-  
   } = useStaffList();
 
   return (
     <>
-      <div className="overflow-x-auto shadow-md rounded  bg-white">
-        <table className="w-full text-sm table-auto border-collapse  rounded-lg ">
+      <div className=" overflow-x-auto shadow-md rounded mb-4">
+        <table className="table-auto w-full text-sm text-left  ">
           <thead>
-            <tr className="bg-[#C51114BD] text-white text-left rounded-lg px-4 font-serif">
-              <th className="p-3 font-serif">No.</th>
-              <th className="p-3 font-serif">Image</th>
-              <th className="p-3 font-serif">Name</th>
-              {/* <th className="p-3 font-serif">Email</th> */}
-              <th className="p-3 font-serif">NRC</th>
-              <th className="p-3 font-serif">Date of Birth</th>
-              <th className="p-3 font-serif">Joined Date</th>
-              <th className="p-3 font-serif">Position</th>
+            <tr
+              className="bg-[#C51114BD]   text-white text-center rounded-lg px-4 font-serif"      
+   
+            >
+              <th className="p-3 font-serif lg:text-nowrap md:text-sm ">No.</th>
+              <th className="p-3 font-serif lg:text-nowrap md:text-sm">Image</th>
+              <th className="p-3 font-serif lg:text-nowrap md:text-sm">Name</th>
+              {/* <th className="p-3 font-serif lg:text-nowrap">Email</th> */}
+              <th className="p-3 font-serif lg:text-nowrap md:text-sm">NRC</th>
+              <th className="p-3 font-serif lg:text-nowrap md:text-nowrap md:text-sm" >Date of Birth</th>
+              <th className="p-3 font-serif lg:text-nowrap md:text-nowrap md:text-sm">Joined Date</th>
+              <th className="p-3 font-serif lg:text-nowrap">Position</th>
 
-              <th className="p-3 font-serif">Action</th>
+              <th className="p-3 font-serif lg:text-nowrap">Action</th>
             </tr>
           </thead>
           <tbody>
@@ -51,28 +51,34 @@ const StaffListTable = () => {
             ) : staffData?.length === 0 ? (
               <tr>
                 <td colSpan="11" className="py-5 text-center text-[#C51114BD]">
-                 <NotFoundData/>
+                  <NotFoundData />
                 </td>
               </tr>
             ) : (
-             Array.isArray(staffData) &&
-              staffData.map((staff,idx) => (
-               <StaffListRow staff={staff} key={staff.id}  handleDelete={handleDelete} isDeleting={isDeleting} idx={idx} no={page * size + idx + 1}/>
+              Array.isArray(staffData) &&
+              staffData.map((staff, idx) => (
+                <StaffListRow
+                  staff={staff}
+                  key={staff.id}
+                  handleDelete={handleDelete}
+                  isDeleting={isDeleting}
+                  idx={idx}
+                  no={page * size + idx + 1}
+                />
               ))
             )}
           </tbody>
         </table>
       </div>
       <div className="mt-2">
-            <Pagination
-              currentPage={page} // 0-based page index
-              totalPages={totalPages} // total page count
-              size={size} // items per page
-              totalItems={totalItems} // total count of items
-              handlePageChange={setPage} // page click handler
-            
-            />
-          </div>
+        <Pagination
+          currentPage={page} // 0-based page index
+          totalPages={totalPages} // total page count
+          size={size} // items per page
+          totalItems={totalItems} // total count of items
+          handlePageChange={setPage} // page click handler
+        />
+      </div>
     </>
   );
 };

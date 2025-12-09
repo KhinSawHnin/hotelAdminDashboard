@@ -21,17 +21,17 @@ const useBalanceSheet = () => {
 //  console.log("month",month)
   const generateMonthYearList =()=>{
     const list =[];
-    for (let i=0; i < 12; i++){
+    for (let i=0; i <= 12; i++){
         const date =new Date(currentYear, currentMonth + i, 1);
         const monthName=months[date.getMonth()];
         list.push({
             value: `${date.getMonth() +1},${date.getFullYear()}`,
             label: `${monthName},${date.getFullYear()}`
-        });
+        });                  
     }
     return list
   }
-  const monthYearList =generateMonthYearList();
+    const monthYearList =generateMonthYearList();
     const balanceSheet = useSelector((state)=>state.finance.balanceSheet || []);
     const loading =useSelector((state)=>state.finance.loading);
     useEffect(()=>{

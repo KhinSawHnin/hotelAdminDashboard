@@ -36,19 +36,19 @@ const BalanceSheet = () => {
         <div className="flex flex-col gap-4 ">
           <h2 className="text-white text-xl font-serif">Total Income</h2>
           <h2 className="text-white text-xl font-semibold">
-            {balanceSheet?.totalIncome} <span className="font-serif">MMK</span>
+            {balanceSheet?.totalIncome.toLocaleString()} <span className="font-serif">MMK</span>
           </h2>
         </div>
         <div className="flex flex-col gap-4">
           <h2 className="text-white text-xl font-serif">Total Expenses</h2>
           <h2 className="text-white text-xl font-semibold">
-            {balanceSheet?.totalExpense} <span className="font-serif">MMK</span>
+            {balanceSheet?.totalExpense.toLocaleString()} <span className="font-serif">MMK</span>
           </h2>
         </div>
         <div className="flex flex-col gap-4">
           <h2 className="text-white text-xl font-serif">Net Profit</h2>
           <h2 className="text-white text-xl font-semibold">
-            {balanceSheet?.profit} <span className="font-serif">MMK</span>
+            {balanceSheet?.profit.toLocaleString()} <span className="font-serif">MMK</span>
           </h2>
         </div>
       </div>
@@ -78,9 +78,9 @@ const BalanceSheet = () => {
                   <tr key={i} className="hover:bg-gray-100 h-[50px] text-black">
                     <td className="p-4 font-serif">{i + 1}</td>
                     <td className="p-4 font-serif">{daily?.date}</td>
-                     <td className="p-4 font-serif">{daily?.totalIncomes}</td>
-                     <td className="p-4 font-serif">{daily?.totalExpenses}</td>
-                     <td className="p-4 font-serif">{daily?.dailyProfit}</td>
+                     <td className="p-4 font-serif">{daily?.totalIncomes.toLocaleString()}</td>
+                     <td className="p-4 font-serif">{daily?.totalExpenses.toLocaleString()}</td>
+                     <td className="p-4 font-serif">{daily?.dailyProfit.toLocaleString()}</td>
                   </tr>
                 ))}
               </>

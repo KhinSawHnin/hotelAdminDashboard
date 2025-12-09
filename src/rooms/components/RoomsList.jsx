@@ -68,11 +68,12 @@ const RoomsList = () => {
                       <span
                         className={`px-2 py-1 rounded-lg ${
                           room.currentStatus === "AVAILABLE"
-                            ? "bg-regal-pink"
+                            ? "bg-[#00b300]"
                             : room.currentStatus === "IN_SERVICE"
-                            ? "bg-[#ea88b2]"
-                            : room.currentStatus === "NORMAL_STAY" ?"bg-blue-500"
-                            : room.currentStatus === "LONG_STAY"? "bg-yellow-500"
+                            ? "bg-[#ffb31a]"
+                            : room.currentStatus === "NORMAL_STAY" ?"bg-[#cc66ff]"
+                            : room.currentStatus === "LONG_STAY"? "bg-[#ff6699]"
+                            :room.currentStatus ===  "BOOKING" ? "bg-[#66ccff]"
                             : "bg-gray-500"
                         }`}
                       >

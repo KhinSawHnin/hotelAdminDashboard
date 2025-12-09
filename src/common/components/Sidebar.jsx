@@ -1,4 +1,4 @@
-// Sidebar.jsx
+// // Sidebar.jsx
 import React, { useEffect, useState } from "react";
 import login_form from "../../assets/login_form.png";
 import { TbChartHistogram } from "react-icons/tb";
@@ -16,18 +16,27 @@ import refundIcon from "../../assets/gridicons_refund.svg";
 import payment from "../../assets/payment.svg";
 import { FaAngleDown, FaAngleUp } from "react-icons/fa";
 import { HiBookOpen } from "react-icons/hi";
-import { IoMdListBox } from "react-icons/io";
+import { IoMdClose, IoMdListBox } from "react-icons/io";
 import useToggleMenus from "../hooks/useToggleMenu";
+import { useResponsive } from "../hooks/useResponsive";
+import { RxHamburgerMenu } from "react-icons/rx";
+import { useLogout } from "../../auth/hooks/useLogout";
 
-const Sidebar = ({  onClose }) => {
+const Sidebar = () => {
   const location = useLocation();
   const currentPath = location.pathname;
 
-    const { toggleMenu, isOpen } = useToggleMenus();
-   const authData = JSON.parse(localStorage.getItem("authData") || "{}");
-// useEffect(() => {
-//   resetMenus(); 
-// }, [location.pathname]);
+  const { toggleMenu, isOpen } = useToggleMenus();
+
+  const { sidebarOpen, phoneToggleMenu, closeMenuIcon } = useResponsive();
+
+  const authData = JSON.parse(localStorage.getItem("authData") || "{}");
+
+  const { handleLogout } = useLogout();
+
+  // useEffect(() => {
+  //   resetMenus();
+  // }, [location.pathname]);
 
   const link = (path) => {
     // Finance submenu paths
@@ -45,9 +54,9 @@ const Sidebar = ({  onClose }) => {
           currentPath.startsWith("/dashboard/guests_records") ||
           currentPath.startsWith("/dashboard/guests_edit") ||
           currentPath.startsWith("/dashboard/guests_detail")
-           : path === "/dashboard/reservation"
+        : path === "/dashboard/reservation"
         ? currentPath === "/dashboard/reservation" ||
-        currentPath.startsWith("/dashboard/reservation_register") ||
+          currentPath.startsWith("/dashboard/reservation_register") ||
           currentPath.startsWith("/dashboard/reservation_records") ||
           currentPath.startsWith("/dashboard/reservation_edit") ||
           currentPath.startsWith("/dashboard/reservation_detail")
@@ -62,13 +71,14 @@ const Sidebar = ({  onClose }) => {
           currentPath.startsWith("/dashboard/rooms-detail")
         : currentPath === path;
 
-    return `inline-flex items-center gap-2 pl-3 py-1 sm:py-3 md:py-2 lg:py-1.5 md:px-4 rounded-lg shadow-lg transition-colors duration-200 ${
+        //navlink
+
+    return `inline-flex items-center gap-2 pl-3 py-2.5 px-2 md:py-3.5 lg:py-2.5 2xl:py-1.5  md:px-4 rounded-lg shadow-lg transition-colors duration-200 ${
       isActive
         ? "bg-red-700 text-white"
         : "text-red-700 bg-white hover:bg-red-700 hover:text-white"
     }`;
   };
- 
 
   useEffect(() => {
     if (currentPath.startsWith("/dashboard/balance_sheet")) {
@@ -122,10 +132,9 @@ const Sidebar = ({  onClose }) => {
     },
   ];
 
-   //reservation
+  //reservation
   const reservationSubmenu = [
-    
-     {
+    {
       icon: <IoMdListBox className="size-5" />,
       name: "Reservation List",
       path: "/dashboard/reservation",
@@ -139,20 +148,30 @@ const Sidebar = ({  onClose }) => {
 
   return (
     <>
-      {/* Overlay for mobile */}
-      {isOpen && (
-        <div className="fixed inset-0 z-50 lg:hidden" onClick={onClose} />
+      {/* Overlay click close */}
+      {sidebarOpen && (
+        <div className="fixed inset-0 z-40 lg:hidden" onClick={closeMenuIcon} />
+      )}
+      {/* Mobile Hamburger Button */}
+      {!sidebarOpen && (
+        <button
+          onClick={phoneToggleMenu}
+          className="fixed top-4 left-4 z-50 bg-red-700 text-white p-3 rounded-lg shadow-xl lg:hidden"
+        >
+          <RxHamburgerMenu className="w-6 h-6" />
+        </button>
       )}
 
       <div
-        className={`fixed lg:static z-50 top-0 left-0 h-screen lg:h-screen flex flex-col  
-          w-[45%] sm:w-2/5 md:w-2/5 lg:w-1/6 xl:w-1/5
-          transform transition-transform duration-300 ease-in-out
-          bg-regal-pink font-serif 
-          ${isOpen ? "translate-x-0" : "-translate-x-full"} lg:translate-x-0`}
+        className={`fixed lg:static top-0 left-0 h-screen flex flex-col bg-regal-pink font-serif
+    transition-transform duration-300 ease-in-out z-[100]
+    w-[60%] sm:w-[40%] md:w-[45%] lg:w-[30%] xl:w-[27%] 2xl:w-[20%]
+          ${
+            sidebarOpen ? "translate-x-0" : "-translate-x-full"
+          } lg:translate-x-0`}
       >
         {/* Desktop profile */}
-        <div className="hidden lg:flex items-center gap-4 p-4 lg:pl-8">
+        {/* <div className="hidden lg:flex items-center gap-4 p-4 lg:pl-8">
           <img
             src={login_form}
             alt="Profile"
@@ -162,26 +181,47 @@ const Sidebar = ({  onClose }) => {
             <h2 className="text-white text-2xl lg:text-xl">Chan Myae</h2>
             <p className="text-white text-xl lg:text-lg">Guest House</p>
           </div>
+        </div> */}
+        <div className="hidden lg:flex items-center gap-4 pt-4 lg:pl-12">
+          <img
+            src={login_form}
+            alt="Profile"
+            className="w-14 h-14 rounded-full"
+          />
+          <div>
+            <h2 className="text-white text-2xl lg:text-xl">Chan Myae</h2>
+            <p className="text-white text-lg lg:text-base">Guest House</p>
+          </div>
         </div>
 
         {/* Mobile/Tablet date */}
-        <h2 className="lg:hidden text-center md:text-2xl md:mt-4 sm:my-3 sm:text-center md:mb-3 md:text-center  text-white font-semibold px-6 pt-4 sm:text-lg">
-          {formatCreatedAt(Date.now())}
-        </h2>
+        {/* Close Button */}
+        <div className="flex items-center justify-center md:justify-center md:items-center relative">
+          <button
+            onClick={closeMenuIcon}
+            className="absolute top-4 right-4 md:top-4 md:right-10 text-primary hover:text-red-500 focus:outline-none lg:hidden bg-white rounded-2xl mt-1.5 md:mt-2"
+          >
+            <IoMdClose className="text-2xl md:text-3xl" />
+          </button>
+
+          <h2 className="lg:hidden text-center md:text-left text-lg sm:text-xl md:text-2xl text-white px-6 pt-4 my-1.5">
+            {formatCreatedAt(Date.now())}
+          </h2>
+        </div>
 
         {/* Links */}
-        <div className="flex flex-col flex-1 gap-4 md:gap-5 lg:px-14  px-6 py-4 sm:px-14 overflow-auto z-80 ">
+        <div className="flex flex-col flex-1 gap-4 md:gap-5 lg:px-14  px-6 py-4 sm:px-14 overflow-auto z-80 xl:mt-6 2xl:mt-4">
           <Link to="/dashboard" className={link("/dashboard")}>
             <TbChartHistogram className="w-6 h-6" />
             <span className="text-sm md:text-xl">Dashboard</span>
-          </Link>
+          </Link> 
 
           {/* //reservation */}
-                  <div className="flex flex-col">
+          <div className="flex flex-col">
             {/* Finance main button */}
             <button
               // onClick={handleReservationOpen}
-               onClick={() => toggleMenu("reservation")} // use hook toggleMenu
+              onClick={() => toggleMenu("reservation")} // use hook toggleMenu
               className={`${link("/dashboard/reservation", {
                 matchPrefix: true,
               })} rounded-t-lg`}
@@ -200,20 +240,20 @@ const Sidebar = ({  onClose }) => {
                   <Link
                     key={item.path}
                     to={item.path}
-                    className={`pl-6 py-2 text-sm transition-colors flex items-center gap-2 border-b  ${
+                    className={`pl-6 py-2 text-sm transition-colors flex items-center gap-2 border-b ${
                       currentPath === item.path
                         ? "bg-gray-200 text-red-700"
                         : "text-red-700 hover:bg-red-100"
                     }`}
                   >
                     {item.icon}
-                    <span className="text-lg">{item.name}</span>
+                    <span className="text-sm md:text-xl 2xl:text-lg">{item.name}</span>
                   </Link>
                 ))}
               </div>
             )}
           </div>
-         
+
           <Link to="/dashboard/rooms" className={link("/dashboard/rooms")}>
             <MdOutlineBedroomParent className="w-6 h-6" />
             <span className="text-sm md:text-xl">Rooms</span>
@@ -223,7 +263,7 @@ const Sidebar = ({  onClose }) => {
           <div className="flex flex-col">
             {/* Finance main button */}
             <button
-               onClick={() => toggleMenu("guest")} // use hook toggleMenu
+              onClick={() => toggleMenu("guest")} // use hook toggleMenu
               className={`${link("/dashboard/guests", {
                 matchPrefix: true,
               })} rounded-t-lg`}
@@ -249,7 +289,7 @@ const Sidebar = ({  onClose }) => {
                     }`}
                   >
                     {item.icon}
-                    <span className="text-lg">{item.name}</span>
+                    <span className="text-sm md:text-lg">{item.name}</span>
                   </Link>
                 ))}
               </div>
@@ -257,60 +297,63 @@ const Sidebar = ({  onClose }) => {
           </div>
 
           {/* Finance Dropdown */}
-          {authData.response.role!=="STAFF" && (
-          <div className="flex flex-col">
-            {/* Finance main button */}
-            
-            <button
-              onClick={() => toggleMenu("finance")}
-              className={`${link("/dashboard/finance", {
-                matchPrefix: true,
-              })} rounded-t-lg`}
-            >
-              <TbReportMoney className="w-6 h-6" />
-              <span className="text-sm md:text-xl">Finance</span>
-              <span className="ml-auto">
-                {isOpen("finance") ? <FaAngleUp /> : <FaAngleDown />}
-              </span>
-            </button>
-            
-            {/* Finance submenu */}
-            {isOpen("finance")  && (
-              
-              <div className="flex flex-col bg-white rounded-lg overflow-hidden ">
-                {financeSubmenu.map((item) => (
-                  <Link
-                    key={item.path}
-                    to={item.path}
-                    className={`pl-6 py-2 text-sm transition-colors flex items-center gap-2 border-b  ${
-                      currentPath === item.path
-                        ? "bg-gray-200 text-red-700"
-                        : "text-red-700 hover:bg-red-100"
-                    }`}
-                  >
-                    {item.icon}
-                    <span className="text-lg">{item.name}</span>
-                  </Link>
-                ))}
-              </div>
-            )}
-          </div>
-            )}
-            {authData.response.role!=="STAFF" && (
-          <Link to="/dashboard/staff" className={link("/dashboard/staff")}>
-            <PiUserListLight className="w-6 h-6" />
-            <span className="text-sm md:text-xl">Staff</span>
-          </Link>
-            )}
+          {authData?.response?.role !== "STAFF" && (
+            <div className="flex flex-col">
+              {/* Finance main button */}
+
+              <button
+                onClick={() => toggleMenu("finance")}
+                className={`${link("/dashboard/finance", {
+                  matchPrefix: true,
+                })} rounded-t-lg`}
+              >
+                <TbReportMoney className="w-6 h-6" />
+                <span className="text-sm md:text-xl">Finance</span>
+                <span className="ml-auto">
+                  {isOpen("finance") ? <FaAngleUp /> : <FaAngleDown />}
+                </span>
+              </button>
+
+              {/* Finance submenu */}
+              {isOpen("finance") && (
+                <div className="flex flex-col bg-white rounded-lg overflow-hidden ">
+                  {financeSubmenu.map((item) => (
+                    <Link
+                      key={item.path}
+                      to={item.path}
+                      className={`pl-6 py-2 text-sm transition-colors flex items-center gap-2 border-b  ${
+                        currentPath === item.path
+                          ? "bg-gray-200 text-red-700"
+                          : "text-red-700 hover:bg-red-100"
+                      }`}
+                    >
+                      {item.icon}
+                      <span className="text-sm md:text-xl">{item.name}</span>
+                    </Link>
+                  ))}
+                </div>
+              )}
+            </div>
+          )}
+          {authData?.response?.role !== "STAFF" && (
+            <Link to="/dashboard/staff" className={link("/dashboard/staff")}>
+              <PiUserListLight className="w-6 h-6" />
+              <span className="text-sm md:text-xl">Staff</span>
+            </Link>
+          )}
         </div>
 
         {/* Logout (mobile/tablet) */}
-        <div className="flex flex-col items-center lg:hidden px-6 py-4 md:mb-4  border-t border-red-600">
+        <button
+          type="button"
+          onClick={handleLogout}
+          className="flex flex-col items-center lg:hidden px-6 py-4 md:mb-4  border-t border-red-600"
+        >
           <IoLogOutOutline className="w-6 h-6 sm:w-7 sm:h-7 text-white md:size-9" />
           <span className="text-xs sm:text-sm md:text-base text-white">
             Logout
           </span>
-        </div>
+        </button>
       </div>
     </>
   );

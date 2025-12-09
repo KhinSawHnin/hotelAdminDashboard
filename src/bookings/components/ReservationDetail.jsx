@@ -7,9 +7,12 @@ import { useCheckoutRoomChange } from "../hooks/useCheckoutRoomChange";
 import { useCreateReservation } from "../hooks/useCreateReservation";
 import { BiX } from "react-icons/bi";
 import RefundPopup from "../../finance/components/RefundPopup";
+import { fetchRoomName } from "../../stores/roomSlice";
 
 const ReservationDetail = () => {
-  const { currentReservation } = useReservationDetail();
+  const { currentReservation, showSelect,
+    closeChangeRoom,
+    handleChangeRoomClick,setSelectedRoom ,selectedRoom} = useReservationDetail();
 
   const { onCheckout, handleChangeRoom } = useCheckoutRoomChange();
   const {
@@ -17,23 +20,32 @@ const ReservationDetail = () => {
     roomListName,
     watch,
     setValue,
-    handleChangeRoomClick,
-    showSelect,
-    closeChangeRoom,
     open,
     setOpen,
+    dispatch,
     authData
   } = useCreateReservation();
 
-  const selectedRoom = watch("roomId");
+  
+const roomId = Number(watch("roomId"));
+useEffect(() => {
+  setSelectedRoom(roomId);
+}, [roomId]);
+// console.log("selectedRoom:", selectedRoom);
+
 
   useEffect(() => {
     if (currentReservation?.roomDetails?.no) {
-      setValue("roomId", currentReservation?.roomDetails?.no);
+      setValue("roomId",Number(currentReservation.roomDetails.no));
     }
   }, [currentReservation, setValue]);
 
-  // console.log(" currentReservation is :", currentReservation);
+ useEffect(() => {
+  if (showSelect && currentReservation?.stayType) {
+    dispatch(fetchRoomName(currentReservation.stayType));
+  }
+}, [showSelect]);
+
 
   return (
     <div className="p-6 w-full">
@@ -118,12 +130,14 @@ const ReservationDetail = () => {
               {/* Room Selector */}
               <select
                 {...register("roomId", { valueAsNumber: true })}
+                  value={selectedRoom ?? ""}
+                   onChange={(e) => setSelectedRoom(Number(e.target.value))}
                 className="w-full h-11 rounded-lg p-2 border border-gray-300 shadow-sm focus:ring-2 focus:ring-red-400 focus:border-red-400 transition"
               >
-                <option value="">Select Room</option>
+                {/* <option value="">Select Room</option> */}
                 {Array.isArray(roomListName) &&
                   roomListName.map((roomName) => (
-                    <option key={roomName.no} value={roomName.no}>
+                    <option key={roomName.no} value={Number(roomName.no)}>
                       {roomName.name}
                     </option>
                   ))}
@@ -308,26 +322,26 @@ const ReservationDetail = () => {
                 {[
                   {
                     label: "Price Per Night",
-                    value: currentReservation?.pricePerNight || "None",
+                    value: currentReservation?.pricePerNight || 0,
                     highlight: true,
                     color: "text-blue-600",
                   },
                   {
                     label: "Deposit Amount",
-                    value: currentReservation?.depositAmount || "None",
+                    value: currentReservation?.depositAmount || 0,
                     highlight: true,
                     color: "text-[#C39596]",
                   },
                   {
                     label: "Total Price",
-                    value: currentReservation?.totalPrice || "None",
+                    value: currentReservation?.totalPrice || 0,
                     highlight: true,
                     color: "text-black",
                   },
 
                   {
                     label: "Left Price",
-                    value: currentReservation?.leftPrice || "None",
+                    value: currentReservation?.leftPrice || 0,
                     highlight: true,
                     color: "text-red-600",
                   },
