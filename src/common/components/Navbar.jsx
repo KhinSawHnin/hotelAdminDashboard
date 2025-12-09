@@ -28,11 +28,14 @@ const Navbar = ({ onMenuClick }) => {
 
     {/* Mobile profile image */}
     <div className="lg:hidden text-red-700 text-2xl">
-      <img
-        src={login_form}
-        alt="Profile"
-        className="w-16 rounded-full"
-      />
+      <button
+          type="button"
+          onClick={handleLogout}
+          className="flex items-center flex-col gap-2 cursor-pointer hover:bg-regal-pink hover:p-1 hover:rounded-lg hover:text-white"
+        >
+          <IoLogOutOutline className="w-6 h-6" />
+          <span className="text-base">Logout</span>
+        </button>
     </div>
 
     {/* Desktop / Laptop: Date + Email + Logout */}
