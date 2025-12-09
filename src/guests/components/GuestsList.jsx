@@ -15,13 +15,14 @@ const GuestsList = () => {
   const { searchRef, clearSearchInput, searchInput, handleInputChange,authData, } =useGuestList();
  
   return (
-    <div className="flex justify-between  items-start mt-6 px-5 pt-6  w-full">
-      {/* Tabs */}
-      <div className="flex gap-0">
+    <div className="p-6 mt-6 w-full">
+      <div className="flex justify-between  items-start  w-full">
+        {/* Tabs */}
+        <div className="flex gap-0">
         <Link
         
           to={"/dashboard/guests"}
-          className={`px-6 py-1.5 text-md font-medium transition-all rounded-s-lg shadow font-serif ${
+         className={`px-6 py-1.5 text-md font-medium transition-all rounded-s-lg shadow font-serif ${
             location.pathname === "/dashboard/guests"
               ? "bg-[#C51114BD] text-white shadow-xl"
               : "bg-white text-[#b33e3e] shadow-md "
@@ -32,7 +33,7 @@ const GuestsList = () => {
         <Link
          
           to={authData.response.role !== "STAFF" ? "/dashboard/guests_register" : "#"}
-          className={`px-4 py-1.5 text-md font-medium transition-all rounded-e-lg shadow font-serif ${
+         className={`px-4 py-1.5 text-md font-medium transition-all rounded-e-lg shadow font-serif ${
             location.pathname === "/dashboard/guests_register"
               ? "bg-[#C51114BD] text-white shadow-xl "
               : "bg-white text-[#b33e3e]  shadow-md"
@@ -70,6 +71,7 @@ const GuestsList = () => {
           </div>
         </div>
       )}
+    </div>
     </div>
   );
 };
