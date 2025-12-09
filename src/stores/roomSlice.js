@@ -53,12 +53,15 @@ export const fetchRoomName = createAsyncThunk(
         headers: getAuthHeader(),
       });
 
+      // console.log("api response is",response.data)
+
       return response.data;
     } catch (error) {
       return rejectWithValue(error);
     }
   }
 );
+
 
 //change room status 
 export const changeRoomStatus =createAsyncThunk(
@@ -70,6 +73,7 @@ export const changeRoomStatus =createAsyncThunk(
           headers:getAuthHeader()
         }
       )
+      // console.log("api response is",response.data)
       toast.success(response.data.message)
       return response.data
     }catch(err){
@@ -151,13 +155,14 @@ const roomSlice = createSlice({
       })
       .addCase(fetchRoomName.fulfilled, (state, action) => {
         state.loading = false;
-        state.roomListName = action.payload.response || {};
+        state.roomListName = action.payload.response || [];
       })
       .addCase(fetchRoomName.rejected, (state, action) => {
         state.loading = false;
         state.error = action.payload;
       })
 
+     
       .addCase(changeRoomStatus.pending,(state)=>{
         state.loading=true;
         state.error=null;

@@ -1,72 +1,45 @@
-import { useDispatch, useSelector } from "react-redux";
-
-import { useForm } from "react-hook-form";
-import { createReservation } from "../../stores/reservationSlice";
 import { useEffect, useState } from "react";
-import { fetchRoomName } from "../../stores/roomSlice";
-
+import { useDispatch, useSelector } from "react-redux";
+import { useForm, useFieldArray } from "react-hook-form";
 import { useNavigate } from "react-router-dom";
-import { useFieldArray } from "react-hook-form";
+
+import { createReservation } from "../../stores/reservationSlice";
+import { fetchRoomName } from "../../stores/roomSlice";
 import { getDateTime } from "../../utils/date";
 import { useGuestList } from "../../guests/hooks/useGuestList";
 
-
-export const calculatePrice = (basePrice, guestCount, discount = 0) => {
-
-  
-  const price =
-    basePrice === 24000
-      ? guestCount === 1
-        ? 24000
-        : guestCount === 2
-        ? 24000 + 15000
-        : 0
-      : basePrice === 30000
-      ? guestCount === 1
-        ? 30000
-        : guestCount === 2
-        ? 30000 + 15000
-        : 0
-      : basePrice === 34000
-      ? guestCount === 1
-        ? 24000
-        : guestCount === 2
-        ? 34000
-        : guestCount === 3
-        ? 34000 + 15000
-        : 0
-      : basePrice === 40000
-      ? guestCount === 1
-        ? 30000
-        : guestCount === 2
-        ? 40000
-        : guestCount === 3
-        ? 40000 + 15000
-        : 0
-      : basePrice === 48000
-      ? guestCount === 1
-        ? 43000
-        : guestCount === 2
-        ? 48000
-        : guestCount === 3
-        ? 48000+12000
-        : guestCount === 4
-        ? 48000+22000
-        : 0
-      : basePrice;
-
-  return price - discount;
+// --- PRICE RULES ---
+const PRICE_RULES = {
+  24000: { 1: 24000, 2: 24000 + 15000 },
+  30000: { 1: 30000, 2: 30000 + 15000 },
+  34000: { 1: 24000, 2: 34000, 3: 34000 + 15000 },
+  40000: { 1: 35000, 2: 40000, 3: 40000 + 15000 },
+  48000: { 1: 43000, 2: 48000, 3: 48000 + 12000, 4: 48000 + 22000 },
 };
 
+const getGuestLimit = (basePrice) => {
+  // console.log("getGuestLimit basePrice:", basePrice);
+  if (!PRICE_RULES[basePrice]) return 1;
+  return Object.keys(PRICE_RULES[basePrice]).length;
+};
+// console.log(getGuestLimit(48000));
+// console.log(getGuestLimit("48000"));
+// --- Price calculation helper ---
+export const calculatePrice = (basePrice, guestCount = 1, discount = 0) => {
+  const numericBase = Number(basePrice) || 0;
+  const numericGuests = Math.max(1, Number(guestCount) || 1);
+  const rules = PRICE_RULES[numericBase];
 
-// console.log(calculatePrice(24000, 2, 5000)); // 24000 + 15000 - 5000 = 34000
-// console.log(calculatePrice(43000, 3, 10000)); // 60000 - 10000 = 50000
+  const price = rules ? rules[numericGuests] ?? numericBase : numericBase;
+  return Math.max(0, price - Number(discount || 0));
+};
 
 export const useCreateReservation = (onSuccess) => {
   const dispatch = useDispatch();
-  const navigate=useNavigate();
-  const [open,setOpen]=useState(false);
-   const {
+  const navigate = useNavigate();
+  const [open, setOpen] = useState(false);
+
+  const {
     register,
     handleSubmit,
     control,
@@ -75,29 +48,28 @@ export const useCreateReservation = (onSuccess) => {
     watch,
     setValue,
   } = useForm({
-  defaultValues: {
-    roomId: "",
-     contacts: [
-        // { name: "", phone: "", relation: "" }
-      ],
+    defaultValues: {
+      roomId: "",
+      contacts: [],
       discountAmount: 0,
-  },
-});
+      noOfGuests: 1,
+      pricePerNight: 0,
+    },
+  });
 
-const { fields, append, remove } = useFieldArray({
-  control,
-  name: "contacts",
-});
+  const { fields, append, remove } = useFieldArray({
+    control,
+    name: "contacts",
+  });
   const authData = JSON.parse(localStorage.getItem("authData") || "{}");
   const [message, setMessage] = useState("");
   // const [showCreateGuestBtn, setShowCreateGuestBtn] = useState(false);
   const [showSelect, setShowSelect] = useState(false);
   const { guestData } = useGuestList();
   const { roomListName } = useSelector((state) => state.room);
-  // if (!roomListName) return;
-  // console.log("GuestList", guestData)
-  // console.log("roomListName:",roomListName)
+ 
 
+  // --- Watched fields ---
   const roomType = watch("stayType");
   const guestName = watch("guestName");
   const guestNrc = watch("guestNrc");
@@ -105,110 +77,104 @@ const { fields, append, remove } = useFieldArray({
   const roomId = watch("roomId");
   const discountAmount = watch("discountAmount") || 0;
 
-  // Dynamic check while typing
+  // --- Effects ---
+
+  // Fetch room list when roomType changes
   useEffect(() => {
-    if (!guestName || !guestNrc) {
-      setMessage("");
-      // setShowCreateGuestBtn(false);
-      return;
-    }
-
-    const exists = guestData.find(
-      (guest) =>
-        guest.name.toLowerCase() === guestName.toLowerCase() &&
-        guest.nrc === guestNrc
-    );
-
-    if (!exists) {
-      setMessage("Guest does not exist! New guest will be created ");
-      // setShowCreateGuestBtn(true);
-    } else {
-      setMessage("");
-      // setShowCreateGuestBtn(false);
-    }
-  }, [guestName, guestNrc,guestData]);
-
- useEffect(() => {
     if (roomType) {
       dispatch(fetchRoomName(roomType));
     }
   }, [roomType, dispatch]);
 
-  // Automatically calculate price when roomId or guestCount or discount changes
+  // Dynamic guest existence message
   useEffect(() => {
-    if (roomId && guestCount) {
-      const selectedRoom = roomListName.find((r) => r.no === parseInt(roomId));
-      if (selectedRoom) {
-        const price = calculatePrice(selectedRoom.price, guestCount, discountAmount);
-        setValue("pricePerNight", price);
-      }
+    if (!guestName || !guestNrc) {
+      setMessage("");
+      return;
     }
+
+    const exists =
+      Array.isArray(guestData) &&
+      guestData.some(
+        (g) =>
+          String(g?.name || "").toLowerCase() ===
+            String(guestName).toLowerCase() &&
+          String(g?.nrc || "") === String(guestNrc)
+      );
+
+    setMessage(exists ? "" : "Guest does not exist! New guest will be created");
+  }, [guestName, guestNrc, guestData]);
+
+  // Automatically calculate price based on selected room, guest count, and discount
+  useEffect(() => {
+    if (!roomListName || !roomListName.length) return;
+
+    const id = Number(roomId);
+    const guests = Number(guestCount) || 1;
+
+    if (!id) {
+      setValue("pricePerNight", 0);
+      return;
+    }
+
+    const selectedRoom = roomListName.find((r) => Number(r.no) === id);
+    if (!selectedRoom) {
+      setValue("pricePerNight", 0);
+      return;
+    }
+
+    // Use API base price + PRICE_RULES adjustment
+    const basePrice = selectedRoom.price;
+    const finalPrice = calculatePrice(basePrice, guests, discountAmount);
+    setValue("pricePerNight", finalPrice);
   }, [roomId, guestCount, discountAmount, roomListName, setValue]);
 
-
   const handleNewReservation = async (data) => {
-    console.log("data", data);
-
-    
     try {
-      const newReservationPayload = {
+      const payload = {
         ...data,
-         checkInTime: getDateTime(data.checkInTime),
-        pricePerNight: parseInt(data.pricePerNight),
-        depositAmount: parseInt(data.depositAmount),
-        noOfGuests: parseInt(data.noOfGuests),
-        roomId: parseInt(data.roomId),
+        checkInTime: getDateTime(data.checkInTime),
+        pricePerNight: parseInt(data.pricePerNight || 0, 10),
+        depositAmount: parseInt(data.depositAmount || 0, 10),
+        noOfGuests: parseInt(data.noOfGuests || 1, 10),
+        roomId: parseInt(data.roomId || 0, 10),
       };
-        
-      await dispatch(createReservation(newReservationPayload)).unwrap();
-      navigate("/dashboard/reservation")
+
+      await dispatch(createReservation(payload)).unwrap();
+
       reset();
       if (onSuccess) onSuccess();
-    } catch (error) {
-      console.error(error);
+      navigate("/dashboard/reservation");
+    } catch (err) {
+      console.error("Reservation create failed:", err);
     }
   };
 
-//  const handleCreateGuest = () => {
-//     navigate("/dashboard/guests_register")
-//   };
-
-  const handleChangeRoomClick = () => {
-    setValue("roomId"); 
-   setShowSelect(true);
-  // 
-};
-
-const closeChangeRoom=()=>{
-setShowSelect(false)       
-}
-
-
-
   return {
-  register,
-  handleNewReservation,
-  isSubmitting,
-  errors,
-  handleSubmit,
-  roomListName,
-  control,
-  message,
-  navigate,
-  setValue,
-   watch,
-   handleChangeRoomClick,
-   showSelect, 
-   closeChangeRoom,
-   setShowSelect,
-   fields,        
-   append,        
-   remove,
-   open,
+    register,
+    handleNewReservation,
+    isSubmitting,
+    errors,
+    handleSubmit,
+    roomListName,
+    control,
+    message,
+    navigate,
+    setValue,
+    watch,
+    showSelect,
+    setShowSelect,
+    fields,
+    append,
+    remove,
+    open,
     setOpen,
-   authData,
-  
-
-
-  }
+    authData,
+    dispatch,
+    getGuestLimit,
+  };
 };
+
+//API response မှာရှိတဲ့ price ကို base price အနေနဲ့သုံးပြီး
+
+// PRICE_RULES အရ guest count adjustment ကို dynamic လုပ်ပြီး

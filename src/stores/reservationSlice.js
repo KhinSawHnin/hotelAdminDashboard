@@ -163,7 +163,7 @@ export const changeRoom = createAsyncThunk(
           headers: getAuthHeader(),
         }
       );
-      // console.log("API response:", response.data);
+      console.log("API response:", response.data);
       return response.data;
     } catch (error) {
       const message = error.response?.data?.message || error.message;

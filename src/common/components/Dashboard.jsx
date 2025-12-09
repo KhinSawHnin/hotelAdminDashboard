@@ -16,31 +16,31 @@ const Dashboard = () => {
     eighth: "8th Floor",
   };
   return (
-    <div className="m-5 ">
-      <div className="flex sm:flex-col xs:flex-col xs:gap-6 sm:gap-6  lg:flex-row lg:justify-between items-center my-5 mt-10">
-        <div className="bg-red-700 py-2 rounded-lg items-center justify-center shadow-md hover:bg-red-400 text-white flex flex-col gap-4 sm:w-[100px] lg:w-1/4   ">
+    <div className="m-5 xs:m-0 sm:m-5">
+      <div className="flex sm:flex-col xs:flex-col xs:gap-6 sm:gap-10 md:flex-row  lg:flex-row justify-between items-center my-5 mt-10">
+        <div className="bg-red-700 py-2 rounded-lg items-center justify-center shadow-md hover:bg-red-400 text-white flex flex-col gap-4 md:w-1/4    sm:w-1/2 xs:w-1/2">
           <div className="flex justify-center items-center gap-10">
-            <IoIosPeople className="size-12" />
+            <IoIosPeople className="size-12 md:size-9 sm:size-10" />
             <h1 className="font-semibold text-2xl">
               {dashboardList?.noOfCheckins}
             </h1>
           </div>
-          <h2 className="font-semibold text-2xl font-serif">
+          <h2 className="font-semibold xl:text-2xl lg:text-lg md:text-lg  sm:text-xl font-serif">
             No. of check-ins
           </h2>
         </div>
-        <div className="bg-regal-pink py-2 rounded-lg items-center justify-center shadow-md hover:bg-pink-300 text-white flex flex-col gap-4 w-1/4 ">
+        <div className="bg-regal-pink py-2 rounded-lg items-center justify-center shadow-md hover:bg-pink-300 text-white flex flex-col gap-4 md:w-1/4 sm:w-1/2 xs:w-1/2">
           <div className="flex justify-center items-center gap-8">
-            <TbReportMoney className="size-12" />
+            <TbReportMoney className="size-12 md:size-9 sm:size-10" />
             <h1 className="font-semibold text-2xl">
               {dashboardList?.dailyIncome?.toLocaleString()}{" "}
-              <span className="font-serif">MMK</span>
+              <span className="font-serif xl:text-2xl sm:text-xl">MMK</span>
             </h1>
           </div>
-          <h2 className="font-semibold text-2xl font-serif">Today Revenue</h2>
+          <h2 className="font-semibold xl:text-2xl lg:text-lg md:text-lg  sm:text-xl font-serif">Today Revenue</h2>
         </div>
         {/* donut chart */}
-        <div className="w-2/5 flex justify-center items-center">
+        <div className="w-2/5 xs:w-2/6 flex justify-center items-center">
           <div className="w-[350px] h-[200px]">
             <Doughnut data={data} options={options} />
           </div>
