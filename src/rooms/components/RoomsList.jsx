@@ -70,8 +70,8 @@ const RoomsList = () => {
                           room.currentStatus === "AVAILABLE"
                             ? "bg-regal-pink"
                             : room.currentStatus === "IN_SERVICE"
-                            ? "bg-[#ea88b2]"
-                            : room.currentStatus === "NORMAL_STAY" ?"bg-blue-500"
+                            ? "bg-[#905e38]"
+                            : room.currentStatus === "NORMAL_STAY" ?"bg-yellow-500"
                             : room.currentStatus === "LONG_STAY"? "bg-yellow-500"
                             : "bg-gray-500"
                         }`}

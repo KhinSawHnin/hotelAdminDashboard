@@ -204,7 +204,7 @@ const RoomDetail = () => {
                   }
                   className={`${
                     roomData?.response?.currentStatus === "AVAILABLE"
-                      ? "bg-pink-500 text-white px-3 py-1 rounded-lg"
+                      ? "bg-[#905e38] text-white px-3 py-1 rounded-lg"
                       : "bg-green-500 text-white px-3 py-1 rounded-lg"
                   }`}
                 >

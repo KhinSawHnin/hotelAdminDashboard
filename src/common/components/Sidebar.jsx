@@ -257,7 +257,7 @@ const Sidebar = ({  onClose }) => {
           </div>
 
           {/* Finance Dropdown */}
-          {authData.response.role!=="STAFF" && (
+          {authData?.response?.role!=="STAFF" && (
           <div className="flex flex-col">
             {/* Finance main button */}
             
@@ -296,7 +296,7 @@ const Sidebar = ({  onClose }) => {
             )}
           </div>
             )}
-            {authData.response.role!=="STAFF" && (
+            {authData?.response?.role!=="STAFF" && (
           <Link to="/dashboard/staff" className={link("/dashboard/staff")}>
             <PiUserListLight className="w-6 h-6" />
             <span className="text-sm md:text-xl">Staff</span>
