@@ -95,14 +95,16 @@ const RoomDetail = () => {
                       <span
                         className={`font-medium font-serif ${
                           roomData?.response?.currentStatus === "AVAILABLE"
-                            ? "text-green-500"
+                            ? "text-[#00b300]"
                             : roomData?.response?.currentStatus ===
                               "NORMAL_STAY"
-                            ? "text-sky-500"
+                            ? "text-[#cc66ff]"
                             : roomData?.response?.currentStatus === "LONG_STAY"
-                            ? "text-yellow-500"
+                            ? "text-[#ff6699]"
                             : roomData?.response?.currentStatus === "IN_SERVICE"
-                            ? "text-pink-500"
+                            ? "text-[#ffb31a]"
+                            :roomData?.response?.currentStatus === "BOOKING" 
+                            ? "text-[#66ccff]"
                             : "text-gray-400"
                         }`}
                       >
@@ -204,7 +206,7 @@ const RoomDetail = () => {
                   }
                   className={`${
                     roomData?.response?.currentStatus === "AVAILABLE"
-                      ? "bg-[#905e38] text-white px-3 py-1 rounded-lg"
+                      ? "bg-[#ffb31a] text-white px-3 py-1 rounded-lg"
                       : "bg-green-500 text-white px-3 py-1 rounded-lg"
                   }`}
                 >
