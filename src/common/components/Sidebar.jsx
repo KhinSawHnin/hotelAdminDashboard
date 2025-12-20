@@ -214,14 +214,14 @@ const Sidebar = () => {
           </div>
 
           {/* /* Center: Date for Desktop (optional clean look)  */}
-          <div className="hidden lg:block">
+          {/* <div className="hidden lg:block">
             <h2
               className="text-xl font-medium text-white/90 tracking-wider 
                    bg-white/5 px-6 py-2 rounded-full backdrop-blur-sm border border-white/10"
             >
               {formatCreatedAt(Date.now())}
             </h2>
-          </div>
+          </div> */}
 
           {/* Right: Close Button (Mobile & Tablet only) */}
           <button
