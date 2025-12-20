@@ -2,11 +2,12 @@ import { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { deleteReservation, fetchReservation } from "../../stores/reservationSlice";
 import { useForm } from "react-hook-form";
+import { usePopup } from "../../common/hooks/usePopup";
 
 
 export const useReservationList = () => {
   const dispatch = useDispatch();
-  
+  const deletePopup=usePopup();
 
   const { reservationData, loading, error, totalPages, totalItems } =useSelector(state => state.reservation);
 
@@ -18,6 +19,13 @@ const authData = JSON.parse(localStorage.getItem("authData") || "{}");
 const [page, setPage] = useState(0);
   const [size, setSize] = useState(10);
 
+     const handleDeletePopup=()=>{
+    deletePopup.open();
+  }
+  const handleDeleteCancel=()=>{
+    deletePopup.close();
+  }
+
  const handleDelete=async(rId)=>{
     //   console.log("handleDelete called with id:", sId);
        if (!rId) return;
@@ -26,6 +34,7 @@ const [page, setPage] = useState(0);
         setIsDeleting(true);
         await dispatch(deleteReservation(rId)).unwrap();
        dispatch(fetchReservation({ page:0, size: 12 }));
+          deletePopup.close();
        } catch (err) {
       console.error("Delete failed:", err);
     } finally {
@@ -55,6 +64,10 @@ const [page, setPage] = useState(0);
     handleDelete,
     isDeleting,
     control,
-    authData
+    authData,
+    deletePopup,
+    handleDeletePopup,
+    handleDeleteCancel
+    
   };
 };

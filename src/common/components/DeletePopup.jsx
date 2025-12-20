@@ -4,7 +4,7 @@ import { CgSpinner } from "react-icons/cg";
 const DeletePopup = ({handleDelete,handleDeleteCancel,isDeleting}) => {
    
   return (
-    <div className="fixed inset-0 bg-black/70 z-[1000] grid place-items-center p-4">
+    <div className="fixed inset-0 bg-black/40 z-[1000] grid place-items-center p-4">
       <div className="bg-white  rounded-xl shadow-2xl max-w-md w-full p-6 animate-scaleIn">
         <div className="flex flex-col items-start ">
         <h3 className="text-xl font-bold mb-3">Delete Confirmation</h3>

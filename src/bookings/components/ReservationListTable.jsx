@@ -20,8 +20,12 @@ const ReservationListTable = () => {
     size,
     setSize,
     currentPage: page,
-    authData
+    authData,
+     deletePopup,
+    handleDeletePopup,
+    handleDeleteCancel
   } = useReservationList();
+
 
   return (
     <>
@@ -36,6 +40,7 @@ const ReservationListTable = () => {
               <th className="p-3 font-serif">Check-out Date</th>
               <th className="p-3 font-serif">Room No</th>
               <th className="p-3 font-serif">Days</th>
+              <th className="p-3 font-serif">Type</th>
               <th className="p-3 font-serif">Action</th>
             </tr>
           </thead>
@@ -63,6 +68,9 @@ const ReservationListTable = () => {
                   isDeleting={isDeleting}
                   idx={idx}
                   authData={authData}
+                   deletePopup={deletePopup}
+                  handleDeletePopup={handleDeletePopup}
+                  handleDeleteCancel={handleDeleteCancel}
                 />
               ))
             )}

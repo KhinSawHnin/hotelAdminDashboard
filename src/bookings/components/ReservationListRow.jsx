@@ -3,8 +3,23 @@ import { Link } from "react-router-dom";
 import { BiEdit, BiTrash } from "react-icons/bi";
 import { TbListDetails } from "react-icons/tb";
 import { formatCreatedAt } from "../../utils/date";
+import DeletePopup from "../../common/components/DeletePopup";
 
-const ReservationListRow = ({ reservation, isDeleting, handleDelete,no ,authData}) => {
+const ReservationListRow = ({
+  reservation,
+  isDeleting,
+  handleDelete,
+  no,
+  authData,
+  deletePopup,
+  handleDeletePopup,
+  handleDeleteCancel,
+}) => {
+  const stayTypeColor = {
+    NORMAL: "bg-[#cc66ff]", // Purple
+    LONG_STAY: "bg-[#ff6699]", // Pink
+    SECTION: "bg-[#ffb31a]", // Orange
+  };
 
   return (
     <tr className={`hover:bg-gray-100 h-[50px] text-black`}>
@@ -22,6 +37,15 @@ const ReservationListRow = ({ reservation, isDeleting, handleDelete,no ,authData
       </td>
       <td className="p-4 font-serif">{reservation.roomNo || "None"}</td>
       <td className="p-4 font-serif">{reservation.daysOfStay || "None"}</td>
+      <td className="p-4 font-serif">
+        <span
+          className={`px-3 py-1 rounded-full text-white text-sm font-medium ${
+            stayTypeColor[reservation.stayType] || "bg-gray-400"
+          }`}
+        >
+          {reservation.stayType || "None"}
+        </span>
+      </td>
 
       <td className="p-4 font-serif flex gap-4">
         <Link
@@ -31,31 +55,30 @@ const ReservationListRow = ({ reservation, isDeleting, handleDelete,no ,authData
           <TbListDetails className="size-5 text-yellow-600" />
         </Link>
         {authData?.response?.role !== "STAFF" && (
-        <Link
-          to={`/dashboard/reservation_edit/${reservation.id}`}
-          className="hover:scale-110 transition-transform duration-150"
-        >
-          <BiEdit className="size-5 text-blue-600" />
-        </Link>
+          <Link
+            to={`/dashboard/reservation_edit/${reservation.id}`}
+            className="hover:scale-110 transition-transform duration-150"
+          >
+            <BiEdit className="size-5 text-blue-600" />
+          </Link>
         )}
         {authData?.response?.role !== "STAFF" && (
+          <>
           <button
-            onClick={() => {
-              handleDelete(reservation.id);
-            }}
+           onClick={handleDeletePopup}
+            
             className="hover:scale-110 transition-transform duration-150"
           >
             {/* <BiTrash className="size-6 text-red-600" /> */}
-            <div className="flex items-center gap-3">
-              {isDeleting ? (
-                <l-bouncy size="20" speed="1.75" color="red"></l-bouncy>
-              ) : (
-                <>
-                  <BiTrash className="size-5 text-red-600" />
-                </>
-              )}
-            </div>
+            <BiTrash className="size-5 text-red-600" />
           </button>
+          {deletePopup.isOpen &&(
+            <DeletePopup handleDelete={()=>handleDelete(reservation.id)}
+            handleDeleteCancel={handleDeleteCancel}
+            isDeleting={isDeleting}
+             />
+          )}
+          </>
         )}
       </td>
     </tr>
