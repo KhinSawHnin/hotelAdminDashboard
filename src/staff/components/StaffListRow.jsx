@@ -4,102 +4,107 @@ import { TbListDetails } from "react-icons/tb";
 import { Link } from "react-router-dom";
 import image from "../../assets/images.png";
 import DeletePopup from "../../common/components/DeletePopup";
-const StaffListRow = ({ staff, isDeleting, handleDelete,no,deletePopup,
+const StaffListRow = ({
+  staff,
+  isDeleting,
+  handleDelete,
+  no,
+  deletePopup,
   handleDeletePopup,
-  handleDeleteCancel}) => {
+  handleDeleteCancel,
+}) => {
   return (
-  
-<tr 
-  className={`
+    <tr
+      className={`
     md:table-row table-row mb-4 md:mb-0 rounded-xl
     bg-white shadow-md md:shadow-none 
     border md:border-0 
     transition-all
     ${staff.enabled ? "text-black" : "text-gray-400 italic"}
   `}
->
-  {/* No */}
-  <td className="p-4  text-sm font-serif text-start md:text-sm">
-  <span className="md:hidden text-gray-500 font-semibold">No: </span>
-  {no}
-</td>
+    >
+      {/* No */}
+      <td className="p-4  text-sm font-serif text-start md:text-sm">
+        <span className="md:hidden text-gray-500 font-semibold">No: </span>
+        {no}
+      </td>
 
+      {/* Image */}
+      <td className="block md:table-cell p-4 font-serif text-sm md:text-base text-start">
+        <div className="flex items-start gap-3 md:block">
+          <span className="md:hidden text-gray-500 font-semibold">Image: </span>
+          <img
+            src={staff.image || image}
+            className="size-10 md:w-7 md:h-7 rounded-full shadow-sm"
+          />
+        </div>
+      </td>
 
-  {/* Image */}
-  <td className="block md:table-cell p-4 font-serif text-sm md:text-base text-start">
-    <div className="flex items-start gap-3 md:block">
-      <span className="md:hidden text-gray-500 font-semibold">Image: </span>
-      <img
-        src={staff.image || image}
-        className="size-10 md:w-7 md:h-7 rounded-full shadow-sm"
-      />
-    </div>
-  </td>
+      {/* Name */}
+      <td className="p-4  text-sm font-serif text-start md:text-sm ">
+        <span className="md:hidden text-gray-500 font-semibold">Name: </span>
+        {staff.name || "None"}
+      </td>
 
-  {/* Name */}
-  <td className="p-4  text-sm font-serif text-start md:text-sm ">
-    <span className="md:hidden text-gray-500 font-semibold">Name: </span>
-    {staff.name || "None"} 
-  </td>
+      {/* NRC */}
+      <td className="p-4 md:p-0 text-sm font-serif break-words max-w-[80px]">
+        <span className="md:hidden text-gray-500 font-semibold">NRC:</span>
+        {staff.nrc || "None"}
+      </td>
 
-  {/* NRC */}
-<td className="p-4 md:p-0 text-sm font-serif break-words max-w-[80px]">
-  <span className="md:hidden text-gray-500 font-semibold">NRC:</span>
-  {staff.nrc || "None"}
-</td>
+      {/* Birth Date */}
+      <td className="p-4  text-sm font-serif text-start md:text-sm">
+        <span className="md:hidden text-gray-500 font-semibold">Birth: </span>
+        {staff.birthDate || "None"}
+      </td>
 
+      {/* Join Date */}
+      <td className="p-4  text-sm font-serif text-start md:text-sm">
+        <span className="md:hidden text-gray-500 font-semibold">Join: </span>
+        {staff.joinDate || "None"}
+      </td>
 
+      {/* Position */}
+      <td className="p-4  text-sm font-serif text-start md:text-sm font-medium">
+        <span className="md:hidden text-gray-500 font-semibold">
+          Position:{" "}
+        </span>
+        {staff.position || "None"}
+      </td>
 
-  {/* Birth Date */}
-  <td className="p-4  text-sm font-serif text-start md:text-sm">
-    <span className="md:hidden text-gray-500 font-semibold">Birth: </span>
-    {staff.birthDate || "None"}
-  </td>
+      {/* Action Buttons */}
+      <td className="block md:table-cell md:pr-2">
+        <div className="flex gap-5 md:gap-2 items-start md:justify-start">
+          <Link
+            to={`/dashboard/staff_detail/${staff.id}`}
+            className="hover:scale-110 transition-transform duration-150"
+          >
+            <TbListDetails className="text-yellow-600 w-6 h-6 md:size-4.5 drop-shadow-sm" />
+          </Link>
 
-  {/* Join Date */}
-  <td className="p-4  text-sm font-serif text-start md:text-sm">
-    <span className="md:hidden text-gray-500 font-semibold">Join: </span>
-    {staff.joinDate || "None"}
-  </td>
+          <Link
+            to={`/dashboard/staff_edit/${staff.id}`}
+            className="hover:scale-110 transition-transform duration-150"
+          >
+            <BiEdit className="text-blue-600 w-6 h-6 md:size-4.5   drop-shadow-sm" />
+          </Link>
 
-  {/* Position */}
-  <td className="p-4  text-sm font-serif text-start md:text-sm font-medium">
-    <span className="md:hidden text-gray-500 font-semibold">Position: </span>
-    {staff.position || "None"}
-  </td>
-
-  {/* Action Buttons */}
-  <td className="block md:table-cell md:pr-2">
-    <div className="flex gap-5 md:gap-2 items-start md:justify-start">
-      <Link
-        to={`/dashboard/staff_detail/${staff.id}`}
-        className="hover:scale-110 transition-transform duration-150"
-      >
-        <TbListDetails className="text-yellow-600 w-6 h-6 md:size-4.5 drop-shadow-sm" />
-      </Link>
-
-      <Link
-        to={`/dashboard/staff_edit/${staff.id}`}
-        className="hover:scale-110 transition-transform duration-150"
-      >
-        <BiEdit className="text-blue-600 w-6 h-6 md:size-4.5   drop-shadow-sm" />
-      </Link>
-
-      <button
-        onClick={handleDeletePopup}
-        className="hover:scale-110 transition-transform duration-150"
-      >
-         <BiTrash className="text-red-600 w-6 h-6 md:size-4.5   drop-shadow-sm" />
-
-      </button>
-             {deletePopup.isOpen && (
-                  <DeletePopup handleDelete={()=>handleDelete(staff.id)}
-                  handleDeleteCancel={handleDeleteCancel}
-                  isDeleting={isDeleting}/>
-                )}
-    </div>
-  </td>
-</tr>
+          <button
+            onClick={handleDeletePopup}
+            className="hover:scale-110 transition-transform duration-150"
+          >
+            <BiTrash className="text-red-600 w-6 h-6 md:size-4.5   drop-shadow-sm" />
+          </button>
+          {deletePopup.isOpen && (
+            <DeletePopup
+              handleDelete={() => handleDelete(staff.id)}
+              handleDeleteCancel={handleDeleteCancel}
+              isDeleting={isDeleting}
+            />
+          )}
+        </div>
+      </td>
+    </tr>
   );
 };
 
