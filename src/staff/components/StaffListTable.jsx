@@ -18,9 +18,11 @@ const StaffListTable = () => {
     currentPage: page,
     totalPages,
     totalItems,
-    
+    deletePopup,
+    handleDeletePopup,
+    handleDeleteCancel
   } = useStaffList();
-  console.log("staffData is",staffData)
+  // console.log("staffData is",staffData)
    
   return (
     <>
@@ -62,6 +64,10 @@ const StaffListTable = () => {
         isDeleting={isDeleting}
         idx={idx}
         no={page * size + idx + 1}
+        deletePopup={deletePopup}
+         handleDeletePopup={handleDeletePopup}
+          handleDeleteCancel={handleDeleteCancel}
+       
       />
     ))
   )}

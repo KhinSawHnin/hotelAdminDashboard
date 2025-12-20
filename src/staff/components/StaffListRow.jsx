@@ -3,7 +3,10 @@ import { BiEdit, BiTrash } from "react-icons/bi";
 import { TbListDetails } from "react-icons/tb";
 import { Link } from "react-router-dom";
 import image from "../../assets/images.png";
-const StaffListRow = ({ staff, isDeleting, handleDelete,no }) => {
+import DeletePopup from "../../common/components/DeletePopup";
+const StaffListRow = ({ staff, isDeleting, handleDelete,no,deletePopup,
+  handleDeletePopup,
+  handleDeleteCancel}) => {
   return (
   
 <tr 
@@ -83,15 +86,17 @@ const StaffListRow = ({ staff, isDeleting, handleDelete,no }) => {
       </Link>
 
       <button
-        onClick={() => handleDelete(staff.id)}
+        onClick={handleDeletePopup}
         className="hover:scale-110 transition-transform duration-150"
       >
-        {isDeleting ? (
-          <l-bouncy size="20" speed="1.8" color="red"></l-bouncy>
-        ) : (
-          <BiTrash className="text-red-600 w-6 h-6 md:size-4.5   drop-shadow-sm" />
-        )}
+         <BiTrash className="text-red-600 w-6 h-6 md:size-4.5   drop-shadow-sm" />
+
       </button>
+             {deletePopup.isOpen && (
+                  <DeletePopup handleDelete={()=>handleDelete(staff.id)}
+                  handleDeleteCancel={handleDeleteCancel}
+                  isDeleting={isDeleting}/>
+                )}
     </div>
   </td>
 </tr>
