@@ -29,7 +29,7 @@ const ReservationList = () => {
           </Link>
           
           <Link
-             to={authData.response.role !== "STAFF" ? "/dashboard/reservation_register" : "#"}
+             to={authData.response?.role !== "STAFF" ? "/dashboard/reservation_register" : "#"}
             className={`px-4 py-1.5 text-md font-medium transition-all rounded-e-lg shadow font-serif ${
               location.pathname=== "/dashboard/reservation_register"
                 ? "bg-[#C51114BD] text-white shadow-xl "

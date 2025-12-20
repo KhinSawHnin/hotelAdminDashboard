@@ -20,6 +20,7 @@ const StaffListTable = () => {
     totalItems,
     
   } = useStaffList();
+  console.log("staffData is",staffData)
    
   return (
     <>
@@ -39,32 +40,33 @@ const StaffListTable = () => {
       </tr>
     </thead>
 
-    <tbody>
-      {loading ? (
-        <tr>
-          <td colSpan="11" className="py-10 text-center">
-            <ImSpinner3 className="size-12 animate-spin mx-auto text-[#C51114BD]" />
-          </td>
-        </tr>
-      ) : staffData?.length === 0 ? (
-        <tr>
-          <td colSpan="11" className="py-5 text-center text-[#C51114BD]">
-            <NotFoundData />
-          </td>
-        </tr>
-      ) : (
-        staffData.map((staff, idx) => (
-          <StaffListRow
-            staff={staff}
-            key={staff.id}
-            handleDelete={handleDelete}
-            isDeleting={isDeleting}
-            idx={idx}
-            no={page * size + idx + 1}
-          />
-        ))
-      )}
-    </tbody>
+  <tbody>
+  {loading ? (
+    <tr>
+      <td colSpan="11" className="py-10 text-center">
+        <ImSpinner3 className="size-12 animate-spin mx-auto text-[#C51114BD]" />
+      </td>
+    </tr>
+  ) : !Array.isArray(staffData) || staffData.length === 0 ? (
+    <tr>
+      <td colSpan="11" className="py-5 text-center text-[#C51114BD]">
+        <NotFoundData />
+      </td>
+    </tr>
+  ) : (
+    staffData.map((staff, idx) => (
+      <StaffListRow
+        staff={staff}
+        key={staff.id}
+        handleDelete={handleDelete}
+        isDeleting={isDeleting}
+        idx={idx}
+        no={page * size + idx + 1}
+      />
+    ))
+  )}
+</tbody>
+
   </table>
 </div>
 
