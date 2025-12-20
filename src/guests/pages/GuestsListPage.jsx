@@ -8,7 +8,6 @@ const GuestsListPage = () => {
     <section>
       <Container>
         <GuestsList />
-        <GuestListTable/>
       </Container>
     </section>
   );

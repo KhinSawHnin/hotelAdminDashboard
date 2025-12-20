@@ -15,8 +15,8 @@ const NewCreateCustomer = () => {
     control,}=useCreateGuest();
 
   return (
-     <div className="mx-2 lg:py-0 mt-2  w-full xl:p-4">
-       <div className="p-4 sm:p-4 md:p-6 lg:p-6 w-full flex flex-col   xl:p-0">
+   
+       <div className="p-4 sm:p-4 md:p-6 lg:p-0 mt-6 flex flex-col md:mt-3  xl:p-0   ">
           {/* <h1 className="text-2xl sm:text-3xl md:text-3xl lg:text-4xl font-bold text-[#C51114] font-serif mb-6  ">
             Make A New Guest
           </h1> */}
@@ -227,7 +227,7 @@ const NewCreateCustomer = () => {
               
           </form>
         </div>
-     </div>
+    
     
   );
 };
