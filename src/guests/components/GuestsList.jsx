@@ -15,8 +15,8 @@ const GuestsList = () => {
   const { searchRef, clearSearchInput, searchInput, handleInputChange,authData, } =useGuestList();
  
   return (
-   
-      <div className="flex justify-between items-start mt-6 px-5 pt-6 w-full">
+     
+      <div className="flex justify-between items-start mt-6 px-6 pt-6 w-full">
         {/* Tabs */}
         <div className="flex gap-0">
         <Link
@@ -71,6 +71,7 @@ const GuestsList = () => {
         </div>
       )}
     </div>
+
     
    
     
