@@ -18,7 +18,7 @@ const ExpenseRegister = ({ setActiveTab }) => {
     "OTHER",
   ];
   return (
-    <div className="font-serif py-5">
+    <div className=" py-5">
       <h2 className="font-semibold text-[#C51114BD] text-xl">
         Expense Register
       </h2>

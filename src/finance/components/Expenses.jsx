@@ -21,20 +21,20 @@ const Expenses = () => {
 
   return (
     <>
-      <h2 className="font-serif text-xl font-semibold text-[#C51114BD] p-5">
+      <h2 className=" text-xl font-semibold text-[#C51114BD] p-5">
         Expense List
       </h2>
       <div className="overflow-x-auto shadow-md rounded p-4 bg-white my-4">
         <table className="w-full text-sm table-auto border-collapse  rounded-lg ">
           <thead>
-            <tr className="bg-[#C51114BD] text-white text-left rounded-lg px-4 font-serif">
-              <th className="p-3 font-serif">No.</th>
-              <th className="p-3 font-serif">Date</th>
-              <th className="p-3 font-serif">Title</th>
-              <th className="p-3 font-serif">Type</th>
-              <th className="p-3 font-serif">Amount</th>
-              <th className="p-3 font-serif">Notes</th>
-              <th className="p-3 font-serif">Action</th>
+            <tr className="bg-[#C51114BD] text-white text-left rounded-lg px-4 ">
+              <th className="p-3 ">No.</th>
+              <th className="p-3 ">Date</th>
+              <th className="p-3 ">Title</th>
+              <th className="p-3 ">Type</th>
+              <th className="p-3 ">Amount</th>
+              <th className="p-3 ">Notes</th>
+              <th className="p-3 ">Action</th>
             </tr>
           </thead>
           <tbody>
@@ -50,13 +50,13 @@ const Expenses = () => {
                 <>
                   {expenses?.map((expense, i)=>(
                     <tr key={i} className="hover:bg-gray-100 h-[50px] text-black">
-                      <td className="p-4 font-serif">{page*size+i + 1}</td>
-                      <td className="p-4 font-serif">{expense.date}</td>
-                      <td className="p-4 font-serif">{expense.title}</td>
-                      <td className="p-4 font-serif">{expense.type}</td>
-                      <td className="p-4 font-serif">{expense.amount}</td>
-                       <td className="p-4 font-serif">{expense.notes}</td>
-                       <td className="p-4 font-serif">
+                      <td className="p-4 ">{page*size+i + 1}</td>
+                      <td className="p-4 ">{expense.date}</td>
+                      <td className="p-4 ">{expense.title}</td>
+                      <td className="p-4 ">{expense.type}</td>
+                      <td className="p-4 ">{expense.amount}</td>
+                       <td className="p-4 ">{expense.notes}</td>
+                       <td className="p-4 ">
                         <div className="flex gap-4">
                         <Link to={`/dashboard/balance_expenseEdit/${expense.id}`}><BiEdit className="size-5 text-blue-600" /></Link>
                         <button type="button" onClick={()=>handleDelete(expense.id)}><BiTrash className="size-5 text-red-600" /></button>

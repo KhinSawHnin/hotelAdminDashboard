@@ -10,18 +10,18 @@ const StaffListRow = ({ staff, isDeleting, handleDelete,no }) => {
     //     staff.enabled ? "text-black" : "text-gray-400 italic"
     //   }`}
     // >
-    //   <td className="p-4 font-serif">{no}</td>
-    //   <td className="p-4 font-serif">
+    //   <td className="p-4 ">{no}</td>
+    //   <td className="p-4 ">
     //     <img src={staff.image || image} className="size-8 rounded-full" />
     //   </td>
-    //   <td className="p-4 font-serif">{staff.name || "None"}</td>
-    //   {/* <td className="p-4 font-serif">{staff.email || "None"}</td> */}
-    //   <td className="p-4 font-serif">{staff.nrc || "None"}</td>
-    //   <td className="p-4 font-serif">{staff.birthDate || "None"}</td>
-    //   <td className="p-4 font-serif">{staff.joinDate || "None"}</td>
-    //   <td className="p-4 font-serif">{staff.position || "None"}</td>
+    //   <td className="p-4 ">{staff.name || "None"}</td>
+    //   {/* <td className="p-4 ">{staff.email || "None"}</td> */}
+    //   <td className="p-4 ">{staff.nrc || "None"}</td>
+    //   <td className="p-4 ">{staff.birthDate || "None"}</td>
+    //   <td className="p-4 ">{staff.joinDate || "None"}</td>
+    //   <td className="p-4 ">{staff.position || "None"}</td>
 
-    //   <td className="p-4 font-serif flex gap-4">
+    //   <td className="p-4  flex gap-4">
     //     <Link
     //       to={`/dashboard/staff_detail/${staff.id}`}
     //       className="hover:scale-110 transition-transform duration-150"
@@ -63,14 +63,14 @@ const StaffListRow = ({ staff, isDeleting, handleDelete,no }) => {
   `}
 >
   {/* No */}
-  <td className="p-4  text-sm font-serif text-center">
+  <td className="p-4  text-sm  text-center">
   <span className="md:hidden text-gray-500 font-semibold">No: </span>
   {no}
 </td>
 
 
   {/* Image */}
-  <td className="block md:table-cell p-4 font-serif text-sm md:text-base text-center">
+  <td className="block md:table-cell p-4  text-sm md:text-base text-center">
     <div className="flex items-center gap-3 md:block">
       <span className="md:hidden text-gray-500 font-semibold">Image: </span>
       <img
@@ -81,31 +81,31 @@ const StaffListRow = ({ staff, isDeleting, handleDelete,no }) => {
   </td>
 
   {/* Name */}
-  <td className="block md:table-cell p-4 text-sm md:text-sm font-serif  md:text-nowrap text-center text-center">
+  <td className="block md:table-cell p-4 text-sm md:text-sm   md:text-nowrap text-center text-center">
     <span className="md:hidden text-gray-500 font-semibold">Name: </span>
     {staff.name || "None"} 
   </td>
 
   {/* NRC */}
-  <td className="block md:table-cell p-4 text-sm md:text-sm font-serif  md:text-nowrap text-center">
+  <td className="block md:table-cell p-4 text-sm md:text-sm   md:text-nowrap text-center">
     <span className="md:hidden text-gray-500 font-semibold">NRC: </span>
     {staff.nrc || "None"}
   </td>
 
   {/* Birth Date */}
-  <td className="block md:table-cell p-4 text-sm md:text-sm font-serif  md:text-nowrap text-center">
+  <td className="block md:table-cell p-4 text-sm md:text-sm   md:text-nowrap text-center">
     <span className="md:hidden text-gray-500 font-semibold">Birth: </span>
     {staff.birthDate || "None"}
   </td>
 
   {/* Join Date */}
-  <td className="block md:table-cell p-4 text-sm md:text-sm font-serif  md:text-nowrap text-center">
+  <td className="block md:table-cell p-4 text-sm md:text-sm   md:text-nowrap text-center">
     <span className="md:hidden text-gray-500 font-semibold">Join: </span>
     {staff.joinDate || "None"}
   </td>
 
   {/* Position */}
-  <td className="block md:table-cell p-4 text-sm md:text-sm font-serif  md:text-nowrap text-center font-medium">
+  <td className="block md:table-cell p-4 text-sm md:text-sm   md:text-nowrap text-center font-medium">
     <span className="md:hidden text-gray-500 font-semibold">Position: </span>
     {staff.position || "None"}
   </td>

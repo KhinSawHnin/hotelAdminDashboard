@@ -16,8 +16,8 @@ const Navbar = ({ onMenuClick }) => {
   const { handleLogout}=useLogout();
   return (
   
-<div className="bg-white font-serif top-0 z-30 sticky p-4 border-b border-b-regal-pink shadow-regal-pink shadow-lg">
-  <div className="flex justify-between items-center gap-4 font-serif md:gap-0 md:pr-3.5">
+<div className="bg-white  top-0 z-30 sticky p-4 border-b border-b-regal-pink shadow-regal-pink shadow-lg">
+  <div className="flex justify-between items-center gap-4  md:gap-0 md:pr-3.5">
     {/* Mobile menu button */}
     <button
       className="lg:hidden text-red-700 text-2xl"

@@ -27,15 +27,15 @@ const ReservationEdit = () => {
 
   return (
     <div className="p-4 sm:p-4 md:p-6 lg:p-6 xl:p-6 mt-6 w-full flex flex-col md:mt-3  ">
-      <div className="flex items-center gap-2 text-2xl font-medium font-serif mb-3 ">
+      <div className="flex items-center gap-2 text-2xl font-medium  mb-3 ">
         <Link
           to="/dashboard/reservation"
-          className="text-2xl font-medium font-serif hover:text-red-500 "
+          className="text-2xl font-medium  hover:text-red-500 "
         >
           Reservation Update
         </Link>
         <MdKeyboardDoubleArrowRight className="text-gray-500 size-6" />
-        <span className="text-gray-500 font-serif">
+        <span className="text-gray-500 ">
           {currentReservation?.guestDetails?.name || "None"}
         </span>
       </div>
@@ -48,7 +48,7 @@ const ReservationEdit = () => {
           {/* LEFT + RIGHT COLUMNS  */}
           <div className="col-span-2 pb-4 grid grid-cols-1 md:grid-cols-2 gap-10">
             {/* LEFT COLUMN */}
-            <div className="flex flex-col gap-6 font-serif">
+            <div className="flex flex-col gap-6 ">
               {/* Name */}
               <div className="flex flex-col sm:flex-row sm:items-center gap-4">
                 <label className="w-40 text-gray-700">Guest Name</label>
@@ -204,7 +204,7 @@ const ReservationEdit = () => {
             </div>
 
             {/* RIGHT COLUMN */}
-            <div className="flex flex-col gap-6 font-serif">
+            <div className="flex flex-col gap-6 ">
               {/* Available Rooms */}
               <div className="flex flex-col sm:flex-row sm:items-center gap-4">
                 <label className="w-40 text-gray-700">Available Rooms</label>
@@ -306,9 +306,9 @@ const ReservationEdit = () => {
           </div>
 
           {/* RELATIONS SECTION */}
-          <div className="flex flex-col gap-6 font-serif ">
+          <div className="flex flex-col gap-6  ">
             <div className="flex items-center justify-between  mb-2 border-b  mr-28">
-              <h3 className="font-semibold text-lg font-serif  pb-1 mb-2">
+              <h3 className="font-semibold text-lg   pb-1 mb-2">
                 Relations
               </h3>
               <button
@@ -356,7 +356,7 @@ const ReservationEdit = () => {
           </div>
 
           {/* BUTTONS */}
-          <div className="col-span-2 flex justify-end pr-28 gap-4 mt-6 font-serif mr-5">
+          <div className="col-span-2 flex justify-end pr-28 gap-4 mt-6  mr-5">
             <button
               type="button"
               onClick={() => navigate("/dashboard/reservation")}

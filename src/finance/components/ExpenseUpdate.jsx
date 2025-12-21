@@ -13,7 +13,7 @@ const ExpenseUpdate = () => {
     }=useExpenseUpdate();
     console.log("current expense",currentExpense)
   return (
-    <div className="font-serif py-10 px-5">
+    <div className=" py-10 px-5">
           <h2 className="font-semibold text-[#C51114BD] text-xl">
             Expense Update
           </h2>

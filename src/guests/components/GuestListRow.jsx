@@ -13,17 +13,17 @@ const GuestListRow = ({ guest, isDeleting, handleDelete, no, authData }) => {
       : "text-black";
   return (
     <tr className={`hover:bg-gray-100 h-[50px] ${rowClass}`}>
-      <td className="p-3 font-serif">{no}</td>
-      <td className="p-3 font-serif text-nowrap">{guest.name || "None"}</td>
-      <td className="p-3 font-serif text-nowrap">{guest.phone || "None"}</td>
+      <td className="p-3 ">{no}</td>
+      <td className="p-3  text-nowrap">{guest.name || "None"}</td>
+      <td className="p-3  text-nowrap">{guest.phone || "None"}</td>
 
-      <td className="p-3 font-serif text-nowrap">{guest.nrc || "None"}</td>
-      <td className="p-3 font-serif text-nowrap">
+      <td className="p-3  text-nowrap">{guest.nrc || "None"}</td>
+      <td className="p-3  text-nowrap">
         {guest.occupation || "None"}
       </td>
 
-      <td className="p-3 font-serif text-nowrap">{guest.passport || "None"}</td>
-      <td className="p-3 font-serif  text-nowrap ">
+      <td className="p-3  text-nowrap">{guest.passport || "None"}</td>
+      <td className="p-3   text-nowrap ">
         <FaRegCircle className={`size-4 rounded-full text-cyan-50 ${
             guest.status === "GOOD"
               ? "bg-green-500"
@@ -36,7 +36,7 @@ const GuestListRow = ({ guest, isDeleting, handleDelete, no, authData }) => {
        
       </td>
 
-      <td className="p-4 font-serif flex gap-3">
+      <td className="p-4  flex gap-3">
         <Link
           to={`/dashboard/guests_detail/${guest.id}`}
           className="hover:scale-110 transition-transform duration-150"

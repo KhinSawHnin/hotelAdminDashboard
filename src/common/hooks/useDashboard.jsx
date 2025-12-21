@@ -76,10 +76,21 @@ useEffect(()=>{
     },
   };
 
+  const handleChangeRoom = async (status, id) => {
+    try {
+      await dispatch(changeRoomStatus({ id, status })).unwrap();
+      await dispatch(fetchDashboard({})).unwrap();
+
+    } catch (error) {
+      return error;
+    }
+    
+  }
   return{
     dashboardList,
     loading,
-    data,options
+    data, options,
+    handleChangeRoom
   }
 }
 

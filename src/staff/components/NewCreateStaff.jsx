@@ -23,7 +23,7 @@ const NewCreateStaff = ({ setActiveTab }) => {
         <div className="flex flex-col gap-6 pl-6 xl:items-start md:items-center lg:items-start lg:p-2">
           {/* Image Upload */}
           <div className="flex flex-col items-center justify-center bg-gray-300 rounded-xl lg:w-[200px] xl:w-[270px] h-32 w-[160px] sm:h-48 md:h-52 md:w-[380px] lg:h-[150px]">
-            <span className="text-black text-sm sm:text-base font-serif">
+            <span className="text-black text-sm sm:text-base ">
               Please Select an Image
             </span>
             <input type="file" className="hidden" {...register("image")} />
@@ -31,7 +31,7 @@ const NewCreateStaff = ({ setActiveTab }) => {
 
           {/* Name */}
           <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 md:gap-20 lg:gap-4 xl:gap-4 ">
-            <label className="w-full sm:w-32 lg:w-14 xl:w-28  md:w-36 text-gray-700 font-serif">
+            <label className="w-full sm:w-32 lg:w-14 xl:w-28  md:w-36 text-gray-700 ">
               Name
             </label>
             <div className="flex flex-col">
@@ -50,7 +50,7 @@ const NewCreateStaff = ({ setActiveTab }) => {
           </div>
 
           {/* Father Name*/}
-          <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 md:gap-20 lg:gap-4 xl:gap-4 font-serif">
+          <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 md:gap-20 lg:gap-4 xl:gap-4 ">
             <label className="w-full sm:w-32 lg:w-14 xl:w-28 md:w-36 text-gray-700">Father Name</label>
             <div className="flex flex-col">
               <input
@@ -70,7 +70,7 @@ const NewCreateStaff = ({ setActiveTab }) => {
           </div>
 
           {/* Email */}
-          <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 md:gap-20 lg:gap-4 xl:gap-4 font-serif">
+          <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 md:gap-20 lg:gap-4 xl:gap-4 ">
             <label className="w-full sm:w-32 lg:w-14 xl:w-28 md:w-36 text-gray-700">Email</label>
 
             <input
@@ -82,7 +82,7 @@ const NewCreateStaff = ({ setActiveTab }) => {
           </div>
 
           {/* Password*/}
-          <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 md:gap-20 lg:gap-4 xl:gap-4 font-serif">
+          <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 md:gap-20 lg:gap-4 xl:gap-4 ">
             <label className="w-full sm:w-32 lg:w-14 xl:w-28 md:w-36 text-gray-700">Password</label>
             <div className="flex flex-col">
               <input
@@ -100,7 +100,7 @@ const NewCreateStaff = ({ setActiveTab }) => {
           </div>
 
           {/* Phone Number*/}
-          <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 md:gap-20 lg:gap-4 xl:gap-4 font-serif">
+          <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 md:gap-20 lg:gap-4 xl:gap-4 ">
             <label className="w-full sm:w-32 lg:w-14 xl:w-28 md:w-36 text-gray-700">
               Phone Number
             </label>
@@ -127,7 +127,7 @@ const NewCreateStaff = ({ setActiveTab }) => {
         <div className="flex flex-col gap-2 sm:gap-6 lg:pt-4 md:items-center md:pl-6 xl:items-start">
           {/* Address */}
           <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 md:gap-20 lg:gap-4 xl:gap-4">
-            <label className="w-full sm:w-32 lg:w-14 xl:w-28 md:w-36 text-gray-700 font-serif">
+            <label className="w-full sm:w-32 lg:w-14 xl:w-28 md:w-36 text-gray-700 ">
               Address
             </label>
             <div className="flex flex-col">
@@ -145,7 +145,7 @@ const NewCreateStaff = ({ setActiveTab }) => {
             </div>
           </div>
           {/* Date of Birth */}
-         <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 md:gap-20 lg:gap-4 xl:gap-4 font-serif">
+         <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 md:gap-20 lg:gap-4 xl:gap-4 ">
             <label className="w-full sm:w-32 lg:w-14 xl:w-28 md:w-36  text-gray-700">Date of Birth</label>
             <div className="flex flex-col">
               <div className="relative  ">
@@ -177,7 +177,7 @@ const NewCreateStaff = ({ setActiveTab }) => {
 
           {/* Position*/}
           <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 md:gap-20 lg:gap-4 xl:gap-4">
-            <label className="w-full sm:w-32 lg:w-14 xl:w-28 md:w-36 text-gray-700 font-serif">
+            <label className="w-full sm:w-32 lg:w-14 xl:w-28 md:w-36 text-gray-700 ">
               Position
             </label>
             <div className="flex flex-col">
@@ -197,7 +197,7 @@ const NewCreateStaff = ({ setActiveTab }) => {
           {/* role */}
 
           <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 md:gap-20 lg:gap-4 xl:gap-4">
-            <label className="w-full sm:w-32 lg:w-14 xl:w-28 md:w-36 text-gray-700 font-serif">
+            <label className="w-full sm:w-32 lg:w-14 xl:w-28 md:w-36 text-gray-700 ">
               Role
             </label>
             <div className="flex flex-col">
@@ -224,7 +224,7 @@ const NewCreateStaff = ({ setActiveTab }) => {
           </div>
 
           {/* NRC */}
-          <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 md:gap-20 lg:gap-4 xl:gap-4 font-serif">
+          <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 md:gap-20 lg:gap-4 xl:gap-4 ">
             <label className="w-full sm:w-32 lg:w-14 xl:w-28 md:w-36 text-gray-700">NRC</label>
             <div className="flex flex-col">
               <input
@@ -241,7 +241,7 @@ const NewCreateStaff = ({ setActiveTab }) => {
             </div>
           </div>
           {/* Joined Date */}
-          <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 md:gap-20 lg:gap-4 xl:gap-4 font-serif">
+          <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 md:gap-20 lg:gap-4 xl:gap-4 ">
             <label className="w-full sm:w-32 lg:w-14 xl:w-28 md:w-36  text-gray-700">Joined Date</label>
             <div className="flex flex-col">
               <div className="relative  ">
@@ -271,7 +271,7 @@ const NewCreateStaff = ({ setActiveTab }) => {
           </div>
 
           {/* Note*/}
-          <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 md:gap-20 lg:gap-4 xl:gap-4 font-serif">
+          <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 md:gap-20 lg:gap-4 xl:gap-4 ">
             <label className="w-full sm:w-32 lg:w-14 xl:w-28 md:w-36  text-gray-700">Note</label>
 
             <textarea

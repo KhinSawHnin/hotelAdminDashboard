@@ -50,25 +50,25 @@ useEffect(() => {
   return (
     <div className="p-6 w-full">
       {/* Header */}
-      <div className="flex items-center gap-2 text-2xl font-medium font-serif mb-6">
+      <div className="flex items-center gap-2 text-2xl font-medium  mb-6">
         <Link
           to="/dashboard/reservation"
-          className="text-2xl font-medium font-serif hover:text-red-500 underline"
+          className="text-2xl font-medium  hover:text-red-500 underline"
         >
           Reservation Overview
         </Link>
         <MdKeyboardDoubleArrowRight className="text-gray-500 size-6" />
-        <h1 className="text-2xl font-medium font-serif text-gray-700">
+        <h1 className="text-2xl font-medium  text-gray-700">
           Reservation Details
         </h1>
         <MdKeyboardDoubleArrowRight className="text-gray-500 size-6" />
-        <span className="text-gray-600 font-serif">
+        <span className="text-gray-600 ">
           {currentReservation?.guestDetails?.name || "None"}
         </span>
       </div>
       {/*Action Buttons  */}
       {authData?.response?.role !== "STAFF" && (
-      <div className="flex flex-col font-serif sm:flex-row sm:items-center gap-3 justify-end mb-6">
+      <div className="flex flex-col  sm:flex-row sm:items-center gap-3 justify-end mb-6">
         {/* Checkout Button */}
         <button
           onClick={() => {
@@ -122,7 +122,7 @@ useEffect(() => {
               <BiX className="size-6" />
             </button>
 
-            <h2 className="text-lg font-semibold text-gray-800 mb-4 text-center font-serif">
+            <h2 className="text-lg font-semibold text-gray-800 mb-4 text-center ">
               Change Room
             </h2>
 
@@ -167,7 +167,7 @@ useEffect(() => {
         <div className="flex justify-between mb-6 divide-x divide-gray-600">
           {/* Left Column */}
           <div className="w-1/2 px-6">
-            <h2 className="text-base font-serif text-red-600 border-l-4 border-red-400 pl-2 mb-4">
+            <h2 className="text-base  text-red-600 border-l-4 border-red-400 pl-2 mb-4">
               Reservation Properties
             </h2>
 
@@ -222,10 +222,10 @@ useEffect(() => {
                     key={idx}
                     className={`flex justify-between items-center py-2 px-3 rounded-md transition-colors ${bgClass}`}
                   >
-                    <span className="text-gray-700 font-medium font-serif">
+                    <span className="text-gray-700 font-medium ">
                       {item.label}
                     </span>
-                    <span className={`text-base font-serif ${colorClass}`}>
+                    <span className={`text-base  ${colorClass}`}>
                       {item.value}
                     </span>
                   </div>
@@ -234,7 +234,7 @@ useEffect(() => {
             </div>
 
             <div className="space-y-2 mt-4">
-              <h2 className="text-base font-serif text-red-600 border-l-4 border-red-400 pl-2 mb-4">
+              <h2 className="text-base  text-red-600 border-l-4 border-red-400 pl-2 mb-4">
                 Contacts
               </h2>
 
@@ -245,21 +245,21 @@ useEffect(() => {
                     className="py-2 px-3 rounded-md bg-gray-50"
                   >
                     <div className=" flex justify-between gap-5 items-center">
-                      <p className="text-gray-700 font-medium font-serif">
+                      <p className="text-gray-700 font-medium ">
                         {contact.name} 
                       </p>
                       
-                      <p className="text-gray-600 font-serif text-sm">
+                      <p className="text-gray-600  text-sm">
                         {contact.phone}
                       </p>
-                      <p className="text-gray-700 font-medium font-serif">
+                      <p className="text-gray-700 font-medium ">
                        {contact.relation}
                       </p>
                     </div>
                   </div>
                 ))
               ) : (
-                <p className="text-gray-500 text-sm font-serif">
+                <p className="text-gray-500 text-sm ">
                   No contacts available
                 </p>
               )}
@@ -268,7 +268,7 @@ useEffect(() => {
 
           {/* Right Column */}
           <div className="w-1/2 px-6">
-            <h2 className="text-base font-serif text-red-600 border-l-4 border-red-400 pl-2 mb-4">
+            <h2 className="text-base  text-red-600 border-l-4 border-red-400 pl-2 mb-4">
               Room and Guest Properties
             </h2>
 
@@ -302,10 +302,10 @@ useEffect(() => {
                     key={idx}
                     className={`flex justify-between items-center py-2 px-3 rounded-md transition-colors ${bgClass}`}
                   >
-                    <span className="text-gray-700 font-medium font-serif">
+                    <span className="text-gray-700 font-medium ">
                       {item.label}
                     </span>
-                    <span className={`text-base font-serif ${colorClass}`}>
+                    <span className={`text-base  ${colorClass}`}>
                       {item.value}
                     </span>
                   </div>
@@ -314,7 +314,7 @@ useEffect(() => {
             </div>
 
             <div className="mt-7">
-              <h2 className="text-base font-serif text-red-600 border-l-4 border-red-400 pl-2 mb-4">
+              <h2 className="text-base  text-red-600 border-l-4 border-red-400 pl-2 mb-4">
                 Payment
               </h2>
 
@@ -366,10 +366,10 @@ useEffect(() => {
                       key={idx}
                       className={`flex justify-between items-center py-2 px-3 rounded-md transition-colors ${bgClass}`}
                     >
-                      <span className="text-gray-700 font-medium font-serif">
+                      <span className="text-gray-700 font-medium ">
                         {item.label}
                       </span>
-                      <span className={`text-base font-serif ${colorClass}`}>
+                      <span className={`text-base  ${colorClass}`}>
                         {item.value}
                       </span>
                     </div>

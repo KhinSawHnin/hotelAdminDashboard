@@ -8,22 +8,22 @@ const ReservationListRow = ({ reservation, isDeleting, handleDelete,no ,authData
 
   return (
     <tr className={`hover:bg-gray-100 h-[50px] text-black`}>
-      <td className="p-4 font-serif">{no}</td>
+      <td className="p-4 ">{no}</td>
 
-      <td className="p-4 font-serif">{reservation.guestName || "None"}</td>
-      {/* <td className="p-4 font-serif">{reservation.email || "None"}</td> */}
-      <td className="p-4 font-serif">
+      <td className="p-4 ">{reservation.guestName || "None"}</td>
+      {/* <td className="p-4 ">{reservation.email || "None"}</td> */}
+      <td className="p-4 ">
         {formatCreatedAt(reservation.checkInTime) || "None"}
       </td>
-      <td className="p-4 font-serif">
+      <td className="p-4 ">
         {reservation.checkOutTime
           ? formatCreatedAt(reservation.checkOutTime)
           : "None"}
       </td>
-      <td className="p-4 font-serif">{reservation.roomNo || "None"}</td>
-      <td className="p-4 font-serif">{reservation.daysOfStay || "None"}</td>
+      <td className="p-4 ">{reservation.roomNo || "None"}</td>
+      <td className="p-4 ">{reservation.daysOfStay || "None"}</td>
 
-      <td className="p-4 font-serif flex gap-4">
+      <td className="p-4  flex gap-4">
         <Link
           to={`/dashboard/reservation_detail/${reservation.id}`}
           className="hover:scale-110 transition-transform duration-150"

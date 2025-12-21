@@ -30,12 +30,12 @@ const PaymentCreateVoucher = ({
             <table className="w-full text-sm border-collapse bg-white shadow-md rounded-lg ">
               <thead className="bg-[#C51114BD] text-white text-left sticky top-0 z-20">
                 <tr>
-                  <th className="p-3 font-serif">Voucher No</th>
-                  <th className="p-3 font-serif">Date</th>
-                  <th className="p-3 font-serif">ReservationId</th>
-                  <th className="p-3 font-serif">Guest Name</th>
-                  <th className="p-3 font-serif">Room No.</th>
-                  <th className="p-3 font-serif">Price (MMK)</th>
+                  <th className="p-3 ">Voucher No</th>
+                  <th className="p-3 ">Date</th>
+                  <th className="p-3 ">ReservationId</th>
+                  <th className="p-3 ">Guest Name</th>
+                  <th className="p-3 ">Room No.</th>
+                  <th className="p-3 ">Price (MMK)</th>
                 </tr>
               </thead>
               <tbody>
@@ -46,16 +46,16 @@ const PaymentCreateVoucher = ({
                       key={voucher.voucherNo}
                       className="border-b hover:bg-gray-50"
                     >
-                      <td className="p-3 font-serif">{voucher.voucherNo}</td>
-                      <td className="p-3 font-serif">{voucher.date}</td>
-                      <td className="p-3 font-serif">
+                      <td className="p-3 ">{voucher.voucherNo}</td>
+                      <td className="p-3 ">{voucher.date}</td>
+                      <td className="p-3 ">
                         {voucher.reservationId}
                       </td>
-                      <td className="p-3 font-serif">{voucher.guestName}</td>
-                      <td className="p-3 font-serif text-center">
+                      <td className="p-3 ">{voucher.guestName}</td>
+                      <td className="p-3  text-center">
                         {voucher.roomNo}
                       </td>
-                      <td className="p-3 font-serif text-right">
+                      <td className="p-3  text-right">
                         {voucher.price.toLocaleString()}
                       </td>
                     </tr>
@@ -64,7 +64,7 @@ const PaymentCreateVoucher = ({
             </table>
             {/* Total Price above buttons */}
             <div className="flex justify-end  font-semibold text-gray-800 text-lg sticky bottom-0 z-10">
-              <span className="font-serif bg-gray-200 p-2 border ">
+              <span className=" bg-gray-200 p-2 border ">
                 Total:
                 {selectedVouchers
                   .filter((v) => selectedIds.includes(v.voucherNo))

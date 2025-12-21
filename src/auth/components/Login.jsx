@@ -39,7 +39,7 @@ const Login = () => {
           <div className="w-1/2 md:hidden sm:hidden xs:hidden lg:block  ">
             <img src={login_form} alt="" />
           </div>
-          <div className="lg:w-1/2 md:w-full sm:w-full xs:w-full font-serif">
+          <div className="lg:w-1/2 md:w-full sm:w-full xs:w-full ">
             <h1 className="lg:text-xl md:text-2xl xs:text-base font-semibold text-center">
               Welcome To Chan Myae Guest House
             </h1>

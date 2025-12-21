@@ -7,7 +7,7 @@ import { Doughnut } from "react-chartjs-2";
 import { Chart as ChartJS, ArcElement, Tooltip, Legend } from "chart.js";
 ChartJS.register(ArcElement, Tooltip, Legend);
 const Dashboard = () => {
-  const { dashboardList, loading, data, options } = useDashboard();
+  const { dashboardList, loading, data, options, handleChangeRoom } = useDashboard();
   console.log("dashboard", dashboardList);
   const floors = {
     fourth: "4th Floor",
@@ -25,7 +25,7 @@ const Dashboard = () => {
               {dashboardList?.noOfCheckins}
             </h1>
           </div>
-          <h2 className="font-semibold xl:text-2xl lg:text-lg md:text-lg  sm:text-xl font-serif">
+          <h2 className="font-semibold xl:text-2xl lg:text-lg md:text-lg  sm:text-xl ">
             No. of check-ins
           </h2>
         </div>
@@ -34,10 +34,10 @@ const Dashboard = () => {
             <TbReportMoney className="size-12 md:size-9 sm:size-10" />
             <h1 className="font-semibold text-2xl">
               {dashboardList?.dailyIncome?.toLocaleString()}{" "}
-              <span className="font-serif xl:text-2xl sm:text-xl">MMK</span>
+              <span className=" xl:text-2xl sm:text-xl">MMK</span>
             </h1>
           </div>
-          <h2 className="font-semibold xl:text-2xl lg:text-lg md:text-lg  sm:text-xl font-serif">Today Revenue</h2>
+          <h2 className="font-semibold xl:text-2xl lg:text-lg md:text-lg  sm:text-xl ">Today Revenue</h2>
         </div>
         {/* donut chart */}
         <div className="w-2/5 xs:w-2/6 flex justify-center items-center">
@@ -59,17 +59,22 @@ const Dashboard = () => {
                 >
                   {" "}
                   {/* Unique key for each floor */}
-                  <div className="w-full md:w-24 font-semibold text-left md:text-right font-serif">
+                  <div className="w-full md:w-24 font-semibold text-left md:text-right ">
                     {floors[floorName]}
                   </div>
-                  <div className="grid grid-cols-5 sm:grid-cols-9 gap-2 py-3 w-full font-serif">
+                  <div className="grid grid-cols-5 sm:grid-cols-9 gap-2 py-3 w-full ">
                     {rooms.map((r, index) => {
                       return (
                         // <Link
                         //   to={`/dashboard/rooms-detail/${r.no}`}
                         //   key={r.no}
                         // >
-                        <div
+                        <button type="button"
+                          onClick={() => {
+                            if (r.currentStatus === "IN_SERVICE") {
+                              handleChangeRoom(r.currentStatus,r.no)
+                            }
+                          }}
                           key={r.no}
                           className={`h-10 md:h-12 lg:h-14 rounded px-2 transition duration-200 hover:scale-105 hover:shadow-lg py-2 text-center text-2xl text-white font-medium shadow flex items-center justify-center 
                           ${
@@ -87,7 +92,7 @@ const Dashboard = () => {
                           }`}
                         >
                           {r.no}
-                        </div>
+                        </button>
                         // </Link>
                       );
                     })}

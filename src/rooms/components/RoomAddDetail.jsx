@@ -45,10 +45,10 @@ const RoomAddDetail = () => {
   ];
   return (
     <div className="p-4 w-full ">
-      <div className="flex items-center gap-2 text-2xl font-medium font-serif mb-6 ">
+      <div className="flex items-center gap-2 text-2xl font-medium  mb-6 ">
         <Link
           to="/dashboard/rooms"
-          className="text-2xl font-medium font-serif hover:text-red-500 "
+          className="text-2xl font-medium  hover:text-red-500 "
         >
           Room Overview
         </Link>
@@ -60,7 +60,7 @@ const RoomAddDetail = () => {
         <div className="flex justify-between mb-6">
           {/* Room Properties */}
           <div className="w-1/2 px-6">
-            <h2 className="text-base font-serif  text-red-600 border-l-4 border-red-400 pl-2 mb-4">
+            <h2 className="text-base   text-red-600 border-l-4 border-red-400 pl-2 mb-4">
               Room Properties
             </h2>
             <div>
@@ -94,7 +94,7 @@ const RoomAddDetail = () => {
 
           {/* Guest Information */}
           <div className="w-1/2 px-6">
-            <h2 className="text-base font-serif  text-red-600 border-l-4 border-red-400 pl-2 mb-4">
+            <h2 className="text-base   text-red-600 border-l-4 border-red-400 pl-2 mb-4">
               Guest Information
             </h2>
             <div>
@@ -137,7 +137,7 @@ const RoomAddDetail = () => {
 
         {/* Change Room Status */}
         <div className="px-6 pb-3">
-          <h2 className="text-base font-serif  text-red-600 border-l-4 border-red-400 pl-2 mb-4 ">
+          <h2 className="text-base   text-red-600 border-l-4 border-red-400 pl-2 mb-4 ">
             Change Room Status
           </h2>
         </div>

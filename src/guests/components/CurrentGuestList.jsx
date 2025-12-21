@@ -15,7 +15,7 @@ const GuestManager = () => {
         <div className="flex gap-0">
           <button
             onClick={() => setActiveTab("current")}
-            className={`px-4 py-1.5 text-md font-medium transition-all rounded-s-lg shadow font-serif ${
+            className={`px-4 py-1.5 text-md font-medium transition-all rounded-s-lg shadow  ${
               activeTab === "current"
                 ? "bg-[#C51114BD] text-white shadow-xl"
                 : "bg-white text-[#b33e3e] shadow-md "
@@ -25,7 +25,7 @@ const GuestManager = () => {
           </button>
           <button
             onClick={() => setActiveTab("records")}
-            className={`px-4 py-1.5 text-md font-medium transition-all rounded-e-lg shadow font-serif ${
+            className={`px-4 py-1.5 text-md font-medium transition-all rounded-e-lg shadow  ${
               activeTab === "records"
                 ? "bg-[#C51114BD] text-white shadow-xl "
                 : "bg-white text-[#b33e3e]  shadow-md"

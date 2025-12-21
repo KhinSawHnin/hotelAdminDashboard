@@ -18,19 +18,19 @@ const ReservationVoucherListRow = ({ voucher, selectedIds, handleCheckboxChange,
           />
             )}
         </td>
-         <td className="p-4 font-serif">{no}</td>
+         <td className="p-4 ">{no}</td>
          
    
-         <td className="p-4 font-serif">{voucher.voucherNo || "None"}</td>
+         <td className="p-4 ">{voucher.voucherNo || "None"}</td>
        
-         <td className="p-4 font-serif">
+         <td className="p-4 ">
            {formatCreatedAt(voucher.date) || "None"}
          </td>
-        <td className="p-4 font-serif">{voucher.guestName || "None"}</td>
-         <td className="p-4 font-serif">{voucher.roomNo || "None"}</td>
-         <td className="p-4 font-serif">{voucher.price || "None"}</td>
+        <td className="p-4 ">{voucher.guestName || "None"}</td>
+         <td className="p-4 ">{voucher.roomNo || "None"}</td>
+         <td className="p-4 ">{voucher.price || "None"}</td>
    
-         <td className="p-4 font-serif flex gap-4">
+         <td className="p-4  flex gap-4">
         {activeStatus === "Unpaid" && (
           <Link
             to={authData.response.role !== "STAFF" ? `/dashboard/voucher_edit/${voucher.id}` : "#"}

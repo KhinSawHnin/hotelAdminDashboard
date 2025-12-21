@@ -21,7 +21,7 @@ const GuestsList = () => {
         <Link
         
           to={"/dashboard/guests"}
-          className={`px-6 py-1.5 text-md font-medium transition-all rounded-s-lg shadow font-serif ${
+          className={`px-6 py-1.5 text-md font-medium transition-all rounded-s-lg shadow  ${
             location.pathname === "/dashboard/guests"
               ? "bg-[#C51114BD] text-white shadow-xl"
               : "bg-white text-[#b33e3e] shadow-md "
@@ -32,7 +32,7 @@ const GuestsList = () => {
         <Link
          
           to={authData.response.role !== "STAFF" ? "/dashboard/guests_register" : "#"}
-          className={`px-4 py-1.5 text-md font-medium transition-all rounded-e-lg shadow font-serif ${
+          className={`px-4 py-1.5 text-md font-medium transition-all rounded-e-lg shadow  ${
             location.pathname === "/dashboard/guests_register"
               ? "bg-[#C51114BD] text-white shadow-xl "
               : "bg-white text-[#b33e3e]  shadow-md"

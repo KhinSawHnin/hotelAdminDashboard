@@ -26,19 +26,19 @@ const StaffListTable = () => {
         <table className="table-auto w-full text-sm text-left  ">
           <thead>
             <tr
-              className="bg-[#C51114BD]   text-white text-center rounded-lg px-4 font-serif"      
+              className="bg-[#C51114BD]   text-white text-center rounded-lg px-4 "      
    
             >
-              <th className="p-3 font-serif lg:text-nowrap md:text-sm ">No.</th>
-              <th className="p-3 font-serif lg:text-nowrap md:text-sm">Image</th>
-              <th className="p-3 font-serif lg:text-nowrap md:text-sm">Name</th>
-              {/* <th className="p-3 font-serif lg:text-nowrap">Email</th> */}
-              <th className="p-3 font-serif lg:text-nowrap md:text-sm">NRC</th>
-              <th className="p-3 font-serif lg:text-nowrap md:text-nowrap md:text-sm" >Date of Birth</th>
-              <th className="p-3 font-serif lg:text-nowrap md:text-nowrap md:text-sm">Joined Date</th>
-              <th className="p-3 font-serif lg:text-nowrap">Position</th>
+              <th className="p-3  lg:text-nowrap md:text-sm ">No.</th>
+              <th className="p-3  lg:text-nowrap md:text-sm">Image</th>
+              <th className="p-3  lg:text-nowrap md:text-sm">Name</th>
+              {/* <th className="p-3  lg:text-nowrap">Email</th> */}
+              <th className="p-3  lg:text-nowrap md:text-sm">NRC</th>
+              <th className="p-3  lg:text-nowrap md:text-nowrap md:text-sm" >Date of Birth</th>
+              <th className="p-3  lg:text-nowrap md:text-nowrap md:text-sm">Joined Date</th>
+              <th className="p-3  lg:text-nowrap">Position</th>
 
-              <th className="p-3 font-serif lg:text-nowrap">Action</th>
+              <th className="p-3  lg:text-nowrap">Action</th>
             </tr>
           </thead>
           <tbody>

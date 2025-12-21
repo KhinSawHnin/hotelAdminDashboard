@@ -163,7 +163,7 @@ const Sidebar = () => {
       )}
 
       <div
-        className={`fixed lg:static top-0 left-0 h-screen flex flex-col bg-regal-pink font-serif
+        className={`fixed lg:static top-0 left-0 h-screen flex flex-col bg-regal-pink 
     transition-transform duration-300 ease-in-out z-[100]
     w-[60%] sm:w-[40%] md:w-[45%] lg:w-[30%] xl:w-[27%] 2xl:w-[20%]
           ${
