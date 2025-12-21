@@ -17,7 +17,7 @@ const Refund = () => {
          <h2 className=" text-xl font-semibold text-[#C51114BD] p-5">
            Refund List
          </h2>
-         <div className="overflow-x-auto shadow-md rounded p-4 bg-white my-4">
+         <div className="overflow-x-auto shadow-md rounded max-w-full p-4 bg-white my-4">
            <table className="w-full text-sm table-auto border-collapse  rounded-lg ">
              <thead>
                <tr className="bg-[#C51114BD] text-white text-left rounded-lg px-4 ">

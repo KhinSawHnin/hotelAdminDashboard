@@ -2,9 +2,16 @@ import React from "react";
 import useBalanceSheet from "../hooks/useBalanceSheet";
 import { ImSpinner3 } from "react-icons/im";
 import NotFoundData from "../../common/components/NotFoundData";
+import Pagination from "../../common/components/Pagination";
+import { useState } from "react";
 const BalanceSheet = () => {
   const { balanceSheet, loading, monthYearList, selected, setSelected } =
     useBalanceSheet();
+  const totalItems = balanceSheet?.dailyBalances?.length || 0;
+  const size = 10;
+  
+  const totalPages = totalItems / size;
+  const [page, setPage] = useState(0);
   console.log("balance sheet", balanceSheet);
   return (
     <div className="p-5 ">
@@ -26,33 +33,33 @@ const BalanceSheet = () => {
           ))}
         </select>
       </div>
-      <div className="flex  justify-between bg-regal-pink px-7 py-7 my-5 rounded-bl-4xl rounded-tr-4xl">
+      <div className="flex  justify-between bg-regal-pink px-7 py-7 my-5 rounded-bl-4xl max-w-full rounded-tr-4xl">
         <div className="flex flex-col gap-4">
-          <h2 className="text-white text-xl ">Period</h2>
-          <h2 className="text-white text-xl font-semibold">
+          <h2 className="text-white xl:text-xl lg:text-lg ">Period</h2>
+          <h2 className="text-white xl:text-xl lg:text-base font-semibold">
             {balanceSheet?.period}
           </h2>
         </div>
         <div className="flex flex-col gap-4 ">
-          <h2 className="text-white text-xl ">Total Income</h2>
-          <h2 className="text-white text-xl font-semibold">
-            {balanceSheet?.totalIncome.toLocaleString()} <span className="">MMK</span>
+          <h2 className="text-white xl:text-xl lg:text-lg ">Total Income</h2>
+          <h2 className="text-white xl:text-xl lg:text-base font-semibold">
+            {balanceSheet?.totalIncome?.toLocaleString()} <span className="">MMK</span>
           </h2>
         </div>
         <div className="flex flex-col gap-4">
-          <h2 className="text-white text-xl ">Total Expenses</h2>
-          <h2 className="text-white text-xl font-semibold">
-            {balanceSheet?.totalExpense.toLocaleString()} <span className="">MMK</span>
+          <h2 className="text-white xl:text-xl lg:text-lg ">Total Expenses</h2>
+          <h2 className="text-white xl:text-xl lg:text-base font-semibold">
+            {balanceSheet?.totalExpense?.toLocaleString()} <span className="">MMK</span>
           </h2>
         </div>
         <div className="flex flex-col gap-4">
-          <h2 className="text-white text-xl ">Net Profit</h2>
-          <h2 className="text-white text-xl font-semibold">
-            {balanceSheet?.profit.toLocaleString()} <span className="">MMK</span>
+          <h2 className="text-white xl:text-xl lg:text-lg ">Net Profit</h2>
+          <h2 className="text-white xl:text-xl lg:text-base font-semibold">
+            {balanceSheet?.profit?.toLocaleString()} <span className="">MMK</span>
           </h2>
         </div>
       </div>
-      <div className="overflow-x-auto shadow-md rounded p-4 bg-white my-4">
+      <div className="overflow-x-auto max-w-full shadow-md rounded p-4 bg-white my-4">
         <table className="w-full text-sm table-auto border-collapse  rounded-lg ">
           <thead>
             <tr className="bg-[#C51114BD]  text-white text-left rounded-lg px-4 ">
@@ -78,9 +85,9 @@ const BalanceSheet = () => {
                   <tr key={i} className="hover:bg-gray-100 h-[50px] text-black">
                     <td className="p-4 ">{i + 1}</td>
                     <td className="p-4 ">{daily?.date}</td>
-                     <td className="p-4 ">{daily?.totalIncomes.toLocaleString()}</td>
-                     <td className="p-4 ">{daily?.totalExpenses.toLocaleString()}</td>
-                     <td className="p-4 ">{daily?.dailyProfit.toLocaleString()}</td>
+                     <td className="p-4 ">{daily?.totalIncomes?.toLocaleString()}</td>
+                     <td className="p-4 ">{daily?.totalExpenses?.toLocaleString()}</td>
+                     <td className="p-4 ">{daily?.dailyProfit?.toLocaleString()}</td>
                   </tr>
                 ))}
               </>
@@ -93,7 +100,14 @@ const BalanceSheet = () => {
             )}
           </tbody>
         </table>
+       
       </div>
+      <Pagination
+        totalItems={totalItems}
+        totalPages={totalPages}
+        currentPage={page}
+        handlePageChange={setPage}
+        size={size} />
     </div>
   );
 };

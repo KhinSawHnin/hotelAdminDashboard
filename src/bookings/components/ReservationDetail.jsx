@@ -284,7 +284,7 @@ useEffect(() => {
             <h2 className="text-base  text-red-600 border-l-4 border-red-400 pl-2 mb-4">
               Room and Guest Properties
             </h2>
-<button
+             <button
           onClick={handleChangeRoomClick}
           className="px-5 py-2.5 rounded-xl text-sm font-medium text-white 
             bg-gradient-to-r from-red-500 to-red-600 
@@ -401,8 +401,8 @@ useEffect(() => {
             </div>
           </div>
         </div>
-      </div>
-    </div>
+     
+ 
   );
 };
 

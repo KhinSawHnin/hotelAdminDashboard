@@ -22,7 +22,7 @@ const ExpenseRegister = ({ setActiveTab }) => {
       <h2 className="font-semibold text-[#C51114BD] text-xl">
         Expense Register
       </h2>
-      <div className="bg-white shadow-lg rounded-lg w-2/3 my-5">
+      <div className="bg-white shadow-lg rounded-lg xl:w-2/3 lg:w-2/3 w-full my-5">
         <form action="" className="p-5 " onSubmit={handleSubmit(onSubmit)}>
           <div className="flex gap-14 justify-start items-center">
             <label htmlFor="" className="">

@@ -1,7 +1,7 @@
 @import "tailwindcss";
 @theme {
   --font-roboto: "Roboto", sans-serif; 
-   --color-regal-pink: #C39596;
+   --color-regal-pink: #800000;
    --breakpoint-xs:18rem;
    --breakpoint-sm: 40rem; /* 640px */ 
    --breakpoint-md: 48rem; /* 768px */ 

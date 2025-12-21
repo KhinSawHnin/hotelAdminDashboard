@@ -13,8 +13,8 @@ const PaymentList = () => {
   console.log("payment list",paymentList)
   return (
     <>
-     <h2 className=" text-xl font-semibold text-[#C51114BD] p-5">Income List</h2>
-    <div className="overflow-x-auto shadow-md rounded p-4 bg-white my-4">
+     <h2 className=" text-xl font-semibold  text-[#C51114BD] p-5">Income List</h2>
+    <div className="overflow-x-auto shadow-md rounded p-4 bg-white max-w-full my-4">
      
         <table className="w-full text-sm table-auto border-collapse  rounded-lg ">
          

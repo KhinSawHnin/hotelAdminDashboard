@@ -13,7 +13,7 @@ import { PiUserListLight } from "react-icons/pi";
 import balanceSheet from "../../assets/balance_sheet.svg";
 import expensesIcon from "../../assets/fly-money.svg";
 import refundIcon from "../../assets/gridicons_refund.svg";
-import payment from "../../assets/payment.svg";
+import payment from "../../assets/payment.png";
 import { FaAngleDown, FaAngleUp } from "react-icons/fa";
 import { HiBookOpen } from "react-icons/hi";
 import { IoMdClose, IoMdListBox } from "react-icons/io";
@@ -73,10 +73,10 @@ const Sidebar = () => {
 
     //navlink
 
-    return `inline-flex items-center gap-2 pl-3 py-2.5 px-2 md:py-3.5 lg:py-2.5 2xl:py-1.5  md:px-4 rounded-lg shadow-lg transition-colors duration-200 ${
+    return `inline-flex items-center gap-2 pl-3 py-2.5 px-2 md:py-3.5 lg:py-2.5 2xl:py-1.5 rounded-xl  md:px-4   transition-colors duration-200 ${
       isActive
-        ? "bg-red-700 text-white"
-        : "text-red-700 bg-white hover:bg-red-700 hover:text-white"
+        ? "bg-red-800 text-white"
+        : "text-white  hover:bg-red-800 hover:text-white"
     }`;
   };
 
@@ -165,14 +165,14 @@ const Sidebar = () => {
       <div
         className={`fixed lg:static top-0 left-0 h-screen flex flex-col bg-regal-pink 
     transition-transform duration-300 ease-in-out z-[100]
-    w-[60%] sm:w-[40%] md:w-[45%] lg:w-[30%] xl:w-[27%] 2xl:w-[20%]
+   xl:w-[16%] lg:w-[24%]
           ${
             sidebarOpen ? "translate-x-0" : "-translate-x-full"
           } lg:translate-x-0`}
       >
         {/* Desktop profile */}
 
-        <div className="hidden lg:flex items-center gap-4 pt-4 lg:pl-12">
+        <div className="hidden lg:flex items-center gap-4 pt-4 px-5">
           <img
             src={login_form}
             alt="Profile"
@@ -239,7 +239,7 @@ const Sidebar = () => {
         </div>
 
         {/* Links */}
-        <div className="flex flex-col flex-1 gap-4 md:gap-5 lg:px-14  px-6 py-4 sm:px-14 overflow-auto z-80 xl:mt-6 2xl:mt-4">
+        <div className="flex flex-col px-4 gap-4  overflow-auto z-80 xl:mt-6 2xl:mt-4">
           <Link to="/dashboard" className={link("/dashboard")}>
             <TbChartHistogram className="w-6 h-6" />
             <span className="text-sm md:text-xl">Dashboard</span>
@@ -264,15 +264,15 @@ const Sidebar = () => {
 
             {/* Finance submenu */}
             {isOpen("reservation") && (
-              <div className="flex flex-col bg-white rounded-lg overflow-hidden ">
+              <div className="flex flex-col  overflow-hidden ">
                 {reservationSubmenu.map((item) => (
                   <Link
                     key={item.path}
                     to={item.path}
-                    className={`pl-6 py-2 text-sm transition-colors flex items-center gap-2 border-b ${
+                    className={`pl-6 py-2 text-sm text-white transition-colors flex items-center gap-2  ${
                       currentPath === item.path
-                        ? "bg-gray-200 text-red-700"
-                        : "text-red-700 hover:bg-red-100"
+                        ? " text-white"
+                        : "text-white-700 hover:bg-red-800 hover:rounded-xl"
                     }`}
                   >
                     {item.icon}
@@ -308,15 +308,15 @@ const Sidebar = () => {
 
             {/* Finance submenu */}
             {isOpen("guest") && (
-              <div className="flex flex-col bg-white rounded-lg overflow-hidden ">
+              <div className="flex flex-col  overflow-hidden ">
                 {guestSubmenu.map((item) => (
                   <Link
                     key={item.path}
                     to={item.path}
-                    className={`pl-6 py-2 text-sm transition-colors flex items-center gap-2 border-b  ${
+                    className={`pl-6 py-2 text-sm transition-colors rounded-xl flex items-center gap-2  ${
                       currentPath === item.path
-                        ? "bg-gray-200 text-red-700"
-                        : "text-red-700 hover:bg-red-100"
+                        ? "text-white"
+                        : "text-white hover:bg-red-800"
                     }`}
                   >
                     {item.icon}
@@ -347,18 +347,18 @@ const Sidebar = () => {
 
               {/* Finance submenu */}
               {isOpen("finance") && (
-                <div className="flex flex-col bg-white rounded-lg overflow-hidden ">
+                <div className="flex flex-col  overflow-hidden ">
                   {financeSubmenu.map((item) => (
                     <Link
                       key={item.path}
                       to={item.path}
-                      className={`pl-6 py-2 text-sm transition-colors flex items-center gap-2 border-b  ${
+                      className={`pl-6 py-2 text-sm transition-colors flex items-center gap-2 rounded-xl ${
                         currentPath === item.path
-                          ? "bg-gray-200 text-red-700"
-                          : "text-red-700 hover:bg-red-100"
+                          ? "text-white"
+                          : "text-white hover:bg-red-800"
                       }`}
                     >
-                      {item.icon}
+                     <span className="text-white">{item.icon}</span> 
                       <span className="text-sm md:text-xl">{item.name}</span>
                     </Link>
                   ))}
