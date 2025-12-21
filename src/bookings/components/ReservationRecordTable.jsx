@@ -16,13 +16,12 @@ const ReservationRecordTable = () => {
     size,
     setSize,
     currentPage: page,
-    handleDelete,
-    isDeleting,
+  
   } = useReservationRecord();
   //  console.log("reservationRecordData",reservationRecordData)
   return (
     <>
-    <div className="mx-2  w-full xl:p-4">
+     <div className="p-6 pt-0">
       <div className="overflow-x-auto shadow-md rounded  bg-white">
         <table className="w-full text-sm table-auto border-collapse  rounded-lg ">
           <thead>
@@ -57,8 +56,7 @@ const ReservationRecordTable = () => {
                   key={reservationRecord.id}
                   no={page * size + idx + 1}
                   idx={idx}
-                  handleDelete={handleDelete}
-                  isDeleting={isDeleting}
+                 
                 />
               ))
             )}
