@@ -8,13 +8,25 @@ import { useCreateReservation } from "../hooks/useCreateReservation";
 import { BiX } from "react-icons/bi";
 import RefundPopup from "../../finance/components/RefundPopup";
 import { fetchRoomName } from "../../stores/roomSlice";
+import CheckoutPopup from "./CheckoutPopup";
 
 const ReservationDetail = () => {
-  const { currentReservation, showSelect,
+  const {
+    currentReservation,
+    showSelect,
     closeChangeRoom,
-    handleChangeRoomClick,setSelectedRoom ,selectedRoom} = useReservationDetail();
+    handleChangeRoomClick,
+    setSelectedRoom,
+    selectedRoom,
+  } = useReservationDetail();
 
-  const { onCheckout, handleChangeRoom } = useCheckoutRoomChange();
+  const {
+    onCheckout,
+    handleChangeRoom,
+    checkoutPopup,
+    handleCheckoutPopup,
+    handleCheckoutCancel,
+  } = useCheckoutRoomChange();
   const {
     register,
     roomListName,
@@ -23,29 +35,26 @@ const ReservationDetail = () => {
     open,
     setOpen,
     dispatch,
-    authData
+    authData,
   } = useCreateReservation();
 
-  
-const roomId = Number(watch("roomId"));
-useEffect(() => {
-  setSelectedRoom(roomId);
-}, [roomId]);
-// console.log("selectedRoom:", selectedRoom);
-
+  const roomId = Number(watch("roomId"));
+  useEffect(() => {
+    setSelectedRoom(roomId);
+  }, [roomId]);
+  // console.log("selectedRoom:", selectedRoom);
 
   useEffect(() => {
     if (currentReservation?.roomDetails?.no) {
-      setValue("roomId",Number(currentReservation.roomDetails.no));
+      setValue("roomId", Number(currentReservation.roomDetails.no));
     }
   }, [currentReservation, setValue]);
 
- useEffect(() => {
-  if (showSelect && currentReservation?.stayType) {
-    dispatch(fetchRoomName(currentReservation.stayType));
-  }
-}, [showSelect]);
-
+  useEffect(() => {
+    if (showSelect && currentReservation?.stayType) {
+      dispatch(fetchRoomName(currentReservation.stayType));
+    }
+  }, [showSelect]);
 
   return (
     <div className="p-6 w-full">
@@ -66,43 +75,7 @@ useEffect(() => {
           {currentReservation?.guestDetails?.name || "None"}
         </span>
       </div>
-      {/*Action Buttons  */}
-      {authData?.response?.role !== "STAFF" && (
-      <div className="flex flex-col font-serif sm:flex-row sm:items-center gap-3 justify-end mb-6">
-        {/* Checkout Button */}
-        <button
-          onClick={() => {
-            onCheckout();
-            // console.log("Button clicked, checkoutData:", checkoutData);
-          }}
-          className="px-5 py-2.5 rounded-xl text-sm font-medium text-white cursor-pointer 
-               bg-[#C39596]
-               hover:from-green-600 hover:to-green-700 
-               transition-all duration-300 shadow-md hover:shadow-lg"
-        >
-          Checkout
-        </button>
-        {/* Change Room */}
-        <button
-          onClick={handleChangeRoomClick}
-          className="px-5 py-2.5 rounded-xl text-sm font-medium text-white 
-            bg-gradient-to-r from-red-500 to-red-600 
-            hover:from-red-600 hover:to-[#C39596] 
-            transition-all duration-300 shadow-md hover:shadow-lg cursor-pointer"
-        >
-          Change Room
-        </button>
-        <button
-          onClick={() => setOpen(true)}
-          className="px-5 py-2.5 rounded-xl text-sm font-medium text-white 
-            bg-gradient-to-r from-sky-500 to-sky-600 
-            hover:from-sky-600 hover:to-[#C39596] 
-            transition-all duration-300 shadow-md hover:shadow-lg cursor-pointer"
-        >
-          Refund
-        </button>
-        </div>
-        )}
+
       {open && (
         <RefundPopup
           setOpen={setOpen}
@@ -130,8 +103,8 @@ useEffect(() => {
               {/* Room Selector */}
               <select
                 {...register("roomId", { valueAsNumber: true })}
-                  value={selectedRoom ?? ""}
-                   onChange={(e) => setSelectedRoom(Number(e.target.value))}
+                value={selectedRoom ?? ""}
+                onChange={(e) => setSelectedRoom(Number(e.target.value))}
                 className="w-full h-11 rounded-lg p-2 border border-gray-300 shadow-sm focus:ring-2 focus:ring-red-400 focus:border-red-400 transition"
               >
                 {/* <option value="">Select Room</option> */}
@@ -163,27 +136,42 @@ useEffect(() => {
       )}
 
       {/* Main Card */}
-      <div className="space-y-4 bg-white shadow-2xl py-5 rounded-lg">
+      <div className="space-y-4 bg-white shadow-2xl py-5 rounded-lg ">
         <div className="flex justify-between mb-6 divide-x divide-gray-600">
           {/* Left Column */}
           <div className="w-1/2 px-6">
-           <div className="flex  justify-between gap-3 items-center">
-            <h2 className="text-base font-serif text-red-600 border-l-4 border-red-400 pl-2 mb-4">
-              Reservation Properties
-            </h2>
-            <button
-          onClick={() => {
-            onCheckout();
-            // console.log("Button clicked, checkoutData:", checkoutData);
-          }}
-          className="px-5 py-2.5 rounded-xl text-sm font-medium text-white cursor-pointer 
+            <div className="flex  justify-between gap-3 items-center">
+              <h2 className="text-base font-serif text-red-600 border-l-4 border-red-400 pl-2 mb-4">
+                Reservation Properties
+              </h2>
+              {authData?.response?.role !== "STAFF" && (
+              <>
+                <button
+                onClick={handleCheckoutPopup}
+                  // onClick={() => {
+                  //   onCheckout();
+                  //   // console.log("Button clicked, checkoutData:", checkoutData);
+                  // }}
+                  className="px-5 py-2.5 rounded-xl text-sm font-medium text-white cursor-pointer 
                bg-[#C39596]
                hover:from-green-600 hover:to-green-700 
                transition-all duration-300 shadow-md hover:shadow-lg"
-        >
-          Checkout
-        </button>
-        </div>
+                >
+                  Checkout
+                </button>
+                {checkoutPopup.isOpen && (
+                  <CheckoutPopup handleCheckout={() => {
+                    onCheckout();
+                    // console.log("Button clicked, checkoutData:", checkoutData);
+                  }}
+                  handleCheckoutCancel={ handleCheckoutCancel}
+                
+                />
+                   
+                )}
+              </>
+              )}
+            </div>
 
             <div className="space-y-4">
               {[
@@ -260,14 +248,14 @@ useEffect(() => {
                   >
                     <div className=" flex justify-between gap-5 items-center">
                       <p className="text-gray-700 font-medium font-serif">
-                        {contact.name} 
+                        {contact.name}
                       </p>
-                      
+
                       <p className="text-gray-600 font-serif text-sm">
                         {contact.phone}
                       </p>
                       <p className="text-gray-700 font-medium font-serif">
-                       {contact.relation}
+                        {contact.relation}
                       </p>
                     </div>
                   </div>
@@ -284,17 +272,20 @@ useEffect(() => {
           <div className="w-1/2 px-6">
             <div className="flex  justify-between gap-3 items-center">
               <h2 className="text-base font-serif text-red-600 border-l-4 border-red-400 pl-2 mb-4">
-              Room and Guest Properties
-            </h2>
-             <button
-          onClick={handleChangeRoomClick}
-          className="px-5 py-2.5 rounded-xl text-sm font-medium text-white 
+                Room and Guest Properties
+              </h2>
+              {authData?.response?.role !== "STAFF" && (
+                <button
+                  onClick={handleChangeRoomClick}
+                  className="px-5 py-2.5 rounded-xl text-sm font-medium text-white 
             bg-gradient-to-r from-red-500 to-red-600 
             hover:from-red-600 hover:to-[#C39596] 
             transition-all duration-300 shadow-md hover:shadow-lg cursor-pointer"
-        >
-          Change Room
-        </button></div>
+                >
+                  Change Room
+                </button>
+              )}
+            </div>
 
             <div className="space-y-4">
               {[
@@ -338,9 +329,22 @@ useEffect(() => {
             </div>
 
             <div className="mt-7">
-              <h2 className="text-base font-serif text-red-600 border-l-4 border-red-400 pl-2 mb-4">
-                Payment
-              </h2>
+              <div className="flex  justify-between gap-3 items-center">
+                <h2 className="text-base font-serif text-red-600 border-l-4 border-red-400 pl-2 mb-4">
+                  Payment
+                </h2>
+                {authData?.response?.role !== "STAFF" && (
+                  <button
+                    onClick={() => setOpen(true)}
+                    className="px-5 py-2.5 rounded-xl text-sm font-medium text-white 
+            bg-gradient-to-r from-sky-500 to-sky-600 
+            hover:from-sky-600 hover:to-[#C39596] 
+            transition-all duration-300 shadow-md hover:shadow-lg cursor-pointer"
+                  >
+                    Refund
+                  </button>
+                )}
+              </div>
 
               <div className="space-y-4">
                 {[
