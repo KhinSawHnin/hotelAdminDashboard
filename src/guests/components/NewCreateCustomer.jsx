@@ -226,8 +226,9 @@ const NewCreateCustomer = () => {
             </div>
               
           </form>
-        </div>
-     </div>
+      </div>
+      </div>
+    
     
   );
 };

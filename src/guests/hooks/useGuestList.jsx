@@ -8,6 +8,7 @@ import {
 } from "../../stores/guestSlice";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { debounce } from "lodash";
+import { usePopup } from "../../common/hooks/usePopup";
 
 export const useGuestList = () => {
   const dispatch = useDispatch();
@@ -16,6 +17,7 @@ export const useGuestList = () => {
   const [fetchUrl, setFetchUrl] = useState();
   const [searchInput, setSearchInput] = useState(params.get("query") || "");
   const searchRef = useRef();
+  const deletePopup=usePopup();
    const authData = JSON.parse(localStorage.getItem("authData") || "{}");
   const { guestData, loading, error, totalPages, totalItems ,currentPage} = useSelector(
     (state) => state.guest
@@ -28,6 +30,14 @@ export const useGuestList = () => {
   const [page, setPage] = useState(0);
   const [size, setSize] = useState(10); 
 
+    const handleDeletePopup=()=>{
+    deletePopup.open();
+  }
+  const handleDeleteCancel=()=>{
+    deletePopup.close();
+  }
+
+
   const handleDelete = async (guestId) => {
     if (!guestId) return;
 
@@ -35,6 +45,7 @@ export const useGuestList = () => {
       setIsDeleting(true);
       await dispatch(deleteGuest(guestId)).unwrap();
       dispatch(fetchGuest({ page: currentPage - 1, size: 10 }));
+      deletePopup.close();
     } catch (error) {
       console.error("Delete failed:", error);
     } finally {
@@ -103,5 +114,8 @@ export const useGuestList = () => {
     totalPages,
     totalItems,
     authData,
+    deletePopup,
+    handleDeletePopup,
+    handleDeleteCancel
   };
 };

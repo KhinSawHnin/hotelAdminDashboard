@@ -13,12 +13,15 @@ const GuestListTable = () => {
     error,
     setPage,
     size,
-    currentPage:page,
+    currentPage: page,
     totalPages,
     totalItems,
     handleDelete,
     isDeleting,
     authData,
+    deletePopup,
+    handleDeletePopup,
+    handleDeleteCancel,
   } = useGuestList();
 
   return (
@@ -39,46 +42,53 @@ const GuestListTable = () => {
             </tr>
           </thead>
          
-          <tbody>
-            {loading ? (
-              <tr>
-                <td colSpan="11" className="py-10 text-center">
-                  <ImSpinner3 className="size-12 animate-spin mx-auto text-[#C51114BD]" />
-                </td>
-              </tr>
-            ) : guestData?.length === 0 ? (
-              <tr>
-                <td colSpan="11" className="py-5 text-center text-[#C51114BD]">
-                 <NotFoundData/>
-                </td>
-              </tr>
-            ) : (
-              Array.isArray(guestData) &&
-              guestData.map((guest, idx) => (
-                <GuestListRow
-                  key={guest.id}
-                  guest={guest}
-                  idx={idx}
-                  no={page * size + idx + 1}
-                  handleDelete={handleDelete}
-                  isDeleting={isDeleting}
-                  authData={authData}
-                />
-              ))
-            )}
-          </tbody>
-        </table>
-      </div>
-     <div className="mt-2">
-           <Pagination
-              currentPage={page} // 0-based page index
-              totalPages={totalPages} // total page count
-              size={size} // items per page
-              totalItems={totalItems} // total count of items
-              handlePageChange={setPage} // page click handler
-              
-            />
-          </div>
+         
+
+            <tbody>
+              {loading ? (
+                <tr>
+                  <td colSpan="11" className="py-10 text-center">
+                    <ImSpinner3 className="size-12 animate-spin mx-auto text-[#C51114BD]" />
+                  </td>
+                </tr>
+              ) : guestData?.length === 0 ? (
+                <tr>
+                  <td
+                    colSpan="11"
+                    className="py-5 text-center text-[#C51114BD]"
+                  >
+                    <NotFoundData />
+                  </td>
+                </tr>
+              ) : (
+                Array.isArray(guestData) &&
+                guestData.map((guest, idx) => (
+                  <GuestListRow
+                    key={guest.id}
+                    guest={guest}
+                    idx={idx}
+                    no={page * size + idx + 1}
+                    handleDelete={handleDelete}
+                    isDeleting={isDeleting}
+                    authData={authData}
+                    deletePopup={deletePopup}
+                    handleDeletePopup={handleDeletePopup}
+                    handleDeleteCancel={handleDeleteCancel}
+                  />
+                ))
+              )}
+            </tbody>
+          </table>
+        </div>
+        <div className="mt-2">
+          <Pagination
+            currentPage={page} // 0-based page index
+            totalPages={totalPages} // total page count
+            size={size} // items per page
+            totalItems={totalItems} // total count of items
+            handlePageChange={setPage} // page click handler
+          />
+        </div>
       </div>
     </>
   );

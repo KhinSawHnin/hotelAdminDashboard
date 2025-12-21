@@ -3,8 +3,18 @@ import { Link } from "react-router-dom";
 import { BiEdit, BiTrash } from "react-icons/bi";
 import { TbListDetails } from "react-icons/tb";
 import { FaRegCircle } from "react-icons/fa";
+import DeletePopup from "../../common/components/DeletePopup";
 
-const GuestListRow = ({ guest, isDeleting, handleDelete, no, authData }) => {
+const GuestListRow = ({
+  guest,
+  isDeleting,
+  handleDelete,
+  no,
+  authData,
+  deletePopup,
+  handleDeletePopup,
+  handleDeleteCancel,
+}) => {
   const rowClass =
     guest.status === "BLACKLIST"
       ? "text-red-500 italic"
@@ -32,8 +42,8 @@ const GuestListRow = ({ guest, isDeleting, handleDelete, no, authData }) => {
               : guest.status === "BLACKLIST"
               ? "bg-red-500"
               : "bg-gray-400"
-          }`} />
-       
+          }`}
+        />
       </td>
 
       <td className="p-4  flex gap-3">
@@ -44,31 +54,28 @@ const GuestListRow = ({ guest, isDeleting, handleDelete, no, authData }) => {
           <TbListDetails className="size-5 text-yellow-600" />
         </Link>
         {authData.response.role !== "STAFF" && (
-        <Link
-          to={`/dashboard/guests_edit/${guest.id}`}
-          className="hover:scale-110 transition-transform duration-150"
-        >
-          <BiEdit className="size-5 text-blue-600" />
-        </Link>
-        )}
-        {authData.response.role !== "STAFF" && (
-          <button
-            onClick={() => {
-              handleDelete(guest.id);
-            }}
+          <Link
+            to={`/dashboard/guests_edit/${guest.id}`}
             className="hover:scale-110 transition-transform duration-150"
           >
-            {/* <BiTrash className="size-6 text-red-600" /> */}
-            <div className="flex items-center gap-3">
-              {isDeleting ? (
-                <l-bouncy size="20" speed="1.75" color="red"></l-bouncy>
-              ) : (
-                <>
-                  <BiTrash className="size-5 text-red-600" />
-                </>
-              )}
-            </div>
+            <BiEdit className="size-5 text-blue-600" />
+          </Link>
+        )}
+        {authData.response.role !== "STAFF" && (
+          <>
+          <button
+            onClick={handleDeletePopup}
+            className="hover:scale-110 transition-transform duration-150"
+          >
+            <BiTrash className="size-5 text-red-600" />
           </button>
+          {deletePopup.isOpen &&(
+            <DeletePopup handleDelete={()=>handleDelete(guest.id)}
+            handleDeleteCancel={handleDeleteCancel}
+            isDeleting={isDeleting}
+             />
+          )}
+          </>
         )}
       </td>
     </tr>

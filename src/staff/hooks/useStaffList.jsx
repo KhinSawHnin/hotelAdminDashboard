@@ -2,14 +2,17 @@ import { useEffect, useRef, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { deleteStaff, fetchStaff, fetchStaffSearch, staffUrl } from "../../stores/staffSlice";
 import { debounce } from "lodash";
-import {  useSearchParams } from "react-router-dom";
+import {   useSearchParams } from "react-router-dom";
+import { usePopup } from "../../common/hooks/usePopup";
 
 
 export const useStaffList = () => {
    const dispatch = useDispatch();
+
    const [params, setParams]=useSearchParams();
    const [fetchUrl,setFetchUrl]=useState();
    const searchRef=useRef();
+   const deletePopup=usePopup();
    const { staffData, loading, error, totalPages, totalItems } =useSelector(state => state.staff);
    
 
@@ -19,6 +22,13 @@ export const useStaffList = () => {
   const [currentPage,setCurrentPage]=useState(1)
  
 
+   const handleDeletePopup=()=>{
+    deletePopup.open();
+  }
+  const handleDeleteCancel=()=>{
+    deletePopup.close();
+  }
+
  const handleDelete=async(sId)=>{
     //   console.log("handleDelete called with id:", sId);
        if (!sId) return;
@@ -27,6 +37,7 @@ export const useStaffList = () => {
         setIsDeleting(true);
         await dispatch(deleteStaff(sId)).unwrap();
        dispatch(fetchStaff({page:currentPage-1,size: 10 }));
+        deletePopup.close();
        } catch (err) {
       console.error("Delete failed:", err);
     } finally {
@@ -88,7 +99,11 @@ export const useStaffList = () => {
     handleStaffSearch,
     clearSearch,
     params,
-    searchRef
+    searchRef,
+    deletePopup,
+    handleDeletePopup,
+    handleDeleteCancel
+
     
   };
 };
