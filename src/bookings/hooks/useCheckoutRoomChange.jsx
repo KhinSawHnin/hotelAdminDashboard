@@ -2,6 +2,7 @@ import { useDispatch, useSelector } from "react-redux";
 import {
   changeRoom,
   checkoutReservation,
+  extendDaysReservation,
   extendHoursReservation,
   fetchReservationById,
 } from "../../stores/reservationSlice";
@@ -16,6 +17,7 @@ export const useCheckoutRoomChange = () => {
   const dispatch = useDispatch();
   const checkoutPopup = usePopup();
   const extendHourPopup = usePopup();
+  const extendDayPopup = usePopup();
   const checkoutData = useSelector((state) => state.reservation.checkoutData);
   const changeRoomData = useSelector(
     (state) => state.reservation.changeRoomData
@@ -36,6 +38,13 @@ export const useCheckoutRoomChange = () => {
   };
   const handleExtendHourCancel = () => {
     extendHourPopup.close();
+  };
+
+    const handleExtendDatePopup = () => {
+    extendDayPopup.open();
+  };
+  const handleExtendDateCancel = () => {
+    extendDayPopup.close();
   };
 
   //checkout
@@ -94,7 +103,27 @@ export const useCheckoutRoomChange = () => {
     }
   };
 
-  //extend Days
+//extend days create
+const handleExtendDays = async (data) => {
+  console.log("User selected days:", data.days); 
+
+  try {
+    const response = await dispatch(
+      extendDaysReservation({
+        id,
+        days: data.days, 
+      })
+    ).unwrap();
+
+    toast.success(response.message);
+    extendDayPopup.close();
+  } catch (error) {
+    toast.error(error.message);
+  }
+};
+
+
+ 
 
   return {
     onCheckout,
@@ -108,6 +137,12 @@ export const useCheckoutRoomChange = () => {
     handleExtendHours,
     extendHourPopup,
     handleExtendHourPopup,
-    handleExtendHourCancel, 
+    handleExtendHourCancel,
+    handleExtendDays,
+    extendDayPopup,
+    handleExtendDatePopup,
+    handleExtendDateCancel
+
+
   };
 };

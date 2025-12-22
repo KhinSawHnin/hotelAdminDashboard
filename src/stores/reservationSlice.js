@@ -197,6 +197,30 @@ export const extendHoursReservation = createAsyncThunk(
   }
 );
 
+
+//extend days
+export const extendDaysReservation = createAsyncThunk(
+  "reservation/extendDaysReservation",
+  async ({ id, days }, { rejectWithValue }) => {
+    try {
+      const response = await axios.post(
+        `${reservationUrl}/extend-days/${id}`,
+        null,
+        {
+          params: { days }, 
+          headers: getAuthHeader(),
+        }
+      );
+
+      return response.data;
+    } catch (error) {
+      return rejectWithValue(
+        error.response?.data?.message || error.message
+      );
+    }
+  }
+);
+
 const reservationSlice = createSlice({
   name: "reservation",
   initialState: {
@@ -208,6 +232,7 @@ const reservationSlice = createSlice({
     currentReservation: null,
     checkoutData: null,
     extendHoursData: null,
+    extendDaysData: null,
     changeRoomData: null,
     loading: false,
     error: null,
@@ -343,6 +368,20 @@ const reservationSlice = createSlice({
         state.extendHoursData = action.payload;
       })
       .addCase(extendHoursReservation.rejected, (state, action) => {
+        state.loading = false;
+        state.error = action.payload;
+      })
+
+        //extend days
+      .addCase(extendDaysReservation.pending, (state) => {
+        state.loading = true;
+        state.error = null;
+      })
+      .addCase(extendDaysReservation.fulfilled, (state, action) => {
+        state.loading = false;
+        state.extendDaysData = action.payload;
+      })
+      .addCase(extendDaysReservation.rejected, (state, action) => {
         state.loading = false;
         state.error = action.payload;
       })

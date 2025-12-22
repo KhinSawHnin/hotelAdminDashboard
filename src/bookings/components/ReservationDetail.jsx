@@ -10,6 +10,7 @@ import RefundPopup from "../../finance/components/RefundPopup";
 import { fetchRoomName } from "../../stores/roomSlice";
 import CheckoutPopup from "./CheckoutPopup";
 import ExtendHoursPopup from "./ExtendHoursPopup";
+import ExtendDaysPopup from "./ExtendDaysPopup";
 
 const ReservationDetail = () => {
   const {
@@ -31,8 +32,10 @@ const ReservationDetail = () => {
     handleExtendHours,
     handleExtendHourPopup,
     handleExtendHourCancel,
-    handleSubmit,
-    errors,
+    handleExtendDays,
+    extendDayPopup,
+    handleExtendDatePopup,
+    handleExtendDateCancel,
   } = useCheckoutRoomChange();
   const {
     register,
@@ -107,20 +110,18 @@ const ReservationDetail = () => {
               <ExtendHoursPopup
                 handleExtendHours={handleExtendHours}
                 handleExtendHourCancel={handleExtendHourCancel}
-                handleSubmit={handleSubmit}
-                register={register}
-                errors={errors}
               />
             )}
           </>
 
           {/* Extend Days Button */}
-          <button
-            onClick={handleChangeRoomClick}
-            style={{
-              background: "linear-gradient(90deg, #C39596, #A86B72)", // darker pink gradient
-            }}
-            className="
+          <>
+            <button
+              onClick={handleExtendDatePopup}
+              style={{
+                background: "linear-gradient(90deg, #C39596, #A86B72)", // darker pink gradient
+              }}
+              className="
     px-6 py-3 rounded-2xl text-sm font-semibold text-white
     transition-all duration-300 ease-in-out
     shadow-lg hover:shadow-2xl
@@ -128,9 +129,16 @@ const ReservationDetail = () => {
     cursor-pointer
     focus:outline-none focus:ring-4 focus:ring-pink-300
   "
-          >
-            Extend Days
-          </button>
+            >
+              Extend Days
+            </button>
+            {extendDayPopup.isOpen && (
+              <ExtendDaysPopup
+                handleExtendDays={handleExtendDays}
+                handleExtendDateCancel={handleExtendDateCancel}
+              />
+            )}
+          </>
         </div>
       )}
 
