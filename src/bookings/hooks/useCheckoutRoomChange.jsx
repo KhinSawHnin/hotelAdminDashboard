@@ -2,6 +2,7 @@ import { useDispatch, useSelector } from "react-redux";
 import {
   changeRoom,
   checkoutReservation,
+  extendHoursReservation,
   fetchReservationById,
 } from "../../stores/reservationSlice";
 import { useNavigate, useParams } from "react-router-dom";
@@ -9,22 +10,33 @@ import toast from "react-hot-toast";
 import { useState } from "react";
 import { usePopup } from "../../common/hooks/usePopup";
 
-
 export const useCheckoutRoomChange = () => {
   const { id } = useParams();
   const navigate = useNavigate();
   const dispatch = useDispatch();
-  const checkoutPopup=usePopup();
+  const checkoutPopup = usePopup();
+  const extendHourPopup = usePopup();
   const checkoutData = useSelector((state) => state.reservation.checkoutData);
-  const changeRoomData = useSelector((state) => state.reservation.changeRoomData);
+  const changeRoomData = useSelector(
+    (state) => state.reservation.changeRoomData
+  );
   const [loading, setLoading] = useState(false);
 
-      const handleCheckoutPopup=()=>{
-   checkoutPopup.open();
-  }
-  const handleCheckoutCancel=()=>{
-   checkoutPopup.close();
-  }
+
+
+  const handleCheckoutPopup = () => {
+    checkoutPopup.open();
+  };
+  const handleCheckoutCancel = () => {
+    checkoutPopup.close();
+  };
+
+  const handleExtendHourPopup = () => {
+    extendHourPopup.open();
+  };
+  const handleExtendHourCancel = () => {
+    extendHourPopup.close();
+  };
 
   //checkout
   const handleCheckout = async (checkoutTime) => {
@@ -47,12 +59,12 @@ export const useCheckoutRoomChange = () => {
 
   //change room
 
-  const handleChangeRoom = async (id,newRoomId) => {
+  const handleChangeRoom = async (id, newRoomId) => {
     try {
       setLoading(true);
-       console.log("Changing room for reservation:", id, "to room:", newRoomId);
+      console.log("Changing room for reservation:", id, "to room:", newRoomId);
       const response = await dispatch(changeRoom({ id, newRoomId })).unwrap();
-      toast.success(response.response);
+      toast.success(response.message);
       await dispatch(fetchReservationById(id));
       navigate("/dashboard/reservation");
     } catch (error) {
@@ -62,6 +74,28 @@ export const useCheckoutRoomChange = () => {
     }
   };
 
+  //extend hours  create
+
+
+  const handleExtendHours = async (data) => {
+   
+    try {
+      const extendHourPayload={
+        id: id,
+        hour:parseInt(data.hour),
+        price: parseInt(data.price),
+      }
+      const response=await dispatch(extendHoursReservation(extendHourPayload)).unwrap();
+         
+      toast.success(response.message);
+      extendHourPopup.close();
+    } catch (error) {
+      toast.error(error.message);
+    }
+  };
+
+  //extend Days
+
   return {
     onCheckout,
     checkoutData,
@@ -70,7 +104,10 @@ export const useCheckoutRoomChange = () => {
     loading,
     checkoutPopup,
     handleCheckoutPopup,
-    handleCheckoutCancel
-
+    handleCheckoutCancel,
+    handleExtendHours,
+    extendHourPopup,
+    handleExtendHourPopup,
+    handleExtendHourCancel, 
   };
 };

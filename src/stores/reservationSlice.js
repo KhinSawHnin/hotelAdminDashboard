@@ -13,9 +13,9 @@ export const fetchReservation = createAsyncThunk(
   "reservation/fetchReservation",
   async (params = {}, { rejectWithValue }) => {
     try {
-       const { page = 0, size = 10 } = params;
+      const { page = 0, size = 10 } = params;
       const response = await axios.get(`${reservationUrl}/list/current`, {
-       params: size ? { page, size } : { page },
+        params: size ? { page, size } : { page },
         headers: getAuthHeader(),
       });
       return response.data;
@@ -26,7 +26,6 @@ export const fetchReservation = createAsyncThunk(
 );
 
 //fetch record reservation List//all api
-
 
 export const fetchReservationRecords = createAsyncThunk(
   "reservation/fetchReservationRecords",
@@ -48,11 +47,10 @@ export const createReservation = createAsyncThunk(
   "reservation/createReservation",
   async (reservationData, { rejectWithValue }) => {
     try {
-       
       const response = await axios.post(`${reservationUrl}`, reservationData, {
         headers: getAuthHeader(),
       });
-      console.log("getAuthHeader",getAuthHeader())
+      console.log("getAuthHeader", getAuthHeader());
       toast.success(response.data.message);
       return response.data;
     } catch (error) {
@@ -172,6 +170,33 @@ export const changeRoom = createAsyncThunk(
   }
 );
 
+//extend hours
+export const extendHoursReservation = createAsyncThunk(
+  "reservation/extendHoursReservation",
+  async ({ id, hour, price }, { rejectWithValue }) => {
+    try {
+      const payload = {
+        id,
+        hour,
+        price,
+      };
+
+      const response = await axios.post(
+        `${reservationUrl}/extend-hours/${id}`,
+        payload,
+        {
+          headers: getAuthHeader(),
+        }
+      );
+
+      return response.data;
+    } catch (error) {
+      const message = error.response?.data?.message || error.message;
+      return rejectWithValue(message);
+    }
+  }
+);
+
 const reservationSlice = createSlice({
   name: "reservation",
   initialState: {
@@ -182,6 +207,7 @@ const reservationSlice = createSlice({
     currentPage: 1,
     currentReservation: null,
     checkoutData: null,
+    extendHoursData: null,
     changeRoomData: null,
     loading: false,
     error: null,
@@ -193,7 +219,7 @@ const reservationSlice = createSlice({
     builder
       //fetch reservation
       .addCase(fetchReservation.pending, (state, action) => {
-         state.loading = true;
+        state.loading = true;
         state.error = action.payload;
       })
       .addCase(fetchReservation.fulfilled, (state, action) => {
@@ -212,29 +238,29 @@ const reservationSlice = createSlice({
 
       //fetch reservation record
       .addCase(fetchReservationRecords.pending, (state, action) => {
-         state.loading = true;
+        state.loading = true;
         state.error = action.payload;
       })
 
       .addCase(fetchReservationRecords.fulfilled, (state, action) => {
-          state.loading = false;
+        state.loading = false;
         state.reservationRecordData = action.payload.response.contents || [];
         state.totalItems = action.payload.response.totalItems;
         state.totalPages = action.payload.response.totalPages;
         state.currentPage = action.payload.response.currentPage;
         state.page = action.payload.response.page;
       })
-        .addCase(fetchReservationRecords.rejected, (state, action) => {
+      .addCase(fetchReservationRecords.rejected, (state, action) => {
         state.loading = false;
         state.error = action.payload;
       })
 
       //create reservation
       .addCase(createReservation.pending, (state) => {
-         state.loading = true;
+        state.loading = true;
       })
       .addCase(createReservation.fulfilled, (state, action) => {
-       state.loading = false;
+        state.loading = false;
         state.reservationData = action.payload;
       })
       .addCase(createReservation.rejected, (state, action) => {
@@ -303,6 +329,20 @@ const reservationSlice = createSlice({
         state.changeRoomData = action.payload;
       })
       .addCase(changeRoom.rejected, (state, action) => {
+        state.loading = false;
+        state.error = action.payload;
+      })
+
+      //extend hours
+      .addCase(extendHoursReservation.pending, (state) => {
+        state.loading = true;
+        state.error = null;
+      })
+      .addCase(extendHoursReservation.fulfilled, (state, action) => {
+        state.loading = false;
+        state.extendHoursData = action.payload;
+      })
+      .addCase(extendHoursReservation.rejected, (state, action) => {
         state.loading = false;
         state.error = action.payload;
       })

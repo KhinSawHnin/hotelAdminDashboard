@@ -9,6 +9,7 @@ import { BiX } from "react-icons/bi";
 import RefundPopup from "../../finance/components/RefundPopup";
 import { fetchRoomName } from "../../stores/roomSlice";
 import CheckoutPopup from "./CheckoutPopup";
+import ExtendHoursPopup from "./ExtendHoursPopup";
 
 const ReservationDetail = () => {
   const {
@@ -26,6 +27,12 @@ const ReservationDetail = () => {
     checkoutPopup,
     handleCheckoutPopup,
     handleCheckoutCancel,
+    extendHourPopup,
+    handleExtendHours,
+    handleExtendHourPopup,
+    handleExtendHourCancel,
+    handleSubmit,
+    errors,
   } = useCheckoutRoomChange();
   const {
     register,
@@ -75,6 +82,57 @@ const ReservationDetail = () => {
           {currentReservation?.guestDetails?.name || "None"}
         </span>
       </div>
+
+      {authData?.response?.role !== "STAFF" && (
+        <div className="flex flex-col font-serif sm:flex-row sm:items-center gap-3 justify-end mb-6">
+          {/* Extend Hours Button */}
+          <>
+            <button
+              onClick={handleExtendHourPopup}
+              style={{
+                background: "linear-gradient(90deg, #C39596, #D1A3A8)", // regal pink gradient
+              }}
+              className="
+    px-6 py-3 rounded-2xl text-sm font-semibold text-white
+    transition-all duration-300 ease-in-out
+    shadow-lg hover:shadow-2xl
+    transform hover:scale-105
+    cursor-pointer
+    focus:outline-none focus:ring-4 focus:ring-pink-300
+  "
+            >
+              Extend Hours
+            </button>
+            {extendHourPopup.isOpen && (
+              <ExtendHoursPopup
+                handleExtendHours={handleExtendHours}
+                handleExtendHourCancel={handleExtendHourCancel}
+                handleSubmit={handleSubmit}
+                register={register}
+                errors={errors}
+              />
+            )}
+          </>
+
+          {/* Extend Days Button */}
+          <button
+            onClick={handleChangeRoomClick}
+            style={{
+              background: "linear-gradient(90deg, #C39596, #A86B72)", // darker pink gradient
+            }}
+            className="
+    px-6 py-3 rounded-2xl text-sm font-semibold text-white
+    transition-all duration-300 ease-in-out
+    shadow-lg hover:shadow-2xl
+    transform hover:scale-105
+    cursor-pointer
+    focus:outline-none focus:ring-4 focus:ring-pink-300
+  "
+          >
+            Extend Days
+          </button>
+        </div>
+      )}
 
       {open && (
         <RefundPopup
@@ -145,31 +203,30 @@ const ReservationDetail = () => {
                 Reservation Properties
               </h2>
               {authData?.response?.role !== "STAFF" && (
-              <>
-                <button
-                onClick={handleCheckoutPopup}
-                  // onClick={() => {
-                  //   onCheckout();
-                  //   // console.log("Button clicked, checkoutData:", checkoutData);
-                  // }}
-                  className="px-5 py-2.5 rounded-xl text-sm font-medium text-white cursor-pointer 
+                <>
+                  <button
+                    onClick={handleCheckoutPopup}
+                    // onClick={() => {
+                    //   onCheckout();
+                    //   // console.log("Button clicked, checkoutData:", checkoutData);
+                    // }}
+                    className="px-5 py-2.5 rounded-xl text-sm font-medium text-white cursor-pointer 
                bg-[#C39596]
                hover:from-green-600 hover:to-green-700 
                transition-all duration-300 shadow-md hover:shadow-lg"
-                >
-                  Checkout
-                </button>
-                {checkoutPopup.isOpen && (
-                  <CheckoutPopup handleCheckout={() => {
-                    onCheckout();
-                    // console.log("Button clicked, checkoutData:", checkoutData);
-                  }}
-                  handleCheckoutCancel={ handleCheckoutCancel}
-                
-                />
-                   
-                )}
-              </>
+                  >
+                    Checkout
+                  </button>
+                  {checkoutPopup.isOpen && (
+                    <CheckoutPopup
+                      handleCheckout={() => {
+                        onCheckout();
+                        // console.log("Button clicked, checkoutData:", checkoutData);
+                      }}
+                      handleCheckoutCancel={handleCheckoutCancel}
+                    />
+                  )}
+                </>
               )}
             </div>
 
