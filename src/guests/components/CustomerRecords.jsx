@@ -25,12 +25,12 @@ const CustomerRecords = () => {
     <table className="w-full text-sm table-auto border-collapse  rounded-lg ">
       <thead>
         <tr className="bg-[#9D505196] text-white text-left rounded-lg px-4">
-          <th className="p-3 font-serif">No.</th>
-              <th className="p-3 font-serif">Name</th>
-              <th className="p-3 font-serif">Check-in Date</th>
-              <th className="p-3 font-serif">Check-out Date</th>
-              <th className="p-3 font-serif">Room No</th>
-              <th className="p-3 font-serif">Days</th>
+          <th className="p-3 ">No.</th>
+              <th className="p-3 ">Name</th>
+              <th className="p-3 ">Check-in Date</th>
+              <th className="p-3 ">Check-out Date</th>
+              <th className="p-3 ">Room No</th>
+              <th className="p-3 ">Days</th>
         </tr>
       </thead>
       <tbody>

@@ -17,7 +17,7 @@ const NewCreateCustomer = () => {
   return (
      <div className="mx-2 lg:py-0 mt-2  w-full xl:p-4">
        <div className="p-4 sm:p-4 md:p-6 lg:p-6 w-full flex flex-col   xl:p-0">
-          {/* <h1 className="text-2xl sm:text-3xl md:text-3xl lg:text-4xl font-bold text-[#C51114] font-serif mb-6  ">
+          {/* <h1 className="text-2xl sm:text-3xl md:text-3xl lg:text-4xl font-bold text-[#C51114]  mb-6  ">
             Make A New Guest
           </h1> */}
     
@@ -29,7 +29,7 @@ const NewCreateCustomer = () => {
             <div className="flex flex-col gap-6 pl-6">
               {/* Image Upload */}
               <div className="flex flex-col items-center justify-center bg-gray-300 rounded-xl lg:w-[300px] h-32 w-[160px] sm:h-48 md:h-52 md:w-[250px] lg:h-[150px]">
-                <span className="text-black text-sm sm:text-base font-serif">
+                <span className="text-black text-sm sm:text-base ">
                   Please Select an Image
                 </span>
                 <input type="file" className="hidden" {...register("image")} />
@@ -37,7 +37,7 @@ const NewCreateCustomer = () => {
     
               {/* Name */}
               <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 ">
-                <label className="w-full sm:w-32 text-gray-700 font-serif">
+                <label className="w-full sm:w-32 text-gray-700 ">
                   Name
                 </label>
                 <div className="flex flex-col ">
@@ -53,7 +53,7 @@ const NewCreateCustomer = () => {
                 
               </div>
               {/* Email */}
-              <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 font-serif">
+              <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 ">
                 <label className="w-full sm:w-32 text-gray-700">Email</label>
                 <input
                   type="email"
@@ -64,7 +64,7 @@ const NewCreateCustomer = () => {
               </div>
     
               {/* Phone*/}
-              <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 font-serif">
+              <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 ">
                 <label className="w-full  sm:w-32 text-gray-700">Phone</label>
                 <div className="flex flex-col ">
                 <input
@@ -77,7 +77,7 @@ const NewCreateCustomer = () => {
                 </div>
               </div>
                {/* occupation */}
-              <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 font-serif">
+              <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 ">
                 <label className="w-full  sm:w-32 text-gray-700">
                   Occupation
                 </label>
@@ -98,7 +98,7 @@ const NewCreateCustomer = () => {
             <div className="flex flex-col gap-2 sm:gap-6">
              {/* Address */}
               <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4">
-                <label className="w-full sm:w-32 text-gray-700 font-serif">
+                <label className="w-full sm:w-32 text-gray-700 ">
                   Address
                 </label>
                 <div className="flex flex-col ">
@@ -117,7 +117,7 @@ const NewCreateCustomer = () => {
               </div>
               {/* Date of Birth */}
               <div className="flex flex-col sm:flex-row sm:items-center gap-2 lg:gap-8 xl:gap-14 sm:gap-4">
-                <label className="text-base text-gray-700 font-serif">
+                <label className="text-base text-gray-700 ">
                   Date of Birth
                 </label>
                  <div className="flex flex-col">
@@ -149,7 +149,7 @@ const NewCreateCustomer = () => {
     
               {/* Passport*/}
               <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4">
-                <label className="w-full  sm:w-32 text-gray-700 font-serif">
+                <label className="w-full  sm:w-32 text-gray-700 ">
                   Passport
                 </label>
                 <input
@@ -163,7 +163,7 @@ const NewCreateCustomer = () => {
               {/* maritalStatus */}
               
               <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4">
-                <label className="w-full sm:w-32 text-gray-700 font-serif">
+                <label className="w-full sm:w-32 text-gray-700 ">
                   Material
                 </label>
                 <select
@@ -178,7 +178,7 @@ const NewCreateCustomer = () => {
               </div>
     
               {/* NRC */}
-              <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 font-serif">
+              <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 ">
                 <label className="w-full sm:w-32 text-gray-700">NRC</label>
                  <div className="flex flex-col">
                 <input
@@ -196,7 +196,7 @@ const NewCreateCustomer = () => {
               </div>
              
                 {/* Note*/}
-          <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 font-serif">
+          <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 ">
             <label className="w-full  sm:w-32 text-gray-700">Note</label>
 
             <textarea
@@ -207,7 +207,7 @@ const NewCreateCustomer = () => {
             />
           </div>
                {/* Confirm Button */}
-              <div className="flex justify-center  gap-4 mt-4 font-serif">
+              <div className="flex justify-center  gap-4 mt-4 ">
                 <button
                     type="button" 
                   className="w-[100px] border rounded-md px-6 py-2 text-[#C39596] focus:ring-[#C39596] focus:border-[#C39596] cursor-pointer"
@@ -226,8 +226,9 @@ const NewCreateCustomer = () => {
             </div>
               
           </form>
-        </div>
-     </div>
+      </div>
+      </div>
+    
     
   );
 };

@@ -4,23 +4,23 @@ import { Link } from 'react-router-dom'
 import { TbListDetails } from 'react-icons/tb'
 import { BiEdit, BiTrash } from 'react-icons/bi'
 
-const ReservationRecordRow = ({reservationRecord,no, handleDelete,isDeleting,}) => {
+const ReservationRecordRow = ({reservationRecord,no}) => {
   return (
      <tr className={`hover:bg-gray-100 h-[50px] text-black`}>
-      <td className="p-4 font-serif">{no}</td>
+      <td className="p-4 ">{no}</td>
 
-      <td className="p-4 font-serif">{reservationRecord.guestName || "None"}</td>
-      {/* <td className="p-4 font-serif">{reservationRecord.email || "None"}</td> */}
-      <td className="p-4 font-serif">
+      <td className="p-4 ">{reservationRecord.guestName || "None"}</td>
+      {/* <td className="p-4 ">{reservationRecord.email || "None"}</td> */}
+      <td className="p-4 ">
         {formatCreatedAt(reservationRecord.checkInTime) || "None"}
       </td>
-      <td className="p-4 font-serif">
+      <td className="p-4 ">
         {reservationRecord.checkOutTime
           ? formatCreatedAt(reservationRecord.checkOutTime)
           : "None"}
       </td>
-      <td className="p-4 font-serif">{reservationRecord.roomNo || "None"}</td>
-      <td className="p-4 font-serif">{reservationRecord.daysOfStay || "None"}</td>
+      <td className="p-4 ">{reservationRecord.roomNo || "None"}</td>
+      <td className="p-4 ">{reservationRecord.daysOfStay || "None"}</td>
 
     </tr>
   )

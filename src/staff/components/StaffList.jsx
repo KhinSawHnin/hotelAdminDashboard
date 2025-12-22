@@ -7,18 +7,21 @@ import { BiX } from "react-icons/bi";
 
 const StaffList = () => {
   const [activeTab, setActiveTab] = useState("staff");
-
-  const { handleStaffSearch, clearSearch, params, searchRef } = useStaffList();
+const {handleStaffSearch,
+     clearSearch,
+      params, 
+      searchRef }=useStaffList();
 
   return (
-    <div className="p-6 mt-6  xl:mt-6  lg:pt-2 lg:mt-4 2xl:mt-6 2xl:p-6 xl:p-3 lg:p-3 ">
-      {/* Top Section */}
-      <div className="flex justify-between  items-start lg:items-center lg:w-[80%] md:w-[85%] xl:items-start xl:w-full w-[90%] ">
+
+
+    <div className="p-6 mt-6 w-full">
+      <div className="flex justify-between  items-start  w-full">
         {/* Tabs */}
         <div className="flex gap-0">
           <button
             onClick={() => setActiveTab("staff")}
-            className={`px-6 py-1.5 text-md font-medium transition-all rounded-s-lg shadow font-serif ${
+            className={`px-6 py-1.5 text-md font-medium transition-all rounded-s-lg shadow  ${
               activeTab === "staff"
                 ? "bg-[#C51114BD] text-white shadow-xl"
                 : "bg-white text-[#b33e3e] shadow-md "
@@ -28,16 +31,16 @@ const StaffList = () => {
           </button>
           <button
             onClick={() => setActiveTab("register")}
-            className={`px-4 py-1.5 text-md font-medium transition-all rounded-e-lg shadow font-serif ${
+            className={`px-4 py-1.5 text-md font-medium transition-all rounded-e-lg shadow  ${
               activeTab === "register"
                 ? "bg-[#C51114BD] text-white shadow-xl "
                 : "bg-white text-[#b33e3e]  shadow-md"
             }`}
           >
-            Staff Register
+           Staff Register
           </button>
         </div>
-        {activeTab === "staff" && (
+        {activeTab === "staff"  && (
           <div className="flex justify-between items-start  mb-4 lg:mb-0 ">
             <div /> {/* Placeholder for left side */}
             <div className="flex flex-col items-end  gap-6 lg:mb-0 ">
@@ -67,12 +70,9 @@ const StaffList = () => {
       </div>
 
       {/* Table */}
-      <div className="py-4 md:py-0 lg:py-5 xl:py-4 2xl:py-4 lg:w-[100%] xl:w-full md:w-[88%]  ">
+      <div className="py-4">
         {activeTab === "staff" && <StaffListTable />}
-
-        {activeTab === "register" && (
-          <NewCreateStaff setActiveTab={setActiveTab} />
-        )}
+     {activeTab === "register" && <NewCreateStaff setActiveTab={setActiveTab} />}
       </div>
     </div>
 

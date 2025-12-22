@@ -20,23 +20,29 @@ const ReservationListTable = () => {
     size,
     setSize,
     currentPage: page,
-    authData
+    authData,
+     deletePopup,
+    handleDeletePopup,
+    handleDeleteCancel
   } = useReservationList();
+
 
   return (
     <>
-     <div className="mx-2  w-full xl:p-4">
+       <div className="p-6 pt-0">
       <div className="overflow-x-auto shadow-md rounded  bg-white">
         <table className="w-full text-sm table-auto border-collapse  rounded-lg ">
           <thead>
-            <tr className="bg-[#C51114BD] text-white text-left rounded-lg px-4 font-serif">
-              <th className="p-3 font-serif">No.</th>
-              <th className="p-3 font-serif">Name</th>
-              <th className="p-3 font-serif">Check-in Date</th>
-              <th className="p-3 font-serif">Check-out Date</th>
-              <th className="p-3 font-serif">Room No</th>
-              <th className="p-3 font-serif">Days</th>
-              <th className="p-3 font-serif">Action</th>
+            <tr className="bg-[#C51114BD] text-white text-left rounded-lg px-4 ">
+              <th className="p-3 ">No.</th>
+              <th className="p-3 ">Name</th>
+              <th className="p-3 ">Check-in Date</th>
+              <th className="p-3 ">Check-out Date</th>
+              <th className="p-3 ">Room No</th>
+              <th className="p-3 ">Days</th>
+              <th className="p-3 ">Type</th>
+              <th className="p-3 ">Status</th>
+              <th className="p-3 ">Action</th>
             </tr>
           </thead>
           <tbody>
@@ -63,6 +69,9 @@ const ReservationListTable = () => {
                   isDeleting={isDeleting}
                   idx={idx}
                   authData={authData}
+                   deletePopup={deletePopup}
+                  handleDeletePopup={handleDeletePopup}
+                  handleDeleteCancel={handleDeleteCancel}
                 />
               ))
             )}

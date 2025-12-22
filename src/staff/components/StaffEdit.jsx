@@ -22,15 +22,15 @@ const StaffEdit = () => {
 
   return (
     <div className="p-4 sm:p-4 md:p-6 lg:p-0 mt-6 flex flex-col md:mt-3  xl:p-0   ">
-      <div className="flex items-center gap-2 text-2xl font-medium font-serif mb-6 xl:p-6 lg:p-2 ">
+      <div className="flex items-center gap-2 text-2xl font-medium  mb-6 xl:p-6 lg:p-2 ">
         <Link
           to="/dashboard/staff"
-          className="text-2xl font-medium font-serif hover:text-red-500 underline"
+          className="text-2xl font-medium  hover:text-red-500 underline"
         >
           Staff Update
         </Link>
         <MdKeyboardDoubleArrowRight className="text-gray-500 size-6" />
-        <span className="text-gray-600 font-serif">
+        <span className="text-gray-600 ">
           {currentStaff?.name || "None"}
         </span>
       </div>
@@ -42,7 +42,7 @@ const StaffEdit = () => {
         <div className="flex flex-col gap-6 pl-6 xl:items-start md:items-center lg:items-start lg:p-2">
           {/* Image Upload */}
           <div className="flex flex-col items-center justify-center bg-gray-300 rounded-xl lg:w-[200px] xl:w-[270px] h-32 w-[160px] sm:h-48 md:h-52 md:w-[380px] lg:h-[150px]">
-            <span className="text-black text-sm sm:text-base font-serif">
+            <span className="text-black text-sm sm:text-base ">
               Please Select an Image
             </span>
             <input type="file" className="hidden" {...register("image")} />
@@ -50,7 +50,7 @@ const StaffEdit = () => {
 
           {/* Name */}
           <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 md:gap-20 lg:gap-4 xl:gap-4 ">
-            <label className="w-full sm:w-32 lg:w-14 xl:w-28  md:w-36 text-gray-700 font-serif">
+            <label className="w-full sm:w-32 lg:w-14 xl:w-28  md:w-36 text-gray-700 ">
               Name
             </label>
             <div className="flex flex-col">
@@ -70,7 +70,7 @@ const StaffEdit = () => {
           </div>
 
           {/* Father Name*/}
-          <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 font-serif md:gap-20 lg:gap-4 xl:gap-4 ">
+          <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4  md:gap-20 lg:gap-4 xl:gap-4 ">
             <label className="w-full sm:w-32 lg:w-14 xl:w-28 md:w-36 text-gray-700">
               Father Name
             </label>
@@ -93,7 +93,7 @@ const StaffEdit = () => {
           </div>
 
           {/* Email */}
-          <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 font-serif md:gap-20 lg:gap-4 xl:gap-4">
+          <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4  md:gap-20 lg:gap-4 xl:gap-4">
             <label className="w-full sm:w-32 lg:w-14 xl:w-28 md:w-36 text-gray-700">
               Email
             </label>
@@ -108,7 +108,7 @@ const StaffEdit = () => {
           </div>
 
           {/* Password*/}
-          <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 font-serif md:gap-20 lg:gap-4 xl:gap-4">
+          <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4  md:gap-20 lg:gap-4 xl:gap-4">
             <label className="w-full sm:w-32 lg:w-14 xl:w-28 md:w-36 text-gray-700">
               Password
             </label>
@@ -129,7 +129,7 @@ const StaffEdit = () => {
           </div>
 
           {/* Phone Number*/}
-          <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 font-serif md:gap-20 lg:gap-4 xl:gap-4">
+          <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4  md:gap-20 lg:gap-4 xl:gap-4">
             <label className="w-full sm:w-32 lg:w-14 xl:w-28 md:w-36 text-gray-700">
               Phone Number
             </label>
@@ -157,7 +157,7 @@ const StaffEdit = () => {
         <div className="flex flex-col gap-2 sm:gap-6 lg:pt-4 md:items-center md:pl-6 xl:items-start">
           {/* Address */}
           <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 md:gap-20 lg:gap-4 xl:gap-4">
-            <label className="w-full sm:w-32 lg:w-14 xl:w-28 md:w-36 text-gray-700 font-serif">
+            <label className="w-full sm:w-32 lg:w-14 xl:w-28 md:w-36 text-gray-700 ">
               Address
             </label>
             <div className="flex flex-col">
@@ -176,7 +176,7 @@ const StaffEdit = () => {
             </div>
           </div>
           {/* Date of Birth */}
-          <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 md:gap-20 lg:gap-4 xl:gap-4 font-serif">
+          <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 md:gap-20 lg:gap-4 xl:gap-4 ">
             <label className="w-full sm:w-32 lg:w-14 xl:w-28 md:w-36  text-gray-700">
               Date of Birth
             </label>
@@ -211,7 +211,7 @@ const StaffEdit = () => {
 
           {/* Position*/}
           <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 md:gap-20 lg:gap-4 xl:gap-4">
-            <label className="w-full sm:w-32 lg:w-14 xl:w-28 md:w-36 text-gray-700 font-serif">
+            <label className="w-full sm:w-32 lg:w-14 xl:w-28 md:w-36 text-gray-700 ">
               Position
             </label>
             <div className="flex flex-col">
@@ -232,7 +232,7 @@ const StaffEdit = () => {
           {/* role */}
 
           <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 md:gap-20 lg:gap-4 xl:gap-4">
-            <label className="w-full sm:w-32 lg:w-14 xl:w-28 md:w-36 text-gray-700 font-serif">
+            <label className="w-full sm:w-32 lg:w-14 xl:w-28 md:w-36 text-gray-700 ">
               Role
             </label>
             <div className="flex flex-col">
@@ -259,7 +259,7 @@ const StaffEdit = () => {
           </div>
 
           {/* NRC */}
-          <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 font-serif md:gap-20 lg:gap-4 xl:gap-4">
+          <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4  md:gap-20 lg:gap-4 xl:gap-4">
             <label className="w-full sm:w-32 lg:w-14 xl:w-28 md:w-36 text-gray-700">
               NRC
             </label>
@@ -279,7 +279,7 @@ const StaffEdit = () => {
             </div>
           </div>
           {/* Joined Date */}
-          <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 font-serif md:gap-20 lg:gap-4 xl:gap-4">
+          <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4  md:gap-20 lg:gap-4 xl:gap-4">
             <label className="w-full sm:w-32 lg:w-14 xl:w-28 md:w-36  text-gray-700">
               Joined Date
             </label>
@@ -311,7 +311,7 @@ const StaffEdit = () => {
           </div>
 
           {/* Note*/}
-          <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 font-serif md:gap-20 lg:gap-4 xl:gap-4">
+          <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4  md:gap-20 lg:gap-4 xl:gap-4">
             <label className="w-full sm:w-32 lg:w-14 xl:w-28 md:w-36  text-gray-700">
               Note
             </label>

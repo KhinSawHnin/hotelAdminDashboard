@@ -26,40 +26,41 @@ const ReservationRecordList = () => {
             />
             <FaSearch className="absolute right-2 top-2 text-[#C51114BD] text-sm" />
           </div>
-          <div className="flex gap-5">
-            <div className="relative w-28 ">
+          <div className="flex flex-col gap-3 sm:flex-row sm:gap-4">
+            {/* Start Date */}
+            <div className="relative w-full sm:w-40 md:w-48">
               <Controller
-                name="dob"
+                name="startDate"
                 control={control}
                 render={({ field }) => (
                   <DatePicker
-                    placeholderText="Select Date"
+                    placeholderText="Start Date"
                     selected={field.value}
-                    onChange={(date) => field.onChange(date)}
+                    onChange={field.onChange}
                     dateFormat="MM/dd/yyyy"
-                    className=" border lg:w-[210px] md:w-[180px] w-[200px] xl:w-[120px] rounded-lg p-2 shadow-sm focus:ring-2 focus:ring-red-300"
+                    className="w-full rounded-lg border p-2 pr-10 shadow-sm focus:ring-2 focus:ring-red-300"
                   />
                 )}
               />
-              {/* Calendar Icon */}
-              <FaRegCalendarAlt className="absolute right-0 md:right-3 xl:right-0 top-1/2 transform -translate-y-1/2 text-gray-500 pointer-events-none" />
+              <FaRegCalendarAlt className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-500 pointer-events-none" />
             </div>
-            <div className="relative w-28 ">
+
+            {/* End Date */}
+            <div className="relative w-full sm:w-40 md:w-48">
               <Controller
-                name="dob"
+                name="endDate"
                 control={control}
                 render={({ field }) => (
                   <DatePicker
-                    placeholderText="Select Date"
+                    placeholderText="End Date"
                     selected={field.value}
-                    onChange={(date) => field.onChange(date)}
+                    onChange={field.onChange}
                     dateFormat="MM/dd/yyyy"
-                    className=" border lg:w-[210px] md:w-[180px] w-[200px] xl:w-[120px] rounded-lg p-2 shadow-sm focus:ring-2 focus:ring-red-300"
+                    className="w-full rounded-lg border p-2 pr-10 shadow-sm focus:ring-2 focus:ring-red-300"
                   />
                 )}
               />
-              {/* Calendar Icon */}
-              <FaRegCalendarAlt className="absolute right-0 md:right-3 xl:right-0 top-1/2 transform -translate-y-1/2 text-gray-500 pointer-events-none" />
+              <FaRegCalendarAlt className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-500 pointer-events-none" />
             </div>
           </div>
         </div>

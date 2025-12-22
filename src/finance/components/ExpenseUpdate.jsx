@@ -13,11 +13,11 @@ const ExpenseUpdate = () => {
     }=useExpenseUpdate();
     console.log("current expense",currentExpense)
   return (
-    <div className="font-serif py-10 px-5">
+    <div className=" py-10 px-5">
           <h2 className="font-semibold text-[#C51114BD] text-xl">
             Expense Update
           </h2>
-          <div className="bg-white shadow-lg rounded-lg w-2/3 my-5">
+          <div className="bg-white shadow-lg rounded-lg xl:w-2/3 lg:w-2/3 w-full my-5">
             <form action="" className="p-5 " onSubmit={handleSubmit(handleUpdate)}>
               <div className="flex gap-14 justify-start items-center">
                 <label htmlFor="" className="">

@@ -58,7 +58,7 @@ const NewCreateReservation = () => {
           {/* LEFT + RIGHT COLUMNS  */}
           <div className="col-span-2 pb-4 grid grid-cols-1 md:grid-cols-2 gap-10">
             {/* LEFT COLUMN */}
-            <div className="flex flex-col gap-6 font-serif">
+            <div className="flex flex-col gap-6 ">
               {/* Name */}
               <div className="flex flex-col sm:flex-row sm:items-center gap-4">
                 <label className="w-40 text-gray-700">Guest Name</label>
@@ -205,7 +205,7 @@ const NewCreateReservation = () => {
             </div>
 
             {/* RIGHT COLUMN */}
-            <div className="flex flex-col gap-6 font-serif">
+            <div className="flex flex-col gap-6 ">
               {/* Available Rooms */}
               <div className="flex flex-col sm:flex-row sm:items-center gap-4">
                 <label className="w-40 text-gray-700">Available Rooms</label>
@@ -300,9 +300,9 @@ const NewCreateReservation = () => {
           </div>
 
           {/* RELATIONS SECTION */}
-          <div className="flex flex-col gap-6 font-serif ">
+          <div className="flex flex-col gap-6  ">
             <div className="flex items-center justify-between  mb-2 border-b  mr-28">
-              <h3 className="font-semibold text-lg font-serif  pb-1 mb-2">
+              <h3 className="font-semibold text-lg   pb-1 mb-2">
                 Relations
               </h3>
               <button
@@ -350,7 +350,7 @@ const NewCreateReservation = () => {
           </div>
 
           {/* BUTTONS */}
-          <div className="col-span-2 flex justify-end pr-28 gap-4 mt-6 font-serif mr-5">
+          <div className="col-span-2 flex justify-end pr-28 gap-4 mt-6  mr-5">
             <button
               type="button"
               onClick={() => navigate("/dashboard/reservation")}

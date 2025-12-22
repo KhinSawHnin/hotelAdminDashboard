@@ -14,17 +14,17 @@ const Refund = () => {
  
   return (
    <>
-         <h2 className="font-serif text-xl font-semibold text-[#C51114BD] p-5">
+         <h2 className=" text-xl font-semibold text-[#C51114BD] p-5">
            Refund List
          </h2>
-         <div className="overflow-x-auto shadow-md rounded p-4 bg-white my-4">
+         <div className="overflow-x-auto shadow-md rounded max-w-full p-4 bg-white my-4">
            <table className="w-full text-sm table-auto border-collapse  rounded-lg ">
              <thead>
-               <tr className="bg-[#C51114BD] text-white text-left rounded-lg px-4 font-serif">
-                 <th className="p-3 font-serif">No.</th>
-                 <th className="p-3 font-serif">Refund Date</th>
-                 <th className="p-3 font-serif">Refund Amount</th>
-                 <th className="p-3 font-serif">Notes</th>
+               <tr className="bg-[#C51114BD] text-white text-left rounded-lg px-4 ">
+                 <th className="p-3 ">No.</th>
+                 <th className="p-3 ">Refund Date</th>
+                 <th className="p-3 ">Refund Amount</th>
+                 <th className="p-3 ">Notes</th>
                 
                </tr>
              </thead>
@@ -41,10 +41,10 @@ const Refund = () => {
                  <>
                  {refund?.map((re,i)=>(
                   <tr className="hover:bg-gray-100 h-[50px] text-black" key={i}>
-                      <td className="p-4 font-serif">{size*page +i + 1}</td>
-                      <td className="p-4 font-serif">{re.refundDate}</td>
-                      <td className="p-4 font-serif">{re.amount}</td>
-                      <td className="p-4 font-serif">{re.notes}</td>
+                      <td className="p-4 ">{size*page +i + 1}</td>
+                      <td className="p-4 ">{re.refundDate}</td>
+                      <td className="p-4 ">{re.amount}</td>
+                      <td className="p-4 ">{re.notes}</td>
                   </tr>
                  ))}
                  </>

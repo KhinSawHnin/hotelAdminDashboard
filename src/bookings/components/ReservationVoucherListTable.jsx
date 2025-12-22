@@ -42,7 +42,7 @@ const authData = JSON.parse(localStorage.getItem("authData") || "{}");
     <>
       {/* Payment method */}
       <div className="p-6 w-full">
-        <h2 className="text-2xl font-medium font-serif py-6">Voucher List</h2>
+        <h2 className="text-2xl font-medium  py-6">Voucher List</h2>
 
         <div className="flex justify-between items-start  w-full">
           {/* Tabs */}
@@ -50,7 +50,7 @@ const authData = JSON.parse(localStorage.getItem("authData") || "{}");
             {/* Unpaid Button */}
             <button
               onClick={() => setActiveStatus("Unpaid")}
-              className={`px-4 py-1.5 text-md font-medium transition-all rounded-s-lg shadow font-serif
+              className={`px-4 py-1.5 text-md font-medium transition-all rounded-s-lg shadow 
         ${
           activeStatus === "Unpaid"
             ? "bg-[#C51114BD] text-white shadow-xl"
@@ -63,7 +63,7 @@ const authData = JSON.parse(localStorage.getItem("authData") || "{}");
             {/* Paid Button */}
             <button
               onClick={() => setActiveStatus("Paid")}
-              className={`px-4 py-1.5 text-md font-medium transition-all rounded-e-lg shadow font-serif
+              className={`px-4 py-1.5 text-md font-medium transition-all rounded-e-lg shadow 
         ${
           activeStatus === "Paid"
             ? "bg-[#C51114BD] text-white shadow-xl"
@@ -81,7 +81,7 @@ const authData = JSON.parse(localStorage.getItem("authData") || "{}");
     <button
       onClick={handlePaymentClick}
       disabled={selectedIds.length === 0}
-      className="px-4 py-1.5 text-md font-medium transition-all rounded-lg font-serif bg-[#C39596] text-white shadow-xl"
+      className="px-4 py-1.5 text-md font-medium transition-all rounded-lg  bg-[#C39596] text-white shadow-xl"
     >
       Payment
                 </button>
@@ -105,8 +105,8 @@ const authData = JSON.parse(localStorage.getItem("authData") || "{}");
           <div className="overflow-x-auto shadow-md rounded  bg-white">
             <table className="w-full text-sm table-auto border-collapse  rounded-lg ">
               <thead>
-                <tr className="bg-[#C51114BD] text-white text-left rounded-lg px-4 font-serif">
-                  <th className="px-4  font-serif">
+                <tr className="bg-[#C51114BD] text-white text-left rounded-lg px-4 ">
+                  <th className="px-4  ">
                     {activeStatus === "Unpaid" && (
                     <input
                       type="checkbox"
@@ -119,13 +119,13 @@ const authData = JSON.parse(localStorage.getItem("authData") || "{}");
                     />
                       )}
                   </th>
-                  <th className="p-3 font-serif">No.</th>
-                  <th className="p-3 font-serif">Voucher No.</th>
-                  <th className="p-3 font-serif"> Date</th>
-                  <th className="p-3 font-serif">Guest Name</th>
-                  <th className="p-3 font-serif">Room No.</th>
-                  <th className="p-3 font-serif">Price</th>
-                  {activeStatus === "Unpaid" && (<th className="p-3 font-serif">Action</th>)}
+                  <th className="p-3 ">No.</th>
+                  <th className="p-3 ">Voucher No.</th>
+                  <th className="p-3 "> Date</th>
+                  <th className="p-3 ">Guest Name</th>
+                  <th className="p-3 ">Room No.</th>
+                  <th className="p-3 ">Price</th>
+                  {activeStatus === "Unpaid" && (<th className="p-3 ">Action</th>)}
                 </tr>
               </thead>
               <tbody>

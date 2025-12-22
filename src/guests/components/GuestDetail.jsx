@@ -9,15 +9,15 @@ const authData = JSON.parse(localStorage.getItem("authData") || "{}");
   return (
     <div className="p-6 w-full">
       {/* Header */}
-      <div className="flex items-center gap-2 text-2xl font-medium font-serif mb-6">
+      <div className="flex items-center gap-2 text-2xl font-medium  mb-6">
         <Link
           to="/dashboard/guests"
-          className="text-2xl font-medium font-serif hover:text-red-500 underline"
+          className="text-2xl font-medium  hover:text-red-500 underline"
         >
           Guest Overview
         </Link>
         <MdKeyboardDoubleArrowRight className="text-gray-500 size-6" />
-        <span className="text-gray-600 font-serif">
+        <span className="text-gray-600 ">
           {currentGuest?.name || "None"}
         </span>
       </div>
@@ -27,7 +27,7 @@ const authData = JSON.parse(localStorage.getItem("authData") || "{}");
         <div className="flex justify-between mb-6 divide-x divide-gray-600">
           {/* Left Column */}
           <div className="w-1/2 px-6">
-            <h2 className="text-base font-serif text-red-600 border-l-4 border-red-400 pl-2 mb-4">
+            <h2 className="text-base  text-red-600 border-l-4 border-red-400 pl-2 mb-4">
               Guest Properties
             </h2>
 
@@ -47,11 +47,11 @@ const authData = JSON.parse(localStorage.getItem("authData") || "{}");
                   key={idx}
                   className="flex justify-between items-center py-3  border-gray-100 last:border-0"
                 >
-                  <span className="text-gray-700 font-medium font-serif">
+                  <span className="text-gray-700 font-medium ">
                     {item.label}
                   </span>
                   <span
-                    className={`text-black text-base font-serif ${
+                    className={`text-black text-base  ${
                       item.color || ""
                     }`}
                   >
@@ -64,7 +64,7 @@ const authData = JSON.parse(localStorage.getItem("authData") || "{}");
 
           {/* Right Column */}
           <div className="w-1/2 px-6">
-            <h2 className="text-base font-serif text-red-600 border-l-4 border-red-400 pl-2 mb-4">
+            <h2 className="text-base  text-red-600 border-l-4 border-red-400 pl-2 mb-4">
               Guest Properties
             </h2>
 
@@ -90,10 +90,10 @@ const authData = JSON.parse(localStorage.getItem("authData") || "{}");
                   key={idx}
                   className="flex justify-between items-center py-3  border-gray-100 last:border-0"
                 >
-                  <span className="text-gray-700 font-medium font-serif">
+                  <span className="text-gray-700 font-medium ">
                     {item.label}
                   </span>
-                  <span className="text-black text-base font-serif">
+                  <span className="text-black text-base ">
                     {item.value}
                   </span>
                 </div>

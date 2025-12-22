@@ -13,7 +13,7 @@ import { PiUserListLight } from "react-icons/pi";
 import balanceSheet from "../../assets/balance_sheet.svg";
 import expensesIcon from "../../assets/fly-money.svg";
 import refundIcon from "../../assets/gridicons_refund.svg";
-import payment from "../../assets/payment.svg";
+import payment from "../../assets/payment.png";
 import { FaAngleDown, FaAngleUp } from "react-icons/fa";
 import { HiBookOpen } from "react-icons/hi";
 import { IoMdClose, IoMdListBox } from "react-icons/io";
@@ -71,12 +71,12 @@ const Sidebar = () => {
           currentPath.startsWith("/dashboard/rooms-detail")
         : currentPath === path;
 
-        //navlink
+    //navlink
 
-    return `inline-flex items-center gap-2 pl-3 py-2.5 px-2 md:py-3.5 lg:py-2.5 2xl:py-1.5  md:px-4 rounded-lg shadow-lg transition-colors duration-200 ${
+    return `inline-flex items-center gap-2 pl-3 py-2.5 px-2 md:py-3.5 lg:py-2.5 2xl:py-1.5 rounded-xl  md:px-4   transition-colors duration-200 ${
       isActive
-        ? "bg-red-700 text-white"
-        : "text-red-700 bg-white hover:bg-red-700 hover:text-white"
+        ? "bg-red-800 text-white"
+        : "text-white  hover:bg-red-800 hover:text-white"
     }`;
   };
 
@@ -163,26 +163,16 @@ const Sidebar = () => {
       )}
 
       <div
-        className={`fixed lg:static top-0 left-0 h-screen flex flex-col bg-regal-pink font-serif
+        className={`fixed lg:static top-0 left-0 h-screen flex flex-col bg-regal-pink 
     transition-transform duration-300 ease-in-out z-[100]
-    w-[60%] sm:w-[40%] md:w-[45%] lg:w-[30%] xl:w-[27%] 2xl:w-[20%]
+   xl:w-[16%] lg:w-[24%]
           ${
             sidebarOpen ? "translate-x-0" : "-translate-x-full"
           } lg:translate-x-0`}
       >
         {/* Desktop profile */}
-        {/* <div className="hidden lg:flex items-center gap-4 p-4 lg:pl-8">
-          <img
-            src={login_form}
-            alt="Profile"
-            className="w-14 sm:w-16 md:w-20 lg:w-20 3xl:w-24 rounded-full lg:ml-4"
-          />
-          <div className="flex flex-col">
-            <h2 className="text-white text-2xl lg:text-xl">Chan Myae</h2>
-            <p className="text-white text-xl lg:text-lg">Guest House</p>
-          </div>
-        </div> */}
-        <div className="hidden lg:flex items-center gap-4 pt-4 lg:pl-12">
+
+        <div className="hidden lg:flex items-center gap-4 pt-4 px-5">
           <img
             src={login_form}
             alt="Profile"
@@ -196,25 +186,64 @@ const Sidebar = () => {
 
         {/* Mobile/Tablet date */}
         {/* Close Button */}
-        <div className="flex items-center justify-center md:justify-center md:items-center relative">
+        <div
+          className="relative flex flex-col md:flex-row items-center justify-between px-5 py-4 transition-all duration-500"
+        >
+          {/* Left: Profile Image + Date (Mobile & Tablet) */}
+          <div className="flex items-center gap-4 lg:hidden">
+            {/* Profile Image */}
+            <div className="relative">
+              <img
+                src={login_form}
+                alt="Profile"
+                className="size-12 rounded-full ring-4 ring-red-500/30 shadow-lg 
+                   transform transition-transform duration-300 hover:scale-110"
+              />
+            
+            </div>
+
+            {/* Date - Only shows on mobile/tablet */}
+            <div className="text-left">
+              <p className="text-xs text-white tracking-wider uppercase">
+                Today
+              </p>
+              <h2 className="text-lg font-semibold text-white tracking-tight">
+                {formatCreatedAt(Date.now())}
+              </h2>
+            </div>
+          </div>
+
+          {/* /* Center: Date for Desktop (optional clean look)  */}
+          {/* <div className="hidden lg:block">
+            <h2
+              className="text-xl font-medium text-white/90 tracking-wider 
+                   bg-white/5 px-6 py-2 rounded-full backdrop-blur-sm border border-white/10"
+            >
+              {formatCreatedAt(Date.now())}
+            </h2>
+          </div> */}
+
+          {/* Right: Close Button (Mobile & Tablet only) */}
           <button
             onClick={closeMenuIcon}
-            className="absolute top-4 right-4 md:top-4 md:right-10 text-primary hover:text-red-500 focus:outline-none lg:hidden bg-white rounded-2xl mt-1.5 md:mt-2"
+            className="absolute top-4 right-4 lg:hidden 
+               p-2 rounded-full  hover:ring-red-400 
+               text-white transition-all duration-300 
+               group"
+            aria-label="Close menu"
           >
-            <IoMdClose className="text-2xl md:text-3xl" />
+            <IoMdClose className="text-2xl group-hover:rotate-90 transition-transform duration-300" />
           </button>
 
-          <h2 className="lg:hidden text-center md:text-left text-lg sm:text-xl md:text-2xl text-white px-6 pt-4 my-1.5">
-            {formatCreatedAt(Date.now())}
-          </h2>
+          {/* Optional: Subtle floating particles effect (pure CSS) */}
         </div>
 
         {/* Links */}
-        <div className="flex flex-col flex-1 gap-4 md:gap-5 lg:px-14  px-6 py-4 sm:px-14 overflow-auto z-80 xl:mt-6 2xl:mt-4">
+        <div className="flex flex-col px-4 gap-4  overflow-auto z-80 xl:mt-6 2xl:mt-4">
           <Link to="/dashboard" className={link("/dashboard")}>
             <TbChartHistogram className="w-6 h-6" />
             <span className="text-sm md:text-xl">Dashboard</span>
-          </Link> 
+          </Link>
 
           {/* //reservation */}
           <div className="flex flex-col">
@@ -235,19 +264,21 @@ const Sidebar = () => {
 
             {/* Finance submenu */}
             {isOpen("reservation") && (
-              <div className="flex flex-col bg-white rounded-lg overflow-hidden ">
+              <div className="flex flex-col  overflow-hidden ">
                 {reservationSubmenu.map((item) => (
                   <Link
                     key={item.path}
                     to={item.path}
-                    className={`pl-6 py-2 text-sm transition-colors flex items-center gap-2 border-b ${
+                    className={`pl-6 py-2 text-sm text-white transition-colors flex items-center gap-2  ${
                       currentPath === item.path
-                        ? "bg-gray-200 text-red-700"
-                        : "text-red-700 hover:bg-red-100"
+                        ? " text-white"
+                        : "text-white-700 hover:bg-red-800 hover:rounded-xl"
                     }`}
                   >
                     {item.icon}
-                    <span className="text-sm md:text-xl 2xl:text-lg">{item.name}</span>
+                    <span className="text-sm md:text-xl 2xl:text-lg">
+                      {item.name}
+                    </span>
                   </Link>
                 ))}
               </div>
@@ -277,15 +308,15 @@ const Sidebar = () => {
 
             {/* Finance submenu */}
             {isOpen("guest") && (
-              <div className="flex flex-col bg-white rounded-lg overflow-hidden ">
+              <div className="flex flex-col  overflow-hidden ">
                 {guestSubmenu.map((item) => (
                   <Link
                     key={item.path}
                     to={item.path}
-                    className={`pl-6 py-2 text-sm transition-colors flex items-center gap-2 border-b  ${
+                    className={`pl-6 py-2 text-sm transition-colors rounded-xl flex items-center gap-2  ${
                       currentPath === item.path
-                        ? "bg-gray-200 text-red-700"
-                        : "text-red-700 hover:bg-red-100"
+                        ? "text-white"
+                        : "text-white hover:bg-red-800"
                     }`}
                   >
                     {item.icon}
@@ -316,18 +347,18 @@ const Sidebar = () => {
 
               {/* Finance submenu */}
               {isOpen("finance") && (
-                <div className="flex flex-col bg-white rounded-lg overflow-hidden ">
+                <div className="flex flex-col  overflow-hidden ">
                   {financeSubmenu.map((item) => (
                     <Link
                       key={item.path}
                       to={item.path}
-                      className={`pl-6 py-2 text-sm transition-colors flex items-center gap-2 border-b  ${
+                      className={`pl-6 py-2 text-sm transition-colors flex items-center gap-2 rounded-xl ${
                         currentPath === item.path
-                          ? "bg-gray-200 text-red-700"
-                          : "text-red-700 hover:bg-red-100"
+                          ? "text-white"
+                          : "text-white hover:bg-red-800"
                       }`}
                     >
-                      {item.icon}
+                     <span className="text-white">{item.icon}</span> 
                       <span className="text-sm md:text-xl">{item.name}</span>
                     </Link>
                   ))}
@@ -343,17 +374,7 @@ const Sidebar = () => {
           )}
         </div>
 
-        {/* Logout (mobile/tablet) */}
-        <button
-          type="button"
-          onClick={handleLogout}
-          className="flex flex-col items-center lg:hidden px-6 py-4 md:mb-4  border-t border-red-600"
-        >
-          <IoLogOutOutline className="w-6 h-6 sm:w-7 sm:h-7 text-white md:size-9" />
-          <span className="text-xs sm:text-sm md:text-base text-white">
-            Logout
-          </span>
-        </button>
+       
       </div>
     </>
   );

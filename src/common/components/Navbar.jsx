@@ -16,8 +16,8 @@ const Navbar = ({ onMenuClick }) => {
   const { handleLogout}=useLogout();
   return (
   
-<div className="bg-white font-serif top-0 z-30 sticky p-4 border-b border-b-regal-pink shadow-regal-pink shadow-lg">
-  <div className="flex justify-between items-center gap-4 font-serif md:gap-0 md:pr-3.5">
+<div className="bg-white  top-0 z-30 sticky p-4 border-b border-b-red-700  shadow-lg">
+  <div className="flex justify-between items-center gap-4  md:gap-0 md:pr-3.5">
     {/* Mobile menu button */}
     <button
       className="lg:hidden text-red-700 text-2xl"
@@ -28,11 +28,14 @@ const Navbar = ({ onMenuClick }) => {
 
     {/* Mobile profile image */}
     <div className="lg:hidden text-red-700 text-2xl">
-      <img
-        src={login_form}
-        alt="Profile"
-        className="w-16 rounded-full"
-      />
+      <button
+          type="button"
+          onClick={handleLogout}
+          className="flex items-center flex-col gap-2 cursor-pointer hover:bg-regal-pink hover:p-1 hover:rounded-lg hover:text-white"
+        >
+          <IoLogOutOutline className="w-6 h-6" />
+          <span className="text-base">Logout</span>
+        </button>
     </div>
 
     {/* Desktop / Laptop: Date + Email + Logout */}
