@@ -4,6 +4,7 @@ import { BiEdit, BiTrash } from "react-icons/bi";
 import { TbListDetails } from "react-icons/tb";
 import { formatCreatedAt } from "../../utils/date";
 import DeletePopup from "../../common/components/DeletePopup";
+import { FaRegCircle } from "react-icons/fa";
 
 const ReservationListRow = ({
   reservation,
@@ -46,6 +47,15 @@ const ReservationListRow = ({
           {reservation.stayType || "None"}
         </span>
       </td>
+        <td className="p-3  text-nowrap ">
+             <FaRegCircle
+               className={`size-4 rounded-full text-cyan-50 ${
+                 reservation.status === "ACTIVE"
+                   ? "bg-green-500"
+                   : "bg-red-500"
+               }`}
+             />
+           </td>
 
       <td className="p-4 font-serif flex gap-4">
         <Link

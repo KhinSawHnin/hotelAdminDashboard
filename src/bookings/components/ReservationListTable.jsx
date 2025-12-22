@@ -41,6 +41,7 @@ const ReservationListTable = () => {
               <th className="p-3 font-serif">Room No</th>
               <th className="p-3 font-serif">Days</th>
               <th className="p-3 font-serif">Type</th>
+              <th className="p-3 font-serif">Status</th>
               <th className="p-3 font-serif">Action</th>
             </tr>
           </thead>
