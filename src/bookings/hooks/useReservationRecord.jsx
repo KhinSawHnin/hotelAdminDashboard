@@ -11,26 +11,12 @@ export const useReservationRecord=()=>{
 
 const{control}=useForm();
 
- const [isDeleting, setIsDeleting] = useState(false);
 
-   const [currentPage, setCurrentPage] = useState(1);
+
+
 const [page, setPage] = useState(0);
   const [size, setSize] = useState(10);
 
- const handleDelete=async(rId)=>{
-    //   console.log("handleDelete called with id:", sId);
-    //    if (!rId) return;
-
-    //    try{
-    //     setIsDeleting(true);
-    //     await dispatch(deleteReservation(rId)).unwrap();
-    //    dispatch(fetchReservation({ page:0, size: 12 }));
-    //    } catch (err) {
-    //   console.error("Delete failed:", err);
-    // } finally {
-    //   setIsDeleting(false);
-    // }
-  };
 
 
 
@@ -48,8 +34,6 @@ const [page, setPage] = useState(0);
     size,
     setSize,
     currentPage:page,
-    handleDelete,
-    isDeleting,
     control
    
   };

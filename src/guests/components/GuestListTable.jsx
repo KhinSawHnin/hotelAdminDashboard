@@ -26,23 +26,21 @@ const GuestListTable = () => {
 
   return (
     <>
-   <div className="mx-2  w-full xl:p-4">
-      <div className="overflow-x-auto shadow-md rounded  bg-white  ">
-        <table className="w-full text-sm table-auto border-collapse  rounded-lg ">
-          <thead className="sticky top-0 bg-gray-100 z-10">
-            <tr className="bg-[#C51114BD] text-white text-left rounded-lg px-4 ">
-              <th className="p-3 ">No.</th>
-              <th className="p-3 ">Name</th>
-              <th className="p-3 ">Phone No.</th>
-              <th className="p-3 ">NRC</th>
-              <th className="p-3 ">Occupation</th>
-              <th className="p-3 ">Passport</th>
-              <th className="p-3 ">Status</th>
-              <th className="p-3 ">Action</th>
-            </tr>
-          </thead>
-         
-         
+      <div className="p-6 pt-0">
+          <div className="overflow-x-auto shadow-md rounded  bg-white">
+           <table className="w-full text-sm table-auto border-collapse  rounded-lg ">
+            <thead >
+              <tr className="bg-[#C51114BD] text-white text-left rounded-lg px-4">
+                <th className="p-3">No.</th>
+                <th className="p-3">Name</th>
+                <th className="p-3">Phone No.</th>
+                <th className="p-3">NRC</th>
+                <th className="p-3">Occupation</th>
+                <th className="p-3">Passport</th>
+                <th className="p-3">Status</th>
+                <th className="p-3">Action</th>
+              </tr>
+            </thead>
 
             <tbody>
               {loading ? (

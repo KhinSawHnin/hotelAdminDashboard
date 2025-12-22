@@ -4,7 +4,7 @@ import { Link } from 'react-router-dom'
 import { TbListDetails } from 'react-icons/tb'
 import { BiEdit, BiTrash } from 'react-icons/bi'
 
-const ReservationRecordRow = ({reservationRecord,no, handleDelete,isDeleting,}) => {
+const ReservationRecordRow = ({reservationRecord,no}) => {
   return (
      <tr className={`hover:bg-gray-100 h-[50px] text-black`}>
       <td className="p-4 ">{no}</td>
