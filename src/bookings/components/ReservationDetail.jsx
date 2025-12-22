@@ -140,7 +140,7 @@ const ReservationDetail = () => {
           {/* Left Column */}
           <div className="w-1/2 px-6">
             <div className="flex  justify-between gap-3 items-center">
-              <h2 className="text-base font-serif text-red-600 border-l-4 border-red-400 pl-2 mb-4">
+              <h2 className="text-base  text-red-600 border-l-4 border-red-400 pl-2 mb-4">
                 Reservation Properties
               </h2>
               {authData?.response?.role !== "STAFF" && (
@@ -246,14 +246,14 @@ const ReservationDetail = () => {
                     className="py-2 px-3 rounded-md bg-gray-50"
                   >
                     <div className=" flex justify-between gap-5 items-center">
-                      <p className="text-gray-700 font-medium font-serif">
+                      <p className="text-gray-700 font-medium ">
                         {contact.name}
                       </p>
 
-                      <p className="text-gray-600 font-serif text-sm">
+                      <p className="text-gray-600  text-sm">
                         {contact.phone}
                       </p>
-                      <p className="text-gray-700 font-medium font-serif">
+                      <p className="text-gray-700 font-medium ">
                         {contact.relation}
                       </p>
                     </div>
@@ -270,7 +270,7 @@ const ReservationDetail = () => {
           {/* Right Column */}
           <div className="w-1/2 px-6">
             <div className="flex  justify-between gap-3 items-center">
-              <h2 className="text-base font-serif text-red-600 border-l-4 border-red-400 pl-2 mb-4">
+              <h2 className="text-base  text-red-600 border-l-4 border-red-400 pl-2 mb-4">
                 Room and Guest Properties
               </h2>
               {authData?.response?.role !== "STAFF" && (
@@ -329,7 +329,7 @@ const ReservationDetail = () => {
 
             <div className="mt-7">
               <div className="flex  justify-between gap-3 items-center">
-                <h2 className="text-base font-serif text-red-600 border-l-4 border-red-400 pl-2 mb-4">
+                <h2 className="text-base  text-red-600 border-l-4 border-red-400 pl-2 mb-4">
                   Payment
                 </h2>
                 {authData?.response?.role !== "STAFF" && (

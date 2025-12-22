@@ -4,10 +4,12 @@ import { IoIosPeople } from "react-icons/io";
 import { TbReportMoney } from "react-icons/tb";
 import { Link } from "react-router-dom";
 import { Doughnut } from "react-chartjs-2";
+import ChangeRoomPopup from "../../rooms/components/ChangeRoomPopup";
 import { Chart as ChartJS, ArcElement, Tooltip, Legend } from "chart.js";
+import { changeRoomStatus } from "../../stores/roomSlice";
 ChartJS.register(ArcElement, Tooltip, Legend);
 const Dashboard = () => {
-  const { dashboardList, loading, data, options, handleChangeRoom } = useDashboard();
+  const { dashboardList, loading, data, options, handleChangeRoom,changeRoomPopup,roomPopup } = useDashboard();
   console.log("dashboard", dashboardList);
   const floors = {
     fourth: "4th Floor",
@@ -69,14 +71,7 @@ const Dashboard = () => {
                         //   to={`/dashboard/rooms-detail/${r.no}`}
                         //   key={r.no}
                         // >
-                        <button type="button"
-                          onClick={() => {
-                            if (r.currentStatus === "IN_SERVICE") {
-                              handleChangeRoom(r.currentStatus,r.no)
-                            }
-                          }}
-                          key={r.no}
-                          className={`h-10 md:h-12 lg:h-14 rounded px-2 transition duration-200 hover:scale-105 hover:shadow-lg py-2 text-center text-2xl text-white font-medium shadow flex items-center justify-center 
+                        <div className={`h-10 md:h-12 lg:h-14 rounded px-2 transition duration-200 hover:scale-105 hover:shadow-lg py-2 text-center text-2xl text-white font-medium shadow flex items-center justify-center 
                           ${
                             r.currentStatus === "AVAILABLE"
                               ? "bg-[#00b300]"
@@ -89,10 +84,21 @@ const Dashboard = () => {
                               : r.currentStatus === "BOOKING"
                               ? "bg-[#66ccff]"
                               : "bg-gray-400"
-                          }`}
+                          }`}>
+                        <button type="button"
+                          onClick={() => {
+                            if (r.currentStatus === "IN_SERVICE") {
+                              changeRoomPopup()
+                            }
+                          }}
+                          key={r.no}
+                         
                         >
                           {r.no}
                         </button>
+                        {roomPopup.isOpen && (<ChangeRoomPopup status={r.currentStatus} id={r.no}
+                         handleChange={handleChangeRoom} close={roomPopup.close}/>)}
+                        </div>
                         // </Link>
                       );
                     })}

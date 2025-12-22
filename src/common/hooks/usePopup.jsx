@@ -1,5 +1,6 @@
 import { useCallback, useState } from "react";
 
+/*************  ✨ Windsurf Command 🌟  *************/
 export function usePopup() {
   const [isOpen, setIsOpen] = useState(false);
   const [popupData, setPopupData] = useState(null);
@@ -28,3 +29,4 @@ export function usePopup() {
 
   return { isOpen, popupData, isEditMode, open, close, openEdit };
 }
+/*******  2737fb1a-5b7c-4ec1-9514-3922c54027f3  *******/

@@ -1,10 +1,11 @@
 import React from 'react'
 import { useDispatch, useSelector } from 'react-redux'
-import { useEffect } from 'react';
+import { useEffect ,useState} from 'react';
 import { fetchDashboard } from '../../stores/dashboardSlice';
-
+import { changeRoomStatus } from '../../stores/roomSlice';
+import {usePopup} from "./usePopup";
 const useDashboard = () => {
-
+   const roomPopup=usePopup();
  
     const dispatch=useDispatch();
     const dashboardList =useSelector((state)=>state.dashboard.dashboardList);
@@ -75,12 +76,14 @@ useEffect(()=>{
       },
     },
   };
-
+const changeRoomPopup=async(status,id)=>{
+ roomPopup.open()
+}
   const handleChangeRoom = async (status, id) => {
     try {
       await dispatch(changeRoomStatus({ id, status })).unwrap();
       await dispatch(fetchDashboard({})).unwrap();
-
+      roomPopup.close();
     } catch (error) {
       return error;
     }
@@ -90,7 +93,10 @@ useEffect(()=>{
     dashboardList,
     loading,
     data, options,
-    handleChangeRoom
+    handleChangeRoom,
+    open,
+    changeRoomPopup,
+    roomPopup
   }
 }
 

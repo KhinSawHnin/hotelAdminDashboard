@@ -16,7 +16,7 @@ const ReservationList = () => {
       <div className="flex gap-0">
         <Link
           to={"/dashboard/reservation"}
-          className={`px-4 py-1.5 text-md font-medium transition-all rounded-s-lg shadow font-serif ${
+          className={`px-4 py-1.5 text-md font-medium transition-all rounded-s-lg shadow  ${
             location.pathname === "/dashboard/reservation"
               ? "bg-[#C51114BD] text-white shadow-xl"
               : "bg-white text-[#b33e3e] shadow-md "
@@ -31,7 +31,7 @@ const ReservationList = () => {
               ? "/dashboard/reservation_register"
               : "#"
           }
-          className={`px-4 py-1.5 text-md font-medium transition-all rounded-e-lg shadow font-serif ${
+          className={`px-4 py-1.5 text-md font-medium transition-all rounded-e-lg shadow  ${
             location.pathname === "/dashboard/reservation_register"
               ? "bg-[#C51114BD] text-white shadow-xl "
               : "bg-white text-[#b33e3e]  shadow-md"
@@ -91,7 +91,7 @@ const ReservationList = () => {
                     <FaRegCalendarAlt className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-500 pointer-events-none" />
                   </div>
                 </div>
-                {/* <select className="w-[100px]  rounded-md px-3 py-2 text-white focus:ring-red-700 focus:border-red-700 font-serif bg-[#C51114BD] ">
+                {/* <select className="w-[100px]  rounded-md px-3 py-2 text-white focus:ring-red-700 focus:border-red-700  bg-[#C51114BD] ">
                  <option className="bg-gray-300 text-black">Daily</option>
                   <option className="bg-gray-300 text-black">Weekly</option>
                   <option className="bg-gray-300 text-black">Yearly</option>
