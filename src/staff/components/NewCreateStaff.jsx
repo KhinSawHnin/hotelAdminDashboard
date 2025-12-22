@@ -14,7 +14,7 @@ const NewCreateStaff = ({ setActiveTab }) => {
   } = useCreateStaff(() => setActiveTab("staff"));
   //  const [activeTab, setActiveTab] = useState("");
   return (
-    <div className="p-4 sm:p-4 md:p-6 lg:p-0 mt-6 flex flex-col md:mt-3  xl:p-0   ">
+    <div className="p-4 sm:p-4 md:p-6 lg:p-0 mt-6 flex flex-col md:mt-3  xl:p-0">
       <form
         onSubmit={handleSubmit(handleNewStaff)}
         className="bg-white shadow-xl rounded-2xl p-6 md:p-8 lg:p-5   grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-2 2xl:grid-cols-2 gap-8 lg:gap-6"
