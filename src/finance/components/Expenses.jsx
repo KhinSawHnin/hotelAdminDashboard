@@ -5,6 +5,7 @@ import NotFoundData from "../../common/components/NotFoundData";
 import { BiEdit, BiTrash } from "react-icons/bi";
 import Pagination from "../../common/components/Pagination";
 import { Link } from "react-router-dom";
+import DeletePopup from "../../common/components/DeletePopup";
 const Expenses = () => {
   const {
     expenses,
@@ -16,7 +17,10 @@ const Expenses = () => {
     size,
     page,
     setPage,
-    isDeleting
+    isDeleting,
+    handleDeletePopup,
+    deletePopup,
+    handleDeleteCancel
   } = useExpense();
 
   return (
@@ -59,7 +63,14 @@ const Expenses = () => {
                        <td className="p-4 ">
                         <div className="flex gap-4">
                         <Link to={`/dashboard/balance_expenseEdit/${expense.id}`}><BiEdit className="size-5 text-blue-600" /></Link>
-                        <button type="button" onClick={()=>handleDelete(expense.id)}><BiTrash className="size-5 text-red-600" /></button>
+
+                        <button type="button"  onClick={handleDeletePopup}><BiTrash className="size-5 text-red-600" /></button>
+                                      {deletePopup.isOpen &&(
+                          <DeletePopup handleDelete={()=>handleDelete(expense.id)}
+                          handleDeleteCancel={handleDeleteCancel}
+                          isDeleting={isDeleting}
+                          />
+                        )}
                         </div></td>
                       </tr>
                   ))}

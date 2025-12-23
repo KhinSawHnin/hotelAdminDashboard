@@ -4,7 +4,7 @@ import { deleteExpense, fetchExpense, storeExpense } from '../../stores/expenseS
 import { useForm } from 'react-hook-form';
 import toast from 'react-hot-toast';
 import { useNavigate } from 'react-router-dom';
-
+import { usePopup } from '../../common/hooks/usePopup';
 const useExpense = (onSuccess) => {
   const dispatch = useDispatch();
   const navigate =useNavigate();
@@ -16,7 +16,7 @@ const useExpense = (onSuccess) => {
   const error = useSelector((state) => state.expense.error);
   const totalPages =useSelector((state)=>state.expense.totalPages);
   const totalItems =useSelector((state)=>state.expense.totalItems);
-  
+   const deletePopup=usePopup();
   const {register,handleSubmit,formState:{errors,isSubmitting}}=useForm();
   console.log("total pages expense",totalPages)
   useEffect(() => {
@@ -31,6 +31,13 @@ const useExpense = (onSuccess) => {
     }catch(err){
       console.log(err)
     }
+
+  }
+   const handleDeletePopup=()=>{
+    deletePopup.open();
+  }
+   const handleDeleteCancel=()=>{
+    deletePopup.close();
   }
   const onSubmit=async(data)=>{
     try{
@@ -55,7 +62,11 @@ const useExpense = (onSuccess) => {
     handleDelete,
     size,
     page,setPage,
-    isDeleting
+    isDeleting,
+    handleDeletePopup,
+    deletePopup,
+    handleDeleteCancel
+
   }
 }
 

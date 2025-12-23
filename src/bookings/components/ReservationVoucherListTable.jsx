@@ -5,6 +5,7 @@ import { ImSpinner3 } from "react-icons/im";
 import NotFoundData from "../../common/components/NotFoundData";
 import PaymentCreateVoucher from "./PaymentCreateVoucher";
 import Pagination from "../../common/components/Pagination";
+import { HiOutlineCheckCircle, HiOutlineCreditCard, HiOutlineXCircle } from "react-icons/hi2";
 const ReservationVoucherListTable = () => {
   const {
     financeData,
@@ -22,11 +23,11 @@ const ReservationVoucherListTable = () => {
     setPage,
     size,
     setSize,
-    currentPage:page,
+    currentPage: page,
     totalPages,
-    totalItems,  
+    totalItems,
   } = useReservationVoucherList();
-const authData = JSON.parse(localStorage.getItem("authData") || "{}");
+  const authData = JSON.parse(localStorage.getItem("authData") || "{}");
 
   // console.log("financeData is", financeData);
   // const filteredData = financeData?.filter((voucher) =>
@@ -46,59 +47,75 @@ const authData = JSON.parse(localStorage.getItem("authData") || "{}");
 
         <div className="flex justify-between items-start  w-full">
           {/* Tabs */}
-          <div className="flex gap-0">
-            {/* Unpaid Button */}
-            <button
-              onClick={() => setActiveStatus("Unpaid")}
-              className={`px-4 py-1.5 text-md font-medium transition-all rounded-s-lg shadow 
-        ${
-          activeStatus === "Unpaid"
-            ? "bg-[#C51114BD] text-white shadow-xl"
-            : "bg-white text-[#b33e3e] shadow-md "
-        }
-      `}
-            >
-              Unpaid
-            </button>
-            {/* Paid Button */}
-            <button
-              onClick={() => setActiveStatus("Paid")}
-              className={`px-4 py-1.5 text-md font-medium transition-all rounded-e-lg shadow 
-        ${
-          activeStatus === "Paid"
-            ? "bg-[#C51114BD] text-white shadow-xl"
-            : "bg-white text-[#b33e3e] shadow-md "
-        }
-      `}
-            >
-              Paid
-            </button>
+         <div className="flex items-center gap-4">
+         {/* Unpaid */}
+<button
+  onClick={() => setActiveStatus("Unpaid")}
+  className={`
+    group flex items-center gap-1.5 cursor-pointer
+    px-3 py-1.5
+    text-sm font-bold
+    rounded-lg
+    transition-all duration-200
+
+    ${
+      activeStatus === "Unpaid"
+        ? "text-[#C51114] underline underline-offset-4"
+        : "text-gray-500 hover:text-[#C39596]"
+    }
+  `}
+>
+  <HiOutlineXCircle className="w-5 h-5" />
+  Unpaid
+</button>
+
+{/* Paid */}
+<button
+  onClick={() => setActiveStatus("Paid")}
+  className={`
+    group flex items-center gap-1.5 
+    px-3 py-1.5
+    text-sm font-bold cursor-pointer
+    rounded-lg
+    transition-all duration-200
+
+    ${
+      activeStatus === "Paid"
+        ? "text-emerald-600 underline underline-offset-4"
+        : "text-gray-500 hover:text-emerald-600"
+    }
+  `}
+>
+  <HiOutlineCheckCircle className="w-5 h-5" />
+  Paid
+</button>
           </div>
 
           {activeStatus === "Unpaid" && (
             <div>
-          {authData?.response?.role !== "STAFF" && (  
-    <button
-      onClick={handlePaymentClick}
-      disabled={selectedIds.length === 0}
-      className="px-4 py-1.5 text-md font-medium transition-all rounded-lg  bg-[#C39596] text-white shadow-xl"
-    >
-      Payment
+              {authData?.response?.role !== "STAFF" && (
+                <button
+                  onClick={handlePaymentClick}
+                  disabled={selectedIds.length === 0}
+                  className="group flex items-center gap-2 px-3 py-1.5 text-sm font-bold
+        text-red-600 rounded-lg transition-all duration-200 ease-in-out cursor-pointer hover:text-[#C39596] disabled:text-gray-400 disabled:cursor-not-allowed"
+                >
+                  <HiOutlineCreditCard className="w-5 h-5 transition-transform duration-200 group-hover:scale-110" />
+                  Payment
                 </button>
-                )}  
-  </div>
-)}
-
+              )}
+            </div>
+          )}
         </div>
 
         {/* voucher popup */}
         {showPaymentModal && (
-          <PaymentCreateVoucher 
-          selectedIds={selectedIds}
-      selectedVouchers={selectedVouchers}
-      loadingPayment={loadingPayment}
-       setShowPaymentModal={setShowPaymentModal}
-       />
+          <PaymentCreateVoucher
+            selectedIds={selectedIds}
+            selectedVouchers={selectedVouchers}
+            loadingPayment={loadingPayment}
+            setShowPaymentModal={setShowPaymentModal}
+          />
         )}
 
         <div className=" w-full  py-6">
@@ -108,16 +125,16 @@ const authData = JSON.parse(localStorage.getItem("authData") || "{}");
                 <tr className="bg-[#C51114BD] text-white text-left rounded-lg px-4 ">
                   <th className="px-4  ">
                     {activeStatus === "Unpaid" && (
-                    <input
-                      type="checkbox"
-                      className="size-3.5"
-                      checked={
-                        selectedIds.length === financeData?.length &&
-                        financeData?.length > 0
-                      }
-                      onChange={() => handleSelectAll(financeData)}
-                    />
-                      )}
+                      <input
+                        type="checkbox"
+                        className="size-3.5"
+                        checked={
+                          selectedIds.length === financeData?.length &&
+                          financeData?.length > 0
+                        }
+                        onChange={() => handleSelectAll(financeData)}
+                      />
+                    )}
                   </th>
                   <th className="p-3 ">No.</th>
                   <th className="p-3 ">Voucher No.</th>
@@ -125,7 +142,9 @@ const authData = JSON.parse(localStorage.getItem("authData") || "{}");
                   <th className="p-3 ">Guest Name</th>
                   <th className="p-3 ">Room No.</th>
                   <th className="p-3 ">Price</th>
-                  {activeStatus === "Unpaid" && (<th className="p-3 ">Action</th>)}
+                  {activeStatus === "Unpaid" && (
+                    <th className="p-3 ">Action</th>
+                  )}
                 </tr>
               </thead>
               <tbody>
@@ -163,16 +182,16 @@ const authData = JSON.parse(localStorage.getItem("authData") || "{}");
             </table>
           </div>
         </div>
-         <div className="mt-2">
-           <Pagination
-              currentPage={page} // 0-based page index
-              totalPages={totalPages} // total page count
-              size={size} // items per page
-              totalItems={totalItems} // total count of items
-              handlePageChange={setPage} // page click handler
-              handleLimitChange={setSize} // dropdown change handler
-            />
-          </div>
+        <div className="mt-2">
+          <Pagination
+            currentPage={page} // 0-based page index
+            totalPages={totalPages} // total page count
+            size={size} // items per page
+            totalItems={totalItems} // total count of items
+            handlePageChange={setPage} // page click handler
+            handleLimitChange={setSize} // dropdown change handler
+          />
+        </div>
       </div>
     </>
   );

@@ -11,6 +11,15 @@ import { fetchRoomName } from "../../stores/roomSlice";
 import CheckoutPopup from "./CheckoutPopup";
 import ExtendHoursPopup from "./ExtendHoursPopup";
 import ExtendDaysPopup from "./ExtendDaysPopup";
+import {
+  HiOutlineArrowsRightLeft,
+  HiOutlineArrowUturnLeft,
+  HiOutlineCalendarDays,
+  HiOutlineClock,
+  HiOutlineCreditCard,
+  HiOutlineXMark,
+} from "react-icons/hi2";
+import CancelReservationPopup from "./CancelReservationPopup";
 
 const ReservationDetail = () => {
   const {
@@ -36,6 +45,11 @@ const ReservationDetail = () => {
     extendDayPopup,
     handleExtendDatePopup,
     handleExtendDateCancel,
+    handleCancel,
+    cancelPopup,
+    handleCancelPopup,
+    handleReservationCancel,
+    isCancel
   } = useCheckoutRoomChange();
   const {
     register,
@@ -92,18 +106,10 @@ const ReservationDetail = () => {
           <>
             <button
               onClick={handleExtendHourPopup}
-              style={{
-                background: "linear-gradient(90deg, #C39596, #D1A3A8)", // regal pink gradient
-              }}
-              className="
-    px-6 py-3 rounded-2xl text-sm font-semibold text-white
-    transition-all duration-300 ease-in-out
-    shadow-lg hover:shadow-2xl
-    transform hover:scale-105
-    cursor-pointer
-    focus:outline-none focus:ring-4 focus:ring-pink-300
-  "
+              className="group flex items-center gap-2  px-3 py-1.5 text-sm font-bold cursor-pointer
+                    text-red-600 rounded-lg transition-all duration-200 ease-in-out hover:text-[#C39596]"
             >
+              <HiOutlineClock className="w-5 h-5 transition-transform duration-200 group-hover:rotate-12" />
               Extend Hours
             </button>
             {extendHourPopup.isOpen && (
@@ -118,24 +124,34 @@ const ReservationDetail = () => {
           <>
             <button
               onClick={handleExtendDatePopup}
-              style={{
-                background: "linear-gradient(90deg, #C39596, #A86B72)", // darker pink gradient
-              }}
-              className="
-    px-6 py-3 rounded-2xl text-sm font-semibold text-white
-    transition-all duration-300 ease-in-out
-    shadow-lg hover:shadow-2xl
-    transform hover:scale-105
-    cursor-pointer
-    focus:outline-none focus:ring-4 focus:ring-pink-300
-  "
+              className="group flex items-center gap-2 px-3 py-1.5 text-sm font-bold cursor-pointer
+           text-red-600 rounded-lg transition-all duration-200 ease-in-out hover:text-[#C39596]"
             >
+              <HiOutlineCalendarDays className="w-5 h-5 transition-transform duration-200 group-hover:scale-110" />
               Extend Days
             </button>
             {extendDayPopup.isOpen && (
               <ExtendDaysPopup
                 handleExtendDays={handleExtendDays}
                 handleExtendDateCancel={handleExtendDateCancel}
+              />
+            )}
+          </>
+
+          <>
+          <button
+            onClick={handleCancelPopup}
+            className=" group flex items-center gap-2 px-3 py-1.5 text-sm font-bold cursor-pointer
+                text-red-600 rounded-lg  transition-all duration-200 ease-in-out hover:text-[#C39596]"
+          >
+            <HiOutlineXMark className="size-5 transition-transform duration-200 group-hover:rotate-90 " />
+            Cancel
+          </button>
+           {cancelPopup.isOpen && (
+              <CancelReservationPopup
+                handleCancel={() => handleCancel(currentReservation.id)}
+                handleReservationCancel={handleReservationCancel}
+                  isCancel={isCancel}
               />
             )}
           </>
@@ -214,15 +230,10 @@ const ReservationDetail = () => {
                 <>
                   <button
                     onClick={handleCheckoutPopup}
-                    // onClick={() => {
-                    //   onCheckout();
-                    //   // console.log("Button clicked, checkoutData:", checkoutData);
-                    // }}
-                    className="px-5 py-2.5 rounded-xl text-sm font-medium text-white cursor-pointer 
-               bg-[#C39596]
-               hover:from-green-600 hover:to-green-700 
-               transition-all duration-300 shadow-md hover:shadow-lg"
+                    className="group flex items-center gap-2 px-4 py-2 text-sm font-bold text-red-600  hover:text-[#C39596]
+                         rounded-lg transition-all duration-200 ease-in-out   cursor-pointer"
                   >
+                    <HiOutlineCreditCard className="w-5 h-5 transition-transform duration-200 group-hover:scale-110" />
                     Checkout
                   </button>
                   {checkoutPopup.isOpen && (
@@ -316,9 +327,7 @@ const ReservationDetail = () => {
                         {contact.name}
                       </p>
 
-                      <p className="text-gray-600  text-sm">
-                        {contact.phone}
-                      </p>
+                      <p className="text-gray-600  text-sm">{contact.phone}</p>
                       <p className="text-gray-700 font-medium ">
                         {contact.relation}
                       </p>
@@ -326,9 +335,7 @@ const ReservationDetail = () => {
                   </div>
                 ))
               ) : (
-                <p className="text-gray-500 text-sm ">
-                  No contacts available
-                </p>
+                <p className="text-gray-500 text-sm ">No contacts available</p>
               )}
             </div>
           </div>
@@ -340,13 +347,23 @@ const ReservationDetail = () => {
                 Room and Guest Properties
               </h2>
               {authData?.response?.role !== "STAFF" && (
+                // <button
+                //   onClick={handleChangeRoomClick}
+                //   className="flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-medium
+                //    text-black border bg-white
+                //   hover:from-sky-600 hover:to-[#C39596] transition-all duration-300
+                //    shadow-md hover:shadow-lg"
+                // >
+
+                //   <HiOutlineArrowsRightLeft className="w-5 h-5" />
+                //   Change Room
+                // </button>
                 <button
                   onClick={handleChangeRoomClick}
-                  className="px-5 py-2.5 rounded-xl text-sm font-medium text-white 
-            bg-gradient-to-r from-red-500 to-red-600 
-            hover:from-red-600 hover:to-[#C39596] 
-            transition-all duration-300 shadow-md hover:shadow-lg cursor-pointer"
+                  className="group flex items-center gap-2 px-4 py-2 text-sm font-bold text-red-600  hover:text-[#C39596]
+                         rounded-lg transition-all duration-200 ease-in-out   cursor-pointer"
                 >
+                  <HiOutlineArrowsRightLeft className="w-5 h-5 transition-transform duration-300 group-hover:rotate-180" />
                   Change Room
                 </button>
               )}
@@ -401,11 +418,10 @@ const ReservationDetail = () => {
                 {authData?.response?.role !== "STAFF" && (
                   <button
                     onClick={() => setOpen(true)}
-                    className="px-5 py-2.5 rounded-xl text-sm font-medium text-white 
-            bg-gradient-to-r from-sky-500 to-sky-600 
-            hover:from-sky-600 hover:to-[#C39596] 
-            transition-all duration-300 shadow-md hover:shadow-lg cursor-pointer"
+                    className="group flex items-center gap-2 px-3 py-1.5 cursor-pointer
+                    text-sm font-bold text-sky-600 rounded-lg transition-all duration-200 ease-in-out hover:text-[#C39596]"
                   >
+                    <HiOutlineArrowUturnLeft className="w-5 h-5 transition-transform duration-200 group-hover:-rotate-12" />
                     Refund
                   </button>
                 )}
@@ -472,9 +488,8 @@ const ReservationDetail = () => {
             </div>
           </div>
         </div>
-     </div>
-     </div>
- 
+      </div>
+    </div>
   );
 };
 

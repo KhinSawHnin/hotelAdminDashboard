@@ -161,7 +161,7 @@ export const changeRoom = createAsyncThunk(
           headers: getAuthHeader(),
         }
       );
-      console.log("API response:", response.data);
+      // console.log("API response:", response.data);
       return response.data;
     } catch (error) {
       const message = error.response?.data?.message || error.message;
@@ -221,6 +221,30 @@ export const extendDaysReservation = createAsyncThunk(
   }
 );
 
+
+// cancel reservation
+export const cancelReservation = createAsyncThunk(
+  "reservation/cancelReservation",
+  async ( id , { rejectWithValue }) => {
+   
+    try {
+      const response = await axios.put(
+        `${reservationUrl}/cancel/${id}`,
+        {},
+        {
+          headers: getAuthHeader(),
+        }
+      );
+      toast.success(response.data.message);
+      return response.data;
+    } catch (error) {
+      const message = error.response?.data?.message || error.message;
+      return rejectWithValue(message);
+    }
+  }
+);
+
+
 const reservationSlice = createSlice({
   name: "reservation",
   initialState: {
@@ -233,6 +257,7 @@ const reservationSlice = createSlice({
     checkoutData: null,
     extendHoursData: null,
     extendDaysData: null,
+    cancelReservationData:null,
     changeRoomData: null,
     loading: false,
     error: null,
@@ -385,6 +410,23 @@ const reservationSlice = createSlice({
         state.loading = false;
         state.error = action.payload;
       })
+
+
+      //cancel reservation
+     .addCase(cancelReservation.pending, (state) => {
+        state.loading = true;
+        state.error = null;
+      })
+      .addCase(cancelReservation.fulfilled, (state, action) => {
+        state.loading = false;
+        state.cancelReservationData= action.payload;
+      })
+      .addCase(cancelReservation.rejected, (state, action) => {
+        state.loading = false;
+        state.error = action.payload;
+      })
+
+
 
       //delete the reservation
 
