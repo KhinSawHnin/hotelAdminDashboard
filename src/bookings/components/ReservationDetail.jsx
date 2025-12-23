@@ -49,7 +49,7 @@ const ReservationDetail = () => {
     cancelPopup,
     handleCancelPopup,
     handleReservationCancel,
-    isCancel
+    isCancel,
   } = useCheckoutRoomChange();
   const {
     register,
@@ -101,60 +101,83 @@ const ReservationDetail = () => {
       </div>
 
       {authData?.response?.role !== "STAFF" && (
-        <div className="flex flex-col  sm:flex-row sm:items-center gap-3 justify-end mb-6">
-          {/* Extend Hours Button */}
-          <>
-            <button
-              onClick={handleExtendHourPopup}
-              className="group flex items-center gap-2  px-3 py-1.5 text-sm font-bold cursor-pointer
+        <div className="flex flex-col sm:flex-row sm:items-center gap-3 justify-end mb-6">
+          {/* SECTION: Extend Hours + Cancel */}
+          {currentReservation?.stayType === "SECTION" && (
+            <>
+              {/* Extend Hours Button */}
+              <button
+                onClick={handleExtendHourPopup}
+                className="group flex items-center gap-2 px-3 py-1.5 text-sm font-bold cursor-pointer
                     text-red-600 rounded-lg transition-all duration-200 ease-in-out hover:text-[#C39596]"
-            >
-              <HiOutlineClock className="w-5 h-5 transition-transform duration-200 group-hover:rotate-12" />
-              Extend Hours
-            </button>
-            {extendHourPopup.isOpen && (
-              <ExtendHoursPopup
-                handleExtendHours={handleExtendHours}
-                handleExtendHourCancel={handleExtendHourCancel}
-              />
-            )}
-          </>
+              >
+                <HiOutlineClock className="w-5 h-5 transition-transform duration-200 group-hover:rotate-12" />
+                Extend Hours
+              </button>
+              {extendHourPopup.isOpen && (
+                <ExtendHoursPopup
+                  handleExtendHours={handleExtendHours}
+                  handleExtendHourCancel={handleExtendHourCancel}
+                />
+              )}
 
-          {/* Extend Days Button */}
-          <>
-            <button
-              onClick={handleExtendDatePopup}
-              className="group flex items-center gap-2 px-3 py-1.5 text-sm font-bold cursor-pointer
-           text-red-600 rounded-lg transition-all duration-200 ease-in-out hover:text-[#C39596]"
-            >
-              <HiOutlineCalendarDays className="w-5 h-5 transition-transform duration-200 group-hover:scale-110" />
-              Extend Days
-            </button>
-            {extendDayPopup.isOpen && (
-              <ExtendDaysPopup
-                handleExtendDays={handleExtendDays}
-                handleExtendDateCancel={handleExtendDateCancel}
-              />
-            )}
-          </>
-
-          <>
-          <button
-            onClick={handleCancelPopup}
-            className=" group flex items-center gap-2 px-3 py-1.5 text-sm font-bold cursor-pointer
-                text-red-600 rounded-lg  transition-all duration-200 ease-in-out hover:text-[#C39596]"
-          >
-            <HiOutlineXMark className="size-5 transition-transform duration-200 group-hover:rotate-90 " />
-            Cancel
-          </button>
-           {cancelPopup.isOpen && (
-              <CancelReservationPopup
-                handleCancel={() => handleCancel(currentReservation.id)}
-                handleReservationCancel={handleReservationCancel}
+              {/* Cancel Button */}
+              <button
+                onClick={handleCancelPopup}
+                className="group flex items-center gap-2 px-3 py-1.5 text-sm font-bold cursor-pointer
+                text-red-600 rounded-lg transition-all duration-200 ease-in-out hover:text-[#C39596]"
+              >
+                <HiOutlineXMark className="size-5 transition-transform duration-200 group-hover:rotate-90 " />
+                Cancel
+              </button>
+              {cancelPopup.isOpen && (
+                <CancelReservationPopup
+                  handleCancel={() => handleCancel(currentReservation.id)}
+                  handleReservationCancel={handleReservationCancel}
                   isCancel={isCancel}
-              />
-            )}
-          </>
+                />
+              )}
+            </>
+          )}
+
+          {/* NORMAL or LONG: Extend Days + Cancel */}
+          {(currentReservation?.stayType === "NORMAL" ||
+            currentReservation?.stayType === "LONG") && (
+            <>
+              {/* Extend Days Button */}
+              <button
+                onClick={handleExtendDatePopup}
+                className="group flex items-center gap-2 px-3 py-1.5 text-sm font-bold cursor-pointer
+           text-red-600 rounded-lg transition-all duration-200 ease-in-out hover:text-[#C39596]"
+              >
+                <HiOutlineCalendarDays className="w-5 h-5 transition-transform duration-200 group-hover:scale-110" />
+                Extend Days
+              </button>
+              {extendDayPopup.isOpen && (
+                <ExtendDaysPopup
+                  handleExtendDays={handleExtendDays}
+                  handleExtendDateCancel={handleExtendDateCancel}
+                />
+              )}
+
+              {/* Cancel Button */}
+              <button
+                onClick={handleCancelPopup}
+                className="group flex items-center gap-2 px-3 py-1.5 text-sm font-bold cursor-pointer
+                text-red-600 rounded-lg transition-all duration-200 ease-in-out hover:text-[#C39596]"
+              >
+                <HiOutlineXMark className="size-5 transition-transform duration-200 group-hover:rotate-90 " />
+                Cancel
+              </button>
+              {cancelPopup.isOpen && (
+                <CancelReservationPopup
+                  handleCancel={() => handleCancel(currentReservation.id)}
+                  handleReservationCancel={handleReservationCancel}
+                  isCancel={isCancel}
+                />
+              )}
+            </>
+          )}
         </div>
       )}
 
@@ -165,7 +188,7 @@ const ReservationDetail = () => {
         />
       )}
 
-      {/* ======= Popup Modal for Change Room ======= */}
+      {/*  Popup Modal for Change Room  */}
       {showSelect && (
         <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50">
           <div className="bg-white rounded-2xl shadow-2xl p-6 w-[90%] sm:w-[400px] animate-fadeIn relative">
