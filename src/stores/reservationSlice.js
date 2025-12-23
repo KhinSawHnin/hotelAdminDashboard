@@ -1,0 +1,442 @@
+import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
+import axios from "axios";
+import { getAuthHeader } from "../utils/getAuthHeader";
+import toast from "react-hot-toast";
+import { getTodayAtNoon } from "../utils/date";
+export const reservationUrl = `${
+  import.meta.env.VITE_API_URL
+}/reservations/api`;
+
+//fetch all reservation list//current
+
+export const fetchReservation = createAsyncThunk(
+  "reservation/fetchReservation",
+  async (params = {}, { rejectWithValue }) => {
+    try {
+      const { page = 0, size = 10 } = params;
+      const response = await axios.get(`${reservationUrl}/list/current`, {
+        params: size ? { page, size } : { page },
+        headers: getAuthHeader(),
+      });
+      return response.data;
+    } catch (error) {
+      return rejectWithValue(error.message);
+    }
+  }
+);
+
+//fetch record reservation List//all api
+
+export const fetchReservationRecords = createAsyncThunk(
+  "reservation/fetchReservationRecords",
+  async ({ page = 0, size = 10 }, { rejectWithValue }) => {
+    try {
+      const response = await axios.get(`${reservationUrl}/list`, {
+        params: { page, size },
+        headers: getAuthHeader(),
+      });
+      return response.data;
+    } catch (error) {
+      return rejectWithValue(error.message);
+    }
+  }
+);
+
+//create new reservation
+export const createReservation = createAsyncThunk(
+  "reservation/createReservation",
+  async (reservationData, { rejectWithValue }) => {
+    try {
+      const response = await axios.post(`${reservationUrl}`, reservationData, {
+        headers: getAuthHeader(),
+      });
+      console.log("getAuthHeader", getAuthHeader());
+      toast.success(response.data.message);
+      return response.data;
+    } catch (error) {
+      // console.error("Full error:", error);
+      const message = error.response?.data?.message || error.message;
+      toast.error(message);
+      return rejectWithValue(message);
+    }
+  }
+);
+
+//delete reservation
+
+export const deleteReservation = createAsyncThunk(
+  "reservation/deleteReservation",
+  async (id, { rejectWithValue }) => {
+    try {
+      const response = await axios.delete(`${reservationUrl}/delete/${id}`, {
+        headers: getAuthHeader(),
+      });
+      toast.success(response.data.message);
+      return response.data;
+    } catch (error) {
+      const message = error.response?.data?.message || error.message;
+      toast.error(message);
+      return rejectWithValue(message);
+    }
+  }
+);
+
+//fetch by id
+
+export const fetchReservationById = createAsyncThunk(
+  "reservation/fetchReservationById",
+  async (id, { rejectWithValue }) => {
+    try {
+      const response = await axios.get(`${reservationUrl}/detail/${id}`, {
+        headers: getAuthHeader(),
+      });
+      return response.data;
+    } catch (error) {
+      const message = error.response?.data?.message || error.message;
+      toast.error(message);
+      return rejectWithValue(message);
+    }
+  }
+);
+
+//update reservation
+
+export const updateReservation = createAsyncThunk(
+  "reservation/updateReservation",
+  async ({ id, reservationData }, { rejectWithValue }) => {
+    try {
+      const response = await axios.put(
+        `${reservationUrl}/update/${id}`,
+        reservationData,
+        {
+          headers: getAuthHeader(),
+        }
+      );
+      toast.success(response.data.message);
+      return response.data;
+    } catch (error) {
+      const message = error.response?.data?.message || error.message;
+      toast.error(message);
+      return rejectWithValue(message);
+    }
+  }
+);
+
+//update checkout
+
+export const checkoutReservation = createAsyncThunk(
+  "reservation/checkoutReservation",
+  async ({ id }, { rejectWithValue }) => {
+    const checkout = getTodayAtNoon();
+
+    try {
+      const response = await axios.put(
+        `${reservationUrl}/checkout/${id}?checkout=${checkout}`,
+        {},
+        {
+          headers: getAuthHeader(),
+        }
+      );
+
+      return response.data;
+    } catch (error) {
+      const message = error.response?.data?.message || error.message;
+      return rejectWithValue(message);
+    }
+  }
+);
+
+//update change room
+
+export const changeRoom = createAsyncThunk(
+  "changeRoom/changeRoom",
+  async ({ id, newRoomId }, { rejectWithValue }) => {
+    // console.log("API called with:", id, newRoomId);
+
+    try {
+      const response = await axios.put(
+        `${reservationUrl}/${id}/change-room/${newRoomId}`,
+        {},
+        {
+          headers: getAuthHeader(),
+        }
+      );
+      // console.log("API response:", response.data);
+      return response.data;
+    } catch (error) {
+      const message = error.response?.data?.message || error.message;
+      return rejectWithValue(message);
+    }
+  }
+);
+
+//extend hours
+export const extendHoursReservation = createAsyncThunk(
+  "reservation/extendHoursReservation",
+  async ({ id, hour, price }, { rejectWithValue }) => {
+    try {
+      const payload = {
+        id,
+        hour,
+        price,
+      };
+
+      const response = await axios.post(
+        `${reservationUrl}/extend-hours/${id}`,
+        payload,
+        {
+          headers: getAuthHeader(),
+        }
+      );
+
+      return response.data;
+    } catch (error) {
+      const message = error.response?.data?.message || error.message;
+      return rejectWithValue(message);
+    }
+  }
+);
+
+
+//extend days
+export const extendDaysReservation = createAsyncThunk(
+  "reservation/extendDaysReservation",
+  async ({ id, days }, { rejectWithValue }) => {
+    try {
+      const response = await axios.post(
+        `${reservationUrl}/extend-days/${id}`,
+        null,
+        {
+          params: { days }, 
+          headers: getAuthHeader(),
+        }
+      );
+
+      return response.data;
+    } catch (error) {
+      return rejectWithValue(
+        error.response?.data?.message || error.message
+      );
+    }
+  }
+);
+
+
+// cancel reservation
+export const cancelReservation = createAsyncThunk(
+  "reservation/cancelReservation",
+  async ( id , { rejectWithValue }) => {
+   
+    try {
+      const response = await axios.put(
+        `${reservationUrl}/cancel/${id}`,
+        {},
+        {
+          headers: getAuthHeader(),
+        }
+      );
+      toast.success(response.data.message);
+      return response.data;
+    } catch (error) {
+      const message = error.response?.data?.message || error.message;
+      return rejectWithValue(message);
+    }
+  }
+);
+
+
+const reservationSlice = createSlice({
+  name: "reservation",
+  initialState: {
+    reservationData: [],
+    reservationRecordData: [],
+    totalItems: 0,
+    totalPages: 0,
+    currentPage: 1,
+    currentReservation: null,
+    checkoutData: null,
+    extendHoursData: null,
+    extendDaysData: null,
+    cancelReservationData:null,
+    changeRoomData: null,
+    loading: false,
+    error: null,
+    initialized: false,
+  },
+  reducers: {},
+
+  extraReducers: (builder) => {
+    builder
+      //fetch reservation
+      .addCase(fetchReservation.pending, (state, action) => {
+        state.loading = true;
+        state.error = action.payload;
+      })
+      .addCase(fetchReservation.fulfilled, (state, action) => {
+        state.loading = false;
+        state.reservationData = action.payload.response.contents || [];
+        state.totalItems = action.payload.response.totalItems;
+        state.totalPages = action.payload.response.totalPages;
+        state.currentPage = action.payload.response.currentPage;
+        state.page = action.payload.response.page;
+      })
+
+      .addCase(fetchReservation.rejected, (state, action) => {
+        state.loading = false;
+        state.error = action.payload;
+      })
+
+      //fetch reservation record
+      .addCase(fetchReservationRecords.pending, (state, action) => {
+        state.loading = true;
+        state.error = action.payload;
+      })
+
+      .addCase(fetchReservationRecords.fulfilled, (state, action) => {
+        state.loading = false;
+        state.reservationRecordData = action.payload.response.contents || [];
+        state.totalItems = action.payload.response.totalItems;
+        state.totalPages = action.payload.response.totalPages;
+        state.currentPage = action.payload.response.currentPage;
+        state.page = action.payload.response.page;
+      })
+      .addCase(fetchReservationRecords.rejected, (state, action) => {
+        state.loading = false;
+        state.error = action.payload;
+      })
+
+      //create reservation
+      .addCase(createReservation.pending, (state) => {
+        state.loading = true;
+      })
+      .addCase(createReservation.fulfilled, (state, action) => {
+        state.loading = false;
+        state.reservationData = action.payload;
+      })
+      .addCase(createReservation.rejected, (state, action) => {
+        state.loading = false;
+        state.error = action.payload;
+      })
+      //update the reservation
+
+      .addCase(updateReservation.pending, (state, action) => {
+        state.loading = true;
+        state.error = action.payload;
+      })
+      .addCase(updateReservation.fulfilled, (state, action) => {
+        state.loading = false;
+        state.error = null;
+        state.currentReservation = action.payload;
+
+        const updatedReservation = action.payload;
+        const idx = state.reservationData.findIndex(
+          (s) => s.id === updatedReservation.id
+        );
+        if (idx !== -1) {
+          state.reservationData[idx] = updatedReservation;
+        }
+      })
+      .addCase(updateReservation.rejected, (state, action) => {
+        state.loading = false;
+        state.error = action.payload || action.error?.message;
+      })
+
+      //detail by id the reservation
+      .addCase(fetchReservationById.pending, (state, action) => {
+        state.loading = true;
+        state.error = action.payload;
+      })
+      .addCase(fetchReservationById.fulfilled, (state, action) => {
+        state.loading = false;
+        state.currentReservation = action.payload.response;
+      })
+      .addCase(fetchReservationById.rejected, (action, state) => {
+        state.loading = false;
+        state.error = action.payload;
+      })
+      //update checkout
+
+      .addCase(checkoutReservation.pending, (state) => {
+        state.loading = true;
+        state.error = null;
+      })
+      .addCase(checkoutReservation.fulfilled, (state, action) => {
+        state.loading = false;
+        state.checkoutData = action.payload;
+      })
+      .addCase(checkoutReservation.rejected, (state, action) => {
+        state.loading = false;
+        state.error = action.payload;
+      })
+
+      //change room
+      .addCase(changeRoom.pending, (state) => {
+        state.loading = true;
+        state.error = null;
+      })
+      .addCase(changeRoom.fulfilled, (state, action) => {
+        state.loading = false;
+        state.changeRoomData = action.payload;
+      })
+      .addCase(changeRoom.rejected, (state, action) => {
+        state.loading = false;
+        state.error = action.payload;
+      })
+
+      //extend hours
+      .addCase(extendHoursReservation.pending, (state) => {
+        state.loading = true;
+        state.error = null;
+      })
+      .addCase(extendHoursReservation.fulfilled, (state, action) => {
+        state.loading = false;
+        state.extendHoursData = action.payload;
+      })
+      .addCase(extendHoursReservation.rejected, (state, action) => {
+        state.loading = false;
+        state.error = action.payload;
+      })
+
+        //extend days
+      .addCase(extendDaysReservation.pending, (state) => {
+        state.loading = true;
+        state.error = null;
+      })
+      .addCase(extendDaysReservation.fulfilled, (state, action) => {
+        state.loading = false;
+        state.extendDaysData = action.payload;
+      })
+      .addCase(extendDaysReservation.rejected, (state, action) => {
+        state.loading = false;
+        state.error = action.payload;
+      })
+
+
+      //cancel reservation
+     .addCase(cancelReservation.pending, (state) => {
+        state.loading = true;
+        state.error = null;
+      })
+      .addCase(cancelReservation.fulfilled, (state, action) => {
+        state.loading = false;
+        state.cancelReservationData= action.payload;
+      })
+      .addCase(cancelReservation.rejected, (state, action) => {
+        state.loading = false;
+        state.error = action.payload;
+      })
+
+
+
+      //delete the reservation
+
+      .addCase(deleteReservation.fulfilled, (state, action) => {
+        state.loading = false;
+        state.reservationData = state.reservationData.filter(
+          (s) => s.id !== action.meta.arg
+        );
+      });
+  },
+});
+
+export default reservationSlice.reducer;

@@ -3,12 +3,28 @@ import { combineReducers, configureStore } from "@reduxjs/toolkit";
 import persistReducer from "redux-persist/es/persistReducer";
 import persistStore from "redux-persist/es/persistStore";
 import authReducer from "../stores/authSlice"
+import staffReducer from "../stores/staffSlice"
+import guestReducer from "../stores/guestSlice"
+import roomReducer from "./roomSlice";
+import reservationReducer from "./reservationSlice"
+import financeReducer from "./financeSlice"
+import paymentReducer from "./paymentSlice";
+import expenseReducer from "./expenseSlice";
+import dashboardReducer from "./dashboardSlice"
 const persistConfig={
     key:"root",
     storage,
 }
 const rootReducer = combineReducers({
   auth: authReducer,
+  staff:staffReducer,
+  guest:guestReducer,
+  room:roomReducer,
+  reservation:reservationReducer,
+  finance:financeReducer,
+  payment: paymentReducer,
+  expense:expenseReducer,
+  dashboard:dashboardReducer,
 })
 
 const persistedReducer =persistReducer(persistConfig,rootReducer);

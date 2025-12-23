@@ -1,0 +1,27 @@
+import React from 'react'
+import { formatCreatedAt } from '../../utils/date'
+
+const CustomerRecordRow = ({currentGuest,no}) => {
+  return (
+    <tr className={`hover:bg-gray-100 h-[50px] text-black`}>
+         <td className="p-4 ">{no}</td>
+   
+         <td className="p-4 ">{currentGuest.guestName || "None"}</td>
+         {/* <td className="p-4 ">{currentGuest.email || "None"}</td> */}
+         <td className="p-4 ">
+           {formatCreatedAt(currentGuest.checkInTime) || "None"}
+         </td>
+         <td className="p-4 ">
+           {currentGuest.checkOutTime
+             ? formatCreatedAt(currentGuest.checkOutTime)
+             : "None"}
+         </td>
+         <td className="p-4 ">{currentGuest.roomNo || "None"}</td>
+         <td className="p-4 ">{currentGuest.daysOfStay || "None"}</td>
+   
+         
+       </tr>
+  )
+}
+
+export default CustomerRecordRow

@@ -1,17 +1,16 @@
 import React from 'react'
 import { useSelector } from 'react-redux';
 import LoginPage from '../auth/pages/LoginPage';
-/*************  ✨ Windsurf Command 🌟  *************/
+import { Navigate } from 'react-router-dom';
 const AuthRoute = () => {
-//   const accessToken = useSelector((state) => state.auth.accessToken);
+  const accessToken = useSelector((state) => state.auth.authData);
 
 
-//     if (accessToken) {
-//     return <Navigate to="/dashboard" replace />;
-//   }
+    if (accessToken) {
+    return <Navigate to="/dashboard" replace />;
+  }
 
   return <LoginPage />;
 }
-/*******  b2b145f1-b2db-4536-ab2b-13b9eddda2bb  *******/
 
 export default AuthRoute

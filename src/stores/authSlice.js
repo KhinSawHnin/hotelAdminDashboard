@@ -1,15 +1,26 @@
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
-export const Login=createAsyncThunk(
-  "auth/login",async(data,rejectWithValue)=>{
+
+import axios from "axios";
+import toast from "react-hot-toast";
+const apiUrl=`${import.meta.env.VITE_API_URL}/users/api`;
+export const login=createAsyncThunk(
+  "auth/login",async(formData,{rejectWithValue})=>{
+    try{
+      const response =await axios.post(`${apiUrl}/signin`,formData);
+       
+      localStorage.setItem("authData",JSON.stringify(response.data));
+      toast.success(response.data.message)
+      // console.log("response",response.data)
+      return response.data;
+    }catch(error){
+      return rejectWithValue(error.response.data);
+    }
 
   })
   const authSlice = createSlice({
   name: "auth",
   initialState: {
-    accessToken: null,
-    refreshToken: null,
-    username:null,
-    rememberMe:false,
+    authData:{},
     loading: false,
     error: null,
     initialized: false,
@@ -17,15 +28,27 @@ export const Login=createAsyncThunk(
   },
   reducers: {
     logout: (state) => {
-      state.accessToken = null;
-      state.refreshToken=null;
-      state.rememberMe=false;
-      state.username=null;
+      state.authData=null,
+      localStorage.removeItem("authData")
       state.error = null;
       state.loading = false;
       state.initialized = true;
     },
-}
-  });
-  export default authSlice.reducer;
+},extraReducers:(builder)=>{
+  builder
 
+    .addCase(login.pending,(state)=>{
+      state.loading=true;
+      state.error=null;
+    })
+    .addCase(login.fulfilled,(state,action)=>{
+      state.loading=false;
+      state.authData=action.payload;
+    })
+    .addCase(login.rejected,(state,action)=>{
+      state.loading=false;
+      state.error=action.payload;
+    })
+  }});
+  export const {logout}=authSlice.actions;
+  export default authSlice.reducer;

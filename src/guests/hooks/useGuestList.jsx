@@ -1,0 +1,121 @@
+import { useEffect, useRef, useState } from "react";
+import { useDispatch, useSelector } from "react-redux";
+import {
+  deleteGuest,
+  fetchGuest,
+  guestUrl,
+  searchGuest,
+} from "../../stores/guestSlice";
+import { useNavigate, useSearchParams } from "react-router-dom";
+import { debounce } from "lodash";
+import { usePopup } from "../../common/hooks/usePopup";
+
+export const useGuestList = () => {
+  const dispatch = useDispatch();
+   const navigate=useNavigate();
+  const [params, setParams] = useSearchParams();
+  const [fetchUrl, setFetchUrl] = useState();
+  const [searchInput, setSearchInput] = useState(params.get("query") || "");
+  const searchRef = useRef();
+  const deletePopup=usePopup();
+   const authData = JSON.parse(localStorage.getItem("authData") || "{}");
+  const { guestData, loading, error, totalPages, totalItems ,currentPage} = useSelector(
+    (state) => state.guest
+  );
+
+
+  const [isDeleting, setIsDeleting] = useState(false);
+
+  
+  const [page, setPage] = useState(0);
+  const [size, setSize] = useState(10); 
+
+    const handleDeletePopup=()=>{
+    deletePopup.open();
+  }
+  const handleDeleteCancel=()=>{
+    deletePopup.close();
+  }
+
+
+  const handleDelete = async (guestId) => {
+    if (!guestId) return;
+
+    try {
+      setIsDeleting(true);
+      await dispatch(deleteGuest(guestId)).unwrap();
+      dispatch(fetchGuest({ page: currentPage - 1, size: 10 }));
+      deletePopup.close();
+    } catch (error) {
+      console.error("Delete failed:", error);
+    } finally {
+      setIsDeleting(false);
+    }
+  };
+
+  useEffect(() => {
+    dispatch(fetchGuest({ page, size }));
+  }, [dispatch,page, size]);
+
+  //for search
+
+  useEffect(() => {
+    const searchQuery = params.get("query") || "";
+    if (searchQuery) {
+      dispatch(searchGuest({ query: searchQuery }));
+    } else {
+      dispatch(fetchGuest({}));
+    }
+  }, [params, dispatch]);
+
+  const handleSearchInput = debounce((e) => {
+    const value = e.target.value;
+    if (value) {
+      setParams({ query: value });
+      setFetchUrl(`${guestUrl}/search/?query=${value}`);
+    } else {
+      setParams({});
+      setFetchUrl(`${guestUrl}`);
+    }
+  }, 1500);
+
+  
+  const handleInputChange = (e) => {
+    const value = e.target.value;
+    setSearchInput(value);
+    handleSearchInput(e);
+  };
+
+  const clearSearchInput = () => {
+    setSearchInput("");
+    if (searchRef.current) {
+      searchRef.current.value = "";
+    }
+    setParams({});
+    setFetchUrl(`${guestUrl}`);
+   
+  };
+  return {
+    guestData,
+    loading,
+    error,
+    handleDelete,
+    isDeleting,
+    searchRef,
+    handleSearchInput,
+    clearSearchInput,
+    searchInput,
+    params,
+    handleInputChange,
+    setPage,
+    size,
+    setSize,
+    currentPage:page,
+    totalPages,
+    totalItems,
+    authData,
+    deletePopup,
+    handleDeletePopup,
+    handleDeleteCancel
+  };
+};

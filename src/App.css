@@ -1,5 +1,56 @@
 @import "tailwindcss";
 @theme {
   --font-roboto: "Roboto", sans-serif; 
-   --color-regal-pink: #C39596; 
+   --color-regal-pink: #800000;
+   --breakpoint-xs:18rem;
+   --breakpoint-sm: 40rem; /* 640px */ 
+   --breakpoint-md: 48rem; /* 768px */ 
+   --breakpoint-lg: 64rem; /* 1024px */
+    --breakpoint-xl: 80rem; /* 1280px */ 
+    --breakpoint-2xl: 96rem; /* 1536px */ 
+    --breakpoint-3xl: 120rem; /* 1920px */ 
 }
+
+
+@layer utilities {
+  .no-scrollbar {
+    -ms-overflow-style: none;  /* IE and Edge */
+    scrollbar-width: none;     /* Firefox */
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;             /* Chrome, Safari */
+  }
+}
+/* Better side-by-side layout */
+.react-datepicker {
+  display: flex !important;
+  flex-direction: row !important;
+  padding: 8px;
+}
+
+/* Calendar width */
+.react-datepicker__month-container {
+  width: 250px !important;
+}
+
+/* Time column style */
+.react-datepicker__time-container {
+  width: 90px !important;
+  border-left: 1px solid #ddd !important;
+}
+
+.react-datepicker__time-box {
+  width: 90px !important;
+}
+
+.react-datepicker__time-list {
+  height: 250px !important;
+}
+
+/* Align header */
+.react-datepicker__header {
+  padding-top: 6px !important;
+}
+
+
