@@ -2,7 +2,7 @@ import React from "react";
 import { Link } from "react-router-dom";
 import { BiEdit, BiTrash } from "react-icons/bi";
 import { TbListDetails } from "react-icons/tb";
-import { formatCreatedAt } from "../../utils/date";
+import { formatCreatedAt, formatDateTime12Hour } from "../../utils/date";
 import DeletePopup from "../../common/components/DeletePopup";
 import { FaRegCircle } from "react-icons/fa";
 
@@ -29,11 +29,11 @@ const ReservationListRow = ({
       <td className="p-4 ">{reservation.guestName || "None"}</td>
       {/* <td className="p-4 ">{reservation.email || "None"}</td> */}
       <td className="p-4 ">
-        {formatCreatedAt(reservation.checkInTime) || "None"}
+        {formatDateTime12Hour(reservation.checkInTime) || "None"}
       </td>
       <td className="p-4 ">
         {reservation.checkOutTime
-          ? formatCreatedAt(reservation.checkOutTime)
+          ? formatDateTime12Hour(reservation.checkOutTime)
           : "None"}
       </td>
       <td className="p-4 ">{reservation.roomNo || "None"}</td>

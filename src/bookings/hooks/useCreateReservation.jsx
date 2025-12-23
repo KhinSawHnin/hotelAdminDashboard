@@ -50,10 +50,11 @@ export const useCreateReservation = (onSuccess) => {
   } = useForm({
     defaultValues: {
       roomId: "",
+      checkOutDateTime:"",
       contacts: [],
-      discountAmount: 0,
+      discount: 0,
       noOfGuests: 1,
-      pricePerNight: 0,
+      price: 0,
     },
   });
 
@@ -70,14 +71,17 @@ export const useCreateReservation = (onSuccess) => {
  
 
   // --- Watched fields ---
-  const roomType = watch("stayType");
+   const stayType = watch("stayType");
+  const roomType = watch("roomType");
   const guestName = watch("guestName");
   const guestNrc = watch("guestNrc");
   const guestCount = watch("noOfGuests");
   const roomId = watch("roomId");
-  const discountAmount = watch("discountAmount") || 0;
+  const discount = watch("discount") || 0;
+  
 
-  // --- Effects ---
+  const isSection = stayType === "SECTION";
+
 
   // Fetch room list when roomType changes
   useEffect(() => {
@@ -107,40 +111,44 @@ export const useCreateReservation = (onSuccess) => {
 
   // Automatically calculate price based on selected room, guest count, and discount
   useEffect(() => {
+     if (isSection) return;
     if (!roomListName || !roomListName.length) return;
 
     const id = Number(roomId);
     const guests = Number(guestCount) || 1;
 
     if (!id) {
-      setValue("pricePerNight", 0);
+      setValue("price", 0);
       return;
     }
 
     const selectedRoom = roomListName.find((r) => Number(r.no) === id);
     if (!selectedRoom) {
-      setValue("pricePerNight", 0);
+      setValue("price", 0);
       return;
     }
 
     // Use API base price + PRICE_RULES adjustment
     const basePrice = selectedRoom.price;
-    const finalPrice = calculatePrice(basePrice, guests, discountAmount);
-    setValue("pricePerNight", finalPrice);
-  }, [roomId, guestCount, discountAmount, roomListName, setValue]);
+    const finalPrice = calculatePrice(basePrice, guests, discount);
+    setValue("price", finalPrice);
+  }, [roomId, guestCount, discount, roomListName,isSection, setValue]);
 
   const handleNewReservation = async (data) => {
+    console.log("data is",data)
     try {
       const payload = {
         ...data,
-        checkInTime: getDateTime(data.checkInTime),
-        pricePerNight: parseInt(data.pricePerNight || 0, 10),
-        depositAmount: parseInt(data.depositAmount || 0, 10),
+        checkInDateTime: getDateTime(data.checkInDateTime),
+        // checkOutDateTime: getDateTime(data.checkOutDateTime),
+        checkOutDateTime: data.checkOutDateTime === "" ? null: getDateTime(data.checkOutDateTime),
+        price: parseInt(data.price || 0, 10),
+        deposit: parseInt(data.deposit || 0, 10),
         noOfGuests: parseInt(data.noOfGuests || 1, 10),
         roomId: parseInt(data.roomId || 0, 10),
       };
 
-      await dispatch(createReservation(payload)).unwrap();
+      await dispatch(createReservation(payload)).unwrap(); 
 
       reset();
       if (onSuccess) onSuccess();
@@ -172,6 +180,7 @@ export const useCreateReservation = (onSuccess) => {
     authData,
     dispatch,
     getGuestLimit,
+    isSection
   };
 };
 
