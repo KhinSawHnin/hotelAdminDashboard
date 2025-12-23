@@ -1,15 +1,19 @@
 import { useDispatch, useSelector } from "react-redux";
 import {
+
+  cancelReservation,
   changeRoom,
   checkoutReservation,
   extendDaysReservation,
   extendHoursReservation,
+  fetchReservation,
   fetchReservationById,
 } from "../../stores/reservationSlice";
 import { useNavigate, useParams } from "react-router-dom";
 import toast from "react-hot-toast";
 import { useState } from "react";
 import { usePopup } from "../../common/hooks/usePopup";
+
 
 export const useCheckoutRoomChange = () => {
   const { id } = useParams();
@@ -18,13 +22,13 @@ export const useCheckoutRoomChange = () => {
   const checkoutPopup = usePopup();
   const extendHourPopup = usePopup();
   const extendDayPopup = usePopup();
+  const cancelPopup = usePopup();
   const checkoutData = useSelector((state) => state.reservation.checkoutData);
   const changeRoomData = useSelector(
     (state) => state.reservation.changeRoomData
   );
   const [loading, setLoading] = useState(false);
-
-
+  const [isCancel, setIsCancel] = useState(false);
 
   const handleCheckoutPopup = () => {
     checkoutPopup.open();
@@ -40,11 +44,18 @@ export const useCheckoutRoomChange = () => {
     extendHourPopup.close();
   };
 
-    const handleExtendDatePopup = () => {
+  const handleExtendDatePopup = () => {
     extendDayPopup.open();
   };
   const handleExtendDateCancel = () => {
     extendDayPopup.close();
+  };
+
+  const handleCancelPopup = () => {
+    cancelPopup.open();
+  };
+  const handleReservationCancel = () => {
+    cancelPopup.close();
   };
 
   //checkout
@@ -85,17 +96,17 @@ export const useCheckoutRoomChange = () => {
 
   //extend hours  create
 
-
   const handleExtendHours = async (data) => {
-   
     try {
-      const extendHourPayload={
+      const extendHourPayload = {
         id: id,
-        hour:parseInt(data.hour),
+        hour: parseInt(data.hour),
         price: parseInt(data.price),
-      }
-      const response=await dispatch(extendHoursReservation(extendHourPayload)).unwrap();
-         
+      };
+      const response = await dispatch(
+        extendHoursReservation(extendHourPayload)
+      ).unwrap();
+
       toast.success(response.message);
       extendHourPopup.close();
     } catch (error) {
@@ -103,27 +114,41 @@ export const useCheckoutRoomChange = () => {
     }
   };
 
-//extend days create
-const handleExtendDays = async (data) => {
-  console.log("User selected days:", data.days); 
+  //extend days create
+  const handleExtendDays = async (data) => {
+    console.log("User selected days:", data.days);
 
-  try {
-    const response = await dispatch(
-      extendDaysReservation({
-        id,
-        days: data.days, 
-      })
-    ).unwrap();
+    try {
+      const response = await dispatch(
+        extendDaysReservation({
+          id,
+          days: data.days,
+        })
+      ).unwrap();
 
-    toast.success(response.message);
-    extendDayPopup.close();
-  } catch (error) {
-    toast.error(error.message);
-  }
-};
+      toast.success(response.message);
+      extendDayPopup.close();
+    } catch (error) {
+      toast.error(error.message);
+    }
+  };
 
+  //cancel
+  const handleCancel = async (rId) => {
+     console.log("Cancel id:", rId);
 
- 
+    try {
+      setIsCancel(true);
+      await dispatch(cancelReservation(rId)).unwrap();
+      dispatch(fetchReservation({ page: 0, size: 12 }));
+      cancelPopup.close();
+       navigate("/dashboard/reservation");
+    } catch (err) {
+      console.error("Cancel failed:", err);
+    } finally {
+      setIsCancel(false);
+    }
+  };
 
   return {
     onCheckout,
@@ -141,8 +166,11 @@ const handleExtendDays = async (data) => {
     handleExtendDays,
     extendDayPopup,
     handleExtendDatePopup,
-    handleExtendDateCancel
-
-
+    handleExtendDateCancel,
+    handleCancel,
+    cancelPopup,
+    handleCancelPopup,
+    handleReservationCancel,
+    isCancel
   };
 };

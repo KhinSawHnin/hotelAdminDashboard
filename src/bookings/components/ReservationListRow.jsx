@@ -52,7 +52,7 @@ const ReservationListRow = ({
                className={`size-4 rounded-full text-cyan-50 ${
                  reservation.status === "ACTIVE"
                    ? "bg-green-500"
-                   : "bg-red-500"
+                   : "bg-[#66ccff]"
                }`}
              />
            </td>

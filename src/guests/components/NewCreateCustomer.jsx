@@ -234,8 +234,7 @@ const NewCreateCustomer = () => {
               <div className=""></div>
               <div className="flex gap-4 lg:gap-2">
                 <button
-                  type="button"
-                  className="w-[100px] border rounded-md px-6 py-2 text-[#C39596] focus:ring-[#C39596] focus:border-[#C39596] cursor-pointer"
+                  type="button"                  className="w-[100px] border rounded-md px-6 py-2 text-[#C39596] focus:ring-[#C39596] focus:border-[#C39596] cursor-pointer"
                   onClick={() => navigate("/dashboard/guests")}
                 >
                   Cancel

@@ -17,7 +17,9 @@ import {
   HiOutlineCalendarDays,
   HiOutlineClock,
   HiOutlineCreditCard,
+  HiOutlineXMark,
 } from "react-icons/hi2";
+import CancelReservationPopup from "./CancelReservationPopup";
 
 const ReservationDetail = () => {
   const {
@@ -43,6 +45,11 @@ const ReservationDetail = () => {
     extendDayPopup,
     handleExtendDatePopup,
     handleExtendDateCancel,
+    handleCancel,
+    cancelPopup,
+    handleCancelPopup,
+    handleReservationCancel,
+    isCancel
   } = useCheckoutRoomChange();
   const {
     register,
@@ -127,6 +134,24 @@ const ReservationDetail = () => {
               <ExtendDaysPopup
                 handleExtendDays={handleExtendDays}
                 handleExtendDateCancel={handleExtendDateCancel}
+              />
+            )}
+          </>
+
+          <>
+          <button
+            onClick={handleCancelPopup}
+            className=" group flex items-center gap-2 px-3 py-1.5 text-sm font-bold cursor-pointer
+                text-red-600 rounded-lg  transition-all duration-200 ease-in-out hover:text-[#C39596]"
+          >
+            <HiOutlineXMark className="size-5 transition-transform duration-200 group-hover:rotate-90 " />
+            Cancel
+          </button>
+           {cancelPopup.isOpen && (
+              <CancelReservationPopup
+                handleCancel={() => handleCancel(currentReservation.id)}
+                handleReservationCancel={handleReservationCancel}
+                  isCancel={isCancel}
               />
             )}
           </>
