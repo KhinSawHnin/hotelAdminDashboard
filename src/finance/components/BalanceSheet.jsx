@@ -5,7 +5,7 @@ import NotFoundData from "../../common/components/NotFoundData";
 import Pagination from "../../common/components/Pagination";
 import { useState } from "react";
 const BalanceSheet = () => {
-  const { balanceSheet, loading, monthYearList, selected, setSelected } =
+  const { balanceSheet, loading, monthYearList, selected, setSelected ,today} =
     useBalanceSheet();
   const totalItems = balanceSheet?.dailyBalances?.length || 0;
   const size = 10;
@@ -19,7 +19,7 @@ const BalanceSheet = () => {
         <h2 className="font-semibold  text-[#C51114BD] text-xl">
           Balance Sheet
         </h2>
-        <select
+        {/* <select
           value={selected}
           onChange={(e) => setSelected(e.target.value)}
           name=""
@@ -31,7 +31,9 @@ const BalanceSheet = () => {
               {item.label}
             </option>
           ))}
-        </select>
+        </select> */}
+        <input type="date" defaultValue={today} className="text-xl text-red-800 bg-white border-red-800  border rounded-lg p-2 shadow-sm focus:ring-2 focus:ring-red-300"
+          onChange={(e) => setSelected(e.target.value)}/>
       </div>
       <div className="flex  justify-between bg-regal-pink px-7 py-7 my-5 rounded-bl-4xl max-w-full rounded-tr-4xl">
         <div className="flex flex-col gap-4">
