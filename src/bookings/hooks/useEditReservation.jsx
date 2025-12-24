@@ -35,14 +35,14 @@ const { roomListName } = useSelector((state) => state.room);
     formState: { isSubmitting, errors },
   } = useForm({ defaultValues: {
     checkInTime: "",
+    checkOutTime: "",
     contacts: [],
     roomId: 0,
     noOfGuests: "",
     stayType: "",
-    discountAmount: "",
-    pricePerNight: "",
-    depositAmount: "",
-    staffName: "",
+    discount: "",
+    price: "",
+    deposit: "",
     note: ""
   } });
 
@@ -55,7 +55,7 @@ const { roomListName } = useSelector((state) => state.room);
 const roomId = Number(watch("roomId"));
 
 const guestCount = watch("noOfGuests") || 1;
-const discountAmount = watch("discountAmount") || 0;
+const discount = watch("discount") || 0;
 
 useEffect(() => {
   if (!roomListName   || !roomListName  .length) return;
@@ -74,9 +74,9 @@ useEffect(() => {
     return;
   }
 
-  const finalPrice = calculatePrice(selectedRoom.price, guests, discountAmount);
+  const finalPrice = calculatePrice(selectedRoom.price, guests, discount);
   setValue("pricePerNight", finalPrice);
-}, [roomId, guestCount, discountAmount, roomListName  , setValue]);
+}, [roomId, guestCount, discount, roomListName  , setValue]);
 
 
 useEffect(() => {
@@ -88,11 +88,11 @@ useEffect(() => {
       noOfGuests: currentReservation.noOfGuests,
       stayType: currentReservation.stayType,
       checkInTime: currentReservation.checkInTime,
+      checkOutTime: currentReservation.checkOutTime,
       roomId: currentReservation.roomDetails?.no,
-      discountAmount: currentReservation.discountAmount,
-      pricePerNight: currentReservation.pricePerNight,
-      depositAmount: currentReservation.depositAmount,
-      staffName: currentReservation.staffDetails?.name,
+      discount: currentReservation.discount,
+      price: currentReservation.price,
+      deposit: currentReservation.deposit,
       note: currentReservation.guestDetails?.notes,
       contacts: currentReservation.contacts || []
     });
@@ -110,20 +110,18 @@ useEffect(() => {
 
   const handleUpdateReservation = async (data) => {
     // console.log("reservation update data",getDateTime(data.checkInTime))
-
-   
-    
-    
+console.log("data is for edit",data)
     try {
       setIsSending(true);
       const reservationPayload = {
         ...data,
-        checkInTime: getDateTime(data.checkInTime),
-        pricePerNight: parseInt(data.pricePerNight),
-        depositAmount: parseInt(data.depositAmount),
+        checkInDateTime: getDateTime(data.checkInDateTime),
+        checkOutDateTime: getDateTime(data.checkOutDateTime),
+        price: parseInt(data.price),
+        deposit: parseInt(data.deposit),
         noOfGuests: parseInt(data.noOfGuests),
         roomId: parseInt(data.roomId),
-        discountAmount: parseInt(data.discountAmount),
+        discount: parseInt(data.discount),
         
       };
       

@@ -194,7 +194,7 @@ const NewCreateReservation = () => {
                       control={control}
                       rules={{
                         validate: (value) => {
-                          if (stayType === "SECTION" && !value) {
+                          if ((stayType === "SECTION" || stayType === "NORMAL" ) && !value) {
                             return "Date Time  is required";
                           }
                           return true;
@@ -310,7 +310,7 @@ const NewCreateReservation = () => {
                   {...register("price", { valueAsNumber: true })}
                   placeholder="Please Enter a amount"
                   className="w-[202px] h-11   rounded-lg p-2 shadow-md border border-gray-200 focus:ring-2 focus:ring-red-300"
-                  readOnly={!isSection}
+                  // readOnly={!isSection}
                 />
               </div>
 

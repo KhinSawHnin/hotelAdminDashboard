@@ -25,6 +25,8 @@ const ReservationEdit = () => {
    
   } = useEditReservation();
 
+  console.log("currentReservation is",currentReservation)
+
   return (
     <div className="p-4 sm:p-4 md:p-6 lg:p-6 xl:p-6 mt-6 w-full flex flex-col md:mt-3  ">
       <div className="flex items-center gap-2 text-2xl font-medium  mb-3 ">
@@ -116,34 +118,7 @@ const ReservationEdit = () => {
                 </div>
               </div>
 
-              {/* No. of Guest */}
-
-              <div className="flex flex-col sm:flex-row sm:items-center gap-4">
-                <label className="w-40 text-gray-700">No of Guests</label>
-                <div className="flex flex-col">
-                  <select
-                    {...register("noOfGuests", {
-                      required: "Guest is required",
-                      valueAsNumber: true,
-                    })}
-                    // defaultValue={currentReservation?.noOfGuests}
-                    className="w-[202px] h-11   rounded-lg p-2 shadow-md border border-gray-200 focus:ring-2 focus:ring-red-300"
-                  >
-                    <option value="">No of Guests</option>
-                    <option value="1">1</option>
-                    <option value="2">2</option>
-                    <option value="3">3</option>
-                    <option value="4">4</option>
-                  </select>
-                  {errors.noOfGuests && (
-                    <span className="text-red-600 text-sm">
-                      {errors.noOfGuests.message}
-                    </span>
-                  )}
-                </div>
-              </div>
-
-              {/* stayType */}
+                 {/* stayType */}
               <div className="flex flex-col sm:flex-row sm:items-center gap-4">
                 <label className="w-40 text-gray-700">Stay Type</label>
                 <div className="flex flex-col">
@@ -167,7 +142,7 @@ const ReservationEdit = () => {
                 </div>
               </div>
 
-              {/* Check-in / Check-out Dates */}
+                {/* Check-in Dates */}
 
               <div className="flex flex-col sm:flex-row sm:items-center gap-4">
                 <label className="w-40 text-gray-700">Check in Date</label>
@@ -201,6 +176,44 @@ const ReservationEdit = () => {
                   <FaRegCalendarAlt className="absolute right-3 top-3 text-gray-500" />
                 </div>
               </div>
+              <div className="flex flex-col sm:flex-row sm:items-center gap-4">
+                <label className="w-40 text-gray-700">Check in Date</label>
+                 {/* Check-out  Date */}
+                <div className="relative">
+                  <Controller
+                    name="checkOutTime"
+                    control={control}
+                    rules={{ required: "Date  is required" }}
+                    render={({ field }) => (
+                      <DatePicker
+                        placeholderText="Select Date & Time"
+                        selected={field.value ? new Date(field.value) : null}
+                        onChange={(date) => {
+                          console.log("Raw selected date:", date);
+                          console.log("Formatted date:", getDateTime(date));
+                          field.onChange(getDateTime(date)); // save formatted string
+                        }}
+                        showTimeSelect
+                        showTimeSelectSide //ui side by side
+                        timeFormat="HH:mm"
+                        timeIntervals={15} //15 min
+                        dateFormat="yyyy-MM-dd HH:mm"
+                        //  minDate={new Date()}//  past dates are disabled
+                        className="w-[202px] h-11 rounded-lg p-2 shadow-md border border-gray-200 
+                                            focus:ring-2 focus:ring-red-300"
+                      />
+                    )}
+                  />
+
+                  <FaRegCalendarAlt className="absolute right-3 top-3 text-gray-500" />
+                </div>
+              </div>
+
+
+             
+
+           
+            
             </div>
 
             {/* RIGHT COLUMN */}
@@ -232,13 +245,40 @@ const ReservationEdit = () => {
                 </div>
               </div>
 
-              {/*Discount Amount*/}
+               {/* No. of Guest */}
+
               <div className="flex flex-col sm:flex-row sm:items-center gap-4">
-                <label className="w-40 text-gray-700">Discount Amount</label>
+                <label className="w-40 text-gray-700">No of Guests</label>
+                <div className="flex flex-col">
+                  <select
+                    {...register("noOfGuests", {
+                      required: "Guest is required",
+                      valueAsNumber: true,
+                    })}
+                    // defaultValue={currentReservation?.noOfGuests}
+                    className="w-[202px] h-11   rounded-lg p-2 shadow-md border border-gray-200 focus:ring-2 focus:ring-red-300"
+                  >
+                    <option value="">No of Guests</option>
+                    <option value="1">1</option>
+                    <option value="2">2</option>
+                    <option value="3">3</option>
+                    <option value="4">4</option>
+                  </select>
+                  {errors.noOfGuests && (
+                    <span className="text-red-600 text-sm">
+                      {errors.noOfGuests.message}
+                    </span>
+                  )}
+                </div>
+              </div>
+
+              {/*Discount */}
+              <div className="flex flex-col sm:flex-row sm:items-center gap-4">
+                <label className="w-40 text-gray-700">Discount </label>
                 <input
                   type="number"
-                  {...register("discountAmount", { valueAsNumber: true })}
-                  defaultValue={currentReservation?.discountAmount}
+                  {...register("discount", { valueAsNumber: true })}
+                  defaultValue={currentReservation?.discount}
                   placeholder="Please Enter a discount amount"
                   className="w-[202px] h-11   rounded-lg p-2 shadow-md border border-gray-200 focus:ring-2 focus:ring-red-300"
                 />
@@ -246,13 +286,13 @@ const ReservationEdit = () => {
 
               {/* Amount*/}
               <div className="flex flex-col sm:flex-row sm:items-center gap-4">
-                <label className="w-40 text-gray-700">Per Night Amount</label>
+                <label className="w-40 text-gray-700">Price</label>
 
                 <input
                   type="number"
-                  {...register("pricePerNight", { valueAsNumber: true })}
+                  {...register("price", { valueAsNumber: true })}
                   disabled
-                  defaultValue={currentReservation?.pricePerNight}
+                  defaultValue={currentReservation?.price}
                   placeholder="Please Enter a amount"
                   className="w-[202px] h-11   rounded-lg p-2 shadow-md border border-gray-200 focus:ring-2 focus:ring-red-300"
                   readOnly
@@ -261,36 +301,17 @@ const ReservationEdit = () => {
 
               {/* Amount*/}
               <div className="flex flex-col sm:flex-row sm:items-center gap-4">
-                <label className="w-40 text-gray-700">Deposit Amount</label>
+                <label className="w-40 text-gray-700">Deposit </label>
                 <input
                   type="number"
                   {...register("depositAmount", { valueAsNumber: true })}
-                  defaultValue={currentReservation?.depositAmount}
-                  placeholder="Please Enter a deposit amount "
+                  defaultValue={currentReservation?.deposit}
+                  placeholder="Please Enter a deposit  "
                   className="w-[202px] h-11   rounded-lg p-2 shadow-md border border-gray-200 focus:ring-2 focus:ring-red-300"
                 />
               </div>
 
-              {/* Staff Name */}
-              <div className="flex flex-col sm:flex-row sm:items-center gap-4">
-                <label className="w-40 text-gray-700">Staff Name</label>
-                <div className="flex flex-col">
-                  <input
-                    type="text"
-                    {...register("staffName", {
-                      required: "Room is required",
-                    })}
-                    defaultValue={currentReservation.staffDetails?.name}
-                    placeholder="Please Enter a Name"
-                    className="w-[202px] h-11   rounded-lg p-2 shadow-md border border-gray-200 focus:ring-2 focus:ring-red-300"
-                  />
-                  {errors.staffName && (
-                    <span className="text-red-600 text-sm">
-                      {errors.staffName.message}
-                    </span>
-                  )}
-                </div>
-              </div>
+         
 
               {/* Note */}
               <div className="flex flex-col sm:flex-row sm:items-start gap-4">

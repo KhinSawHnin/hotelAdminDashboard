@@ -80,6 +80,10 @@ const ReservationDetail = () => {
     }
   }, [showSelect]);
 
+  const cancelButton = currentReservation?.status === "BOOKING";
+  // console.log("currentReservation is",currentReservation.status)
+
+
   return (
     <div className="p-6 w-full">
       {/* Header */}
@@ -122,7 +126,7 @@ const ReservationDetail = () => {
               )}
 
               {/* Cancel Button */}
-              <button
+              {/* <button
                 onClick={handleCancelPopup}
                 className="group flex items-center gap-2 px-3 py-1.5 text-sm font-bold cursor-pointer
                 text-red-600 rounded-lg transition-all duration-200 ease-in-out hover:text-[#C39596]"
@@ -138,7 +142,34 @@ const ReservationDetail = () => {
                 />
               )}
             </>
-          )}
+            
+          )} */}
+
+             {cancelButton && (
+              <>
+                <button
+                  onClick={handleCancelPopup}
+                  className="group flex items-center gap-2 px-3 py-1.5 text-sm font-bold
+                  text-red-600 rounded-lg transition-all hover:text-[#C39596]"
+                >
+                  <HiOutlineXMark className="size-5 group-hover:rotate-90" />
+                  Cancel
+                </button>
+
+                {cancelPopup.isOpen && (
+                  <CancelReservationPopup
+                    handleCancel={() =>
+                      handleCancel(currentReservation.id)
+                    }
+                    handleReservationCancel={handleReservationCancel}
+                    isCancel={isCancel}
+                  />
+                )}
+              </>
+            )}
+          </>
+        )}
+
 
           {/* NORMAL or LONG: Extend Days + Cancel */}
           {(currentReservation?.stayType === "NORMAL" ||
@@ -161,7 +192,9 @@ const ReservationDetail = () => {
               )}
 
               {/* Cancel Button */}
-              <button
+             {cancelButton && (
+
+               <button
                 onClick={handleCancelPopup}
                 className="group flex items-center gap-2 px-3 py-1.5 text-sm font-bold cursor-pointer
                 text-red-600 rounded-lg transition-all duration-200 ease-in-out hover:text-[#C39596]"
@@ -169,6 +202,7 @@ const ReservationDetail = () => {
                 <HiOutlineXMark className="size-5 transition-transform duration-200 group-hover:rotate-90 " />
                 Cancel
               </button>
+             )}
               {cancelPopup.isOpen && (
                 <CancelReservationPopup
                   handleCancel={() => handleCancel(currentReservation.id)}

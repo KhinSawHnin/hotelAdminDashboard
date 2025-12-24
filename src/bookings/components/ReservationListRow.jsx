@@ -37,7 +37,7 @@ const ReservationListRow = ({
           : "None"}
       </td>
       <td className="p-4 ">{reservation.roomNo || "None"}</td>
-      <td className="p-4 ">{reservation.daysOfStay || "None"}</td>
+      <td className="p-4 ">{reservation.daysOfStay || 0}</td>
       <td className="p-4 ">
         <span
           className={`px-3 py-1 rounded-full text-white text-sm font-medium ${

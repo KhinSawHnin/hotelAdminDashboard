@@ -22,10 +22,14 @@ const getGuestLimit = (basePrice) => {
   if (!PRICE_RULES[basePrice]) return 1;
   return Object.keys(PRICE_RULES[basePrice]).length;
 };
+
+
+
 // console.log(getGuestLimit(48000));
 // console.log(getGuestLimit("48000"));
 // --- Price calculation helper ---
 export const calculatePrice = (basePrice, guestCount = 1, discount = 0) => {
+
   const numericBase = Number(basePrice) || 0;
   const numericGuests = Math.max(1, Number(guestCount) || 1);
   const rules = PRICE_RULES[numericBase];
@@ -33,6 +37,21 @@ export const calculatePrice = (basePrice, guestCount = 1, discount = 0) => {
   const price = rules ? rules[numericGuests] ?? numericBase : numericBase;
   return Math.max(0, price - Number(discount || 0));
 };
+
+//Day Count
+
+const getStayDays=(checkIn,checkOut)=>{
+  if(!checkIn || !checkOut) return 1;
+
+  const start = new Date(checkIn);
+  const end = new Date(checkOut);
+
+   const diffMs = end.getTime() - start.getTime();
+  const diffDays = Math.ceil(diffMs / (1000 * 60 * 60 * 24));
+
+  return diffDays > 0 ? diffDays : 1;
+}
+
 
 export const useCreateReservation = (onSuccess) => {
   const dispatch = useDispatch();
@@ -78,6 +97,8 @@ export const useCreateReservation = (onSuccess) => {
   const guestCount = watch("noOfGuests");
   const roomId = watch("roomId");
   const discount = watch("discount") || 0;
+  const checkInDateTime = watch("checkInDateTime");
+  const checkOutDateTime = watch("checkOutDateTime");
   
 
   const isSection = stayType === "SECTION";
@@ -131,7 +152,10 @@ export const useCreateReservation = (onSuccess) => {
     // Use API base price + PRICE_RULES adjustment
     const basePrice = selectedRoom.price;
     const finalPrice = calculatePrice(basePrice, guests, discount);
-    setValue("price", finalPrice);
+    const days = isSection
+      ? 1
+      : getStayDays(checkInDateTime, checkOutDateTime);
+    setValue("price", finalPrice * days);
   }, [roomId, guestCount, discount, roomListName,isSection, setValue]);
 
   const handleNewReservation = async (data) => {

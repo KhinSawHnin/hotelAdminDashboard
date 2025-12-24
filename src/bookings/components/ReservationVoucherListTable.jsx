@@ -5,7 +5,11 @@ import { ImSpinner3 } from "react-icons/im";
 import NotFoundData from "../../common/components/NotFoundData";
 import PaymentCreateVoucher from "./PaymentCreateVoucher";
 import Pagination from "../../common/components/Pagination";
-import { HiOutlineCheckCircle, HiOutlineCreditCard, HiOutlineXCircle } from "react-icons/hi2";
+import {
+  HiOutlineCheckCircle,
+  HiOutlineCreditCard,
+  HiOutlineXCircle,
+} from "react-icons/hi2";
 const ReservationVoucherListTable = () => {
   const {
     financeData,
@@ -47,11 +51,11 @@ const ReservationVoucherListTable = () => {
 
         <div className="flex justify-between items-start  w-full">
           {/* Tabs */}
-         <div className="flex items-center gap-4">
-         {/* Unpaid */}
-<button
-  onClick={() => setActiveStatus("Unpaid")}
-  className={`
+          <div className="flex items-center gap-4">
+            {/* Unpaid */}
+            <button
+              onClick={() => setActiveStatus("Unpaid")}
+              className={`
     group flex items-center gap-1.5 cursor-pointer
     px-3 py-1.5
     text-sm font-bold
@@ -64,15 +68,15 @@ const ReservationVoucherListTable = () => {
         : "text-gray-500 hover:text-[#C39596]"
     }
   `}
->
-  <HiOutlineXCircle className="w-5 h-5" />
-  Unpaid
-</button>
+            >
+              <HiOutlineXCircle className="w-5 h-5" />
+              Unpaid
+            </button>
 
-{/* Paid */}
-<button
-  onClick={() => setActiveStatus("Paid")}
-  className={`
+            {/* Paid */}
+            <button
+              onClick={() => setActiveStatus("Paid")}
+              className={`
     group flex items-center gap-1.5 
     px-3 py-1.5
     text-sm font-bold cursor-pointer
@@ -85,10 +89,10 @@ const ReservationVoucherListTable = () => {
         : "text-gray-500 hover:text-emerald-600"
     }
   `}
->
-  <HiOutlineCheckCircle className="w-5 h-5" />
-  Paid
-</button>
+            >
+              <HiOutlineCheckCircle className="w-5 h-5" />
+              Paid
+            </button>
           </div>
 
           {activeStatus === "Unpaid" && (
