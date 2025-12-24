@@ -5,6 +5,7 @@ import { FaRegCalendarAlt, FaSpinner } from "react-icons/fa";
 import { useCreateReservation } from "../../bookings/hooks/useCreateReservation";
 import { IoIosRemoveCircleOutline, IoMdPersonAdd } from "react-icons/io";
 import { getDateTime } from "../../utils/date";
+import { useEffect } from "react";
 
 const NewCreateReservation = () => {
   const {
@@ -22,10 +23,13 @@ const NewCreateReservation = () => {
     errors,
     getGuestLimit,
     watch,
+    setValue,
+    isSection
   } = useCreateReservation();
 
   // const guestLimit = getGuestLimit(roomListName.price);
   const selectedRoomId = watch("roomId");
+  const stayType = watch("stayType");
 
   const selectedRoom = Array.isArray(roomListName)
     ? roomListName.find((room) => Number(room.no) === Number(selectedRoomId))
@@ -41,6 +45,11 @@ const NewCreateReservation = () => {
   //  console.log(getToday("2025-11-22"));
   //  console.log(getDateTime(""))
   // console.log("filed",fields.name)
+  useEffect(() => {
+    if (stayType !== "SECTION") {
+      setValue("checkOutDateTime", null);
+    }
+  }, [stayType, setValue]);
   return (
     <div className="mx-2 lg:py-0 mt-2 w-full xl:p-4">
       <div className="p-4 sm:p-4 md:p-6 lg:p-3 mt-3 w-full flex flex-col md:mt-3 xl:mt-0 xl:pt-0 xl:p-0">
@@ -114,34 +123,6 @@ const NewCreateReservation = () => {
                 </div>
               </div>
 
-              {/* No. of Guest */}
-
-              <div className="flex flex-col sm:flex-row sm:items-center gap-4">
-                <label className="w-40 text-gray-700">No of Guests</label>
-                <div className="flex flex-col">
-                  <select
-                    {...register("noOfGuests", {
-                      required: "Guest is required",
-                      valueAsNumber: true,
-                    })}
-                    className="w-[202px] h-11   rounded-lg p-2 shadow-md border border-gray-200 focus:ring-2 focus:ring-red-300"
-                  >
-                    <option value="">No of Guests</option>
-
-                    {[1, 2, 3, 4].map((n) => (
-                      <option key={n} value={n} disabled={n > guestLimit}>
-                        {n}
-                      </option>
-                    ))}
-                  </select>
-                  {errors.noOfGuests && (
-                    <span className="text-red-600 text-sm">
-                      {errors.noOfGuests.message}
-                    </span>
-                  )}
-                </div>
-              </div>
-
               {/* stayType */}
               <div className="flex flex-col sm:flex-row sm:items-center gap-4">
                 <label className="w-40 text-gray-700">Stay Type</label>
@@ -163,15 +144,15 @@ const NewCreateReservation = () => {
                 </div>
               </div>
 
-              {/* Check-in / Check-out Dates */}
+              {/* Check-in */}
               <div className="flex flex-col sm:flex-row sm:items-center gap-4">
                 <label className="w-40 text-gray-700">Check in Date</label>
                 <div className="flex flex-col">
                   <div className="relative">
                     <Controller
-                      name="checkInTime"
+                      name="checkInDateTime"
                       control={control}
-                      rules={{ required: "Date  is required" }}
+                      rules={{ required: "Date Time  is required" }}
                       render={({ field }) => (
                         <DatePicker
                           placeholderText="Select Date & Time"
@@ -195,9 +176,56 @@ const NewCreateReservation = () => {
 
                     <FaRegCalendarAlt className="absolute right-3 top-3 text-gray-500" />
                   </div>
-                  {errors.checkInTime && (
+                  {errors.checkInDateTime && (
                     <span className="text-red-600 text-sm">
-                      {errors.checkInTime.message}
+                      {errors.checkInDateTime.message}
+                    </span>
+                  )}
+                </div>
+              </div>
+
+              {/* Check-out Dates */}
+              <div className="flex flex-col sm:flex-row sm:items-center gap-4">
+                <label className="w-40 text-gray-700">Check Out Time</label>
+                <div className="flex flex-col">
+                  <div className="relative">
+                    <Controller
+                      name="checkOutDateTime"
+                      control={control}
+                      rules={{
+                        validate: (value) => {
+                          if (stayType === "SECTION" && !value) {
+                            return "Date Time  is required";
+                          }
+                          return true;
+                        },
+                      }}
+                      render={({ field }) => (
+                        <DatePicker
+                          placeholderText="Select Date & Time"
+                          selected={field.value ? new Date(field.value) : null}
+                          onChange={(date) => {
+                            console.log("Raw selected date:", date);
+                            console.log("Formatted date:", getDateTime(date));
+                            field.onChange(getDateTime(date)); // save formatted string
+                          }}
+                          showTimeSelect
+                          showTimeSelectSide //ui side by side
+                          timeFormat="HH:mm"
+                          timeIntervals={15} //15 min
+                          dateFormat="yyyy-MM-dd HH:mm"
+                          //  minDate={new Date()}//  past dates are disabled
+                          className="w-[202px] h-11 rounded-lg p-2 shadow-md border border-gray-200 
+                          focus:ring-2 focus:ring-red-300"
+                        />
+                      )}
+                    />
+
+                    <FaRegCalendarAlt className="absolute right-3 top-3 text-gray-500" />
+                  </div>
+                  {errors.checkOutDateTime && (
+                    <span className="text-red-600 text-sm">
+                      {errors.checkOutDateTime.message}
                     </span>
                   )}
                 </div>
@@ -206,6 +234,8 @@ const NewCreateReservation = () => {
 
             {/* RIGHT COLUMN */}
             <div className="flex flex-col gap-6 ">
+            
+
               {/* Available Rooms */}
               <div className="flex flex-col sm:flex-row sm:items-center gap-4">
                 <label className="w-40 text-gray-700">Available Rooms</label>
@@ -233,13 +263,39 @@ const NewCreateReservation = () => {
                   )}
                 </div>
               </div>
+                {/* No. of Guest */}
+              <div className="flex flex-col sm:flex-row sm:items-center gap-4">
+                <label className="w-40 text-gray-700">No of Guests</label>
+                <div className="flex flex-col">
+                  <select
+                    {...register("noOfGuests", {
+                      required: "Guest is required",
+                      valueAsNumber: true,
+                    })}
+                    className="w-[202px] h-11   rounded-lg p-2 shadow-md border border-gray-200 focus:ring-2 focus:ring-red-300"
+                  >
+                    <option value="">No of Guests</option>
+
+                    {[1, 2, 3, 4].map((n) => (
+                      <option key={n} value={n} disabled={n > guestLimit}>
+                        {n}
+                      </option>
+                    ))}
+                  </select>
+                  {errors.noOfGuests && (
+                    <span className="text-red-600 text-sm">
+                      {errors.noOfGuests.message}
+                    </span>
+                  )}
+                </div>
+              </div>
 
               {/*Discount Amount*/}
               <div className="flex flex-col sm:flex-row sm:items-center gap-4">
                 <label className="w-40 text-gray-700">Discount Amount</label>
                 <input
                   type="number"
-                  {...register("discountAmount", { valueAsNumber: true })}
+                  {...register("discount", { valueAsNumber: true })}
                   placeholder="Please Enter a discount amount"
                   className="w-[202px] h-11   rounded-lg p-2 shadow-md border border-gray-200 focus:ring-2 focus:ring-red-300"
                 />
@@ -247,14 +303,14 @@ const NewCreateReservation = () => {
 
               {/* Amount*/}
               <div className="flex flex-col sm:flex-row sm:items-center gap-4">
-                <label className="w-40 text-gray-700">Per Night Amount</label>
+                <label className="w-40 text-gray-700">Price</label>
 
                 <input
                   type="number"
-                  {...register("pricePerNight", { valueAsNumber: true })}
+                  {...register("price", { valueAsNumber: true })}
                   placeholder="Please Enter a amount"
                   className="w-[202px] h-11   rounded-lg p-2 shadow-md border border-gray-200 focus:ring-2 focus:ring-red-300"
-                  readOnly
+                  readOnly={!isSection}
                 />
               </div>
 
@@ -263,14 +319,14 @@ const NewCreateReservation = () => {
                 <label className="w-40 text-gray-700">Deposit Amount</label>
                 <input
                   type="number"
-                  {...register("depositAmount", { valueAsNumber: true })}
+                  {...register("deposit", { valueAsNumber: true })}
                   placeholder="Please Enter a deposit amount "
                   className="w-[202px] h-11   rounded-lg p-2 shadow-md border border-gray-200 focus:ring-2 focus:ring-red-300"
                 />
               </div>
 
               {/* Staff Name */}
-              <div className="flex flex-col sm:flex-row sm:items-center gap-4">
+              {/* <div className="flex flex-col sm:flex-row sm:items-center gap-4">
                 <label className="w-40 text-gray-700">Staff Name</label>
                 <div className="flex flex-col">
                   <input
@@ -285,7 +341,7 @@ const NewCreateReservation = () => {
                     </span>
                   )}
                 </div>
-              </div>
+              </div> */}
 
               {/* Note */}
               <div className="flex flex-col sm:flex-row sm:items-start gap-4">
@@ -302,9 +358,7 @@ const NewCreateReservation = () => {
           {/* RELATIONS SECTION */}
           <div className="flex flex-col gap-6  ">
             <div className="flex items-center justify-between  mb-2 border-b  mr-28">
-              <h3 className="font-semibold text-lg   pb-1 mb-2">
-                Relations
-              </h3>
+              <h3 className="font-semibold text-lg   pb-1 mb-2">Relations</h3>
               <button
                 type="button"
                 onClick={() => append({ name: "", phone: "", relation: "" })}

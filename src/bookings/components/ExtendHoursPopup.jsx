@@ -11,7 +11,7 @@ const ExtendHoursPopup = ({
     const { register, handleSubmit, formState: { errors } } = useForm({
   defaultValues: {
     hour: 1,   
-    price: 1000, 
+    price: 8000, 
   },
 });
 
