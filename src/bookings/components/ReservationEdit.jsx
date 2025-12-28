@@ -18,14 +18,14 @@ const ReservationEdit = () => {
     currentReservation,
     control,
     navigate,
-    roomListName,
     fields,
     append,
     remove,
-   
   } = useEditReservation();
 
-  console.log("currentReservation is",currentReservation)
+  const roomName = currentReservation?.roomDetails
+    ? `${currentReservation.roomDetails.no} (${currentReservation.roomDetails.floor}) - ${currentReservation.roomDetails.basePrice} MMK`
+    : "Loading...";
 
   return (
     <div className="p-4 sm:p-4 md:p-6 lg:p-6 xl:p-6 mt-6 w-full flex flex-col md:mt-3  ">
@@ -99,7 +99,7 @@ const ReservationEdit = () => {
                 <div className="flex flex-col">
                   <input
                     type="text"
-                    {...register("phone", {
+                    {...register("roomId", {
                       required: "Phone No is required",
                     })}
                     disabled
@@ -118,7 +118,7 @@ const ReservationEdit = () => {
                 </div>
               </div>
 
-                 {/* stayType */}
+              {/* stayType */}
               <div className="flex flex-col sm:flex-row sm:items-center gap-4">
                 <label className="w-40 text-gray-700">Stay Type</label>
                 <div className="flex flex-col">
@@ -142,7 +142,7 @@ const ReservationEdit = () => {
                 </div>
               </div>
 
-                {/* Check-in Dates */}
+              {/* Check-in Dates */}
 
               <div className="flex flex-col sm:flex-row sm:items-center gap-4">
                 <label className="w-40 text-gray-700">Check in Date</label>
@@ -151,22 +151,13 @@ const ReservationEdit = () => {
                   <Controller
                     name="checkInTime"
                     control={control}
-                    rules={{ required: "Date  is required" }}
+                    rules={{ required: "Date of Birth is required" }}
                     render={({ field }) => (
                       <DatePicker
-                        placeholderText="Select Date & Time"
-                        selected={field.value ? new Date(field.value) : null}
-                        onChange={(date) => {
-                          console.log("Raw selected date:", date);
-                          console.log("Formatted date:", getDateTime(date));
-                          field.onChange(getDateTime(date)); // save formatted string
-                        }}
-                        showTimeSelect
-                        showTimeSelectSide //ui side by side
-                        timeFormat="HH:mm"
-                        timeIntervals={15} //15 min
-                        dateFormat="yyyy-MM-dd HH:mm"
-                        //  minDate={new Date()}//  past dates are disabled
+                        placeholderText="Select Date"
+                        selected={field.value}
+                        onChange={(date) => field.onChange(date)}
+                        dateFormat="MM/dd/yyyy"
                         className="w-[202px] h-11 rounded-lg p-2 shadow-md border border-gray-200 
                                             focus:ring-2 focus:ring-red-300"
                       />
@@ -178,9 +169,9 @@ const ReservationEdit = () => {
               </div>
               <div className="flex flex-col sm:flex-row sm:items-center gap-4">
                 <label className="w-40 text-gray-700">Check in Date</label>
-                 {/* Check-out  Date */}
+                {/* Check-out  Date */}
                 <div className="relative">
-                  <Controller
+                  {/* <Controller
                     name="checkOutTime"
                     control={control}
                     rules={{ required: "Date  is required" }}
@@ -188,11 +179,7 @@ const ReservationEdit = () => {
                       <DatePicker
                         placeholderText="Select Date & Time"
                         selected={field.value ? new Date(field.value) : null}
-                        onChange={(date) => {
-                          console.log("Raw selected date:", date);
-                          console.log("Formatted date:", getDateTime(date));
-                          field.onChange(getDateTime(date)); // save formatted string
-                        }}
+                        onChange={(date) => field.onChange(date)}
                         showTimeSelect
                         showTimeSelectSide //ui side by side
                         timeFormat="HH:mm"
@@ -203,49 +190,45 @@ const ReservationEdit = () => {
                                             focus:ring-2 focus:ring-red-300"
                       />
                     )}
+                  /> */}
+                  <Controller
+                    name="checkOutTime"
+                    control={control}
+                    rules={{ required: "Date of Birth is required" }}
+                    render={({ field }) => (
+                      <DatePicker
+                        placeholderText="Select Date"
+                        selected={field.value}
+                        onChange={(date) => field.onChange(date)}
+                        dateFormat="MM/dd/yyyy"
+                        className="w-[202px] h-11 rounded-lg p-2 shadow-md border border-gray-200 
+                                            focus:ring-2 focus:ring-red-300"
+                      />
+                    )}
                   />
 
                   <FaRegCalendarAlt className="absolute right-3 top-3 text-gray-500" />
                 </div>
               </div>
-
-
-             
-
-           
-            
             </div>
 
             {/* RIGHT COLUMN */}
             <div className="flex flex-col gap-6 ">
               {/* Available Rooms */}
               <div className="flex flex-col sm:flex-row sm:items-center gap-4">
-                <label className="w-40 text-gray-700">Available Rooms</label>
+                <label className="w-40 text-gray-700">Current Rooms</label>
 
                 <div className="flex flex-col">
-                  <select
-                    {...register("roomId", { valueAsNumber: true })}
-                    className="
-        w-[202px] h-11 rounded-lg p-2 shadow-md 
-        border border-gray-200 
-        focus:ring-2 focus:ring-red-300 
-        appearance-none   /* HIDE select arrow */
-        bg-gray-100 text-gray-500 cursor-not-allowed /* DISABLED STYLE */
-      "
-                    disabled /* MAKE SELECT DISABLED */
-                  >
-                    {/* <option value="">Select Room</option> */}
-                    {Array.isArray(roomListName) &&
-                      roomListName.map((roomName) => (
-                        <option key={roomName.no} value={Number(roomName.no)}>
-                          {roomName.name}
-                        </option>
-                      ))}
-                  </select>
+                  <input
+                    type="text"
+                    disabled
+                    defaultValue={roomName}
+                    className="w-[202px] h-11 rounded-lg p-2 shadow-md border border-gray-200 focus:ring-2 focus:ring-red-300"
+                  />
                 </div>
               </div>
 
-               {/* No. of Guest */}
+              {/* No. of Guest */}
 
               <div className="flex flex-col sm:flex-row sm:items-center gap-4">
                 <label className="w-40 text-gray-700">No of Guests</label>
@@ -311,8 +294,6 @@ const ReservationEdit = () => {
                 />
               </div>
 
-         
-
               {/* Note */}
               <div className="flex flex-col sm:flex-row sm:items-start gap-4">
                 <label className="w-40 text-gray-700">Note</label>
@@ -329,9 +310,7 @@ const ReservationEdit = () => {
           {/* RELATIONS SECTION */}
           <div className="flex flex-col gap-6  ">
             <div className="flex items-center justify-between  mb-2 border-b  mr-28">
-              <h3 className="font-semibold text-lg   pb-1 mb-2">
-                Relations
-              </h3>
+              <h3 className="font-semibold text-lg   pb-1 mb-2">Relations</h3>
               <button
                 type="button"
                 onClick={() => append({ name: "", phone: "", relation: "" })}

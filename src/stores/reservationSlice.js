@@ -104,6 +104,7 @@ export const fetchReservationById = createAsyncThunk(
 export const updateReservation = createAsyncThunk(
   "reservation/updateReservation",
   async ({ id, reservationData }, { rejectWithValue }) => {
+    console.log("reservationData is ",reservationData)
     try {
       const response = await axios.put(
         `${reservationUrl}/update/${id}`,
@@ -150,15 +151,17 @@ export const checkoutReservation = createAsyncThunk(
 
 export const changeRoom = createAsyncThunk(
   "changeRoom/changeRoom",
-  async ({ id, newRoomId }, { rejectWithValue }) => {
-    console.log("id,newId", newRoomId);
+  async ({ id, newRoomId,extraPrice }, { rejectWithValue }) => {
+    
     try {
       const payload = {
         id,
         newRoomId,
+        extraPrice
       };
+      // console.log("payload is", payload);
       const response = await axios.put(
-        `${reservationUrl}/${id}/change-room/${newRoomId}`,
+        `${reservationUrl}/${id}/change-room/${newRoomId}?extraPrice=${extraPrice}`,
         payload,
         {
           headers: getAuthHeader(),

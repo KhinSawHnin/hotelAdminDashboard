@@ -87,8 +87,8 @@ useEffect(() => {
       phone: currentReservation.guestDetails?.phoneList?.[0] || "",
       noOfGuests: currentReservation.noOfGuests,
       stayType: currentReservation.stayType,
-      checkInTime: currentReservation.checkInTime,
-      checkOutTime: currentReservation.checkOutTime,
+      checkInTime: currentReservation?.checkInTime || null,
+      checkOutTime: currentReservation?.checkOutTime || null,
       roomId: currentReservation.roomDetails?.no,
       discount: currentReservation.discount,
       price: currentReservation.price,
@@ -115,8 +115,8 @@ console.log("data is for edit",data)
       setIsSending(true);
       const reservationPayload = {
         ...data,
-        checkInDateTime: getDateTime(data.checkInDateTime),
-        checkOutDateTime: getDateTime(data.checkOutDateTime),
+        checkInTime: getDateTime(data.checkInTime),
+        checkOutTime: getDateTime(data.checkOutTime),
         price: parseInt(data.price),
         deposit: parseInt(data.deposit),
         noOfGuests: parseInt(data.noOfGuests),
@@ -124,6 +124,7 @@ console.log("data is for edit",data)
         discount: parseInt(data.discount),
         
       };
+   
       
 
       await dispatch(
