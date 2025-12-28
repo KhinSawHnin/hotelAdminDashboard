@@ -2,6 +2,7 @@ import React from 'react'
 
 import { CgSpinner } from "react-icons/cg";
 const DeletePopup = ({handleDelete,handleDeleteCancel,isDeleting}) => {
+  
    
   return (
     <div className="fixed inset-0 bg-black/40 z-[1000] grid place-items-center p-4">

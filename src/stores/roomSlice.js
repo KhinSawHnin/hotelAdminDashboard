@@ -41,19 +41,35 @@ export const fetchRoomById = createAsyncThunk(
 
 //fetch roomList name crete by po
 
-export const fetchRoomName = createAsyncThunk(
-  "roomName/fetchRoomName",
-  async (type, { rejectWithValue }) => {
+// export const fetchRoomName = createAsyncThunk(
+//   "roomName/fetchRoomName",
+//   async (stayType, { rejectWithValue }) => {
+//     try {
+//       const url =
+//         stayType === "SECTION"
+//           ? `${roomUrl}/select-list/double`
+//           : `${roomUrl}/select-list`;
+
+//       const response = await axios.get(url, {
+//         headers: getAuthHeader(),
+//       });
+
+//       console.log("Fetched rooms:", url, response.data.response);
+//       return response.data;
+//     } catch (error) {
+//       return rejectWithValue(error.response?.data || error.message);
+//     }
+//   }
+// );
+
+export const fetchRoomNameList = createAsyncThunk(
+  "roomList/fetchRoomNameList",
+  async (_, { rejectWithValue }) => {
     try {
-      let url = `${roomUrl}/select-list`;
-       if (type === "SECTION") {
-        url = `${roomUrl}/select-list/double`;
-      }
-      const response = await axios.get(url, {
+      const response = await axios.get(`${roomUrl}/select-list`, {
+        
         headers: getAuthHeader(),
       });
-
-      // console.log("api response is",response.data)
 
       return response.data;
     } catch (error) {
@@ -61,6 +77,23 @@ export const fetchRoomName = createAsyncThunk(
     }
   }
 );
+
+export const fetchRoomNameDouble = createAsyncThunk(
+  "roomList/fetchRoomNameDouble",
+  async (_, { rejectWithValue }) => {
+    try {
+      const response = await axios.get(`${roomUrl}/select-list/double`, {
+        
+        headers: getAuthHeader(),
+      });
+
+      return response.data;
+    } catch (error) {
+      return rejectWithValue(error);
+    }
+  }
+);
+
 
 
 //change room status 
@@ -107,7 +140,8 @@ const roomSlice = createSlice({
   initialState: {
     roomData: {},
     roomDetail: {},
-    roomListName:{},
+    roomListNameList:[],
+    roomListNameDouble:[],
     loading: false,
     error: null,
     roomStatus:null,
@@ -149,15 +183,28 @@ const roomSlice = createSlice({
         state.error = action.payload;
       })
      //fetch roomList name crete by po
-      .addCase(fetchRoomName.pending, (state) => {
+      .addCase(fetchRoomNameList.pending, (state) => {
         state.loading = true;
         state.error = null;
       })
-      .addCase(fetchRoomName.fulfilled, (state, action) => {
+      .addCase(fetchRoomNameList.fulfilled, (state, action) => {
         state.loading = false;
-        state.roomListName = action.payload.response || [];
+        state.roomListNameList = action.payload.response || [];
       })
-      .addCase(fetchRoomName.rejected, (state, action) => {
+      .addCase(fetchRoomNameList.rejected, (state, action) => {
+        state.loading = false;
+        state.error = action.payload;
+      })
+
+      .addCase(fetchRoomNameDouble.pending, (state) => {
+        state.loading = true;
+        state.error = null;
+      })
+      .addCase(fetchRoomNameDouble.fulfilled, (state, action) => {
+        state.loading = false;
+        state.roomListNameDouble = action.payload.response || [];
+      })
+      .addCase(fetchRoomNameDouble.rejected, (state, action) => {
         state.loading = false;
         state.error = action.payload;
       })

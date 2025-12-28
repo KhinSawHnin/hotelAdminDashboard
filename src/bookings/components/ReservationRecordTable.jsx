@@ -32,6 +32,8 @@ const ReservationRecordTable = () => {
               <th className="p-3 ">Check-out Date</th>
               <th className="p-3 ">Room No</th>
               <th className="p-3 ">Days</th>
+              <th className="p-3 ">Status</th>
+              <th className="p-3 ">Action</th>
               
             </tr>
           </thead>

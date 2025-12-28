@@ -23,6 +23,7 @@ export const useCheckoutRoomChange = () => {
   const extendHourPopup = usePopup();
   const extendDayPopup = usePopup();
   const cancelPopup = usePopup();
+  const changeRoomPopup = usePopup();
   const checkoutData = useSelector((state) => state.reservation.checkoutData);
   const changeRoomData = useSelector(
     (state) => state.reservation.changeRoomData
@@ -58,6 +59,14 @@ export const useCheckoutRoomChange = () => {
     cancelPopup.close();
   };
 
+    const handleChangeRoomPopup = () => {
+    changeRoomPopup.open();
+  };
+  const handleChangeRoomCancel = () => {
+    changeRoomPopup.close();
+  };
+
+
   //checkout
   const handleCheckout = async (checkoutTime) => {
     try {
@@ -80,6 +89,8 @@ export const useCheckoutRoomChange = () => {
   //change room
 
   const handleChangeRoom = async (id, newRoomId) => {
+
+  console.log("Changing room for reservation:", id, "to room:", newRoomId);
     try {
       setLoading(true);
       console.log("Changing room for reservation:", id, "to room:", newRoomId);
@@ -171,6 +182,9 @@ export const useCheckoutRoomChange = () => {
     cancelPopup,
     handleCancelPopup,
     handleReservationCancel,
-    isCancel
+    isCancel,
+    changeRoomPopup,
+    handleChangeRoomPopup,
+    handleChangeRoomCancel,
   };
 };

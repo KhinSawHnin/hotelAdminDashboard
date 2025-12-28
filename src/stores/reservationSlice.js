@@ -151,17 +151,19 @@ export const checkoutReservation = createAsyncThunk(
 export const changeRoom = createAsyncThunk(
   "changeRoom/changeRoom",
   async ({ id, newRoomId }, { rejectWithValue }) => {
-    // console.log("API called with:", id, newRoomId);
-
+    console.log("id,newId", newRoomId);
     try {
+      const payload = {
+        id,
+        newRoomId,
+      };
       const response = await axios.put(
         `${reservationUrl}/${id}/change-room/${newRoomId}`,
-        {},
+        payload,
         {
           headers: getAuthHeader(),
         }
       );
-      // console.log("API response:", response.data);
       return response.data;
     } catch (error) {
       const message = error.response?.data?.message || error.message;
@@ -197,7 +199,6 @@ export const extendHoursReservation = createAsyncThunk(
   }
 );
 
-
 //extend days
 export const extendDaysReservation = createAsyncThunk(
   "reservation/extendDaysReservation",
@@ -207,26 +208,22 @@ export const extendDaysReservation = createAsyncThunk(
         `${reservationUrl}/extend-days/${id}`,
         null,
         {
-          params: { days }, 
+          params: { days },
           headers: getAuthHeader(),
         }
       );
 
       return response.data;
     } catch (error) {
-      return rejectWithValue(
-        error.response?.data?.message || error.message
-      );
+      return rejectWithValue(error.response?.data?.message || error.message);
     }
   }
 );
 
-
 // cancel reservation
 export const cancelReservation = createAsyncThunk(
   "reservation/cancelReservation",
-  async ( id , { rejectWithValue }) => {
-   
+  async (id, { rejectWithValue }) => {
     try {
       const response = await axios.put(
         `${reservationUrl}/cancel/${id}`,
@@ -244,7 +241,6 @@ export const cancelReservation = createAsyncThunk(
   }
 );
 
-
 const reservationSlice = createSlice({
   name: "reservation",
   initialState: {
@@ -257,7 +253,7 @@ const reservationSlice = createSlice({
     checkoutData: null,
     extendHoursData: null,
     extendDaysData: null,
-    cancelReservationData:null,
+    cancelReservationData: null,
     changeRoomData: null,
     loading: false,
     error: null,
@@ -397,7 +393,7 @@ const reservationSlice = createSlice({
         state.error = action.payload;
       })
 
-        //extend days
+      //extend days
       .addCase(extendDaysReservation.pending, (state) => {
         state.loading = true;
         state.error = null;
@@ -411,22 +407,19 @@ const reservationSlice = createSlice({
         state.error = action.payload;
       })
 
-
       //cancel reservation
-     .addCase(cancelReservation.pending, (state) => {
+      .addCase(cancelReservation.pending, (state) => {
         state.loading = true;
         state.error = null;
       })
       .addCase(cancelReservation.fulfilled, (state, action) => {
         state.loading = false;
-        state.cancelReservationData= action.payload;
+        state.cancelReservationData = action.payload;
       })
       .addCase(cancelReservation.rejected, (state, action) => {
         state.loading = false;
         state.error = action.payload;
       })
-
-
 
       //delete the reservation
 

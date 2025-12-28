@@ -126,7 +126,6 @@ export const useReservationVoucherList = () => {
     selectedIds,
     handleSelectAll,
     handleCheckboxChange,
-    isDeleting,
     showPaymentModal, 
     setShowPaymentModal,
     handlePaymentClick,

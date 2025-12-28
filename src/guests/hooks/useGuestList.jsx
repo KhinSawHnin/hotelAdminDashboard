@@ -30,8 +30,9 @@ export const useGuestList = () => {
   const [page, setPage] = useState(0);
   const [size, setSize] = useState(10); 
 
-    const handleDeletePopup=()=>{
-    deletePopup.open();
+    const handleDeletePopup=(id)=>{
+       console.log("Opening DeletePopup for id:", id);
+    deletePopup.open(id);
   }
   const handleDeleteCancel=()=>{
     deletePopup.close();
@@ -44,7 +45,7 @@ export const useGuestList = () => {
     try {
       setIsDeleting(true);
       await dispatch(deleteGuest(guestId)).unwrap();
-      dispatch(fetchGuest({ page: currentPage - 1, size: 10 }));
+      dispatch(fetchGuest({ page: 0, size: 12 }));
       deletePopup.close();
     } catch (error) {
       console.error("Delete failed:", error);
