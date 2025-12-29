@@ -10,15 +10,15 @@ const ReservationRecordTable = () => {
     reservationRecordData,
     loading,
     error,
-    totalPages,
-    totalItems,
+    recordTotalPages,
+   recordTotalItems,
     setPage,
     size,
     setSize,
     currentPage: page,
   
   } = useReservationRecord();
-  //  console.log("reservationRecordData",reservationRecordData)
+  //  console.log(" totalItems", totalItems)
   return (
     <>
      <div className="p-6 pt-0">
@@ -68,9 +68,9 @@ const ReservationRecordTable = () => {
       <div className="mt-2">
         <Pagination
           currentPage={page} // 0-based page index
-          totalPages={totalPages} // total page count
+          totalPages={recordTotalPages} // total page count
           size={size} // items per page
-          totalItems={totalItems} // total count of items
+          totalItems={recordTotalItems} // total count of items
           handlePageChange={setPage} // page click handler
           handleLimitChange={setSize} // dropdown change handler
         />

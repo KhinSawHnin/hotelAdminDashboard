@@ -270,6 +270,8 @@ const reservationSlice = createSlice({
   initialState: {
     reservationData: [],
     reservationRecordData: [],
+    recordTotalItems: 0,
+    recordTotalPages: 0,
     totalItems: 0,
     totalPages: 0,
     currentPage: 1,
@@ -315,8 +317,8 @@ const reservationSlice = createSlice({
       .addCase(fetchReservationRecords.fulfilled, (state, action) => {
         state.loading = false;
         state.reservationRecordData = action.payload.response.contents || [];
-        state.totalItems = action.payload.response.totalItems;
-        state.totalPages = action.payload.response.totalPages;
+        state.recordTotalItems = action.payload.response.totalItems;
+        state.recordTotalPages = action.payload.response.totalPages;
         state.currentPage = action.payload.response.currentPage;
         state.page = action.payload.response.page;
       })

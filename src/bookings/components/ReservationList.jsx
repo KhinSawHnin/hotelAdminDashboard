@@ -11,7 +11,6 @@ const ReservationList = () => {
   const {
     handleInputChange,
     clearSearchInput,
-    searchInput,
     params,
     searchRef,
   } = useReservationList();
