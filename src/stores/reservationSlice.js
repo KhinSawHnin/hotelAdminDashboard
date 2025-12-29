@@ -3,6 +3,7 @@ import axios from "axios";
 import { getAuthHeader } from "../utils/getAuthHeader";
 import toast from "react-hot-toast";
 import { getTodayAtNoon } from "../utils/date";
+
 export const reservationUrl = `${
   import.meta.env.VITE_API_URL
 }/reservations/api`;
@@ -104,7 +105,7 @@ export const fetchReservationById = createAsyncThunk(
 export const updateReservation = createAsyncThunk(
   "reservation/updateReservation",
   async ({ id, reservationData }, { rejectWithValue }) => {
-    console.log("reservationData is ",reservationData)
+    console.log("reservationData is ", reservationData);
     try {
       const response = await axios.put(
         `${reservationUrl}/update/${id}`,
@@ -151,13 +152,12 @@ export const checkoutReservation = createAsyncThunk(
 
 export const changeRoom = createAsyncThunk(
   "changeRoom/changeRoom",
-  async ({ id, newRoomId,extraPrice }, { rejectWithValue }) => {
-    
+  async ({ id, newRoomId, extraPrice }, { rejectWithValue }) => {
     try {
       const payload = {
         id,
         newRoomId,
-        extraPrice
+        extraPrice,
       };
       // console.log("payload is", payload);
       const response = await axios.put(
@@ -240,6 +240,27 @@ export const cancelReservation = createAsyncThunk(
     } catch (error) {
       const message = error.response?.data?.message || error.message;
       return rejectWithValue(message);
+    }
+  }
+);
+
+// Search reservation
+
+export const searchReservation = createAsyncThunk(
+  "reservation/searchReservation",
+  async (params = {}, { rejectWithValue }) => {
+    try {
+      const { query } = params;
+      const requestParams = {};
+      if (query) requestParams.query = query;
+
+      const response = await axios.get(`${reservationUrl}/search`, {
+        params: requestParams,
+        headers: getAuthHeader(),
+      });
+      return response.data;
+    } catch (error) {
+      return rejectWithValue(error.response.data);
     }
   }
 );
@@ -420,6 +441,21 @@ const reservationSlice = createSlice({
         state.cancelReservationData = action.payload;
       })
       .addCase(cancelReservation.rejected, (state, action) => {
+        state.loading = false;
+        state.error = action.payload;
+      })
+
+      //search Reservation
+      .addCase(searchReservation.pending, (state) => {
+        state.loading = true;
+        state.error = null;
+      })
+      .addCase(searchReservation.fulfilled, (state, action) => {
+        state.loading = false;
+        state.reservationData = action.payload.response?.contents || [];
+      })
+
+      .addCase(searchReservation.rejected, (state, action) => {
         state.loading = false;
         state.error = action.payload;
       })

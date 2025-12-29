@@ -3,9 +3,18 @@ import React from "react";
 import { FaSearch } from "react-icons/fa";
 
 import { Link } from "react-router-dom";
+import { useReservationList } from "../hooks/useReservationList";
+import { BiX } from "react-icons/bi";
 const ReservationList = () => {
-  
   const authData = JSON.parse(localStorage.getItem("authData") || "{}");
+
+  const {
+    handleInputChange,
+    clearSearchInput,
+    searchInput,
+    params,
+    searchRef,
+  } = useReservationList();
   return (
     <div className="flex justify-between items-start mt-6 px-5 pt-6 w-full">
       {/* Tabs */}
@@ -42,11 +51,22 @@ const ReservationList = () => {
           <div className="flex flex-col items-end gap-6">
             <div className="relative">
               <input
+                onChange={handleInputChange}
+                ref={searchRef}
                 type="text"
                 placeholder="Search. . ."
                 className="border-b w-[200px] px-3 py-1 focus:outline-none text-[#C51114BD] placeholder:text-[#C51114BD]"
               />
-              <FaSearch className="absolute right-2 top-2 text-[#C51114BD] text-sm" />
+              {params.get("query") ? (
+                <span
+                  onClick={clearSearchInput}
+                  className="absolute right-1 top-1 cursor-pointer"
+                >
+                  <BiX className="size-5 text-red-500 dark:text-stone-400" />
+                </span>
+              ) : (
+                <FaSearch className="absolute right-2 top-2 text-[#C51114BD] text-sm" />
+              )}
             </div>
             <div>
               {/* <div className="flex gap-4">
