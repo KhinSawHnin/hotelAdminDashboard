@@ -7,16 +7,19 @@ import Pagination from '../../common/components/Pagination';
 const CurrentGuestTable = () => {
   
 
- const {loading,
+ const { 
+  currentGuestData,
+    loading,
     error,
-    totalPages,
-    totalItems,
     setPage,
     size,
+    setSize,
     currentPage:page,
-    recordGuestData
+   totalItems,
+    totalPages
   }=useCurrentGuestList();
 
+  // console.log(" currentGuestData", currentGuestData)
   
   return (
     <>
@@ -42,15 +45,15 @@ const CurrentGuestTable = () => {
                   <ImSpinner3 className="size-12 animate-spin mx-auto text-[#C51114BD]" />
                 </td>
               </tr>
-            ) : recordGuestData?.length === 0 ? (
+            ) : currentGuestData?.length === 0 ? (
               <tr>
                 <td colSpan="11" className="py-5 text-center text-[#C51114BD]">
                   <NotFoundData />
                 </td>
               </tr>
             ) : (
-               Array.isArray(recordGuestData) &&
-              recordGuestData.map((recordGuest, idx) => (
+               Array.isArray(currentGuestData) &&
+              currentGuestData.map((recordGuest, idx) => (
                 <CurrentGuestRow
                  recordGuest={recordGuest}
                   key={recordGuest.id}

@@ -6,7 +6,7 @@ export const guestUrl = `${import.meta.env.VITE_API_URL}/guests/api`;
 
 export const guestRecordUrl = `${
   import.meta.env.VITE_API_URL
-}/guest-records/api/list`;
+}/guest-records/api`;
 
 //fetch all guest list
 
@@ -64,6 +64,26 @@ export const searchGuest = createAsyncThunk(
     }
   }
 );
+// Search Guest Records
+
+export const searchRecordGuest = createAsyncThunk(
+  "guest/searchRecordGuest",
+  async (params = {}, { rejectWithValue }) => {
+    try {
+      const { query } = params;
+      const requestParams = {};
+      if (query) requestParams.query = query;
+
+      const response = await axios.get(`${guestRecordUrl}/search`, {
+        params: requestParams,
+        headers: getAuthHeader(),
+      });
+      return response.data;
+    } catch (error) {
+      return rejectWithValue(error.response.data);
+    }
+  }
+);
 
 //delete guest
 
@@ -73,11 +93,10 @@ export const deleteGuest = createAsyncThunk(
   async (id, { rejectWithValue }) => {
     try {
       const response = await axios.delete(`${guestUrl}/delete/${id}`, {
-
         headers: getAuthHeader(),
       });
       toast.success(response.data.message);
-      console.log("responsr",response.data)
+     
       return response.data;
     } catch (error) {
       const message = error.response?.data?.message || error.message;
@@ -125,13 +144,13 @@ export const updateGuest = createAsyncThunk(
   }
 );
 
-//fetch current guest
+// Current Guests
 
-export const fetchCurrentGuestAll = createAsyncThunk(
-  "guest/fetchCurrentGuestAll",
+export const fetchCurrentGuests = createAsyncThunk(
+  "guest/fetchCurrentGuests",
   async ({ page = 0, size = 10 }, { rejectWithValue }) => {
     try {
-      const response = await axios.get(`${guestRecordUrl}/all`, {
+      const response = await axios.get(`${guestRecordUrl}/list/current`, {
         params: { page, size },
         headers: getAuthHeader(),
       });
@@ -142,13 +161,13 @@ export const fetchCurrentGuestAll = createAsyncThunk(
   }
 );
 
-//fetch Record guest
+// All Guest Records
 
-export const fetchRecordGuestAll = createAsyncThunk(
-  "guest/fetchRecordGuestAll",
+export const fetchAllGuestRecords = createAsyncThunk(
+  "guest/fetchAllGuestRecords",
   async ({ page = 0, size = 10 }, { rejectWithValue }) => {
     try {
-      const response = await axios.get(`${guestRecordUrl}/current`, {
+      const response = await axios.get(`${guestRecordUrl}/list/all`, {
         params: { page, size },
         headers: getAuthHeader(),
       });
@@ -195,12 +214,14 @@ const guestSlice = createSlice({
   name: "guest",
   initialState: {
     guestData: [],
-    currentGuestData: [],
-    recordGuestData: [],
+    currentGuest: null,
     totalItems: 0,
     totalPages: 0,
     currentPage: 1,
-    currentGuest: null,
+    // current guests
+    currentGuestData: [],
+    // all / record guests 4 data
+    recordGuestData: [],
     loading: false,
     error: null,
     initialized: false,
@@ -221,7 +242,7 @@ const guestSlice = createSlice({
         state.guestData = action.payload.response.contents || [];
         state.totalItems = action.payload.response.totalItems;
         state.totalPages = action.payload.response.totalPages;
-        state.currentPage = action.payload.response.currentPage;
+        state.currentGuestPage = action.payload.response.currentGuestPage;
         state.page = action.payload.response.page;
       })
       .addCase(fetchGuest.rejected, (state, action) => {
@@ -256,6 +277,21 @@ const guestSlice = createSlice({
       })
 
       .addCase(searchGuest.rejected, (state, action) => {
+        state.loading = false;
+        state.error = action.payload;
+      })
+
+      //search guest record
+      .addCase(searchRecordGuest.pending, (state) => {
+        state.loading = true;
+        state.error = null;
+      })
+      .addCase(searchRecordGuest.fulfilled, (state, action) => {
+        state.loading = false;
+        state.recordGuestData = action.payload.response?.contents || [];
+      })
+
+      .addCase(searchRecordGuest.rejected, (state, action) => {
         state.loading = false;
         state.error = action.payload;
       })
@@ -305,40 +341,40 @@ const guestSlice = createSlice({
         );
       })
 
-      //fetch all record guest
-      .addCase(fetchCurrentGuestAll.pending, (state, action) => {
+      //Current Guests
+      .addCase(fetchCurrentGuests.pending, (state, action) => {
         state.loading = true;
         state.error = action.payload;
       })
 
-      .addCase(fetchCurrentGuestAll.fulfilled, (state, action) => {
+      .addCase(fetchCurrentGuests.fulfilled, (state, action) => {
         state.loading = false;
         state.currentGuestData = action.payload?.response?.contents || [];
-        state.totalItems = action.payload.response.totalItems;
+         state.totalItems = action.payload.response.totalItems;
         state.totalPages = action.payload.response.totalPages;
+
         state.currentPage = action.payload.response.currentPage;
         state.page = action.payload.response.page;
       })
-      .addCase(fetchCurrentGuestAll.rejected, (state, action) => {
+      .addCase(fetchCurrentGuests.rejected, (state, action) => {
         state.loading = false;
         state.error = action.payload;
       })
 
-      //fetch  record guest
-      .addCase(fetchRecordGuestAll.pending, (state, action) => {
+      //All Guest Records
+      .addCase(fetchAllGuestRecords.pending, (state, action) => {
         state.loading = true;
         state.error = action.payload;
       })
 
-      .addCase(fetchRecordGuestAll.fulfilled, (state, action) => {
+      .addCase(fetchAllGuestRecords.fulfilled, (state, action) => {
         state.loading = false;
         state.recordGuestData = action.payload?.response?.contents || [];
         state.totalItems = action.payload.response.totalItems;
         state.totalPages = action.payload.response.totalPages;
-        state.currentPage = action.payload.response.currentPage;
         state.page = action.payload.response.page;
       })
-      .addCase(fetchRecordGuestAll.rejected, (state, action) => {
+      .addCase(fetchAllGuestRecords.rejected, (state, action) => {
         state.loading = false;
         state.error = action.payload;
       })

@@ -19,7 +19,7 @@ export const useGuestList = () => {
   const searchRef = useRef();
   const deletePopup=usePopup();
    const authData = JSON.parse(localStorage.getItem("authData") || "{}");
-  const { guestData, loading, error, totalPages, totalItems ,currentPage} = useSelector(
+  const { guestData, loading, error, totalPages, totalItems } = useSelector(
     (state) => state.guest
   );
 
@@ -31,7 +31,7 @@ export const useGuestList = () => {
   const [size, setSize] = useState(10); 
 
     const handleDeletePopup=(id)=>{
-       console.log("Opening DeletePopup for id:", id);
+      //  console.log("Opening DeletePopup for id:", id);
     deletePopup.open(id);
   }
   const handleDeleteCancel=()=>{
