@@ -34,7 +34,7 @@ const ReservationVoucherListTable = () => {
 
   const authData = JSON.parse(localStorage.getItem("authData") || "{}");
 
-  console.log("totalItems is", totalItems);
+  // console.log("totalItems is", totalItems);
   // const filteredData = financeData?.filter((voucher) =>
   //   status === "Paid" ? voucher.isPaid : !voucher.isPaid
   // );
