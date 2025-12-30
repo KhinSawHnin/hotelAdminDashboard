@@ -8,7 +8,6 @@ import { MdOutlineBedroomParent, MdOutlineStickyNote2 } from "react-icons/md";
 import { FaPeopleLine, FaPeopleRoof } from "react-icons/fa6";
 import { TbReportMoney } from "react-icons/tb";
 import { formatCreatedAt } from "../../utils/date";
-import { IoLogOutOutline } from "react-icons/io5";
 import { PiUserListLight } from "react-icons/pi";
 import balanceSheet from "../../assets/balance_sheet.svg";
 import expensesIcon from "../../assets/fly-money.svg";
@@ -21,6 +20,7 @@ import useToggleMenus from "../hooks/useToggleMenu";
 import { useResponsive } from "../hooks/useResponsive";
 import { RxHamburgerMenu } from "react-icons/rx";
 import { useLogout } from "../../auth/hooks/useLogout";
+import { IoPersonOutline } from "react-icons/io5";
 
 const Sidebar = () => {
   const location = useLocation();
@@ -31,8 +31,6 @@ const Sidebar = () => {
   const { sidebarOpen, phoneToggleMenu, closeMenuIcon } = useResponsive();
 
   const authData = JSON.parse(localStorage.getItem("authData") || "{}");
-
-  const { handleLogout } = useLogout();
 
   // useEffect(() => {
   //   resetMenus();
@@ -186,9 +184,7 @@ const Sidebar = () => {
 
         {/* Mobile/Tablet date */}
         {/* Close Button */}
-        <div
-          className="relative flex flex-col md:flex-row items-center justify-between px-5 py-4 transition-all duration-500"
-        >
+        <div className="relative flex flex-col md:flex-row items-center justify-between px-5 py-4 transition-all duration-500">
           {/* Left: Profile Image + Date (Mobile & Tablet) */}
           <div className="flex items-center gap-4 lg:hidden">
             {/* Profile Image */}
@@ -199,7 +195,6 @@ const Sidebar = () => {
                 className="size-12 rounded-full ring-4 ring-red-500/30 shadow-lg 
                    transform transition-transform duration-300 hover:scale-110"
               />
-            
             </div>
 
             {/* Date - Only shows on mobile/tablet */}
@@ -234,12 +229,10 @@ const Sidebar = () => {
           >
             <IoMdClose className="text-2xl group-hover:rotate-90 transition-transform duration-300" />
           </button>
-
-          {/* Optional: Subtle floating particles effect (pure CSS) */}
         </div>
 
         {/* Links */}
-        <div className="flex flex-col px-4 gap-4  overflow-auto z-80 xl:mt-6 2xl:mt-4">
+        <div className="flex flex-col px-4 gap-4  overflow-auto z-80 xl:mt-6 2xl:mt-4 h-screen">
           <Link to="/dashboard" className={link("/dashboard")}>
             <TbChartHistogram className="w-6 h-6" />
             <span className="text-sm md:text-xl">Dashboard</span>
@@ -358,7 +351,7 @@ const Sidebar = () => {
                           : "text-white hover:bg-red-800"
                       }`}
                     >
-                     <span className="text-white">{item.icon}</span> 
+                      <span className="text-white">{item.icon}</span>
                       <span className="text-sm md:text-xl">{item.name}</span>
                     </Link>
                   ))}
@@ -374,7 +367,14 @@ const Sidebar = () => {
           )}
         </div>
 
-       
+        {/* //for md  */}
+
+        <div className="mt-auto pb-6 flex flex-col items-center gap-2 lg:hidden">
+          <IoPersonOutline className="w-6 h-6 text-amber-50" />
+          <span className="text-lg text-white">
+            {authData?.response?.email}
+          </span>
+        </div>
       </div>
     </>
   );
