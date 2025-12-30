@@ -50,13 +50,13 @@ const ReservationDetail = () => {
     handleChangeRoomCancel,
   } = useCheckoutRoomChange();
   const {
-    register,
+    
     activeRoomList,
     watch,
     setValue,
     open,
     setOpen,
-    dispatch,
+  
     authData,
   } = useCreateReservation();
 

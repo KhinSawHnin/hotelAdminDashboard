@@ -2,16 +2,32 @@ import { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { useNavigate, useParams } from "react-router-dom";
 import {
+  addVoucher,
   createPayment,
   fetchReservationVoucherById,
   fetchSelectedVouchers,
 } from "../../stores/financeSlice";
 import { useForm } from "react-hook-form";
+import { usePopup } from "../../common/hooks/usePopup";
 
 export const useReservationVoucherList = () => {
+
+   
   const { id } = useParams();
   const dispatch = useDispatch();
   const navigate = useNavigate();
+
+  const addVoucherPopup = usePopup();
+ 
+
+  const handleAddVoucherPopup = (id) => {
+    addVoucherPopup.open(id);
+  };
+  const handleAddVoucherCancel = () => {
+    addVoucherPopup.close();
+  };
+
+
 
   const {
     register,
@@ -42,12 +58,12 @@ export const useReservationVoucherList = () => {
   useEffect(() => {
     const isPaid = activeStatus === "Paid";
     dispatch(
-      fetchReservationVoucherById({ 
-        reservationId: id, 
-        isPaid, 
-      page,
-      size
-       })
+      fetchReservationVoucherById({
+        reservationId: id,
+        isPaid,
+        page,
+        size,
+      })
     );
   }, [dispatch, id, activeStatus, page, size]);
 
@@ -126,6 +142,29 @@ export const useReservationVoucherList = () => {
     }
   };
 
+    const handelAddVoucher = async (data) => {
+    try {
+      const newAddVoucher = {
+        ...data,
+       reservationId: id, 
+        price: parseInt(data.price || 0, 10),
+      };
+       await dispatch(addVoucher(newAddVoucher)).unwrap();
+      const isPaid = activeStatus === "Paid";
+    dispatch(
+      fetchReservationVoucherById({
+        reservationId: id,
+        isPaid,
+        page,
+        size,
+      })
+    );
+      addVoucherPopup.close();
+    } catch (error) {
+      console.error("Registration error:", error);
+    }
+  };
+
   return {
     financeData,
     loading,
@@ -148,5 +187,9 @@ export const useReservationVoucherList = () => {
     currentPage: page,
     totalPages,
     totalItems,
+    handleAddVoucherPopup,
+    handleAddVoucherCancel,
+    addVoucherPopup,
+    handelAddVoucher
   };
 };

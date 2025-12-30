@@ -165,7 +165,7 @@ export const useCreateReservation = (onSuccess) => {
   ]);
 
   const handleNewReservation = async (data) => {
-    console.log("data is", data);
+    
     try {
       const payload = {
         ...data,

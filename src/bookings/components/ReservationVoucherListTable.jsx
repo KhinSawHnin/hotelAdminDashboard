@@ -10,7 +10,12 @@ import {
   HiOutlineCreditCard,
   HiOutlineXCircle,
 } from "react-icons/hi2";
+import { HiOutlineTicket } from "react-icons/hi";
+import { useReservationDetail } from "../hooks/useReservationDetail";
+import CreateAddVoucherPopup from "./CreateAddVoucherPopup";
 const ReservationVoucherListTable = () => {
+
+  const { currentReservation } = useReservationDetail();
   const {
     financeData,
     loading,
@@ -30,11 +35,16 @@ const ReservationVoucherListTable = () => {
     currentPage: page,
     totalPages,
     totalItems,
-  } = useReservationVoucherList();
+    handleAddVoucherPopup,
+    handleAddVoucherCancel,
+    handelAddVoucher,
+    addVoucherPopup,
+  } = useReservationVoucherList(currentReservation);
+
+  
 
   const authData = JSON.parse(localStorage.getItem("authData") || "{}");
 
- 
   return (
     <>
       {/* Payment method */}
@@ -86,7 +96,26 @@ const ReservationVoucherListTable = () => {
               Paid
             </button>
 
-            
+            <>
+              <button
+                onClick={() => handleAddVoucherPopup(currentReservation.id)}
+                className="flex items-center gap-2 px-4 py-2 text-sm font-bold text-white bg-red-500 
+             hover:bg-red-700 transition-all duration-200 rounded-lg shadow-md  cursor-pointer
+             focus:outline-none focus:ring-2 focus:ring-red-400 focus:ring-offset-1"
+              >
+                <HiOutlineTicket className="w-5 h-5 transition-transform duration-300 group-hover:rotate-180" />
+                Add Voucher
+              </button>
+
+              {addVoucherPopup.isOpen && (
+                <CreateAddVoucherPopup
+                  handleAddVoucherCancel={handleAddVoucherCancel}
+                  handelAddVoucher={handelAddVoucher}
+                  currentReservation  = {currentReservation}
+
+                />
+              )}
+            </>
           </div>
 
           {activeStatus === "Unpaid" && (
@@ -140,7 +169,9 @@ const ReservationVoucherListTable = () => {
                   <th className="p-3 ">Guest Name</th>
                   <th className="p-3 ">Room No.</th>
                   <th className="p-3 ">Price</th>
-                  <th className="p-3">{activeStatus === "Unpaid" ? "Action" : ""}</th>
+                  <th className="p-3">
+                    {activeStatus === "Unpaid" ? "Action" : ""}
+                  </th>
                 </tr>
               </thead>
               <tbody>
