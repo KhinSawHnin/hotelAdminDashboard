@@ -15,7 +15,7 @@ export const fetchReservationVoucherById = createAsyncThunk(
   "finance/fetchReservationVoucherById ",
   async ({ reservationId, isPaid = true, page = 0, size = 10 }, { rejectWithValue }) => {
     try {
-       console.log("PAGE FROM API:", page, "SIZE FROM API:", size);
+      //  console.log("PAGE FROM API:", page, "SIZE FROM API:", size);
       const response = await axios.get(`${voucherUrl}/${reservationId}/${isPaid}`, {
       params: { page, size },
         headers: getAuthHeader(),

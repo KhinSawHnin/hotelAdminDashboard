@@ -34,16 +34,7 @@ const ReservationVoucherListTable = () => {
 
   const authData = JSON.parse(localStorage.getItem("authData") || "{}");
 
-  // console.log("totalItems is", totalItems);
-  // const filteredData = financeData?.filter((voucher) =>
-  //   status === "Paid" ? voucher.isPaid : !voucher.isPaid
-  // );
-  // console.log("financeData is", filteredData);
-  // console.log("activeStatus:", activeStatus);
-  // console.log("financeData:", financeData);
-  // console.log("selectedVouchers:", selectedVouchers);
-
-  // console.log(selectedIds);
+ 
   return (
     <>
       {/* Payment method */}
@@ -94,6 +85,8 @@ const ReservationVoucherListTable = () => {
               <HiOutlineCheckCircle className="w-5 h-5" />
               Paid
             </button>
+
+            
           </div>
 
           {activeStatus === "Unpaid" && (
@@ -103,7 +96,7 @@ const ReservationVoucherListTable = () => {
                   onClick={handlePaymentClick}
                   disabled={selectedIds.length === 0}
                   className="group flex items-center gap-2 px-3 py-1.5 text-sm font-bold
-        text-red-600 rounded-lg transition-all duration-200 ease-in-out cursor-pointer hover:text-[#C39596] disabled:text-gray-400 disabled:cursor-not-allowed"
+               text-red-600 rounded-lg transition-all duration-200 ease-in-out cursor-pointer hover:text-[#C39596] disabled:text-gray-400 disabled:cursor-not-allowed"
                 >
                   <HiOutlineCreditCard className="w-5 h-5 transition-transform duration-200 group-hover:scale-110" />
                   Payment
@@ -128,7 +121,7 @@ const ReservationVoucherListTable = () => {
             <table className="w-full text-sm table-auto border-collapse  rounded-lg ">
               <thead>
                 <tr className="bg-[#C51114BD] text-white text-left rounded-lg px-4 ">
-                  <th className="px-4  ">
+                  <th className="px-4">
                     {activeStatus === "Unpaid" && (
                       <input
                         type="checkbox"
@@ -147,9 +140,7 @@ const ReservationVoucherListTable = () => {
                   <th className="p-3 ">Guest Name</th>
                   <th className="p-3 ">Room No.</th>
                   <th className="p-3 ">Price</th>
-                  {activeStatus === "Unpaid" && (
-                    <th className="p-3 ">Action</th>
-                  )}
+                  <th className="p-3">{activeStatus === "Unpaid" ? "Action" : ""}</th>
                 </tr>
               </thead>
               <tbody>
@@ -164,7 +155,7 @@ const ReservationVoucherListTable = () => {
                   financeData.map((voucher, idx) => (
                     <ReservationVoucherListRow
                       voucher={voucher}
-                      key={voucher.id}
+                      key={idx}
                       idx={idx}
                       no={page * size + idx + 1}
                       selectedIds={selectedIds}
