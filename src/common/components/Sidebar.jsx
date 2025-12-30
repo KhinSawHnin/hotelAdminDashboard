@@ -1,5 +1,5 @@
 // // Sidebar.jsx
-import React, { useEffect, useState } from "react";
+import React, { useEffect } from "react";
 import login_form from "../../assets/login_form.png";
 import { TbChartHistogram } from "react-icons/tb";
 import { BsEnvelopePlus } from "react-icons/bs";
@@ -19,7 +19,6 @@ import { IoMdClose, IoMdListBox } from "react-icons/io";
 import useToggleMenus from "../hooks/useToggleMenu";
 import { useResponsive } from "../hooks/useResponsive";
 import { RxHamburgerMenu } from "react-icons/rx";
-import { useLogout } from "../../auth/hooks/useLogout";
 import { IoPersonOutline } from "react-icons/io5";
 
 const Sidebar = () => {

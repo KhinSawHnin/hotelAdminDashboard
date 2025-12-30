@@ -1,46 +1,55 @@
 import { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { useNavigate, useParams } from "react-router-dom";
-import { createPayment, fetchReservationVoucherById, fetchSelectedVouchers } from "../../stores/financeSlice";
+import {
+  createPayment,
+  fetchReservationVoucherById,
+  fetchSelectedVouchers,
+} from "../../stores/financeSlice";
 import { useForm } from "react-hook-form";
 
 export const useReservationVoucherList = () => {
   const { id } = useParams();
   const dispatch = useDispatch();
-  const navigate=useNavigate();
+  const navigate = useNavigate();
 
-    const {
-      register,
-      handleSubmit,
-      formState: { isSubmitting, errors },
-      reset,
-    } = useForm()
+  const {
+    register,
+    handleSubmit,
+    formState: { isSubmitting, errors },
+    reset,
+  } = useForm();
 
-  const { financeData, loading,selectedVouchers, loadingPayment ,totalPages, totalItems} = useSelector((state) => state.finance);
-
+  const {
+    financeData,
+    loading,
+    selectedVouchers,
+    loadingPayment,
+    totalPages,
+    totalItems,
+  } = useSelector((state) => state.finance);
 
   const [activeStatus, setActiveStatus] = useState("Unpaid");
-  
+
   const [selectedIds, setSelectedIds] = useState([]);
 
   const [showPaymentModal, setShowPaymentModal] = useState(false);
 
-
-  const [isDeleting, setIsDeleting] = useState(false);
-
-    const [page, setPage] = useState(0);
+  const [page, setPage] = useState(0);
   const [size, setSize] = useState(10);
- 
 
   // Fetch voucher list based on reservationId and status
   useEffect(() => {
     const isPaid = activeStatus === "Paid";
-    dispatch(fetchReservationVoucherById({ reservationId: id,isPaid,page,size }));
-
-  }, [dispatch, id,activeStatus,page, size]);
-
- 
-
+    dispatch(
+      fetchReservationVoucherById({ 
+        reservationId: id, 
+        isPaid, 
+      page,
+      size
+       })
+    );
+  }, [dispatch, id, activeStatus, page, size]);
 
   // Toggle a single row checkbox
   const handleCheckboxChange = (id) => {
@@ -61,62 +70,61 @@ export const useReservationVoucherList = () => {
     }
   };
 
-    // Payment button click -> fetch selected vouchers
+  // Payment button click -> fetch selected vouchers
   const handlePaymentClick = async () => {
-    
     try {
       await dispatch(fetchSelectedVouchers(selectedIds)).unwrap();
       setShowPaymentModal(true);
     } catch (err) {
-      console.error( err);
+      console.error(err);
     }
   };
- 
- 
 
-    const handleCreatePayment = async (formData) => {
-    console.log("formData is:",formData)
-    
-   try {
-    // Prepare voucherIds
-     const voucherIds = selectedVouchers.map(v => v.voucherNo);
-    // Calculate total amount
-    const amount = selectedVouchers.reduce((sum, v) => sum + v.price, 0);
-     if (voucherIds.length === 0) {
-      console.error("No vouchers available to pay!");
-      return;
+  const handleCreatePayment = async (formData) => {
+    console.log("formData is:", formData);
+
+    try {
+      // Prepare voucherIds
+      const voucherIds = selectedVouchers.map((v) => v.voucherNo);
+      // Calculate total amount
+      const amount = selectedVouchers.reduce((sum, v) => sum + v.price, 0);
+      if (voucherIds.length === 0) {
+        console.error("No vouchers available to pay!");
+        return;
+      }
+
+      // Build final payload
+      const payload = {
+        paymentDate: new Date().toISOString().split("T")[0], // today
+        amount,
+        paymentMethod: formData.paymentMethod,
+        notes: formData.note || "",
+        reservationId: selectedVouchers[0]?.reservationId, // assuming same reservation
+        voucherIds,
+      };
+
+      // console.log("Payload sent to API:", payload);
+
+      // Dispatch redux thunk
+      await dispatch(createPayment(payload)).unwrap();
+
+      setSelectedIds([]);
+      reset();
+      setShowPaymentModal(false);
+      const isPaid = activeStatus === "Paid";
+      dispatch(
+        fetchReservationVoucherById({
+          reservationId: selectedVouchers[0]?.reservationId,
+          isPaid,
+          page,
+          size,
+        })
+      );
+      navigate(`/dashboard/reservation`);
+    } catch (err) {
+      console.error(err);
     }
-
-    // Build final payload
-    const payload = {
-      paymentDate: new Date().toISOString().split("T")[0], // today
-      amount,
-      paymentMethod: formData.paymentMethod,
-      notes: formData.note || "",
-      reservationId: selectedVouchers[0]?.reservationId, // assuming same reservation
-      voucherIds
-    };
-
-    // console.log("Payload sent to API:", payload);
-
-    // Dispatch redux thunk
-    await dispatch(createPayment(payload)).unwrap();
-     
-     
-    setSelectedIds([]);
-    reset(); 
-    setShowPaymentModal(false);
-    const isPaid = activeStatus === "Paid";
-    dispatch(fetchReservationVoucherById({ reservationId: selectedVouchers[0]?.reservationId, isPaid,page,size }));
-     navigate(`/dashboard/reservation`)
-      
-  } catch (err) {
-    console.error(err);
-
-    
-  } 
-};  
-
+  };
 
   return {
     financeData,
@@ -126,7 +134,7 @@ export const useReservationVoucherList = () => {
     selectedIds,
     handleSelectAll,
     handleCheckboxChange,
-    showPaymentModal, 
+    showPaymentModal,
     setShowPaymentModal,
     handlePaymentClick,
     selectedVouchers,
@@ -137,9 +145,8 @@ export const useReservationVoucherList = () => {
     setPage,
     size,
     setSize,
-    currentPage:page,
+    currentPage: page,
     totalPages,
     totalItems,
-    
   };
 };

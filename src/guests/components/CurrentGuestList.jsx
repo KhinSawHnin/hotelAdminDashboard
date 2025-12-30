@@ -41,7 +41,7 @@ const GuestManager = () => {
                 : "bg-white text-[#b33e3e]  shadow-md"
             }`}
           >
-            All Guest Records
+           Guest Records History
           </button>
         </div>
         {(activeTab === "current" || activeTab === "records") && (

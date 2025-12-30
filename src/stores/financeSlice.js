@@ -11,12 +11,13 @@ export const paymentUrl = `${import.meta.env.VITE_API_URL}/finance/api/payment/c
 export const balanceUrl = `${import.meta.env.VITE_API_URL}/finance/api`;
 
 export const fetchReservationVoucherById = createAsyncThunk(
+
   "finance/fetchReservationVoucherById ",
-  async ({ params = {}, reservationId,isPaid = true }, { rejectWithValue }) => {
+  async ({ reservationId, isPaid = true, page = 0, size = 10 }, { rejectWithValue }) => {
     try {
-      const { page = 0, size = 10 } = params;
+       console.log("PAGE FROM API:", page, "SIZE FROM API:", size);
       const response = await axios.get(`${voucherUrl}/${reservationId}/${isPaid}`, {
-      params: size ? { page, size } : { page },
+      params: { page, size },
         headers: getAuthHeader(),
       });
       return response.data;
@@ -26,7 +27,7 @@ export const fetchReservationVoucherById = createAsyncThunk(
   }
 );
 
-//select voucher for payment by po
+//daily voucher select  for payment   by po 
 export const fetchSelectedVouchers = createAsyncThunk(
   "finance/fetchSelectedVouchers",
   async (voucherNo, { rejectWithValue }) => {
@@ -117,7 +118,7 @@ export const fetchRefundList =createAsyncThunk(
 const financeSlice = createSlice({
   name: "finance",
   initialState: {
-    financeData: [],
+    financeData: [],//po
     refundList:[],
     totalItems: 0,
     totalPages: 0,

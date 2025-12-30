@@ -53,8 +53,8 @@ const PaymentCreateVoucher = ({
               </tbody>
             </table>
             {/* Total Price above buttons */}
-            <div className="flex justify-end items-center font-semibold text-gray-900 text-lg sticky bottom-0 z-20 bg-white shadow-lg p-4 rounded-t-lg border-t">
-              <span className="flex items-center gap-2 bg-gradient-to-r from-red-400 via-red-300 to-pink-400 text-gray-900 px-4 py-2 rounded-lg shadow-md border border-yellow-500">
+            <div className="flex justify-end items-center font-semibold text-gray-900 text-lg sticky bottom-0 z-20 bg-white shadow-lg p-4 ">
+              <span className="flex items-center gap-2 bg-white text-gray-900 px-4 py-2 rounded-lg shadow-md border border-yellow-500">
                 <span className="text-sm font-medium">Total:</span>
                 <span className="text-xl font-bold">
                   {selectedVouchers
