@@ -455,6 +455,8 @@ const reservationSlice = createSlice({
       .addCase(searchReservation.fulfilled, (state, action) => {
         state.loading = false;
         state.reservationData = action.payload.response?.contents || [];
+        state.totalItems = action.payload.response.totalItems;
+        state.totalPages = action.payload.response.totalPages;
       })
 
       .addCase(searchReservation.rejected, (state, action) => {
