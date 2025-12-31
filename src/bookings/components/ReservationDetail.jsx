@@ -23,7 +23,8 @@ import CancelReservationPopup from "./CancelReservationPopup";
 import ChangeRoomPopup from "./ChangeRoomPopup";
 
 const ReservationDetail = () => {
-  const { currentReservation, showSelect, selectedRoom, setSelectedRoom } =
+  const { currentReservation, showSelect, selectedRoom, setSelectedRoom,cancelButton,
+    hideActionButtons } =
     useReservationDetail();
 
   const {
@@ -78,11 +79,7 @@ const ReservationDetail = () => {
   //   }
   // }, [showSelect]);
 
-  const cancelButton = currentReservation?.status === "BOOKING";
-
-  const hideActionButtons =
-  currentReservation?.status === "FINISHED" ||
-  currentReservation?.status === "CANCELED";
+ 
 
 
 

@@ -53,7 +53,7 @@ const PaymentCreateVoucher = ({
               </tbody>
             </table>
             {/* Total Price above buttons */}
-            <div className="flex justify-end items-center font-semibold text-gray-900 text-lg sticky bottom-0 z-20 bg-white shadow-lg p-4 ">
+            <div className="flex justify-end items-center font-semibold text-gray-900 text-lg sticky bottom-0 z-20 bg-white shadow-lg py-4 ">
               <span className="flex items-center gap-2 bg-white text-gray-900 px-4 py-2 rounded-lg shadow-md border border-yellow-500">
                 <span className="text-sm font-medium">Total:</span>
                 <span className="text-xl font-bold">
@@ -97,14 +97,14 @@ const PaymentCreateVoucher = ({
             <button
               type="button"
               onClick={() => setShowPaymentModal(false)}
-              className="px-4 py-2 bg-gray-300 rounded"
+            className="px-4 py-2 border text-[#C39596] focus:ring-[#C39596] focus:border-[#C39596] cursor-pointer rounded-lg hover:bg-[#C39596] hover:text-white"
             >
               Cancel
             </button>
 
             <button
               type="submit"
-              className="px-4 py-2 bg-[#C51114BD] text-white rounded"
+               className="px-4 py-2 inline-flex items-center border text-white bg-[var(--color-regal-pink)] focus:ring-red-700 focus:border-red-500 rounded-lg hover:bg-red-700"
             >
               Confirm
             </button>

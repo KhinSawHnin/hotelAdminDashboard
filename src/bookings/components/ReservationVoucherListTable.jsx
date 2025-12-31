@@ -14,8 +14,7 @@ import { HiOutlineTicket } from "react-icons/hi";
 import { useReservationDetail } from "../hooks/useReservationDetail";
 import CreateAddVoucherPopup from "./CreateAddVoucherPopup";
 const ReservationVoucherListTable = () => {
-
-  const { currentReservation } = useReservationDetail();
+  const { currentReservation,hideActionButtons } = useReservationDetail();
   const {
     financeData,
     loading,
@@ -41,8 +40,6 @@ const ReservationVoucherListTable = () => {
     addVoucherPopup,
   } = useReservationVoucherList(currentReservation);
 
-  
-
   const authData = JSON.parse(localStorage.getItem("authData") || "{}");
 
   return (
@@ -57,19 +54,14 @@ const ReservationVoucherListTable = () => {
             {/* Unpaid */}
             <button
               onClick={() => setActiveStatus("Unpaid")}
-              className={`
-    group flex items-center gap-1.5 cursor-pointer
-    px-3 py-1.5
-    text-sm font-bold
-    rounded-lg
-    transition-all duration-200
+              className={` group flex items-center gap-1.5 cursor-pointer px-3 py-1.5 text-sm font-bold
+                  rounded-lg transition-all duration-200
 
-    ${
-      activeStatus === "Unpaid"
-        ? "text-[#C51114] underline underline-offset-4"
-        : "text-gray-500 hover:text-[#C39596]"
-    }
-  `}
+              ${
+            activeStatus === "Unpaid"
+             ? "text-[#C51114] underline underline-offset-4"
+             : "text-gray-500 hover:text-[#C39596]"
+            } `}
             >
               <HiOutlineXCircle className="w-5 h-5" />
               Unpaid
@@ -78,28 +70,24 @@ const ReservationVoucherListTable = () => {
             {/* Paid */}
             <button
               onClick={() => setActiveStatus("Paid")}
-              className={`
-    group flex items-center gap-1.5 
-    px-3 py-1.5
-    text-sm font-bold cursor-pointer
-    rounded-lg
-    transition-all duration-200
+              className={`  group flex items-center gap-1.5   px-3 py-1.5  text-sm font-bold cursor-pointer
+              rounded-lg transition-all duration-200
 
-    ${
-      activeStatus === "Paid"
-        ? "text-emerald-600 underline underline-offset-4"
-        : "text-gray-500 hover:text-emerald-600"
-    }
-  `}
-            >
+                ${
+                activeStatus === "Paid"
+               ? "text-emerald-600 underline underline-offset-4"
+                   : "text-gray-500 hover:text-emerald-600"
+                 } `} >
               <HiOutlineCheckCircle className="w-5 h-5" />
               Paid
             </button>
 
-            <>
+
+             {authData?.response?.role !== "STAFF" &&  !hideActionButtons && (
+                <>
               <button
                 onClick={() => handleAddVoucherPopup(currentReservation.id)}
-                className="flex items-center gap-2 px-4 py-2 text-sm font-bold text-white bg-red-500 
+                className="flex items-center gap-2 px-4 py-2 text-sm font-semibold text-white bg-regal-pink 
              hover:bg-red-700 transition-all duration-200 rounded-lg shadow-md  cursor-pointer
              focus:outline-none focus:ring-2 focus:ring-red-400 focus:ring-offset-1"
               >
@@ -111,11 +99,12 @@ const ReservationVoucherListTable = () => {
                 <CreateAddVoucherPopup
                   handleAddVoucherCancel={handleAddVoucherCancel}
                   handelAddVoucher={handelAddVoucher}
-                  currentReservation  = {currentReservation}
-
+                  currentReservation={currentReservation}
                 />
               )}
             </>
+            )}
+          
           </div>
 
           {activeStatus === "Unpaid" && (
