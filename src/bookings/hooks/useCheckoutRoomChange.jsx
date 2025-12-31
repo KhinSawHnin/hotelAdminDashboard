@@ -27,6 +27,7 @@ export const useCheckoutRoomChange = () => {
   const extendDayPopup = usePopup();
   const cancelPopup = usePopup();
   const changeRoomPopup = usePopup();
+  const paymentRefundPopup = usePopup();
   const checkoutData = useSelector((state) => state.reservation.checkoutData);
   const changeRoomData = useSelector(
     (state) => state.reservation.changeRoomData
@@ -70,7 +71,12 @@ export const useCheckoutRoomChange = () => {
   const handleChangeRoomCancel = () => {
     changeRoomPopup.close();
   };
-
+  const handlePaymentRefundPopup = () => {
+   paymentRefundPopup.open()
+  }
+  const handlePaymentReundCancel = () => {
+    paymentRefundPopup.close();
+  }
 
   //checkout
   const handleCheckout = async (checkoutTime) => {
@@ -199,5 +205,8 @@ export const useCheckoutRoomChange = () => {
     changeRoomPopup,
     handleChangeRoomPopup,
     handleChangeRoomCancel,
+    paymentRefundPopup,
+    handlePaymentRefundPopup,
+    handlePaymentReundCancel,
   };
 };

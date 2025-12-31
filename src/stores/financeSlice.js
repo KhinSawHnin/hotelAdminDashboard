@@ -92,7 +92,7 @@ export const fetchBalanceSheet =createAsyncThunk(
   async({year,month},{rejectWithValue})=>{
     try{
       const response =await axios.get(`${balanceUrl}/balance/${year}/${month}`,{
-        params:{year,month},
+       
         headers: getAuthHeader()
       });
       return response.data;
@@ -102,12 +102,12 @@ export const fetchBalanceSheet =createAsyncThunk(
   }
 )
 
-//create refund 
+//create deposit refund 
 export const storeRefund =createAsyncThunk(
   "refund/storeRefund",
   async({id,data},{rejectWithValue})=>{
     try{
-      const response =await axios.post(`${balanceUrl}/refund/${id}`,data,{
+      const response =await axios.post(`${balanceUrl}/refund/deposit/${id}`,data,{
         headers: getAuthHeader()
       })
       toast.success(response.data.message);
@@ -119,6 +119,22 @@ export const storeRefund =createAsyncThunk(
   }
 )
 
+//create payment refund 
+export const storePaymentRefund = createAsyncThunk(
+  "paymentRefund/storePaymentRefund",
+  async ({ id, data }, { rejectWithValue }) => {
+    try {
+      const response = await axios.post(`${balanceUrl}/refund/payment/${id}`, data, {
+        headers: getAuthHeader()
+      })
+      toast.success(response.data.message);
+      return response.data;
+    } catch (err) {
+      toast.error(err.response.data.message);
+      return rejectWithValue(err);
+    }
+  }
+)
 //fetch refund list
 export const fetchRefundList =createAsyncThunk(
   "refund/fetchRefundList",
@@ -240,6 +256,19 @@ const financeSlice = createSlice({
         state.error=action.payload;
       })
       
+      //store payment refund
+      .addCase(storePaymentRefund.pending, (state) => {
+        state.loading = true;
+        state.error = null;
+      })
+      .addCase(storePaymentRefund.fulfilled, (state, action) => {
+        state.loading = false;
+        state.refundList = action.payload;
+      })
+      .addCase(storePaymentRefund.rejected, (state, action) => {
+        state.loading = false;
+        state.error=action.payload
+      })
       //fetch refund
       .addCase(fetchRefundList.pending,(state)=>{
         state.loading=true;

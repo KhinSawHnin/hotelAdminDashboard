@@ -79,21 +79,12 @@ useEffect(()=>{
 const changeRoomPopup=async(status,id)=>{
  roomPopup.open()
 }
-  const handleChangeRoom = async (status, id) => {
-    try {
-      await dispatch(changeRoomStatus({ id, status })).unwrap();
-      await dispatch(fetchDashboard({})).unwrap();
-      roomPopup.close();
-    } catch (error) {
-      return error;
-    }
-    
-  }
+ 
   return{
     dashboardList,
     loading,
     data, options,
-    handleChangeRoom,
+   
     open,
     changeRoomPopup,
     roomPopup

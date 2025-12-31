@@ -10,7 +10,9 @@ import RefundPopup from "../../finance/components/RefundPopup";
 // import { fetchRoomName } from "../../stores/roomSlice";
 import CheckoutPopup from "./CheckoutPopup";
 import ExtendHoursPopup from "./ExtendHoursPopup";
+import { MdPayments } from "react-icons/md";
 import ExtendDaysPopup from "./ExtendDaysPopup";
+import { PiHandDeposit } from "react-icons/pi";
 import {
   HiOutlineArrowsRightLeft,
   HiOutlineArrowUturnLeft,
@@ -21,6 +23,7 @@ import {
 } from "react-icons/hi2";
 import CancelReservationPopup from "./CancelReservationPopup";
 import ChangeRoomPopup from "./ChangeRoomPopup";
+import PaymentRefundPopup from "../../finance/components/PaymentRefundPopup";
 
 const ReservationDetail = () => {
   const { currentReservation, showSelect, selectedRoom, setSelectedRoom } =
@@ -48,6 +51,9 @@ const ReservationDetail = () => {
     changeRoomPopup,
     handleChangeRoomPopup,
     handleChangeRoomCancel,
+     paymentRefundPopup,
+    handlePaymentRefundPopup,
+    handlePaymentReundCancel,
   } = useCheckoutRoomChange();
   const {
     
@@ -203,6 +209,11 @@ const ReservationDetail = () => {
           deposit={currentReservation?.depositAmount}
         />
       )}
+      {
+        paymentRefundPopup.isOpen && (
+          <PaymentRefundPopup payment={currentReservation?.totalPrice} onClose={ handlePaymentReundCancel} />
+        )
+      }
 
       {/*  Popup Modal for Change Room  */}
 
@@ -399,22 +410,15 @@ const ReservationDetail = () => {
                 );
               })}
             </div>
+            
+            
 
-            <div className="mt-7">
+            <div className="mt-5">
               <div className="flex  justify-between gap-3 items-center">
                 <h2 className="text-base  text-red-600 border-l-4 border-red-400 pl-2 mb-4">
                   Payment
                 </h2>
-                {authData?.response?.role !== "STAFF" && (
-                  <button
-                    onClick={() => setOpen(true)}
-                    className="group flex items-center gap-2 px-3 py-1.5 cursor-pointer
-                    text-sm font-bold text-sky-600 rounded-lg transition-all duration-200 ease-in-out hover:text-[#C39596]"
-                  >
-                    <HiOutlineArrowUturnLeft className="w-5 h-5 transition-transform duration-200 group-hover:-rotate-12" />
-                    Refund
-                  </button>
-                )}
+                
               </div>
 
               <div className="space-y-4">
@@ -475,6 +479,34 @@ const ReservationDetail = () => {
                   );
                 })}
               </div>
+            </div>
+            <div className="py-5">
+              <div className="flex  justify-between gap-3 items-center">
+                <h2 className="text-base  text-red-600 border-l-4 border-red-400 pl-2 mb-4">Refund</h2>
+                <div className="flex gap-4 items-center">
+                {authData?.response?.role !== "STAFF" && (
+                  <button
+                    onClick={() => setOpen(true)}
+                    className="group flex items-center gap-2 px-3 py-1.5 cursor-pointer
+                    text-sm font-bold text-sky-600 rounded-lg transition-all duration-200 ease-in-out hover:text-regal-pink"
+                  >
+                    <PiHandDeposit className="w-5 h-5 transition-transform duration-200 group-hover:-rotate-12" />
+                    Deposit Refund
+                  </button>
+                )}
+                {authData?.response?.role !== "STAFF" && (
+                  <button
+                    onClick={handlePaymentRefundPopup}
+                    className="group flex items-center gap-2 px-3 py-1.5 cursor-pointer
+                    text-sm font-bold text-orange-600 rounded-lg transition-all duration-200 ease-in-out hover:text-regal-pink"
+                  >
+                    <MdPayments  className="w-5 h-5 transition-transform duration-200 group-hover:-rotate-12" />
+                    Payment Refund
+                  </button>
+                  )}
+                  </div>
+              </div>
+             
             </div>
           </div>
         </div>
