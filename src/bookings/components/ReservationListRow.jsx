@@ -2,7 +2,7 @@ import React from "react";
 import { Link } from "react-router-dom";
 import { BiEdit, BiTrash } from "react-icons/bi";
 import { TbListDetails } from "react-icons/tb";
-import { formatCreatedAt, formatDateTime12Hour } from "../../utils/date";
+import { formatDateTime12Hour } from "../../utils/date";
 import DeletePopup from "../../common/components/DeletePopup";
 import { FaRegCircle } from "react-icons/fa";
 
@@ -37,7 +37,7 @@ const ReservationListRow = ({
           : "None"}
       </td>
       <td className="p-4 ">{reservation.roomNo || "None"}</td>
-      <td className="p-4 ">{reservation.daysOfStay || "None"}</td>
+      <td className="p-4 ">{reservation.daysOfStay || 0}</td>
       <td className="p-4 ">
         <span
           className={`px-3 py-1 rounded-full text-white text-sm font-medium ${
@@ -47,15 +47,13 @@ const ReservationListRow = ({
           {reservation.stayType || "None"}
         </span>
       </td>
-        <td className="p-3  text-nowrap ">
-             <FaRegCircle
-               className={`size-4 rounded-full text-cyan-50 ${
-                 reservation.status === "ACTIVE"
-                   ? "bg-green-500"
-                   : "bg-[#66ccff]"
-               }`}
-             />
-           </td>
+      <td className="p-3  text-nowrap ">
+        <FaRegCircle
+          className={`size-4 rounded-full text-cyan-50 ${
+            reservation.status === "ACTIVE" ? "bg-green-500" : "bg-[#66ccff]"
+          }`}
+        />
+      </td>
 
       <td className="p-4  flex gap-4">
         <Link
@@ -74,20 +72,22 @@ const ReservationListRow = ({
         )}
         {authData?.response?.role !== "STAFF" && (
           <>
-          <button
-           onClick={handleDeletePopup}
-            
-            className="hover:scale-110 transition-transform duration-150"
-          >
-            {/* <BiTrash className="size-6 text-red-600" /> */}
-            <BiTrash className="size-5 text-red-600" />
-          </button>
-          {deletePopup.isOpen &&(
-            <DeletePopup handleDelete={()=>handleDelete(reservation.id)}
-            handleDeleteCancel={handleDeleteCancel}
-            isDeleting={isDeleting}
-             />
-          )}
+            <button
+              onClick={() => handleDeletePopup(reservation.id)}
+              className="hover:scale-110 transition-transform duration-150"
+            >
+              {/* <BiTrash className="size-6 text-red-600" /> */}
+              <BiTrash className="size-5 text-red-600" />
+            </button>
+            {deletePopup.isOpen && deletePopup.popupData === reservation.id && (
+              <>
+                <DeletePopup
+                  handleDelete={() => handleDelete(reservation.id)}
+                  handleDeleteCancel={handleDeleteCancel}
+                  isDeleting={isDeleting}
+                />
+              </>
+            )}
           </>
         )}
       </td>

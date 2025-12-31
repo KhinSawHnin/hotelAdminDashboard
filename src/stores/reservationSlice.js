@@ -3,6 +3,7 @@ import axios from "axios";
 import { getAuthHeader } from "../utils/getAuthHeader";
 import toast from "react-hot-toast";
 import { getTodayAtNoon } from "../utils/date";
+
 export const reservationUrl = `${
   import.meta.env.VITE_API_URL
 }/reservations/api`;
@@ -104,6 +105,7 @@ export const fetchReservationById = createAsyncThunk(
 export const updateReservation = createAsyncThunk(
   "reservation/updateReservation",
   async ({ id, reservationData }, { rejectWithValue }) => {
+    console.log("reservationData is ", reservationData);
     try {
       const response = await axios.put(
         `${reservationUrl}/update/${id}`,
@@ -150,18 +152,21 @@ export const checkoutReservation = createAsyncThunk(
 
 export const changeRoom = createAsyncThunk(
   "changeRoom/changeRoom",
-  async ({ id, newRoomId }, { rejectWithValue }) => {
-    // console.log("API called with:", id, newRoomId);
-
+  async ({ id, newRoomId, extraPrice }, { rejectWithValue }) => {
     try {
+      const payload = {
+        id,
+        newRoomId,
+        extraPrice,
+      };
+      // console.log("payload is", payload);
       const response = await axios.put(
-        `${reservationUrl}/${id}/change-room/${newRoomId}`,
-        {},
+        `${reservationUrl}/${id}/change-room/${newRoomId}?extraPrice=${extraPrice}`,
+        payload,
         {
           headers: getAuthHeader(),
         }
       );
-      // console.log("API response:", response.data);
       return response.data;
     } catch (error) {
       const message = error.response?.data?.message || error.message;
@@ -197,7 +202,6 @@ export const extendHoursReservation = createAsyncThunk(
   }
 );
 
-
 //extend days
 export const extendDaysReservation = createAsyncThunk(
   "reservation/extendDaysReservation",
@@ -207,26 +211,22 @@ export const extendDaysReservation = createAsyncThunk(
         `${reservationUrl}/extend-days/${id}`,
         null,
         {
-          params: { days }, 
+          params: { days },
           headers: getAuthHeader(),
         }
       );
 
       return response.data;
     } catch (error) {
-      return rejectWithValue(
-        error.response?.data?.message || error.message
-      );
+      return rejectWithValue(error.response?.data?.message || error.message);
     }
   }
 );
 
-
 // cancel reservation
 export const cancelReservation = createAsyncThunk(
   "reservation/cancelReservation",
-  async ( id , { rejectWithValue }) => {
-   
+  async (id, { rejectWithValue }) => {
     try {
       const response = await axios.put(
         `${reservationUrl}/cancel/${id}`,
@@ -244,12 +244,34 @@ export const cancelReservation = createAsyncThunk(
   }
 );
 
+// Search reservation
+
+export const searchReservation = createAsyncThunk(
+  "reservation/searchReservation",
+  async (params = {}, { rejectWithValue }) => {
+    try {
+      const { query } = params;
+      const requestParams = {};
+      if (query) requestParams.query = query;
+
+      const response = await axios.get(`${reservationUrl}/search`, {
+        params: requestParams,
+        headers: getAuthHeader(),
+      });
+      return response.data;
+    } catch (error) {
+      return rejectWithValue(error.response.data);
+    }
+  }
+);
 
 const reservationSlice = createSlice({
   name: "reservation",
   initialState: {
     reservationData: [],
     reservationRecordData: [],
+    recordTotalItems: 0,
+    recordTotalPages: 0,
     totalItems: 0,
     totalPages: 0,
     currentPage: 1,
@@ -257,7 +279,7 @@ const reservationSlice = createSlice({
     checkoutData: null,
     extendHoursData: null,
     extendDaysData: null,
-    cancelReservationData:null,
+    cancelReservationData: null,
     changeRoomData: null,
     loading: false,
     error: null,
@@ -295,8 +317,8 @@ const reservationSlice = createSlice({
       .addCase(fetchReservationRecords.fulfilled, (state, action) => {
         state.loading = false;
         state.reservationRecordData = action.payload.response.contents || [];
-        state.totalItems = action.payload.response.totalItems;
-        state.totalPages = action.payload.response.totalPages;
+        state.recordTotalItems = action.payload.response.totalItems;
+        state.recordTotalPages = action.payload.response.totalPages;
         state.currentPage = action.payload.response.currentPage;
         state.page = action.payload.response.page;
       })
@@ -397,7 +419,7 @@ const reservationSlice = createSlice({
         state.error = action.payload;
       })
 
-        //extend days
+      //extend days
       .addCase(extendDaysReservation.pending, (state) => {
         state.loading = true;
         state.error = null;
@@ -411,22 +433,36 @@ const reservationSlice = createSlice({
         state.error = action.payload;
       })
 
-
       //cancel reservation
-     .addCase(cancelReservation.pending, (state) => {
+      .addCase(cancelReservation.pending, (state) => {
         state.loading = true;
         state.error = null;
       })
       .addCase(cancelReservation.fulfilled, (state, action) => {
         state.loading = false;
-        state.cancelReservationData= action.payload;
+        state.cancelReservationData = action.payload;
       })
       .addCase(cancelReservation.rejected, (state, action) => {
         state.loading = false;
         state.error = action.payload;
       })
 
+      //search Reservation
+      .addCase(searchReservation.pending, (state) => {
+        state.loading = true;
+        state.error = null;
+      })
+      .addCase(searchReservation.fulfilled, (state, action) => {
+        state.loading = false;
+        state.reservationData = action.payload.response?.contents || [];
+        state.totalItems = action.payload.response.totalItems;
+        state.totalPages = action.payload.response.totalPages;
+      })
 
+      .addCase(searchReservation.rejected, (state, action) => {
+        state.loading = false;
+        state.error = action.payload;
+      })
 
       //delete the reservation
 

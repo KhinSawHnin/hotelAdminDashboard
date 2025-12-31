@@ -53,7 +53,7 @@ const ExtendHoursPopup = ({
 
             {/* Price Input */}
             <div className="flex justify-between items-center p-5">
-              <label className="font-semibold">Price ($)</label>
+              <label className="font-semibold">Price (MMK)</label>
               <div className="flex flex-col w-[200px]">
                 <input
                   type="number"

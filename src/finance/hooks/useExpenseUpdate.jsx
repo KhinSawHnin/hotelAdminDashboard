@@ -5,13 +5,21 @@ import { fetchExpense, fetchExpenseById, updateExpense } from '../../stores/expe
 import { useNavigate, useParams } from 'react-router-dom';
 const useExpenseUpdate = () => {
     const navigate=useNavigate();
-    const {register,handleSubmit,formState:{errors,isSubmitting}}=useForm();
+  
     const currentExpense=useSelector((state)=>state.expense?.currentExpense?.response);
     const {id}=useParams();
     const dispatch =useDispatch();
     useEffect(()=>{
         dispatch(fetchExpenseById(id)).unwrap();
-    },[dispatch,id])
+    }, [dispatch, id])
+  const { register, handleSubmit, reset,formState: { errors, isSubmitting } } = useForm({
+    defaultValues: {
+      date: currentExpense?.date || "",
+      title: currentExpense?.title || "",
+      type: currentExpense?.type || "",
+      amount: currentExpense?.amount || "",
+      notes: currentExpense?.notes || ""
+    }});
     const expenseType = [
     "BREAKFAST",
     "GENERAL",
@@ -24,6 +32,11 @@ const useExpenseUpdate = () => {
     "FUND",
     "OTHER",
   ];
+  useEffect(() => {
+    if (currentExpense) {
+      reset(currentExpense)
+    }
+  },[reset,currentExpense])
     const handleUpdate=async(data)=>{
         try{
             await dispatch(updateExpense({id,expenseData:data})).unwrap();

@@ -22,8 +22,9 @@ export const useStaffList = () => {
   const [currentPage,setCurrentPage]=useState(1)
  
 
-   const handleDeletePopup=()=>{
-    deletePopup.open();
+   const handleDeletePopup=(id)=>{
+
+    deletePopup.open(id);
   }
   const handleDeleteCancel=()=>{
     deletePopup.close();

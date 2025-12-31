@@ -13,7 +13,7 @@ const NewCreateReservation = () => {
     handleNewReservation,
     isSubmitting,
     handleSubmit,
-    roomListName,
+    activeRoomList,
     control,
     message,
     navigate,
@@ -24,24 +24,25 @@ const NewCreateReservation = () => {
     getGuestLimit,
     watch,
     setValue,
-    isSection
+    isSection,
   } = useCreateReservation();
 
   // const guestLimit = getGuestLimit(roomListName.price);
   const selectedRoomId = watch("roomId");
   const stayType = watch("stayType");
 
-  const selectedRoom = Array.isArray(roomListName)
-    ? roomListName.find((room) => Number(room.no) === Number(selectedRoomId))
+  const selectedRoomList = Array.isArray(activeRoomList)
+    ? activeRoomList.find((room) => Number(room.no) === Number(selectedRoomId))
     : null;
 
-  const price = Number(selectedRoom?.price);
+  const priceList = Number(selectedRoomList?.price);
+  const priceDouble = Number(activeRoomList?.price);
   // console.log("Converted price:", price);
 
-  const guestLimit = getGuestLimit(price);
+  const guestLimit = getGuestLimit(priceList || priceDouble);
   // console.log("guestLimit:", guestLimit);
 
-  // console.log(" roomListName", roomListName);
+  // console.log(" roomListName is", roomListName);
   //  console.log(getToday("2025-11-22"));
   //  console.log(getDateTime(""))
   // console.log("filed",fields.name)
@@ -194,7 +195,10 @@ const NewCreateReservation = () => {
                       control={control}
                       rules={{
                         validate: (value) => {
-                          if (stayType === "SECTION" && !value) {
+                          if (
+                            (stayType === "SECTION" || stayType === "NORMAL") &&
+                            !value
+                          ) {
                             return "Date Time  is required";
                           }
                           return true;
@@ -234,8 +238,6 @@ const NewCreateReservation = () => {
 
             {/* RIGHT COLUMN */}
             <div className="flex flex-col gap-6 ">
-            
-
               {/* Available Rooms */}
               <div className="flex flex-col sm:flex-row sm:items-center gap-4">
                 <label className="w-40 text-gray-700">Available Rooms</label>
@@ -249,8 +251,8 @@ const NewCreateReservation = () => {
                   >
                     <option value="">Select Room</option>
 
-                    {Array.isArray(roomListName) &&
-                      roomListName.map((roomName) => (
+                    {Array.isArray(activeRoomList) &&
+                      activeRoomList.map((roomName) => (
                         <option key={roomName.no} value={roomName.no}>
                           {roomName.name}
                         </option>
@@ -263,7 +265,7 @@ const NewCreateReservation = () => {
                   )}
                 </div>
               </div>
-                {/* No. of Guest */}
+              {/* No. of Guest */}
               <div className="flex flex-col sm:flex-row sm:items-center gap-4">
                 <label className="w-40 text-gray-700">No of Guests</label>
                 <div className="flex flex-col">
@@ -303,14 +305,16 @@ const NewCreateReservation = () => {
 
               {/* Amount*/}
               <div className="flex flex-col sm:flex-row sm:items-center gap-4">
-                <label className="w-40 text-gray-700">Price</label>
+                <label className="w-40 text-gray-700">
+                  {stayType === "LONG" ? "Price Per Night" : "Price"}
+                </label>
 
                 <input
                   type="number"
                   {...register("price", { valueAsNumber: true })}
                   placeholder="Please Enter a amount"
                   className="w-[202px] h-11   rounded-lg p-2 shadow-md border border-gray-200 focus:ring-2 focus:ring-red-300"
-                  readOnly={!isSection}
+                  // readOnly={!isSection}
                 />
               </div>
 
@@ -324,24 +328,6 @@ const NewCreateReservation = () => {
                   className="w-[202px] h-11   rounded-lg p-2 shadow-md border border-gray-200 focus:ring-2 focus:ring-red-300"
                 />
               </div>
-
-              {/* Staff Name */}
-              {/* <div className="flex flex-col sm:flex-row sm:items-center gap-4">
-                <label className="w-40 text-gray-700">Staff Name</label>
-                <div className="flex flex-col">
-                  <input
-                    type="text"
-                    {...register("staffName", { required: "Room is required" })}
-                    placeholder="Please Enter a Name"
-                    className="w-[202px] h-11   rounded-lg p-2 shadow-md border border-gray-200 focus:ring-2 focus:ring-red-300"
-                  />
-                  {errors.staffName && (
-                    <span className="text-red-600 text-sm">
-                      {errors.staffName.message}
-                    </span>
-                  )}
-                </div>
-              </div> */}
 
               {/* Note */}
               <div className="flex flex-col sm:flex-row sm:items-start gap-4">

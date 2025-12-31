@@ -7,6 +7,7 @@ import { useState } from "react";
 const BalanceSheet = () => {
   const { balanceSheet, loading, monthYearList, selected, setSelected ,today} =
     useBalanceSheet();
+ 
   const totalItems = balanceSheet?.dailyBalances?.length || 0;
   const size = 10;
   
@@ -14,7 +15,7 @@ const BalanceSheet = () => {
   const [page, setPage] = useState(0);
   console.log("balance sheet", balanceSheet);
   return (
-    <div className="p-5 ">
+    <div className="p-8 py-5">
       <div className="flex  justify-between py-5">
         <h2 className="font-semibold  text-[#C51114BD] text-xl">
           Balance Sheet
@@ -54,6 +55,12 @@ const BalanceSheet = () => {
             {balanceSheet?.totalExpense?.toLocaleString()} <span className="">MMK</span>
           </h2>
         </div>
+         <div className="flex flex-col gap-4">
+          <h2 className="text-white xl:text-xl lg:text-lg ">Total Refund</h2>
+          <h2 className="text-white xl:text-xl lg:text-base font-semibold">
+            {balanceSheet?.totalRefund?.toLocaleString()} <span className="">MMK</span>
+          </h2>
+        </div>
         <div className="flex flex-col gap-4">
           <h2 className="text-white xl:text-xl lg:text-lg ">Net Profit</h2>
           <h2 className="text-white xl:text-xl lg:text-base font-semibold">
@@ -69,6 +76,7 @@ const BalanceSheet = () => {
               <th className="p-3 ">Date</th>
               <th className="p-3 ">Incomes</th>
               <th className="p-3 ">Expenses</th>
+              <th className="p-3 ">Refund</th>
               <th className="p-3 ">Profit</th>
             </tr>
           </thead>
@@ -88,7 +96,8 @@ const BalanceSheet = () => {
                     <td className="p-4 ">{i + 1}</td>
                     <td className="p-4 ">{daily?.date}</td>
                      <td className="p-4 ">{daily?.totalIncomes?.toLocaleString()}</td>
-                     <td className="p-4 ">{daily?.totalExpenses?.toLocaleString()}</td>
+                    <td className="p-4 ">{daily?.totalExpenses?.toLocaleString()}</td>
+                    <td className="p-4">{daily?.totalRefunds?.toLocaleString()}</td>
                      <td className="p-4 ">{daily?.dailyProfit?.toLocaleString()}</td>
                   </tr>
                 ))}

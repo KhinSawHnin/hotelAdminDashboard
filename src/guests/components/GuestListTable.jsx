@@ -24,6 +24,8 @@ const GuestListTable = () => {
     handleDeleteCancel,
   } = useGuestList();
 
+  // console.log("total Item is",totalItems)
+
   return (
     <>
       <div className="p-6 pt-0">
@@ -81,10 +83,10 @@ const GuestListTable = () => {
         <div className="mt-2">
           <Pagination
             currentPage={page} // 0-based page index
-            totalPages={totalPages} // total page count
-            size={size} // items per page
-            totalItems={totalItems} // total count of items
-            handlePageChange={setPage} // page click handler
+          totalPages={totalPages} // total page count
+          size={size} // items per page
+          totalItems={totalItems} // total count of items
+          handlePageChange={setPage} // page click handler
           />
         </div>
       </div>

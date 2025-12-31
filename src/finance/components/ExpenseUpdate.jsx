@@ -2,6 +2,8 @@ import React from 'react'
 import useExpenseUpdate from '../hooks/useExpenseUpdate'
 import { FaEdit } from 'react-icons/fa';
 import { FaSpinner } from 'react-icons/fa';
+import { Link } from 'react-router-dom';
+import { MdKeyboardDoubleArrowRight } from "react-icons/md";
 const ExpenseUpdate = () => {
     const {
     register,handleSubmit,
@@ -14,9 +16,14 @@ const ExpenseUpdate = () => {
     console.log("current expense",currentExpense)
   return (
     <div className=" py-10 px-5">
-          <h2 className="font-semibold text-[#C51114BD] text-xl">
+      <div className="flex items-center gap-2 font-semibold text-gray-600 text-xl "><Link to="/dashboard/balance_expenses" className='underline'>
+        Expense List
+      </Link>
+        <MdKeyboardDoubleArrowRight className="text-gray-500 size-6" />
+       <h2 className="">
             Expense Update
-          </h2>
+          </h2></div>
+         
           <div className="bg-white shadow-lg rounded-lg xl:w-2/3 lg:w-2/3 w-full my-5">
             <form action="" className="p-5 " onSubmit={handleSubmit(handleUpdate)}>
               <div className="flex gap-14 justify-start items-center">
@@ -26,13 +33,13 @@ const ExpenseUpdate = () => {
                 <div className="flex flex-col">
                   <input
                     type="date"
-                    defaultValue={currentExpense?.date}
+                    //defaultValue={currentExpense?.date}
                     className="w-[200px] lg:w-[242px] md:w-[180px] border rounded-lg p-2 shadow-sm focus:ring-2 focus:ring-red-300"
-                    {...register("date", { required: "Expense Date is required." })}
+                    {...register("date")}
                   />
-                  {errors.date && (
+                  {/*{errors.date && (
                     <span className="text-red-500">{errors.date.message}</span>
-                  )}
+                  )}*/}
                 </div>
               </div>
               <div className="flex gap-14 justify-start items-center py-5">
@@ -43,15 +50,15 @@ const ExpenseUpdate = () => {
                   <input
                     type="text"
                     placeholder="Please Enter expense title"
-                    defaultValue={currentExpense?.title}
+                    //defaultValue={currentExpense?.title}
                     className="w-[200px] lg:w-[242px] md:w-[180px] border rounded-lg p-2 shadow-sm focus:ring-2 focus:ring-red-300"
                     {...register("title", {
-                      required: "Expense Title is required.",
+                      //required: "Expense Title is required.",
                     })}
                   />
-                  {errors.title && (
+                  {/*{errors.title && (
                     <span className="text-red-500">{errors.title.message}</span>
-                  )}
+                  )}*/}
                 </div>
               </div>
               <div className="flex gap-14 justify-start items-center ">
@@ -60,9 +67,13 @@ const ExpenseUpdate = () => {
                 </label>
                 <div className="flex flex-col">
                   <select
-                  defaultValue={currentExpense?.type}
+                  //defaultValue={currentExpense?.type}
                     className="w-[200px] lg:w-[242px] md:w-[180px] border rounded-lg p-2 shadow-sm focus:ring-2 focus:ring-red-300"
-                    {...register("type", { required: "Expense Type is required." })}
+                {...register("type",
+                  {
+                    //required: "Expense Type is required." 
+                    
+                  })}
                   >
                     <option value="">Select Expense Type</option>
                     {expenseType?.map((item, i) => (
@@ -71,9 +82,9 @@ const ExpenseUpdate = () => {
                       </option>
                     ))}
                   </select>
-                  {errors.type && (
+                  {/*{errors.type && (
                     <span className="text-red-500">{errors.type.message}</span>
-                  )}
+                  )}*/}
                 </div>
               </div>
               <div className="flex gap-24 justify-start items-center py-5">
@@ -83,16 +94,16 @@ const ExpenseUpdate = () => {
                 <div className="flex flex-col">
                   <input
                     type="number"
-                    defaultValue={currentExpense?.amount}
+                    //defaultValue={currentExpense?.amount}
                     placeholder="Please Enter amount"
                     className="w-[200px] lg:w-[242px] md:w-[180px] border rounded-lg p-2 shadow-sm focus:ring-2 focus:ring-red-300"
                     {...register("amount", {
-                      required: "Expense amount is required.",
+                      //required: "Expense amount is required.",
                     })}
                   />
-                  {errors.amount && (
+                  {/*{errors.amount && (
                     <span className="text-red-500">{errors.amount.message}</span>
-                  )}
+                  )}*/}
                 </div>
               </div>
               <div className="flex gap-28 justify-start items-center">
@@ -102,7 +113,7 @@ const ExpenseUpdate = () => {
                 <div className="flex flex-col">
                   <textarea
                     type="text"
-                    defaultValue={currentExpense?.notes}
+                    //defaultValue={currentExpense?.notes}
                     placeholder="Please Enter notes"
                     className="w-[200px] lg:w-[242px] md:w-[180px] border rounded-lg p-2 shadow-sm focus:ring-2 focus:ring-red-300"
                     {...register("notes")}
@@ -123,7 +134,7 @@ const ExpenseUpdate = () => {
                   </button>
                   <button
                     type="submit"
-                    className="bg-[#C39596] items-center text-white border px-5 py-1 rounded-lg inline-flex"
+                    className="bg-regal-pink items-center text-white border px-5 py-1 rounded-lg inline-flex"
                   >
                     Update
                     {isSubmitting && (

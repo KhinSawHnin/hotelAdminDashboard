@@ -5,8 +5,17 @@ import { ImSpinner3 } from "react-icons/im";
 import NotFoundData from "../../common/components/NotFoundData";
 import PaymentCreateVoucher from "./PaymentCreateVoucher";
 import Pagination from "../../common/components/Pagination";
-import { HiOutlineCheckCircle, HiOutlineCreditCard, HiOutlineXCircle } from "react-icons/hi2";
+import {
+  HiOutlineCheckCircle,
+  HiOutlineCreditCard,
+  HiOutlineXCircle,
+} from "react-icons/hi2";
+import { HiOutlineTicket } from "react-icons/hi";
+import { useReservationDetail } from "../hooks/useReservationDetail";
+import CreateAddVoucherPopup from "./CreateAddVoucherPopup";
 const ReservationVoucherListTable = () => {
+
+  const { currentReservation } = useReservationDetail();
   const {
     financeData,
     loading,
@@ -26,19 +35,16 @@ const ReservationVoucherListTable = () => {
     currentPage: page,
     totalPages,
     totalItems,
-  } = useReservationVoucherList();
+    handleAddVoucherPopup,
+    handleAddVoucherCancel,
+    handelAddVoucher,
+    addVoucherPopup,
+  } = useReservationVoucherList(currentReservation);
+
+  
+
   const authData = JSON.parse(localStorage.getItem("authData") || "{}");
 
-  // console.log("financeData is", financeData);
-  // const filteredData = financeData?.filter((voucher) =>
-  //   status === "Paid" ? voucher.isPaid : !voucher.isPaid
-  // );
-  // console.log("financeData is", filteredData);
-  // console.log("activeStatus:", activeStatus);
-  // console.log("financeData:", financeData);
-  // console.log("selectedVouchers:", selectedVouchers);
-
-  // console.log(selectedIds);
   return (
     <>
       {/* Payment method */}
@@ -47,11 +53,11 @@ const ReservationVoucherListTable = () => {
 
         <div className="flex justify-between items-start  w-full">
           {/* Tabs */}
-         <div className="flex items-center gap-4">
-         {/* Unpaid */}
-<button
-  onClick={() => setActiveStatus("Unpaid")}
-  className={`
+          <div className="flex items-center gap-4">
+            {/* Unpaid */}
+            <button
+              onClick={() => setActiveStatus("Unpaid")}
+              className={`
     group flex items-center gap-1.5 cursor-pointer
     px-3 py-1.5
     text-sm font-bold
@@ -64,15 +70,15 @@ const ReservationVoucherListTable = () => {
         : "text-gray-500 hover:text-[#C39596]"
     }
   `}
->
-  <HiOutlineXCircle className="w-5 h-5" />
-  Unpaid
-</button>
+            >
+              <HiOutlineXCircle className="w-5 h-5" />
+              Unpaid
+            </button>
 
-{/* Paid */}
-<button
-  onClick={() => setActiveStatus("Paid")}
-  className={`
+            {/* Paid */}
+            <button
+              onClick={() => setActiveStatus("Paid")}
+              className={`
     group flex items-center gap-1.5 
     px-3 py-1.5
     text-sm font-bold cursor-pointer
@@ -85,10 +91,31 @@ const ReservationVoucherListTable = () => {
         : "text-gray-500 hover:text-emerald-600"
     }
   `}
->
-  <HiOutlineCheckCircle className="w-5 h-5" />
-  Paid
-</button>
+            >
+              <HiOutlineCheckCircle className="w-5 h-5" />
+              Paid
+            </button>
+
+            <>
+              <button
+                onClick={() => handleAddVoucherPopup(currentReservation.id)}
+                className="flex items-center gap-2 px-4 py-2 text-sm font-bold text-white bg-red-500 
+             hover:bg-red-700 transition-all duration-200 rounded-lg shadow-md  cursor-pointer
+             focus:outline-none focus:ring-2 focus:ring-red-400 focus:ring-offset-1"
+              >
+                <HiOutlineTicket className="w-5 h-5 transition-transform duration-300 group-hover:rotate-180" />
+                Add Voucher
+              </button>
+
+              {addVoucherPopup.isOpen && (
+                <CreateAddVoucherPopup
+                  handleAddVoucherCancel={handleAddVoucherCancel}
+                  handelAddVoucher={handelAddVoucher}
+                  currentReservation  = {currentReservation}
+
+                />
+              )}
+            </>
           </div>
 
           {activeStatus === "Unpaid" && (
@@ -98,7 +125,7 @@ const ReservationVoucherListTable = () => {
                   onClick={handlePaymentClick}
                   disabled={selectedIds.length === 0}
                   className="group flex items-center gap-2 px-3 py-1.5 text-sm font-bold
-        text-red-600 rounded-lg transition-all duration-200 ease-in-out cursor-pointer hover:text-[#C39596] disabled:text-gray-400 disabled:cursor-not-allowed"
+               text-red-600 rounded-lg transition-all duration-200 ease-in-out cursor-pointer hover:text-[#C39596] disabled:text-gray-400 disabled:cursor-not-allowed"
                 >
                   <HiOutlineCreditCard className="w-5 h-5 transition-transform duration-200 group-hover:scale-110" />
                   Payment
@@ -123,7 +150,7 @@ const ReservationVoucherListTable = () => {
             <table className="w-full text-sm table-auto border-collapse  rounded-lg ">
               <thead>
                 <tr className="bg-[#C51114BD] text-white text-left rounded-lg px-4 ">
-                  <th className="px-4  ">
+                  <th className="px-4">
                     {activeStatus === "Unpaid" && (
                       <input
                         type="checkbox"
@@ -142,9 +169,9 @@ const ReservationVoucherListTable = () => {
                   <th className="p-3 ">Guest Name</th>
                   <th className="p-3 ">Room No.</th>
                   <th className="p-3 ">Price</th>
-                  {activeStatus === "Unpaid" && (
-                    <th className="p-3 ">Action</th>
-                  )}
+                  <th className="p-3">
+                    {activeStatus === "Unpaid" ? "Action" : ""}
+                  </th>
                 </tr>
               </thead>
               <tbody>
@@ -159,7 +186,7 @@ const ReservationVoucherListTable = () => {
                   financeData.map((voucher, idx) => (
                     <ReservationVoucherListRow
                       voucher={voucher}
-                      key={voucher.id}
+                      key={idx}
                       idx={idx}
                       no={page * size + idx + 1}
                       selectedIds={selectedIds}

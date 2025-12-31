@@ -13,6 +13,9 @@ import { useNavigate, useParams } from "react-router-dom";
 import toast from "react-hot-toast";
 import { useState } from "react";
 import { usePopup } from "../../common/hooks/usePopup";
+import { useReservationDetail } from "./useReservationDetail";
+
+
 
 
 export const useCheckoutRoomChange = () => {
@@ -23,10 +26,14 @@ export const useCheckoutRoomChange = () => {
   const extendHourPopup = usePopup();
   const extendDayPopup = usePopup();
   const cancelPopup = usePopup();
+  const changeRoomPopup = usePopup();
+  const paymentRefundPopup = usePopup();
   const checkoutData = useSelector((state) => state.reservation.checkoutData);
   const changeRoomData = useSelector(
     (state) => state.reservation.changeRoomData
   );
+
+  const {currentReservation}=useReservationDetail();
   const [loading, setLoading] = useState(false);
   const [isCancel, setIsCancel] = useState(false);
 
@@ -58,6 +65,19 @@ export const useCheckoutRoomChange = () => {
     cancelPopup.close();
   };
 
+    const handleChangeRoomPopup = (id) => {
+    changeRoomPopup.open(id);
+  };
+  const handleChangeRoomCancel = () => {
+    changeRoomPopup.close();
+  };
+  const handlePaymentRefundPopup = () => {
+   paymentRefundPopup.open()
+  }
+  const handlePaymentReundCancel = () => {
+    paymentRefundPopup.close();
+  }
+
   //checkout
   const handleCheckout = async (checkoutTime) => {
     try {
@@ -79,14 +99,24 @@ export const useCheckoutRoomChange = () => {
 
   //change room
 
-  const handleChangeRoom = async (id, newRoomId) => {
+  const handleChangeRoom = async (data) => {
+    console.log("data is",data)
+    const { roomId, extraPrice } = data;
     try {
       setLoading(true);
-      console.log("Changing room for reservation:", id, "to room:", newRoomId);
-      const response = await dispatch(changeRoom({ id, newRoomId })).unwrap();
+       console.log(
+      "Changing room for reservation:",
+      currentReservation.id,
+      "to room:",
+      roomId,
+      "extraPrice:",
+      extraPrice
+    );
+      const response = await dispatch(changeRoom( {id: currentReservation.id, newRoomId: roomId, extraPrice })).unwrap();
       toast.success(response.message);
-      await dispatch(fetchReservationById(id));
+      await dispatch(fetchReservationById(currentReservation.id));
       navigate("/dashboard/reservation");
+      changeRoomPopup.close();
     } catch (error) {
       toast.error(error);
     } finally {
@@ -171,6 +201,12 @@ export const useCheckoutRoomChange = () => {
     cancelPopup,
     handleCancelPopup,
     handleReservationCancel,
-    isCancel
+    isCancel,
+    changeRoomPopup,
+    handleChangeRoomPopup,
+    handleChangeRoomCancel,
+    paymentRefundPopup,
+    handlePaymentRefundPopup,
+    handlePaymentReundCancel,
   };
 };

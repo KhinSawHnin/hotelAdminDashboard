@@ -7,10 +7,12 @@ import { useCheckoutRoomChange } from "../hooks/useCheckoutRoomChange";
 import { useCreateReservation } from "../hooks/useCreateReservation";
 import { BiX } from "react-icons/bi";
 import RefundPopup from "../../finance/components/RefundPopup";
-import { fetchRoomName } from "../../stores/roomSlice";
+// import { fetchRoomName } from "../../stores/roomSlice";
 import CheckoutPopup from "./CheckoutPopup";
 import ExtendHoursPopup from "./ExtendHoursPopup";
+import { MdPayments } from "react-icons/md";
 import ExtendDaysPopup from "./ExtendDaysPopup";
+import { PiHandDeposit } from "react-icons/pi";
 import {
   HiOutlineArrowsRightLeft,
   HiOutlineArrowUturnLeft,
@@ -20,16 +22,12 @@ import {
   HiOutlineXMark,
 } from "react-icons/hi2";
 import CancelReservationPopup from "./CancelReservationPopup";
+import ChangeRoomPopup from "./ChangeRoomPopup";
+import PaymentRefundPopup from "../../finance/components/PaymentRefundPopup";
 
 const ReservationDetail = () => {
-  const {
-    currentReservation,
-    showSelect,
-    closeChangeRoom,
-    handleChangeRoomClick,
-    setSelectedRoom,
-    selectedRoom,
-  } = useReservationDetail();
+  const { currentReservation, showSelect, selectedRoom, setSelectedRoom } =
+    useReservationDetail();
 
   const {
     onCheckout,
@@ -50,15 +48,21 @@ const ReservationDetail = () => {
     handleCancelPopup,
     handleReservationCancel,
     isCancel,
+    changeRoomPopup,
+    handleChangeRoomPopup,
+    handleChangeRoomCancel,
+     paymentRefundPopup,
+    handlePaymentRefundPopup,
+    handlePaymentReundCancel,
   } = useCheckoutRoomChange();
   const {
-    register,
-    roomListName,
+    
+    activeRoomList,
     watch,
     setValue,
     open,
     setOpen,
-    dispatch,
+  
     authData,
   } = useCreateReservation();
 
@@ -66,7 +70,7 @@ const ReservationDetail = () => {
   useEffect(() => {
     setSelectedRoom(roomId);
   }, [roomId]);
-  // console.log("selectedRoom:", selectedRoom);
+  // console.log("RactiveRoomList is:", activeRoomList);
 
   useEffect(() => {
     if (currentReservation?.roomDetails?.no) {
@@ -74,11 +78,21 @@ const ReservationDetail = () => {
     }
   }, [currentReservation, setValue]);
 
-  useEffect(() => {
-    if (showSelect && currentReservation?.stayType) {
-      dispatch(fetchRoomName(currentReservation.stayType));
-    }
-  }, [showSelect]);
+  // useEffect(() => {
+  //   if (showSelect && currentReservation?.stayType) {
+  //     dispatch(fetchRoomName(currentReservation.stayType));
+  //   }
+  // }, [showSelect]);
+
+  const cancelButton = currentReservation?.status === "BOOKING";
+
+  const hideActionButtons =
+  currentReservation?.status === "FINISHED" ||
+  currentReservation?.status === "CANCELED";
+
+
+
+  // console.log("currentReservation is",currentReservation.status)
 
   return (
     <div className="p-6 w-full">
@@ -100,7 +114,7 @@ const ReservationDetail = () => {
         </span>
       </div>
 
-      {authData?.response?.role !== "STAFF" && (
+      {authData?.response?.role !== "STAFF" && !hideActionButtons && (
         <div className="flex flex-col sm:flex-row sm:items-center gap-3 justify-end mb-6">
           {/* SECTION: Extend Hours + Cancel */}
           {currentReservation?.stayType === "SECTION" && (
@@ -121,21 +135,27 @@ const ReservationDetail = () => {
                 />
               )}
 
-              {/* Cancel Button */}
-              <button
-                onClick={handleCancelPopup}
-                className="group flex items-center gap-2 px-3 py-1.5 text-sm font-bold cursor-pointer
-                text-red-600 rounded-lg transition-all duration-200 ease-in-out hover:text-[#C39596]"
-              >
-                <HiOutlineXMark className="size-5 transition-transform duration-200 group-hover:rotate-90 " />
-                Cancel
-              </button>
-              {cancelPopup.isOpen && (
-                <CancelReservationPopup
-                  handleCancel={() => handleCancel(currentReservation.id)}
-                  handleReservationCancel={handleReservationCancel}
-                  isCancel={isCancel}
-                />
+           
+
+              {cancelButton && (
+                <>
+                  <button
+                    onClick={handleCancelPopup}
+                    className="group flex items-center gap-2 px-3 py-1.5 text-sm font-bold
+                  text-red-600 rounded-lg transition-all hover:text-[#C39596]"
+                  >
+                    <HiOutlineXMark className="size-5 group-hover:rotate-90" />
+                    Cancel
+                  </button>
+
+                  {cancelPopup.isOpen && (
+                    <CancelReservationPopup
+                      handleCancel={() => handleCancel(currentReservation.id)}
+                      handleReservationCancel={handleReservationCancel}
+                      isCancel={isCancel}
+                    />
+                  )}
+                </>
               )}
             </>
           )}
@@ -161,14 +181,16 @@ const ReservationDetail = () => {
               )}
 
               {/* Cancel Button */}
-              <button
-                onClick={handleCancelPopup}
-                className="group flex items-center gap-2 px-3 py-1.5 text-sm font-bold cursor-pointer
+              {cancelButton && (
+                <button
+                  onClick={handleCancelPopup}
+                  className="group flex items-center gap-2 px-3 py-1.5 text-sm font-bold cursor-pointer
                 text-red-600 rounded-lg transition-all duration-200 ease-in-out hover:text-[#C39596]"
-              >
-                <HiOutlineXMark className="size-5 transition-transform duration-200 group-hover:rotate-90 " />
-                Cancel
-              </button>
+                >
+                  <HiOutlineXMark className="size-5 transition-transform duration-200 group-hover:rotate-90 " />
+                  Cancel
+                </button>
+              )}
               {cancelPopup.isOpen && (
                 <CancelReservationPopup
                   handleCancel={() => handleCancel(currentReservation.id)}
@@ -187,58 +209,13 @@ const ReservationDetail = () => {
           deposit={currentReservation?.depositAmount}
         />
       )}
+      {
+        paymentRefundPopup.isOpen && (
+          <PaymentRefundPopup payment={currentReservation?.totalPrice} onClose={ handlePaymentReundCancel} />
+        )
+      }
 
       {/*  Popup Modal for Change Room  */}
-      {showSelect && (
-        <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50">
-          <div className="bg-white rounded-2xl shadow-2xl p-6 w-[90%] sm:w-[400px] animate-fadeIn relative">
-            {/* Close Button */}
-            <button
-              onClick={closeChangeRoom}
-              className="absolute top-3 right-3 text-gray-500 hover:text-red-500 transition"
-            >
-              <BiX className="size-6" />
-            </button>
-
-            <h2 className="text-lg font-semibold text-gray-800 mb-4 text-center ">
-              Change Room
-            </h2>
-
-            <div className="flex flex-col gap-4">
-              {/* Room Selector */}
-              <select
-                {...register("roomId", { valueAsNumber: true })}
-                value={selectedRoom ?? ""}
-                onChange={(e) => setSelectedRoom(Number(e.target.value))}
-                className="w-full h-11 rounded-lg p-2 border border-gray-300 shadow-sm focus:ring-2 focus:ring-red-400 focus:border-red-400 transition"
-              >
-                {/* <option value="">Select Room</option> */}
-                {Array.isArray(roomListName) &&
-                  roomListName.map((roomName) => (
-                    <option key={roomName.no} value={Number(roomName.no)}>
-                      {roomName.name}
-                    </option>
-                  ))}
-              </select>
-
-              {/* Confirm Button */}
-              <button
-                onClick={() =>
-                  handleChangeRoom(currentReservation?.id, selectedRoom)
-                }
-                disabled={!selectedRoom}
-                className={`w-full py-2.5 rounded-lg text-sm font-semibold text-white transition-all duration-300 shadow-md ${
-                  selectedRoom
-                    ? "bg-gradient-to-r from-red-500 to-red-600 hover:scale-[1.03]"
-                    : "bg-gray-400 cursor-not-allowed"
-                }`}
-              >
-                Confirm
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
 
       {/* Main Card */}
       <div className="space-y-4 bg-white shadow-2xl py-5 rounded-lg ">
@@ -249,7 +226,7 @@ const ReservationDetail = () => {
               <h2 className="text-base  text-red-600 border-l-4 border-red-400 pl-2 mb-4">
                 Reservation Properties
               </h2>
-              {authData?.response?.role !== "STAFF" && (
+              {authData?.response?.role !== "STAFF" &&  !hideActionButtons && (
                 <>
                   <button
                     onClick={handleCheckoutPopup}
@@ -369,26 +346,27 @@ const ReservationDetail = () => {
               <h2 className="text-base  text-red-600 border-l-4 border-red-400 pl-2 mb-4">
                 Room and Guest Properties
               </h2>
-              {authData?.response?.role !== "STAFF" && (
-                // <button
-                //   onClick={handleChangeRoomClick}
-                //   className="flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-medium
-                //    text-black border bg-white
-                //   hover:from-sky-600 hover:to-[#C39596] transition-all duration-300
-                //    shadow-md hover:shadow-lg"
-                // >
-
-                //   <HiOutlineArrowsRightLeft className="w-5 h-5" />
-                //   Change Room
-                // </button>
-                <button
-                  onClick={handleChangeRoomClick}
-                  className="group flex items-center gap-2 px-4 py-2 text-sm font-bold text-red-600  hover:text-[#C39596]
+              {authData?.response?.role !== "STAFF" && !hideActionButtons &&  (
+                <>
+                  {" "}
+                  <button
+                    onClick={()=>handleChangeRoomPopup(currentReservation.id)}
+                    className="group flex items-center gap-2 px-4 py-2 text-sm font-bold text-red-600  hover:text-[#C39596]
                          rounded-lg transition-all duration-200 ease-in-out   cursor-pointer"
-                >
-                  <HiOutlineArrowsRightLeft className="w-5 h-5 transition-transform duration-300 group-hover:rotate-180" />
-                  Change Room
-                </button>
+                  >
+                    <HiOutlineArrowsRightLeft className="w-5 h-5 transition-transform duration-300 group-hover:rotate-180" />
+                    Change Room
+                  </button>
+                  {changeRoomPopup.isOpen && changeRoomPopup.popupData === currentReservation.id &&(
+                    <ChangeRoomPopup
+                      activeRoomList={activeRoomList}
+                      handleChangeRoomCancel={handleChangeRoomCancel}
+                      handleChangeRoom={handleChangeRoom}
+                      selectedRoom={selectedRoom}
+                      currentReservation={currentReservation}
+                    />
+                  )}
+                </>
               )}
             </div>
 
@@ -432,22 +410,15 @@ const ReservationDetail = () => {
                 );
               })}
             </div>
+            
+            
 
-            <div className="mt-7">
+            <div className="mt-5">
               <div className="flex  justify-between gap-3 items-center">
                 <h2 className="text-base  text-red-600 border-l-4 border-red-400 pl-2 mb-4">
                   Payment
                 </h2>
-                {authData?.response?.role !== "STAFF" && (
-                  <button
-                    onClick={() => setOpen(true)}
-                    className="group flex items-center gap-2 px-3 py-1.5 cursor-pointer
-                    text-sm font-bold text-sky-600 rounded-lg transition-all duration-200 ease-in-out hover:text-[#C39596]"
-                  >
-                    <HiOutlineArrowUturnLeft className="w-5 h-5 transition-transform duration-200 group-hover:-rotate-12" />
-                    Refund
-                  </button>
-                )}
+                
               </div>
 
               <div className="space-y-4">
@@ -508,6 +479,34 @@ const ReservationDetail = () => {
                   );
                 })}
               </div>
+            </div>
+            <div className="py-5">
+              <div className="flex  justify-between gap-3 items-center">
+                <h2 className="text-base  text-red-600 border-l-4 border-red-400 pl-2 mb-4">Refund</h2>
+                <div className="flex gap-4 items-center">
+                {authData?.response?.role !== "STAFF" && (
+                  <button
+                    onClick={() => setOpen(true)}
+                    className="group flex items-center gap-2 px-3 py-1.5 cursor-pointer
+                    text-sm font-bold text-sky-600 rounded-lg transition-all duration-200 ease-in-out hover:text-regal-pink"
+                  >
+                    <PiHandDeposit className="w-5 h-5 transition-transform duration-200 group-hover:-rotate-12" />
+                    Deposit Refund
+                  </button>
+                )}
+                {authData?.response?.role !== "STAFF" && (
+                  <button
+                    onClick={handlePaymentRefundPopup}
+                    className="group flex items-center gap-2 px-3 py-1.5 cursor-pointer
+                    text-sm font-bold text-orange-600 rounded-lg transition-all duration-200 ease-in-out hover:text-regal-pink"
+                  >
+                    <MdPayments  className="w-5 h-5 transition-transform duration-200 group-hover:-rotate-12" />
+                    Payment Refund
+                  </button>
+                  )}
+                  </div>
+              </div>
+             
             </div>
           </div>
         </div>

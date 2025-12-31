@@ -3,7 +3,7 @@ import ExpenseEditPage from "../finance/pages/ExpenseEditPage";
 import ExpensesPage from "../finance/pages/ExpensesPage";
 import PaymentListPage from "../finance/pages/PaymentListPage";
 import RefundPage from "../finance/pages/RefundPage";
-
+import ExpenseDetailPage from "../finance/pages/ExpenseDetailPage";
 
 
 const financeRoute=[
@@ -14,6 +14,10 @@ const financeRoute=[
      {
         path:"balance_expenses",
         element:<ExpensesPage/>
+    },
+    {
+        path: "balance_expenseDetail/:id",
+        element:<ExpenseDetailPage/>
     },
     {
         path:"balance_expenseEdit/:id",

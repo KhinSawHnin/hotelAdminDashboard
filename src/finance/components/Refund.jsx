@@ -13,8 +13,8 @@ const Refund = () => {
   }=useRefund();
  
   return (
-   <>
-         <h2 className=" text-xl font-semibold text-[#C51114BD] p-5">
+   <div className='px-8'>
+         <h2 className=" text-xl font-semibold text-[#C51114BD] py-5">
            Refund List
          </h2>
          <div className="overflow-x-auto shadow-md rounded max-w-full p-4 bg-white my-4">
@@ -67,7 +67,7 @@ const Refund = () => {
           handlePageChange={setPage} // page click handler
         />
       </div>
-               </>
+               </div>
   )
 }
 
