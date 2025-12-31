@@ -9,7 +9,7 @@ import { Chart as ChartJS, ArcElement, Tooltip, Legend } from "chart.js";
 import { changeRoomStatus } from "../../stores/roomSlice";
 ChartJS.register(ArcElement, Tooltip, Legend);
 const Dashboard = () => {
-  const { dashboardList, loading, data, options, handleChangeRoom,changeRoomPopup,roomPopup } = useDashboard();
+  const { dashboardList, loading, data, options, changeRoomPopup,roomPopup } = useDashboard();
   console.log("dashboard", dashboardList);
   const floors = {
     fourth: "4th Floor",
@@ -97,7 +97,7 @@ const Dashboard = () => {
                           {r.no}
                         </button>
                         {roomPopup.isOpen && (<ChangeRoomPopup status={r.currentStatus} id={r.no}
-                         handleChange={handleChangeRoom} close={roomPopup.close}/>)}
+                         close={roomPopup.close}/>)}
                         </div>
                         // </Link>
                       );

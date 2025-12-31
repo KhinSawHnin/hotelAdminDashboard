@@ -65,7 +65,7 @@ export const fetchExpenseById =createAsyncThunk(
       const response =await axios.get(`${expenseUrl}/detail/${id}`,{
         headers:getAuthHeader()
       })
-      console.log("response expense",response.data)
+      
       return response.data;
     }catch(err){
       return rejectWithValue(err);

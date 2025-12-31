@@ -6,6 +6,7 @@ import { BiEdit, BiTrash } from "react-icons/bi";
 import Pagination from "../../common/components/Pagination";
 import { Link } from "react-router-dom";
 import DeletePopup from "../../common/components/DeletePopup";
+import { TbListDetails } from "react-icons/tb";
 const Expenses = () => {
   const {
     expenses,
@@ -59,9 +60,15 @@ const Expenses = () => {
                       <td className="p-4 ">{expense.title}</td>
                       <td className="p-4 ">{expense.type}</td>
                       <td className="p-4 ">{expense.amount}</td>
-                       <td className="p-4 ">{expense.notes}</td>
+                       <td className="p-4 w-32 line-clamp-2">{expense.notes}</td>
                        <td className="p-4 ">
                         <div className="flex gap-4">
+                           <Link
+                          to={`/dashboard/balance_expenseDetail/${expense.id}`}
+                          className="hover:scale-110 transition-transform duration-150"
+                        >
+                          <TbListDetails className="size-5 text-yellow-600" />
+                        </Link>
                         <Link to={`/dashboard/balance_expenseEdit/${expense.id}`}><BiEdit className="size-5 text-blue-600" /></Link>
 
                         <button type="button"  onClick={handleDeletePopup}><BiTrash className="size-5 text-red-600" /></button>
