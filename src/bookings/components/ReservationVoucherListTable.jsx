@@ -13,6 +13,7 @@ import {
 import { HiOutlineTicket } from "react-icons/hi";
 import { useReservationDetail } from "../hooks/useReservationDetail";
 import CreateAddVoucherPopup from "./CreateAddVoucherPopup";
+import { useEditVoucher } from "../hooks/useEditVoucher";
 const ReservationVoucherListTable = () => {
   const { currentReservation,hideActionButtons } = useReservationDetail();
   const {
@@ -41,6 +42,15 @@ const ReservationVoucherListTable = () => {
   } = useReservationVoucherList(currentReservation);
 
   const authData = JSON.parse(localStorage.getItem("authData") || "{}");
+
+  const {
+    handleUpdateVoucher,
+    handleUpdateVoucherPopup,
+    handleUpdateVoucherCancel,
+    updateVoucherPopup,
+     register,
+    handleSubmit,
+  }=useEditVoucher();
 
   return (
     <>
@@ -100,6 +110,8 @@ const ReservationVoucherListTable = () => {
                   handleAddVoucherCancel={handleAddVoucherCancel}
                   handelAddVoucher={handelAddVoucher}
                   currentReservation={currentReservation}
+                   register={register}
+                   handleSubmit={handleSubmit}
                 />
               )}
             </>
@@ -182,6 +194,12 @@ const ReservationVoucherListTable = () => {
                       handleCheckboxChange={handleCheckboxChange}
                       activeStatus={activeStatus}
                       authData={authData}
+                      handleUpdateVoucherPopup={handleUpdateVoucherPopup}
+                      currentReservation={currentReservation}
+                      updateVoucherPopup={updateVoucherPopup}
+                      handleUpdateVoucher={handleUpdateVoucher}
+                      handleUpdateVoucherCancel={handleUpdateVoucherCancel}
+                     
                     />
                   ))
                 ) : (

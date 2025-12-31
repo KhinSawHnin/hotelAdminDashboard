@@ -94,7 +94,7 @@ export const useCheckoutRoomChange = () => {
   //change room
 
   const handleChangeRoom = async (data) => {
-    console.log("data is",data)
+    // console.log("data is",data)
     const { roomId, extraPrice } = data;
     try {
       setLoading(true);
