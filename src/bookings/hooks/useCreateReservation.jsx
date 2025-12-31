@@ -4,7 +4,9 @@ import { useForm, useFieldArray } from "react-hook-form";
 import { useNavigate } from "react-router-dom";
 
 import { createReservation } from "../../stores/reservationSlice";
-import { fetchRoomName } from "../../stores/roomSlice";
+import { fetchRoomNameList } from "../../stores/roomSlice";
+import { fetchRoomNameDouble } from "../../stores/roomSlice";
+
 import { getDateTime } from "../../utils/date";
 import { useGuestList } from "../../guests/hooks/useGuestList";
 
@@ -22,6 +24,7 @@ const getGuestLimit = (basePrice) => {
   if (!PRICE_RULES[basePrice]) return 1;
   return Object.keys(PRICE_RULES[basePrice]).length;
 };
+
 // console.log(getGuestLimit(48000));
 // console.log(getGuestLimit("48000"));
 // --- Price calculation helper ---
@@ -32,6 +35,20 @@ export const calculatePrice = (basePrice, guestCount = 1, discount = 0) => {
 
   const price = rules ? rules[numericGuests] ?? numericBase : numericBase;
   return Math.max(0, price - Number(discount || 0));
+};
+
+//Day Count
+
+const getStayDays = (checkIn, checkOut) => {
+  if (!checkIn || !checkOut) return 1;
+
+  const start = new Date(checkIn);
+  const end = new Date(checkOut);
+
+  const diffMs = end.getTime() - start.getTime();
+  const diffDays = Math.ceil(diffMs / (1000 * 60 * 60 * 24));
+
+  return diffDays > 0 ? diffDays : 1;
 };
 
 export const useCreateReservation = (onSuccess) => {
@@ -50,10 +67,11 @@ export const useCreateReservation = (onSuccess) => {
   } = useForm({
     defaultValues: {
       roomId: "",
+      checkOutDateTime: "",
       contacts: [],
-      discountAmount: 0,
+      discount: 0,
       noOfGuests: 1,
-      pricePerNight: 0,
+      price: 0,
     },
   });
 
@@ -66,25 +84,32 @@ export const useCreateReservation = (onSuccess) => {
   // const [showCreateGuestBtn, setShowCreateGuestBtn] = useState(false);
   const [showSelect, setShowSelect] = useState(false);
   const { guestData } = useGuestList();
-  const { roomListName } = useSelector((state) => state.room);
- 
 
   // --- Watched fields ---
-  const roomType = watch("stayType");
+  const stayType = watch("stayType");
+  // const roomType = watch("roomType");
   const guestName = watch("guestName");
   const guestNrc = watch("guestNrc");
   const guestCount = watch("noOfGuests");
   const roomId = watch("roomId");
-  const discountAmount = watch("discountAmount") || 0;
+  const discount = watch("discount") || 0;
+  const checkInDateTime = watch("checkInDateTime");
+  const checkOutDateTime = watch("checkOutDateTime");
 
-  // --- Effects ---
+  const isSection = stayType === "SECTION";
 
-  // Fetch room list when roomType changes
   useEffect(() => {
-    if (roomType) {
-      dispatch(fetchRoomName(roomType));
-    }
-  }, [roomType, dispatch]);
+    dispatch(fetchRoomNameList());
+    dispatch(fetchRoomNameDouble());
+  }, [dispatch]);
+  const { roomListNameList, roomListNameDouble } = useSelector(
+    (state) => state.room
+  );
+
+  const activeRoomList =
+    stayType === "SECTION" ? roomListNameDouble : roomListNameList;
+
+  // console.log("room list is", activeRoomList);
 
   // Dynamic guest existence message
   useEffect(() => {
@@ -107,35 +132,51 @@ export const useCreateReservation = (onSuccess) => {
 
   // Automatically calculate price based on selected room, guest count, and discount
   useEffect(() => {
-    if (!roomListName || !roomListName.length) return;
+    if (!activeRoomList?.length) return;
+    if (isSection) return;
+    // if (!roomListName || !roomListName.length) return;
 
     const id = Number(roomId);
     const guests = Number(guestCount) || 1;
 
     if (!id) {
-      setValue("pricePerNight", 0);
+      setValue("price", 0);
       return;
     }
 
-    const selectedRoom = roomListName.find((r) => Number(r.no) === id);
+    const selectedRoom = activeRoomList.find((r) => Number(r.no) === id);
     if (!selectedRoom) {
-      setValue("pricePerNight", 0);
+      setValue("price", 0);
       return;
     }
 
     // Use API base price + PRICE_RULES adjustment
     const basePrice = selectedRoom.price;
-    const finalPrice = calculatePrice(basePrice, guests, discountAmount);
-    setValue("pricePerNight", finalPrice);
-  }, [roomId, guestCount, discountAmount, roomListName, setValue]);
+    const finalPrice = calculatePrice(basePrice, guests, discount);
+    const days = isSection ? 1 : getStayDays(checkInDateTime, checkOutDateTime);
+    setValue("price", finalPrice * days);
+  }, [
+    roomId,
+    guestCount,
+    discount,
+    activeRoomList,
+    isSection,
+    setValue,
+  ]);
 
   const handleNewReservation = async (data) => {
+    
     try {
       const payload = {
         ...data,
-        checkInTime: getDateTime(data.checkInTime),
-        pricePerNight: parseInt(data.pricePerNight || 0, 10),
-        depositAmount: parseInt(data.depositAmount || 0, 10),
+        checkInDateTime: getDateTime(data.checkInDateTime),
+        // checkOutDateTime: getDateTime(data.checkOutDateTime),
+        checkOutDateTime:
+          data.checkOutDateTime === ""
+            ? null
+            : getDateTime(data.checkOutDateTime),
+        price: parseInt(data.price || 0, 10),
+        deposit: parseInt(data.deposit || 0, 10),
         noOfGuests: parseInt(data.noOfGuests || 1, 10),
         roomId: parseInt(data.roomId || 0, 10),
       };
@@ -156,7 +197,7 @@ export const useCreateReservation = (onSuccess) => {
     isSubmitting,
     errors,
     handleSubmit,
-    roomListName,
+    activeRoomList,
     control,
     message,
     navigate,
@@ -172,9 +213,8 @@ export const useCreateReservation = (onSuccess) => {
     authData,
     dispatch,
     getGuestLimit,
+    isSection,
   };
 };
 
 //API response မှာရှိတဲ့ price ကို base price အနေနဲ့သုံးပြီး
-
-// PRICE_RULES အရ guest count adjustment ကို dynamic လုပ်ပြီး

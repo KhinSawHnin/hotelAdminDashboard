@@ -28,9 +28,7 @@ const GuestListRow = ({
       <td className="p-3 text-nowrap">{guest.phone || "None"}</td>
 
       <td className="p-3 text-nowrap">{guest.nrc || "None"}</td>
-      <td className="p-3 text-nowrap">
-        {guest.occupation || "None"}
-      </td>
+      <td className="p-3 text-nowrap">{guest.occupation || "None"}</td>
 
       <td className="p-3 text-nowrap">{guest.passport || "None"}</td>
       <td className="p-3  text-nowrap ">
@@ -64,18 +62,21 @@ const GuestListRow = ({
         )}
         {authData.response.role !== "STAFF" && (
           <>
-          <button
-            onClick={handleDeletePopup}
-            className="hover:scale-110 transition-transform duration-150"
-          >
-            <BiTrash className="size-5 text-red-600" />
-          </button>
-          {deletePopup.isOpen &&(
-            <DeletePopup handleDelete={()=>handleDelete(guest.id)}
-            handleDeleteCancel={handleDeleteCancel}
-            isDeleting={isDeleting}
-             />
-          )}
+            <button
+              onClick={() => handleDeletePopup(guest.id)}
+              className="hover:scale-110 transition-transform duration-150"
+            >
+              <BiTrash className="size-5 text-red-600" />
+            </button>
+            {deletePopup.isOpen && deletePopup.popupData === guest.id && (
+              <>
+                <DeletePopup
+                  handleDelete={() => handleDelete(guest.id)}
+                  handleDeleteCancel={handleDeleteCancel}
+                  isDeleting={isDeleting}
+                />
+              </>
+            )}
           </>
         )}
       </td>

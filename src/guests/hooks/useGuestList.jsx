@@ -19,7 +19,7 @@ export const useGuestList = () => {
   const searchRef = useRef();
   const deletePopup=usePopup();
    const authData = JSON.parse(localStorage.getItem("authData") || "{}");
-  const { guestData, loading, error, totalPages, totalItems ,currentPage} = useSelector(
+  const { guestData, loading, error, totalPages, totalItems } = useSelector(
     (state) => state.guest
   );
 
@@ -30,8 +30,10 @@ export const useGuestList = () => {
   const [page, setPage] = useState(0);
   const [size, setSize] = useState(10); 
 
-    const handleDeletePopup=()=>{
-    deletePopup.open();
+
+    const handleDeletePopup=(id)=>{
+      //  console.log("Opening DeletePopup for id:", id);
+    deletePopup.open(id);
   }
   const handleDeleteCancel=()=>{
     deletePopup.close();
@@ -44,7 +46,7 @@ export const useGuestList = () => {
     try {
       setIsDeleting(true);
       await dispatch(deleteGuest(guestId)).unwrap();
-      dispatch(fetchGuest({ page: currentPage - 1, size: 10 }));
+      dispatch(fetchGuest({ page: 0, size: 12 }));
       deletePopup.close();
     } catch (error) {
       console.error("Delete failed:", error);
@@ -59,25 +61,29 @@ export const useGuestList = () => {
 
   //for search
 
-  useEffect(() => {
-    const searchQuery = params.get("query") || "";
-    if (searchQuery) {
-      dispatch(searchGuest({ query: searchQuery }));
-    } else {
-      dispatch(fetchGuest({}));
-    }
-  }, [params, dispatch]);
-
-  const handleSearchInput = debounce((e) => {
+    const handleSearchInput = debounce((e) => {
     const value = e.target.value;
     if (value) {
       setParams({ query: value });
+
       setFetchUrl(`${guestUrl}/search/?query=${value}`);
+      setPage(0);
     } else {
       setParams({});
       setFetchUrl(`${guestUrl}`);
     }
   }, 1500);
+
+
+  useEffect(() => {
+    const searchQuery = params.get("query") || "";
+    if (searchQuery) {
+      dispatch(searchGuest({page,size, query: searchQuery }));
+    } else {
+      dispatch(fetchGuest({ page, size}));
+    }
+  }, [params, page, size, dispatch]);
+
 
   
   const handleInputChange = (e) => {
@@ -92,9 +98,16 @@ export const useGuestList = () => {
       searchRef.current.value = "";
     }
     setParams({});
-    setFetchUrl(`${guestUrl}`);
+     setPage(0)
+    setFetchUrl(`${guestUrl}/list`);
    
   };
+
+  
+    useEffect(() => {
+      dispatch(fetchGuest({ page, size }));
+    }, [dispatch,page, size]);
+
   return {
     guestData,
     loading,

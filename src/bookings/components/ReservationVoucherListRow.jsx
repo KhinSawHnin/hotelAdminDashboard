@@ -3,7 +3,7 @@ import { formatCreatedAt } from '../../utils/date';
 import { Link } from 'react-router-dom';
 import { BiEdit, BiTrash } from 'react-icons/bi';
 
-const ReservationVoucherListRow = ({ voucher, selectedIds, handleCheckboxChange, isDeleting, activeStatus, no,
+const ReservationVoucherListRow = ({ voucher, selectedIds, handleCheckboxChange,  activeStatus, no,
   authData
 }) => {
   return (
@@ -14,7 +14,7 @@ const ReservationVoucherListRow = ({ voucher, selectedIds, handleCheckboxChange,
           <input
             type="checkbox"
              checked={selectedIds.includes(voucher.voucherNo)}
-          onChange={() => handleCheckboxChange(voucher.voucherNo)}
+             onChange={() => handleCheckboxChange(voucher.voucherNo)}
           />
             )}
         </td>
@@ -31,34 +31,14 @@ const ReservationVoucherListRow = ({ voucher, selectedIds, handleCheckboxChange,
          <td className="p-4 ">{voucher.price || "None"}</td>
    
          <td className="p-4  flex gap-4">
-        {activeStatus === "Unpaid" && (
+        {activeStatus === "Unpaid" &&(
           <Link
             to={authData.response.role !== "STAFF" ? `/dashboard/voucher_edit/${voucher.id}` : "#"}
             className="hover:scale-110 transition-transform duration-150"
           >
             <BiEdit className="size-5 text-blue-600" />
           </Link>)}
-           {/*{activeStatus === "Paid" && (
-           <button
-            //  onClick={() => {
-            //    handleDelete(voucher.id);
-            //  }}
-             className="hover:scale-110 transition-transform duration-150"
-           >
-             {/* <BiTrash className="size-6 text-red-600" /> */}
-              
-        {/*<div className="flex items-center gap-3">
-               {isDeleting ? (
-                 <l-bouncy size="20" speed="1.75" color="red"></l-bouncy>
-               ) : (
-                 <>
-                   <BiTrash className="size-5 text-red-600" />
-                 </>
-               )}
-             </div>*/}
-            
-           {/*</button>
-             )}*/}
+          
          </td>
        </tr>
   )

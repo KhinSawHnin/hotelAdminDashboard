@@ -4,19 +4,21 @@ import CustomerRecordRow from './CustomerRecordRow';
 import { ImSpinner3 } from 'react-icons/im';
 import NotFoundData from "../../common/components/NotFoundData";
 import Pagination from '../../common/components/Pagination';
+import { useGuestRecords } from '../hooks/useGuestRecords';
 
 const CustomerRecords = () => {
   const { 
-    currentGuestData,
     loading,
-    error,
-    totalPages,
     totalItems,
+    totalPages,
     setPage,
     size,
     setSize,
     currentPage:page,
-  }=useCurrentGuestList();
+    recordGuestData,
+    
+  }=useGuestRecords();
+
  
   return (
     <>
@@ -40,15 +42,15 @@ const CustomerRecords = () => {
                   <ImSpinner3 className="size-12 animate-spin mx-auto text-[#C51114BD]" />
                 </td>
               </tr>
-            ) : currentGuestData?.length === 0 ? (
+            ) : recordGuestData?.length === 0 ? (
               <tr>
                 <td colSpan="11" className="py-5 text-center text-[#C51114BD]">
                   <NotFoundData />
                 </td>
               </tr>
             ) : (
-              Array.isArray(currentGuestData) &&
-              currentGuestData.map((currentGuest, idx) => (
+              Array.isArray(recordGuestData) &&
+              recordGuestData.map((currentGuest, idx) => (
                 <CustomerRecordRow
                  currentGuest={currentGuest}
                   key={currentGuest.id}

@@ -49,3 +49,18 @@ export function getDateTime(dateString) {
       return `${year}-${month}-${day}T${hours}:${minutes}:00`;
   }
   
+
+  export const formatDateTime12Hour = (isoString) => {
+  const date = new Date(isoString);
+
+  const datePart = date.toISOString().split("T")[0]; // YYYY-MM-DD
+
+  const timePart = date.toLocaleTimeString("en-US", {
+    hour: "2-digit",
+    minute: "2-digit",
+    second: "2-digit",
+    hour12: true,
+  });
+
+  return `${datePart} ${timePart}`;
+};
