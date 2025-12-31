@@ -7,7 +7,6 @@ const ChangeRoomPopup = ({
   handleChangeRoomCancel,
   activeRoomList,
   handleChangeRoom,
-  selectedRoom,
   currentReservation,
 }) => {
   const {

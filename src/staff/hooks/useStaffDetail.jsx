@@ -3,12 +3,28 @@ import { useDispatch, useSelector } from "react-redux";
 import { useParams } from "react-router-dom";
 import { fetchStaffById, toggleStaffEnabled } from "../../stores/staffSlice";
 import toast from "react-hot-toast";
+import { usePopup } from "../../common/hooks/usePopup";
+import { useForm } from "react-hook-form";
 
 export const useStaffDetail = () => {
   const { id } = useParams();
   const dispatch = useDispatch();
 
+
+   const changePasswordPopup = usePopup();
+   
+  
+
   const currentStaff = useSelector((state) => state.staff?.currentStaff);
+const authData = JSON.parse(localStorage.getItem("authData") || "{}");
+
+const {
+    register,
+    handleSubmit,
+    formState: { isSubmitting, errors },
+    reset,
+  } = useForm();
+
 
   useEffect(() => {
     dispatch(fetchStaffById(id));
@@ -41,9 +57,24 @@ export const useStaffDetail = () => {
     }
   };
 
+
+    const handleChangePasswordPopup = (id) => {
+      changePasswordPopup.open(id);
+    };
+    const handleChangePasswordCancel = () => {
+      changePasswordPopup.close();
+    };
+  
+
   return {
     currentStaff,
     handleToggleEnable,
     toggled,
+    authData,
+    handleChangePasswordPopup,
+    handleChangePasswordCancel,
+    changePasswordPopup,
+     register,
+    handleSubmit,
   };
 };
