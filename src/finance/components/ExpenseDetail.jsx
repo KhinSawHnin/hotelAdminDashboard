@@ -22,23 +22,23 @@ const ExpenseDetail = () => {
           </div>
         <div className="flex flex-col text-lg gap-6 divide-gray-600 p-5">
           <div className="flex items-center gap-4">
-            <h3 className="">Expense Date</h3>
+            <h3 className="w-1/5">Expense Date</h3>
             <p className="font-semibold">{currentExpense?.date}</p>
           </div>
           <div className="flex items-center gap-4">
-            <h3 className="">Expense title</h3>
+            <h3 className="w-1/5">Expense title</h3>
             <p className="font-semibold">{currentExpense?.title}</p>
           </div>
           <div className="flex items-center gap-4">
-            <h3 className="">Expense type</h3>
+            <h3 className="w-1/5">Expense type</h3>
             <p className="font-semibold">{currentExpense?.type}</p>
           </div>
            <div className="flex items-center gap-4">
-            <h3 className="">Expense Amount</h3>
+            <h3 className="w-1/5">Expense Amount</h3>
             <p className="font-semibold">{currentExpense?.amount}</p>
           </div>
-          <div className="flex flex-col gap-2">
-            <h3 className="">Notes</h3>
+          <div className="flex  items-center gap-4">
+            <h3 className="w-1/5">Notes</h3>
             <p className="font-semibold">{currentExpense?.notes}</p>
           </div>
       </div>
