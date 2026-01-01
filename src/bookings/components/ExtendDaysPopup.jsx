@@ -20,8 +20,8 @@ const ExtendDaysPopup = ({ handleExtendDays, handleExtendDateCancel }) => {
           {/* Header */}
           <div className="flex justify-between items-center px-4 py-3 border-b">
             <h1 className="font-semibold text-xl">Extend Hours</h1>
-            <button onClick={handleExtendDateCancel}>
-              <RxCross2 size={24} />
+            <button onClick={handleExtendDateCancel} className="cursor-pointer">
+              <RxCross2 size={24} className="hover:text-red-500"/>
             </button>
           </div>
 
@@ -53,13 +53,13 @@ const ExtendDaysPopup = ({ handleExtendDays, handleExtendDateCancel }) => {
               <button
                 type="button"
                 onClick={handleExtendDateCancel}
-                className="bg-white text-[#C39596] border px-5 py-2 rounded-lg font-semibold hover:bg-[#C39596] hover:text-white transition-all duration-300"
+            className="px-4 py-2 border text-[#C39596] focus:ring-[#C39596] focus:border-[#C39596] cursor-pointer rounded-lg hover:bg-[#C39596] hover:text-white"
               >
                 Cancel
               </button>
               <button
                 type="submit"
-                className="bg-[#C39596] text-white px-5 py-2 rounded-lg font-semibold shadow hover:shadow-lg transform hover:scale-105 transition-all duration-300"
+               className="px-4 py-2 inline-flex items-center border text-white bg-[var(--color-regal-pink)] focus:ring-red-700 focus:border-red-500 rounded-lg hover:bg-red-700"
               >
                 Save
               </button>

@@ -108,7 +108,7 @@ const StaffEdit = () => {
           </div>
 
           {/* Password*/}
-          <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4  md:gap-20 lg:gap-4 xl:gap-4">
+          {/* <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4  md:gap-20 lg:gap-4 xl:gap-4">
             <label className="w-full sm:w-32 lg:w-14 xl:w-28 md:w-36 text-gray-700">
               Password
             </label>
@@ -123,6 +123,26 @@ const StaffEdit = () => {
               {errors.password && (
                 <span className="text-red-500 text-xs mt-1 sm:mt-0">
                   {errors.password.message}
+                </span>
+              )}
+            </div>
+          </div> */}
+            {/* NRC */}
+          <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4  md:gap-20 lg:gap-4 xl:gap-4">
+            <label className="w-full sm:w-32 lg:w-14 xl:w-28 md:w-36 text-gray-700">
+              NRC
+            </label>
+            <div className="flex flex-col">
+              <input
+                type="text"
+                {...register("nrc", { required: "NRC is required" })}
+                defaultValue={currentStaff?.nrc}
+                placeholder="Please Enter nrc"
+                className="w-[200px] lg:w-[200px]  md:w-[250px] xl:w-[250px]  border rounded-lg p-2 shadow-sm focus:ring-2 focus:ring-red-300"
+              />
+              {errors.nrc && (
+                <span className="text-red-500 text-xs mt-1 sm:mt-0">
+                  {errors.nrc.message}
                 </span>
               )}
             </div>
@@ -258,26 +278,7 @@ const StaffEdit = () => {
             </div>
           </div>
 
-          {/* NRC */}
-          <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4  md:gap-20 lg:gap-4 xl:gap-4">
-            <label className="w-full sm:w-32 lg:w-14 xl:w-28 md:w-36 text-gray-700">
-              NRC
-            </label>
-            <div className="flex flex-col">
-              <input
-                type="text"
-                {...register("nrc", { required: "NRC is required" })}
-                defaultValue={currentStaff?.nrc}
-                placeholder="Please Enter nrc"
-                className="w-[200px] lg:w-[200px]  md:w-[250px] xl:w-[250px]  border rounded-lg p-2 shadow-sm focus:ring-2 focus:ring-red-300"
-              />
-              {errors.nrc && (
-                <span className="text-red-500 text-xs mt-1 sm:mt-0">
-                  {errors.nrc.message}
-                </span>
-              )}
-            </div>
-          </div>
+        
           {/* Joined Date */}
           <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4  md:gap-20 lg:gap-4 xl:gap-4">
             <label className="w-full sm:w-32 lg:w-14 xl:w-28 md:w-36  text-gray-700">
