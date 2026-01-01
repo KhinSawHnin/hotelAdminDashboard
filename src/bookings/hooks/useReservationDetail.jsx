@@ -28,20 +28,11 @@ export const useReservationDetail = () => {
     
 
 
-  // const handleChangeRoomClick = async () => {
-  //   const currentRoom = currentReservation?.roomDetails?.no;
-  //   setShowSelect(true);
-  //   setSelectedRoom(currentRoom);
-  //   setValue("roomId", currentRoom);
-  //   // await dispatch(fetchRoomName(currentReservation?.stayType)).unwrap(); // fetch every open
-  // };
+  const cancelButton = currentReservation?.status === "BOOKING";
 
-  // const closeChangeRoom = () => {
-  //   const originalRoom = currentReservation?.roomDetails?.no ?? null;
-  //   setShowSelect(false);
-  //   setSelectedRoom(originalRoom);
-  //   setValue("roomId", originalRoom);
-  // };
+  const hideActionButtons =
+  currentReservation?.status === "FINISHED" ||
+  currentReservation?.status === "CANCELED";
 
   useEffect(() => {
     if (currentReservation?.roomDetails?.no) {
@@ -54,5 +45,8 @@ export const useReservationDetail = () => {
     showSelect,
     selectedRoom,
     setSelectedRoom,
+    cancelButton,
+    hideActionButtons
+    
   };
 };

@@ -1,12 +1,11 @@
 import React from "react";
 import { useForm } from "react-hook-form";
-import { BiX } from "react-icons/bi";
+
+import { RxCross2 } from "react-icons/rx";
 
 const CreateAddVoucherPopup = ({
   handleAddVoucherCancel,
   handelAddVoucher,
-  
-
 }) => {
   const {
     register,
@@ -29,28 +28,26 @@ const CreateAddVoucherPopup = ({
 
   return (
     <>
-      <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50">
-        <div className="bg-white rounded-2xl shadow-2xl p-6 w-[90%] sm:w-[400px] animate-fadeIn relative">
-          {/* Close Button */}
-          <button
-            onClick={handleAddVoucherCancel}
-            className="absolute top-3 right-3 text-gray-500 hover:text-red-500 transition cursor-pointer"
-          >
-            <BiX className="size-6" />
-          </button>
-
-          <h2 className="text-lg font-semibold text-gray-800 mb-4 text-center ">
-            Create Add Voucher
-          </h2>
+      <div className="fixed inset-0  flex items-center justify-center bg-black/50 z-50">
+        {/* Modal Box */}
+        <div className="bg-white w-[450px] rounded-xl shadow-2xl overflow-hidden animate-fadeIn">
+          {/* Header */}
+          <div className="flex justify-between items-center px-4 py-3 border-b">
+            <h1 className="font-semibold text-xl"> Create Add Voucher</h1>
+            <button onClick={handleAddVoucherCancel} className="cursor-pointer">
+              <RxCross2 size={24} className="hover:text-red-500" />
+            </button>
+          </div>
 
           <form onSubmit={handleSubmit(handelAddVoucher)}>
             {/* Voucher Type */}
-            <div className="flex flex-col gap-4">
-              <div className="flex flex-col sm:flex-row sm:items-center gap-4">
-                <label className="w-40 text-gray-700">Type</label>
+           
+               <div className="flex justify-between items-center p-5">
+                <label className="font-semibold">Type</label>
+                <div className="flex flex-col w-[200px]">
                 <select
                   {...register("type")}
-                  className="w-[225px] h-11 rounded-lg p-2 shadow-md border border-gray-200 focus:ring-2 focus:ring-red-300"
+                  className="w-[202px] h-11   rounded-lg p-2 shadow-md border border-gray-200 focus:ring-2 focus:ring-red-300"
                 >
                   {VOUCHER_TYPES.map((type) => (
                     <option key={type} value={type}>
@@ -59,9 +56,10 @@ const CreateAddVoucherPopup = ({
                   ))}
                 </select>
               </div>
+              </div>
 
-              <div className="flex flex-col sm:flex-row sm:items-center gap-4 ">
-                <label className="w-40 text-gray-700">Price</label>
+               <div className="flex justify-between items-center p-5">
+                <label className="font-semibold">Price</label>
                 <input
                   type="number"
                   {...register("price", { valueAsNumber: true })}
@@ -70,12 +68,12 @@ const CreateAddVoucherPopup = ({
                 />
               </div>
 
-              <div className="flex flex-col sm:flex-row sm:items-start gap-4">
-                <label className="w-40 text-gray-700">Notes</label>
+              <div className="flex justify-between items-center p-5">
+                <label className="font-semibold">Notes</label>
                 <textarea
                   {...register("notes")}
                   rows={3}
-                  className="w-full sm:w-[225px] rounded-lg p-2 shadow-md border border-gray-200 focus:ring-2 focus:ring-red-300"
+                  className="w-[202px] rounded-lg p-2 shadow-md border border-gray-200 focus:ring-2 focus:ring-red-300"
                   placeholder="Add notes..."
                 />
               </div>
@@ -83,19 +81,19 @@ const CreateAddVoucherPopup = ({
               <div className="flex justify-end gap-4 px-5 py-5">
                 <button
                   type="button"
-                    onClick={handleAddVoucherCancel}
-                  className="bg-white text-[#C39596] border px-5 py-2 rounded-lg font-semibold hover:bg-[#C39596] hover:text-white transition-all duration-300"
+                  onClick={handleAddVoucherCancel}
+                className="px-4 py-2 border text-[#C39596] focus:ring-[#C39596] focus:border-[#C39596] cursor-pointer rounded-lg hover:bg-[#C39596] hover:text-white"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="bg-[#C39596] text-white px-5 py-2 rounded-lg font-semibold shadow hover:shadow-lg transform hover:scale-105 transition-all duration-300"
+               className="px-4 py-2 inline-flex items-center border text-white bg-[var(--color-regal-pink)] focus:ring-red-700 focus:border-red-500 rounded-lg hover:bg-red-700"
                 >
                   Add Voucher
                 </button>
               </div>
-            </div>
+           
             {/* Buttons */}
           </form>
         </div>
