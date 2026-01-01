@@ -100,6 +100,25 @@ export const updateStaff = createAsyncThunk(
   }
 );
 
+//update change password
+
+export const updateChangePassword = createAsyncThunk(
+  "staff/updateChangePassword",
+  async ({ id, passwordData }, { rejectWithValue }) => {
+    try {
+      const response = await axios.put(`${staffUrl}/change-password/${id}`, passwordData, {
+        headers: getAuthHeader(),
+      });
+      toast.success(response.data.message);
+      return response.data;
+    } catch (error) {
+      const message = error.response?.data?.message || error.message;
+      toast.error(message);
+      return rejectWithValue(message);
+    }
+  }
+);
+
 //enable staff
 export const toggleStaffEnabled = createAsyncThunk(
   "staff/toggleStaffEnabled",
@@ -217,6 +236,28 @@ const staffSlice = createSlice({
         state.error = action.payload || action.error?.message;
       })
 
+       //update the change password
+
+      .addCase(updateChangePassword .pending, (state) => {
+         state.loading = true;
+        
+      })
+      .addCase(updateChangePassword .fulfilled, (state, action) => {
+        state.loading = false;
+        state.error = null;
+        state.currentStaff = action.payload;
+
+        const updatedChangePassword = action.payload;
+        const idx = state.staffData.findIndex((s) => s.id === updatedChangePassword.id);
+        if (idx !== -1) {
+          state.staffData[idx] = updatedChangePassword;
+        }
+      })
+      .addCase(updateChangePassword .rejected, (state, action) => {
+        state.loading = false;
+        state.error = action.payload || action.error?.message;
+      })
+
       //detail by id the staff
       .addCase(fetchStaffById.pending, (state, action) => {
         state.loading = true;
@@ -231,7 +272,7 @@ const staffSlice = createSlice({
         state.error = action.payload;
       })
 
-      //toogle enabled
+      //toggle enabled
       .addCase(toggleStaffEnabled.pending, (state, action) => {
          state.loading = true;
         state.error = action.payload;

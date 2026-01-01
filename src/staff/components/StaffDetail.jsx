@@ -17,8 +17,17 @@ const StaffDetail = () => {
     handleChangePasswordCancel,
     changePasswordPopup,
      register,
+     isSubmitting,
+     errors ,
     handleSubmit,
-    handleChangePassword
+    handleChangePassword,
+    toggleShowPassword,
+     toggleShowNewPassword,
+     showNewPassword,
+    showConfirmPassword,
+    toggleShowConfirmPassword,
+    showPassword,
+   
   } = useStaffDetail();
 
   return (
@@ -107,9 +116,18 @@ const StaffDetail = () => {
                   {changePasswordPopup.isOpen && (
                     <ChangePasswordPopup
                      register={register}
+                     errors={errors}
                       handleSubmit={handleSubmit}
                       handleChangePasswordCancel={handleChangePasswordCancel}
                       handleChangePassword={handleChangePassword}
+                      toggleShowPassword={toggleShowPassword}
+                      showPassword={showPassword}
+                      toggleShowNewPassword={toggleShowNewPassword}
+                       toggleShowConfirmPassword={toggleShowConfirmPassword}
+                       showNewPassword={showNewPassword}
+                      showConfirmPassword={showConfirmPassword}
+                      isSubmitting={isSubmitting}
+                    
                     />
                   )}
                 </>
