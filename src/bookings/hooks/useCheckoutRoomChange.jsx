@@ -14,6 +14,8 @@ import toast from "react-hot-toast";
 import { useState } from "react";
 import { usePopup } from "../../common/hooks/usePopup";
 import { useReservationDetail } from "./useReservationDetail";
+// import { fetchReservationVoucherById } from "../../stores/financeSlice";
+// import { useReservationVoucherList } from "./useReservationVoucherList";
 
 
 
@@ -34,6 +36,7 @@ export const useCheckoutRoomChange = () => {
   );
 
   const {currentReservation}=useReservationDetail();
+  //  const{activeStatus,page,size,currentReservation}=useReservationVoucherList();
   const [loading, setLoading] = useState(false);
   const [isCancel, setIsCancel] = useState(false);
 
@@ -144,19 +147,33 @@ export const useCheckoutRoomChange = () => {
     }
   };
 
+//   const refetchVouchers = () => {
+//   const isPaid = activeStatus === "Paid";
+//   dispatch(
+//     fetchReservationVoucherById({
+//       reservationId: id,
+//       isPaid,
+//       page,
+//       size,
+//     })
+//   );
+// };
+
   //extend days create
   const handleExtendDays = async (data) => {
-    console.log("User selected days:", data.days);
+    console.log("User selected days:", data);
 
     try {
       const response = await dispatch(
         extendDaysReservation({
           id,
           days: data.days,
+          price: parseInt(data.price),
         })
       ).unwrap();
 
       toast.success(response.message);
+      // refetchVouchers();
       extendDayPopup.close();
     } catch (error) {
       toast.error(error.message);

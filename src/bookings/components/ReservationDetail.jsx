@@ -121,7 +121,7 @@ const ReservationDetail = () => {
                     text-red-600 rounded-lg transition-all duration-200 ease-in-out hover:text-[#C39596]"
               >
                 <HiOutlineClock className="w-5 h-5 transition-transform duration-200 group-hover:rotate-12" />
-                Extend Days
+                Extend Hours
               </button>
               {extendHourPopup.isOpen && (
                 <ExtendHoursPopup
