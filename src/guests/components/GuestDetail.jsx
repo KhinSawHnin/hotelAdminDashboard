@@ -5,7 +5,9 @@ import { MdKeyboardDoubleArrowRight } from "react-icons/md";
 
 const GuestDetail = () => {
   const { currentGuest, handleStatusChange, isSending } = useGuestDetail();
-const authData = JSON.parse(localStorage.getItem("authData") || "{}");
+  const authData = JSON.parse(localStorage.getItem("authData") || "{}");
+
+  console.log("currentGuest", currentGuest);
   return (
     <div className="p-6 w-full">
       {/* Header */}
@@ -17,9 +19,7 @@ const authData = JSON.parse(localStorage.getItem("authData") || "{}");
           Guest Overview
         </Link>
         <MdKeyboardDoubleArrowRight className="text-gray-500 size-6" />
-        <span className="text-gray-600 ">
-          {currentGuest?.name || "None"}
-        </span>
+        <span className="text-gray-600 ">{currentGuest?.name || "None"}</span>
       </div>
 
       {/* Main Card */}
@@ -36,29 +36,42 @@ const authData = JSON.parse(localStorage.getItem("authData") || "{}");
                 { label: "Name", value: currentGuest?.name || "None" },
                 { label: "Email", value: currentGuest?.email || "None" },
                 { label: "Phone", value: currentGuest?.phone || "None" },
-                {
-                  label: "Passport",
-                  value: currentGuest?.passport || "None",
-                  // color: "text-red-500",
-                },
+                { label: "Passport", value: currentGuest?.passport || "None" },
                 { label: "NRC", value: currentGuest?.nrc || "None" },
-              ].map((item, idx) => (
-                <div
-                  key={idx}
-                  className="flex justify-between items-center py-3  border-gray-100 last:border-0"
-                >
-                  <span className="text-gray-700 font-medium ">
-                    {item.label}
-                  </span>
-                  <span
-                    className={`text-black text-base  ${
-                      item.color || ""
-                    }`}
+                { label: "Status", value: currentGuest?.status || "None" },
+              ].map((item, idx) => {
+                // Determine color for status dynamically
+                let colorClass = "";
+                if (item.label === "Status") {
+                  switch (item.value) {
+                    case "GOOD":
+                      colorClass = "text-green-600 font-semibold";
+                      break;
+                    case "WARNING":
+                      colorClass = "text-yellow-600 font-semibold";
+                      break;
+                    case "BLACKLIST":
+                      colorClass = "text-red-600 font-semibold";
+                      break;
+                    default:
+                      colorClass = "text-gray-500";
+                  }
+                }
+
+                return (
+                  <div
+                    key={idx}
+                    className="flex justify-between items-center py-3  border-gray-100 "
                   >
-                    {item.value}
-                  </span>
-                </div>
-              ))}
+                    <span className="text-gray-700 font-medium">
+                      {item.label}
+                    </span>
+                    <span className={`text-base ${colorClass}`}>
+                      {item.value}
+                    </span>
+                  </div>
+                );
+              })}
             </div>
           </div>
 
@@ -93,39 +106,38 @@ const authData = JSON.parse(localStorage.getItem("authData") || "{}");
                   <span className="text-gray-700 font-medium ">
                     {item.label}
                   </span>
-                  <span className="text-black text-base ">
-                    {item.value}
-                  </span>
+                  <span className="text-black text-base ">{item.value}</span>
                 </div>
               ))}
             </div>
             {authData?.response.role !== "STAFF" && (
-            <div className="flex gap-2 mt-6">
-              <button
-                disabled={isSending}
-                onClick={() => handleStatusChange( currentGuest.id, "GOOD")}
-                className="bg-green-500 text-white px-3 py-1 rounded cursor-pointer"
-              >
-                GOOD
-              </button>
+              <div className="mt-6 flex items-center gap-4 max-w-sm">
+                {/* Label */}
+                <label
+                  htmlFor="guest-status"
+                  className="w-43 text-gray-700 font-medium text-sm"
+                >
+                 Choose Guest Status
+                </label>
 
-              <button
-                disabled={isSending}
-                 onClick={() => handleStatusChange( currentGuest.id, "WARNING")}
-                className="bg-yellow-500 text-white px-3 py-1 rounded cursor-pointer"
-              >
-                WARNING
-              </button>
-
-              <button
-                disabled={isSending}
-                onClick={() => handleStatusChange( currentGuest.id, "BLACKLIST")}
-                className="bg-red-500 text-white px-3 py-1 rounded cursor-pointer"
-              >
-                BLACKLIST
-              </button>
+                {/* Select */}
+                <div className="relative flex-1">
+                  <select
+                    id="guest-status"
+                    value={currentGuest.status}
+                    onChange={(e) =>
+                      handleStatusChange(currentGuest.id, e.target.value)
+                    }
+                    disabled={isSending}
+                    className=" px-4 py-2 pr-10 rounded-lg border border-gray-300 bg-white text-gray-900 font-medium shadow-sm focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-red-400 transition-colors"
+                  >
+                    <option value="GOOD">GOOD</option>
+                    <option value="WARNING">WARNING</option>
+                    <option value="BLACKLIST">BLACKLIST</option>
+                  </select>
+                </div>
               </div>
-              )}
+            )}
           </div>
         </div>
       </div>
