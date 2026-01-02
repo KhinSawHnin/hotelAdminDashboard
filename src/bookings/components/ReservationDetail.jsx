@@ -87,7 +87,7 @@ const ReservationDetail = () => {
 
 
 
-  // console.log("currentReservation is",currentReservation.status)
+  // console.log("currentReservation is",currentReservation)
 
   return (
     <div className="p-6 w-full">
@@ -418,6 +418,7 @@ const ReservationDetail = () => {
                     value: currentReservation?.pricePerNight || 0,
                     highlight: true,
                     color: "text-blue-600",
+                    showIf: currentReservation?.stayType === "LONG", 
                   },
                   {
                     label: "Deposit Amount",
@@ -438,7 +439,8 @@ const ReservationDetail = () => {
                     highlight: true,
                     color: "text-red-600",
                   },
-                ].map((item, idx) => {
+                ] .filter(item => (item.showIf !== undefined ? item.showIf : true))  //for long stay show
+                .map((item, idx) => {
                   // color logic mapping
                   const colorClass =
                     item.highlight && item.color
