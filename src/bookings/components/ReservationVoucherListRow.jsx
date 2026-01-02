@@ -3,7 +3,9 @@ import { formatCreatedAt } from "../../utils/date";
 import { Link } from "react-router-dom";
 import { BiEdit, BiTrash } from "react-icons/bi";
 import EditVoucherPopup from "./EditVoucherPopup";
-
+import { MdPayments } from "react-icons/md";
+import { useCheckoutRoomChange } from "../hooks/useCheckoutRoomChange";
+import PaymentRefundPopup from "../../finance/components/PaymentRefundPopup";
 const ReservationVoucherListRow = ({
   voucher,
   selectedIds,
@@ -17,8 +19,10 @@ const ReservationVoucherListRow = ({
   handleUpdateVoucherCancel,
   
 }) => {
-
-  // console.log("voucher",voucher)
+  const { paymentRefundPopup,
+    handlePaymentRefundPopup,
+    handlePaymentReundCancel, } = useCheckoutRoomChange();
+   console.log("voucher",voucher)
   return (
     <tr className={`hover:bg-gray-100 h-[50px] text-black`}>
       {/* Checkbox column */}
@@ -41,7 +45,7 @@ const ReservationVoucherListRow = ({
       <td className="p-4 ">{voucher.price || "None"}</td>
 
       <td className="p-4  flex gap-4">
-        {authData?.response?.role !== "STAFF" && activeStatus === "Unpaid" && (
+        {(authData?.response?.role !== "STAFF" && activeStatus === "Unpaid") ? (
           <>
             
               <BiEdit onClick={() => handleUpdateVoucherPopup(voucher)} className="size-5 text-blue-600"  />
@@ -56,6 +60,24 @@ const ReservationVoucherListRow = ({
               />
             )}
           </>
+        ) : (authData?.response?.role !== "STAFF" && activeStatus === "Paid") && (
+            <>
+             <button
+                                onClick={handlePaymentRefundPopup}
+                                className="group flex items-center gap-2 px-3 py-1.5 cursor-pointer
+                                text-sm font-bold text-orange-600 rounded-lg transition-all duration-200 ease-in-out hover:text-regal-pink"
+                              >
+                                <MdPayments  className="w-5 h-5 transition-transform duration-200 group-hover:-rotate-12" />
+                               
+                              </button>
+                               {
+        paymentRefundPopup.isOpen && (
+                  <PaymentRefundPopup id={voucher?.paymentId} payment={voucher?.price
+} onClose={ handlePaymentReundCancel} />
+        )
+              }
+              </>
+
         )}
       </td>
     </tr>

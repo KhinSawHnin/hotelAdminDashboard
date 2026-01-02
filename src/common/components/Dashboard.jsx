@@ -7,8 +7,10 @@ import { Doughnut } from "react-chartjs-2";
 import ChangeRoomPopup from "../../rooms/components/ChangeRoomPopup";
 import { Chart as ChartJS, ArcElement, Tooltip, Legend } from "chart.js";
 import { changeRoomStatus } from "../../stores/roomSlice";
+import { useState } from "react";
 ChartJS.register(ArcElement, Tooltip, Legend);
 const Dashboard = () => {
+  const [selectedRoom, setSelectedRoom] = useState(null);
   const { dashboardList, loading, data, options, changeRoomPopup,roomPopup } = useDashboard();
   console.log("dashboard", dashboardList);
   const floors = {
@@ -85,9 +87,10 @@ const Dashboard = () => {
                               ? "bg-[#66ccff]"
                               : "bg-gray-400"
                           }`}>
-                        <button type="button"
+                        <button type="button" className="w-full"
                           onClick={() => {
                             if (r.currentStatus === "IN_SERVICE") {
+                              setSelectedRoom({id:r.no,status:"AVAILABLE"})
                               changeRoomPopup()
                             }
                           }}
@@ -96,7 +99,7 @@ const Dashboard = () => {
                         >
                           {r.no}
                         </button>
-                        {roomPopup.isOpen && (<ChangeRoomPopup status={r.currentStatus} id={r.no}
+                        {roomPopup.isOpen && (<ChangeRoomPopup status={selectedRoom.status} id={selectedRoom.id}
                          close={roomPopup.close}/>)}
                         </div>
                         // </Link>

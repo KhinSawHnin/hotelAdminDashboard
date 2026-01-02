@@ -5,13 +5,13 @@ import { useDispatch } from 'react-redux';
 import { useParams } from 'react-router-dom';
 import { storePaymentRefund } from '../../stores/financeSlice';
 import { fetchReservationById } from '../../stores/reservationSlice';
-const PaymentRefundPopup = ({ payment, onClose }) => {
+const PaymentRefundPopup = ({ payment, onClose ,id}) => {
   const {
       register,
       handleSubmit,
       formState: { errors, isSubmitting },
     } = useForm();
-    const {id}=useParams();
+    
     const dispatch=useDispatch();
     const onSubmit = async (data) => {
       try{

@@ -31,7 +31,7 @@ const Navbar = ({ onMenuClick }) => {
       <button
           type="button"
           onClick={handleLogout}
-          className="flex items-center flex-col gap-2 cursor-pointer hover:bg-regal-pink hover:p-1 hover:rounded-lg hover:text-white"
+          className="flex items-center flex-col gap-2 cursor-pointer  hover:text-regal-pink"
         >
           <IoLogOutOutline className="w-6 h-6" />
           <span className="text-base">Logout</span>
@@ -56,7 +56,7 @@ const Navbar = ({ onMenuClick }) => {
         <button
           type="button"
           onClick={handleLogout}
-          className="flex items-center flex-col gap-2 cursor-pointer hover:bg-regal-pink hover:p-1 hover:rounded-lg hover:text-white"
+          className="flex items-center flex-col gap-2 cursor-pointer  hover:rounded-lg hover:text-regal-pink"
         >
           <IoLogOutOutline className="w-6 h-6" />
           <span className="text-base">Logout</span>

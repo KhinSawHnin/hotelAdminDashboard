@@ -52,9 +52,7 @@ const ReservationDetail = () => {
     changeRoomPopup,
     handleChangeRoomPopup,
     handleChangeRoomCancel,
-     paymentRefundPopup,
-    handlePaymentRefundPopup,
-    handlePaymentReundCancel,
+    
   } = useCheckoutRoomChange();
   const {
     
@@ -123,7 +121,7 @@ const ReservationDetail = () => {
                     text-red-600 rounded-lg transition-all duration-200 ease-in-out hover:text-[#C39596]"
               >
                 <HiOutlineClock className="w-5 h-5 transition-transform duration-200 group-hover:rotate-12" />
-                Extend Hours
+                Extend Days
               </button>
               {extendHourPopup.isOpen && (
                 <ExtendHoursPopup
@@ -206,12 +204,7 @@ const ReservationDetail = () => {
           deposit={currentReservation?.depositAmount}
         />
       )}
-      {
-        paymentRefundPopup.isOpen && (
-          <PaymentRefundPopup payment={currentReservation?.totalPrice} onClose={ handlePaymentReundCancel} />
-        )
-      }
-
+     
       {/*  Popup Modal for Change Room  */}
 
       {/* Main Card */}
@@ -491,7 +484,7 @@ const ReservationDetail = () => {
                     Deposit Refund
                   </button>
                 )}
-                {authData?.response?.role !== "STAFF" && (
+                {/*{authData?.response?.role !== "STAFF" && (
                   <button
                     onClick={handlePaymentRefundPopup}
                     className="group flex items-center gap-2 px-3 py-1.5 cursor-pointer
@@ -500,7 +493,7 @@ const ReservationDetail = () => {
                     <MdPayments  className="w-5 h-5 transition-transform duration-200 group-hover:-rotate-12" />
                     Payment Refund
                   </button>
-                  )}
+                  )}*/}
                   </div>
               </div>
              

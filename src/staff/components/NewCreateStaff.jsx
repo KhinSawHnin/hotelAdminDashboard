@@ -3,6 +3,7 @@ import DatePicker from "react-datepicker";
 import "react-datepicker/dist/react-datepicker.css";
 import { FaRegCalendarAlt, FaSpinner } from "react-icons/fa";
 import { useCreateStaff } from "../hooks/useCreateStaff";
+import { FaCamera } from "react-icons/fa";
 const NewCreateStaff = ({ setActiveTab }) => {
   const {
     register,
@@ -11,6 +12,11 @@ const NewCreateStaff = ({ setActiveTab }) => {
     control,
     errors,
     handleSubmit,
+    selectedImage,
+    imagePreview,
+     handleNRCChange,
+    nrcPreview,
+    handleLogoChange
   } = useCreateStaff(() => setActiveTab("staff"));
   //  const [activeTab, setActiveTab] = useState("");
   return (
@@ -22,12 +28,38 @@ const NewCreateStaff = ({ setActiveTab }) => {
         {/* left Column */}
         <div className="flex flex-col gap-6 pl-6 xl:items-start md:items-center lg:items-start lg:p-2">
           {/* Image Upload */}
-          <div className="flex flex-col items-center justify-center bg-gray-300 rounded-xl lg:w-[200px] xl:w-[270px] h-32 w-[160px] sm:h-48 md:h-52 md:w-[380px] lg:h-[150px]">
-            <span className="text-black text-sm sm:text-base ">
-              Please Select an Image
-            </span>
-            <input type="file" className="hidden" {...register("image")} />
-          </div>
+                  <label
+          htmlFor="staff-image"
+          className="flex flex-col items-center justify-center bg-gray-300 rounded-xl 
+                    lg:w-[200px] xl:w-[270px] h-32 w-[160px] sm:h-48 md:h-52 md:w-[380px] 
+                    lg:h-[150px] cursor-pointer"
+        >
+          {imagePreview ? (
+            <img
+              src={imagePreview}
+              alt="staff image preview"
+              className="h-full w-full object-cover rounded-xl"
+            />
+          ) : (
+            <>
+              <FaCamera className="w-8 h-8 text-gray-500" />
+              <div className="text-center mt-2 text-gray-600 text-xs">
+                please upload an image
+              </div>
+            </>
+          )}
+
+          <input
+            id="staff-image"
+            type="file"
+            accept="image/*"
+            
+            className="hidden"
+          
+          onChange={handleLogoChange}
+          />
+        </label>
+
 
           {/* Name */}
           <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 md:gap-20 lg:gap-4 xl:gap-4 ">
@@ -98,6 +130,40 @@ const NewCreateStaff = ({ setActiveTab }) => {
               )}
             </div>
           </div>
+          {/* NRC */}
+          <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 md:gap-20 lg:gap-4 xl:gap-4 ">
+            <label className="w-full sm:w-32 lg:w-14 xl:w-28 md:w-36 text-gray-700">NRC Image</label>
+           <label
+          htmlFor="nrc-image"
+          className="flex flex-col items-center justify-center bg-gray-300 rounded-md w-64 h-16
+                    cursor-pointer"
+        >
+          {nrcPreview ? (
+            <img
+              src={nrcPreview}
+              alt="staff image preview"
+              className="w-full h-full object-cover object-center rounded-xl"
+            />
+          ) : (
+            <>
+              <FaCamera className="size-4 text-gray-500" />
+              <div className="text-center mt-2 text-gray-600 text-xs">
+                please upload an NRC image
+              </div>
+            </>
+          )}
+
+          <input
+            id="nrc-image"
+            type="file"
+            accept="image/*"
+            
+            className="hidden"
+          
+          onChange={handleNRCChange}
+          />
+        </label>
+</div>
 
           {/* Password*/}
           {/* <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 md:gap-20 lg:gap-4 xl:gap-4 ">
@@ -117,7 +183,13 @@ const NewCreateStaff = ({ setActiveTab }) => {
             </div>
           </div> */}
 
-          {/* Phone Number*/}
+         
+        </div>
+
+        {/* Right Column */}
+
+        <div className="flex flex-col gap-2 sm:gap-6 lg:pt-4 md:items-center md:pl-6 xl:items-start">
+           {/* Phone Number*/}
           <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 md:gap-20 lg:gap-4 xl:gap-4 ">
             <label className="w-full sm:w-32 lg:w-14 xl:w-28 md:w-36 text-gray-700">
               Phone Number
@@ -138,11 +210,6 @@ const NewCreateStaff = ({ setActiveTab }) => {
               )}
             </div>
           </div>
-        </div>
-
-        {/* Right Column */}
-
-        <div className="flex flex-col gap-2 sm:gap-6 lg:pt-4 md:items-center md:pl-6 xl:items-start">
           {/* Address */}
           <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 md:gap-20 lg:gap-4 xl:gap-4">
             <label className="w-full sm:w-32 lg:w-14 xl:w-28 md:w-36 text-gray-700 ">
@@ -228,7 +295,7 @@ const NewCreateStaff = ({ setActiveTab }) => {
                 <option value="" disabled>
                   Select Role
                 </option>
-                <option value="SUPER_ADMIN">Super Admin</option>
+                <option value="RECEPTION">Reception</option>
                 <option value="ADMIN">Admin</option>
                 <option value="MANAGER">Manager</option>
                 <option value="STAFF">Staff</option>
