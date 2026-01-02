@@ -36,7 +36,7 @@ export const createGuest = createAsyncThunk(
         headers: getAuthHeader(),
       });
       toast.success(response.data.message);
-      return response.date;
+      return response.data;
     } catch (error) {
       const message = error.response?.data?.message || error.message;
       toast.error(message);
@@ -219,10 +219,45 @@ export const fetchChangeStatusGuest = createAsyncThunk(
   }
 );
 
+// fetch image guest 
+export const fetchGuestImage = createAsyncThunk(
+  "guestImage/fetchGuestImage",
+  async ({ id, photo }, { rejectWithValue }) => {
+    try {
+      const response = await axios.put(`${guestUrl}/update-photo/${id}`,{}, {
+        params: {photo},
+        headers:getAuthHeader()
+      })
+      return response.data
+    } catch (error) {
+      return rejectWithValue(error)
+    }
+  }
+)
+
+//fetch guest nrc 
+export const fetchGuestNrc = createAsyncThunk(
+  "guestNrc/fetchGuestNrc",
+  async ({ id, nrc }, { rejectWithValue }) => {
+    try {
+      const response = await axios.put(`${guestUrl}/update-nrc/${id}`, {}, {
+        params:{nrc},
+        headers:getAuthHeader()
+      })
+      return response.data;
+    }catch(error){
+      return rejectWithValue(error)
+    }
+  }
+)
+
+
 const guestSlice = createSlice({
   name: "guest",
   initialState: {
     guestData: [],
+    img: null,
+    nrc:null,
     currentGuest: null,
     totalItems: 0,
     totalPages: 0,
@@ -410,10 +445,32 @@ const guestSlice = createSlice({
           if (idx !== -1) state.guestData[idx] = action.payload;
         }
       })
+      //fetch guest img
       .addCase(fetchChangeStatusGuest.rejected, (state, action) => {
         state.loading = false;
         state.error = action.payload;
-      });
+      })
+      .addCase(fetchGuestImage.pending, (state) => {
+      state.loading =true;
+        state.error = null;
+      })
+      .addCase(fetchGuestImage.fulfilled, (state, action) => {
+        state.loading = false;
+        state.img = action.payload;
+      })
+    // fetch guest nrc
+      .addCase(fetchGuestNrc.pending, (state) => {
+        state.loading = true;
+        state.error = null;
+      })
+      .addCase(fetchGuestNrc.fulfilled, (state, action) => {
+        state.loading = false;
+        state.nrc = action.payload;
+      })
+      .addCase(fetchGuestNrc.rejected, (state, action) => {
+        state.loading = false;
+        state.error = action.payload;
+    })
   },
 });
 
