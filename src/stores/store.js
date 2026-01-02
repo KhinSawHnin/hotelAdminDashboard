@@ -11,6 +11,7 @@ import financeReducer from "./financeSlice"
 import paymentReducer from "./paymentSlice";
 import expenseReducer from "./expenseSlice";
 import dashboardReducer from "./dashboardSlice"
+import fileUploadReducer from "./fileUploadSlice";
 const persistConfig={
     key:"root",
     storage,
@@ -24,7 +25,8 @@ const rootReducer = combineReducers({
   finance:financeReducer,
   payment: paymentReducer,
   expense:expenseReducer,
-  dashboard:dashboardReducer,
+  dashboard: dashboardReducer,
+  fileUpload:fileUploadReducer,
 })
 
 const persistedReducer =persistReducer(persistConfig,rootReducer);

@@ -22,7 +22,7 @@ const ExtendHoursPopup = ({
         <div className="bg-white w-[450px] rounded-xl shadow-2xl overflow-hidden animate-fadeIn">
           {/* Header */}
           <div className="flex justify-between items-center px-4 py-3 border-b">
-            <h1 className="font-semibold text-xl">Extend Hours</h1>
+            <h1 className="font-semibold text-xl">Extend Days</h1>
             <button onClick={handleExtendHourCancel} className="cursor-pointer">
               <RxCross2 size={24} className="hover:text-red-500"/>
             </button>
@@ -31,7 +31,7 @@ const ExtendHoursPopup = ({
           <form onSubmit={handleSubmit(handleExtendHours)}>
             {/* Hours Selection */}
             <div className="flex justify-between items-center p-5">
-              <label className="font-semibold">Hours</label>
+              <label className="font-semibold">Days</label>
               <div className="flex flex-col w-[200px]">
                 <select
                   className="border rounded-lg p-2 shadow-sm focus:ring-2 focus:ring-[#C39596]"

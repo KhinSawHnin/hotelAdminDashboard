@@ -171,7 +171,7 @@ const ReservationVoucherListTable = () => {
                   <th className="p-3 ">Room No.</th>
                   <th className="p-3 ">Price</th>
                   <th className="p-3">
-                    {activeStatus === "Unpaid" ? "Action" : ""}
+                    {activeStatus === "Unpaid" ? "Action" : "Payment Refund"}
                   </th>
                 </tr>
               </thead>
