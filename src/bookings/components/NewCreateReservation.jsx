@@ -343,7 +343,7 @@ const NewCreateReservation = () => {
 
           {/* RELATIONS SECTION */}
           <div className="flex flex-col gap-6  ">
-            <div className="flex items-center justify-between  mb-2 border-b  mr-28">
+            <div className="flex items-center justify-between  mb-2 border-b  lg:mr-28 md:mr-0">
               <h3 className="font-semibold text-lg   pb-1 mb-2">Relations</h3>
               <button
                 type="button"
@@ -358,30 +358,30 @@ const NewCreateReservation = () => {
               fields.map((item, index) => (
                 <div
                   key={item.id}
-                  className="grid grid-cols-1 md:grid-cols-4 gap-10 mb-4 items-center"
+                  className="grid lg:grid-cols-4 md:grid-cols-4  gap-10 md:gap-3 mb-4 items-center"
                 >
                   <input
                     {...register(`contacts.${index}.name`)}
                     placeholder="Name"
-                    className="w-[202px] h-11   rounded-lg p-2 shadow-md border border-gray-200 focus:ring-2 focus:ring-red-300"
+                    className="lg:w-[202px] md:w-[150px] h-11   rounded-lg p-2 shadow-md border border-gray-200 focus:ring-2 focus:ring-red-300"
                   />
 
                   <input
                     {...register(`contacts.${index}.phone`)}
                     placeholder="Phone"
-                    className="w-[202px] h-11   rounded-lg p-2 shadow-md border border-gray-200 focus:ring-2 focus:ring-red-300"
+                    className="lg:w-[202px] md:w-[150px] h-11   rounded-lg p-2 shadow-md border border-gray-200 focus:ring-2 focus:ring-red-300"
                   />
 
                   <input
                     {...register(`contacts.${index}.relation`)}
                     placeholder="Relation"
-                    className="w-[202px] h-11   rounded-lg p-2 shadow-md border border-gray-200 focus:ring-2 focus:ring-red-300"
+                    className="lg:w-[202px] md:w-[150px] h-11   rounded-lg p-2 shadow-md border border-gray-200 focus:ring-2 focus:ring-red-300"
                   />
 
                   <button
                     type="button"
                     onClick={() => remove(index)}
-                    className="text-red-500 underline flex justify-between w-[202px] ml-24 "
+                    className="text-red-500 underline flex justify-between w-[202px] lg:ml-24  md:ml-29 "
                   >
                     <IoIosRemoveCircleOutline size={30} />
                   </button>
@@ -390,7 +390,7 @@ const NewCreateReservation = () => {
           </div>
 
           {/* BUTTONS */}
-          <div className="col-span-2 flex justify-end pr-28 gap-4 mt-6  mr-5">
+          <div className="col-span-2 flex justify-end lg:pr-28 md:lg:pr-0 gap-4 mt-6  mr-5">
             <button
               type="button"
               onClick={() => navigate("/dashboard/reservation")}
