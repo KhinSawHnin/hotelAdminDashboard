@@ -229,23 +229,24 @@ export const extendHoursReservation = createAsyncThunk(
 //extend days
 export const extendDaysReservation = createAsyncThunk(
   "reservation/extendDaysReservation",
-  async ({ id, days,price }, { rejectWithValue }) => {
+  async ({id,day,price }, { rejectWithValue }) => {
     try {
 
         const payload = {
-        id,
-       days,
+        day,
         price,
       };
+      console.log("payload",payload)
 
       const response = await axios.post(
         `${reservationUrl}/extend-days/${id}`,
         payload,
         {
-          params: { days },
+         
           headers: getAuthHeader(),
         }
       );
+      console.log("response",response.data)
 
       return response.data;
     } catch (error) {

@@ -9,7 +9,7 @@ const ExtendDaysPopup = ({ handleExtendDays, handleExtendDateCancel }) => {
     formState: { errors },
   } = useForm({
     defaultValues: {
-        days: 1,
+        day: 1,
     },
   });
   return (
@@ -32,7 +32,7 @@ const ExtendDaysPopup = ({ handleExtendDays, handleExtendDateCancel }) => {
               <div className="flex flex-col w-[200px]">
                 <select
                   className="border rounded-lg p-2 shadow-sm focus:ring-2 focus:ring-[#C39596]"
-                  {...register("days", { required: true, valueAsNumber: true })}
+                  {...register("day", { required: true, valueAsNumber: true })}
                 >
                   {[...Array(31)].map((_, i) => (
                     <option key={i + 1} value={i + 1}>
@@ -40,9 +40,9 @@ const ExtendDaysPopup = ({ handleExtendDays, handleExtendDateCancel }) => {
                     </option>
                   ))}
                 </select>
-                {errors.days && (
+                {errors.day && (
                   <span className="text-red-500 mt-1">
-                    {errors.days.message}
+                    {errors.day.message}
                   </span>
                 )}
               </div>

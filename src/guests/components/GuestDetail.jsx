@@ -37,14 +37,12 @@ const GuestDetail = () => {
               <div className="flex justify-start mb-6">
                 <img
                   src={currentGuest?.photoUrl || image}
-                  
                   className="size-20 rounded-md object-cover border"
                   alt="Guest"
                 />
               </div>
 
               {[
-               
                 { label: "Name", value: currentGuest?.name || "None" },
                 { label: "Email", value: currentGuest?.email || "None" },
                 { label: "Phone", value: currentGuest?.phone || "None" },
@@ -94,12 +92,11 @@ const GuestDetail = () => {
             </h2>
 
             <div className="space-y-4">
-              <div className="flex justify-start mb-6">
+              <div className="flex items-center gap-4 mb-9">
                 <img
-                  src={currentGuest?.nrcUrl|| nrc}
-                  
-                  className="size-20 rounded-md object-cover border"
-                  alt="Guest"
+                  src={currentGuest?.nrcUrl || nrc}
+                  className="w-60 h-16 rounded-md object-cover border"
+                  alt="Staff"
                 />
               </div>
               {[

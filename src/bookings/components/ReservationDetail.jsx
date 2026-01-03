@@ -90,7 +90,7 @@ const ReservationDetail = () => {
   //   }
   // }, [showSelect]);
 
-  // console.log("currentReservation is",currentReservation)
+  console.log("currentReservation is",currentReservation)
 
   return (
     <div className="p-6 w-full">
@@ -414,7 +414,7 @@ const ReservationDetail = () => {
                 {[
                   {
                     label: "Price Per Night",
-                    value: currentReservation?.pricePerNight || 0,
+                    value: currentReservation?.price || 0,
                     highlight: true,
                     color: "text-blue-600",
                     showIf: currentReservation?.stayType === "LONG",

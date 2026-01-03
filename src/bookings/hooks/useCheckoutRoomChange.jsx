@@ -167,7 +167,7 @@ export const useCheckoutRoomChange = () => {
       const response = await dispatch(
         extendDaysReservation({
           id,
-          days: data.days,
+          day: data.day,
           price: parseInt(data.price),
         })
       ).unwrap();

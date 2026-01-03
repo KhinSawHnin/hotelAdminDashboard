@@ -42,7 +42,7 @@ const ReservationVoucherListRow = ({
       <td className="p-4 ">{formatCreatedAt(voucher.date) || "None"}</td>
       <td className="p-4 ">{voucher.guestName || "None"}</td>
       <td className="p-4 ">{voucher.roomNo || "None"}</td>
-      <td className="p-4 ">{voucher.price || "None"}</td>
+      <td className="p-4 ">{voucher.price || 0}</td>
 
       <td className="p-4  flex gap-4">
         {(authData?.response?.role !== "STAFF" && activeStatus === "Unpaid") ? (

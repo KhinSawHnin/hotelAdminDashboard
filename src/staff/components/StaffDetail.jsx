@@ -55,7 +55,7 @@ const StaffDetail = () => {
             </h2>
             <div>
               <div className="space-y-4">
-                <div className="flex items-center gap-4 mb-4">
+                <div className="flex items-center gap-4 ">
                   <img
                     src={currentStaff?.photoUrl || image}
                     className="w-24 h-24 rounded-md object-cover border"
@@ -144,14 +144,15 @@ const StaffDetail = () => {
             </div>
             <div>
               <div className="space-y-4">
-                <div className="flex items-center gap-4 mb-4">
+              
+                   <div className="flex items-center gap-4 mb-9">
                   <img
                     src={currentStaff?.nrcUrl || nrc}
-                    className="w-24 h-24 rounded-md object-cover border"
+                     className="w-60 h-16 rounded-md object-cover border"
                     alt="Staff"
                   />
                 </div>
-                <div className="flex justify-between py-2">
+                <div className="flex justify-between py-2 ">
                   <span className="text-gray-700 font-medium ">
                     Date Of Birth
                   </span>
