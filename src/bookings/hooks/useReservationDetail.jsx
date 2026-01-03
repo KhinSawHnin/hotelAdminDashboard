@@ -3,29 +3,41 @@ import { useDispatch, useSelector } from "react-redux";
 import { useNavigate, useParams } from "react-router-dom";
 import {
   fetchReservationById,
+  updateContactPeople,
   updateLongStayPrice,
   updateNoGuest,
 } from "../../stores/reservationSlice";
 // import { fetchRoomName } from "../../stores/roomSlice";
-import { useForm } from "react-hook-form";
+import { useFieldArray, useForm } from "react-hook-form";
 import { usePopup } from "../../common/hooks/usePopup";
 import toast from "react-hot-toast";
-
 
 export const useReservationDetail = () => {
   const { id } = useParams();
   const dispatch = useDispatch();
-    const navigate = useNavigate();
+  const navigate = useNavigate();
   const [showSelect, setShowSelect] = useState(false);
   const [selectedRoom, setSelectedRoom] = useState(null);
-   const [loading, setLoading] = useState(false);
+  const [loading, setLoading] = useState(false);
   const updateLongStayPopup = usePopup();
   const updateNoGuestPopup = usePopup();
+  const updateAddContactsPopup = usePopup();
   const currentReservation = useSelector(
     (state) => state.reservation?.currentReservation
   );
 
   const { setValue } = useForm();
+
+  const { register, control, handleSubmit, reset } = useForm({
+    defaultValues: {
+      contacts: [],
+    },
+  });
+
+  const { fields, append, remove } = useFieldArray({
+    control,
+    name: "contacts",
+  });
 
   //  const selectedRoom = watch("roomId");
 
@@ -40,21 +52,34 @@ export const useReservationDetail = () => {
     updateLongStayPopup.close();
   };
 
-   const handleNoGuestPopup = () => {
+  const handleNoGuestPopup = () => {
     updateNoGuestPopup.open();
   };
   const handleNoGuestCancel = () => {
     updateNoGuestPopup.close();
   };
+
+  const handleAddContactsPopup = () => {
+    updateAddContactsPopup.open();
+  };
+  const handleAddContactsCancel = () => {
+    updateAddContactsPopup.close();
+  };
+
   //change price pr night
   const handleLongStayPrice = async (data) => {
     const { reservationId, price } = data;
     // console.log("data",data)
     try {
-        setLoading(true);
-       await dispatch(
-        updateLongStayPrice({id: currentReservation.id, newReservationId: reservationId, price })).unwrap();
-   
+      setLoading(true);
+      await dispatch(
+        updateLongStayPrice({
+          id: currentReservation.id,
+          newReservationId: reservationId,
+          price,
+        })
+      ).unwrap();
+
       navigate("/dashboard/reservation");
       updateLongStayPopup.close();
     } catch (error) {
@@ -62,23 +87,60 @@ export const useReservationDetail = () => {
     }
   };
 
-
-   //change no guest
+  //change no guest
   const handleNoGuestChange = async (data) => {
     const { guestId, guests } = data;
-    console.log("data",data)
+    console.log("data", data);
     try {
-        setLoading(true);
-      const response= await dispatch(
-        updateNoGuest({id: currentReservation.id, newGuestId: guestId, guests })).unwrap();
-   
+      setLoading(true);
+      await dispatch(
+        updateNoGuest({
+          id: currentReservation.id,
+          newGuestId: guestId,
+          guests,
+        })
+      ).unwrap();
+
       navigate("/dashboard/reservation");
       updateNoGuestPopup.close();
-      console.log("resp=onse is",response.data)
     } catch (error) {
       toast.error(error.message);
     }
   };
+
+  //update people
+
+  const handleUpdateContacts = async (data) => {
+    console.log("data is", data);
+
+    try {
+      if (!currentReservation?.id) {
+        toast.error("Reservation not found");
+        return;
+      }
+
+      const payload = data.contacts.map((contact) => ({
+        id: contact.id ?? null,
+        name: contact.name?.trim(),
+        phone: contact.phone?.trim(),
+        relation: contact.relation,
+      }));
+
+      await dispatch(
+        updateContactPeople({
+          id: currentReservation.id,
+          contacts: payload,
+        })
+      ).unwrap();
+
+      navigate("/dashboard/reservation");
+      updateAddContactsPopup.close();
+    } catch (error) {
+      console.error("Update contacts error:", error);
+      toast.error(error?.message || "Failed to update contacts");
+    }
+  };
+
   const cancelButton = currentReservation?.status === "BOOKING";
 
   const hideActionButtons =
@@ -90,6 +152,14 @@ export const useReservationDetail = () => {
       setValue("roomId", Number(currentReservation.roomDetails.no));
     }
   }, [currentReservation]);
+
+  useEffect(() => {
+    if (currentReservation?.contacts) {
+      reset({
+        contacts: currentReservation.contacts,
+      });
+    }
+  }, [currentReservation, reset]);
 
   return {
     currentReservation,
@@ -106,6 +176,16 @@ export const useReservationDetail = () => {
     handleNoGuestPopup,
     handleNoGuestCancel,
     updateNoGuestPopup,
-    handleNoGuestChange
+    handleNoGuestChange,
+    register,
+    handleSubmit,
+    fields,
+    append,
+    remove,
+    control,
+    handleUpdateContacts,
+    updateAddContactsPopup,
+    handleAddContactsPopup,
+    handleAddContactsCancel
   };
 };

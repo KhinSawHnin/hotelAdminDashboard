@@ -25,9 +25,10 @@ import CancelReservationPopup from "./CancelReservationPopup";
 import ChangeRoomPopup from "./ChangeRoomPopup";
 
 import { IoPeopleCircle } from "react-icons/io5";
-import {  IoMdPersonAdd } from "react-icons/io";
+import { IoIosRemoveCircleOutline, IoMdPersonAdd } from "react-icons/io";
 import UpdateLongStayPricePopup from "./UpdateLongStayPricePopup";
 import UpdateNoGuestPopup from "./UpdateNoGuestPopup";
+import UpdateContactPopup from "./UpdateContactPopup";
 
 const ReservationDetail = () => {
   const {
@@ -44,7 +45,16 @@ const ReservationDetail = () => {
     handleNoGuestPopup,
     handleNoGuestCancel,
     updateNoGuestPopup,
-    handleNoGuestChange
+    handleNoGuestChange,
+    fields,
+    append,
+    remove,
+    register,
+    handleSubmit,
+    handleUpdateContacts ,
+    updateAddContactsPopup,
+    handleAddContactsPopup,
+    handleAddContactsCancel
   } = useReservationDetail();
 
   const {
@@ -323,7 +333,6 @@ const ReservationDetail = () => {
                               handleNoGuestCancel={handleNoGuestCancel}
                               handleNoGuestChange={handleNoGuestChange}
                               currentReservation={currentReservation}
-                              
                             />
                           )}
                         </>
@@ -337,7 +346,9 @@ const ReservationDetail = () => {
               })}
             </div>
 
-            <div className="space-y-2 mt-4">
+  
+
+        <div className="space-y-2 mt-4">
               <div className="flex items-center gap-2">
                 <h2 className="text-base  text-red-600 border-l-4 border-red-400 pl-2 mb-4">
                   Contacts
@@ -345,22 +356,27 @@ const ReservationDetail = () => {
                 <>
                   <button
                     type="button"
-                    onClick={() => handleLongStayPrice(currentReservation.id)}
+                    onClick={() => handleAddContactsPopup(currentReservation.id)}
                     className="group flex items-center gap-2 px-3 py-1 mb-4 text-sm font-bold text-red-600  hover:text-[#C39596] rounded-lg transition-all duration-200 ease-in-out cursor-pointer"
                   >
                     <IoMdPersonAdd className="size-6 transition-transform duration-300 group-hover:rotate-90" />
                     {/* Add Price */}
                   </button>
 
-                  {/* {updateLongStayPopup.isOpen && (
-                    <CreateAddVoucherPopup
-                      handleAddVoucherCancel={handleAddVoucherCancel}
-                      handelAddVoucher={handelAddVoucher}
+                  {updateAddContactsPopup.isOpen && (
+                    <UpdateContactPopup
+                      handleAddContactsCancel={handleAddContactsCancel}
+                      handleUpdateContacts={handleUpdateContacts}
                       currentReservation={currentReservation}
                       register={register}
                       handleSubmit={handleSubmit}
+                      fields={fields}
+                       append={append}
+                      remove={remove}
+   
+
                     />
-                  )} */}
+                  )}
                 </>
               </div>
 
@@ -387,6 +403,9 @@ const ReservationDetail = () => {
               )}
             </div>
           </div>
+
+
+         
 
           {/* Right Column */}
           <div className="w-1/2 px-6">
@@ -544,8 +563,6 @@ const ReservationDetail = () => {
                                   handleLongStayCancel={handleLongStayCancel}
                                   handleLongStayPrice={handleLongStayPrice}
                                   currentReservation={currentReservation}
-                                  
-                                
                                 />
                               )}
                             </>

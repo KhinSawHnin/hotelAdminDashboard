@@ -116,20 +116,21 @@ export const updateContactPeople = createAsyncThunk(
       const response = await axios.put(
         `${reservationUrl}/update-contacts/${id}`,
         contacts,
-        {},
         {
-          headers: getAuthHeader(),
+          headers: getAuthHeader(), 
         }
       );
 
       toast.success(response.data.message);
       return response.data;
     } catch (error) {
-      const message = error.response?.message || error.message;
+      const message =
+        error.response?.data?.message || error.message;
       return rejectWithValue(message);
     }
   }
 );
+
 
 //delete reservation
 
