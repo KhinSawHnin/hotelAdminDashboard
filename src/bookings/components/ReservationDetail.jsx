@@ -19,6 +19,7 @@ import {
   HiOutlineCalendarDays,
   HiOutlineClock,
   HiOutlineCreditCard,
+  HiOutlinePlus,
   HiOutlineXMark,
 } from "react-icons/hi2";
 import CancelReservationPopup from "./CancelReservationPopup";
@@ -26,9 +27,14 @@ import ChangeRoomPopup from "./ChangeRoomPopup";
 import PaymentRefundPopup from "../../finance/components/PaymentRefundPopup";
 
 const ReservationDetail = () => {
-  const { currentReservation, showSelect, selectedRoom, setSelectedRoom,cancelButton,
-    hideActionButtons } =
-    useReservationDetail();
+  const {
+    currentReservation,
+    showSelect,
+    selectedRoom,
+    setSelectedRoom,
+    cancelButton,
+    hideActionButtons,
+  } = useReservationDetail();
 
   const {
     onCheckout,
@@ -52,16 +58,14 @@ const ReservationDetail = () => {
     changeRoomPopup,
     handleChangeRoomPopup,
     handleChangeRoomCancel,
-    
   } = useCheckoutRoomChange();
   const {
-    
     activeRoomList,
     watch,
     setValue,
     open,
     setOpen,
-  
+
     authData,
   } = useCreateReservation();
 
@@ -82,10 +86,6 @@ const ReservationDetail = () => {
   //     dispatch(fetchRoomName(currentReservation.stayType));
   //   }
   // }, [showSelect]);
-
- 
-
-
 
   // console.log("currentReservation is",currentReservation)
 
@@ -129,8 +129,6 @@ const ReservationDetail = () => {
                   handleExtendHourCancel={handleExtendHourCancel}
                 />
               )}
-
-           
 
               {cancelButton && (
                 <>
@@ -204,7 +202,7 @@ const ReservationDetail = () => {
           deposit={currentReservation?.depositAmount}
         />
       )}
-     
+
       {/*  Popup Modal for Change Room  */}
 
       {/* Main Card */}
@@ -216,7 +214,7 @@ const ReservationDetail = () => {
               <h2 className="text-base  text-red-600 border-l-4 border-red-400 pl-2 mb-4">
                 Reservation Properties
               </h2>
-              {authData?.response?.role !== "STAFF" &&  !hideActionButtons && (
+              {authData?.response?.role !== "STAFF" && !hideActionButtons && (
                 <>
                   <button
                     onClick={handleCheckoutPopup}
@@ -336,26 +334,27 @@ const ReservationDetail = () => {
               <h2 className="text-base  text-red-600 border-l-4 border-red-400 pl-2 mb-4">
                 Room and Guest Properties
               </h2>
-              {authData?.response?.role !== "STAFF" && !hideActionButtons &&  (
+              {authData?.response?.role !== "STAFF" && !hideActionButtons && (
                 <>
                   {" "}
                   <button
-                    onClick={()=>handleChangeRoomPopup(currentReservation.id)}
+                    onClick={() => handleChangeRoomPopup(currentReservation.id)}
                     className="group flex items-center gap-2 px-4 py-2 text-sm font-bold text-red-600  hover:text-[#C39596]
                          rounded-lg transition-all duration-200 ease-in-out   cursor-pointer"
                   >
                     <HiOutlineArrowsRightLeft className="w-5 h-5 transition-transform duration-300 group-hover:rotate-180" />
                     Change Room
                   </button>
-                  {changeRoomPopup.isOpen && changeRoomPopup.popupData === currentReservation.id &&(
-                    <ChangeRoomPopup
-                      activeRoomList={activeRoomList}
-                      handleChangeRoomCancel={handleChangeRoomCancel}
-                      handleChangeRoom={handleChangeRoom}
-                      selectedRoom={selectedRoom}
-                      currentReservation={currentReservation}
-                    />
-                  )}
+                  {changeRoomPopup.isOpen &&
+                    changeRoomPopup.popupData === currentReservation.id && (
+                      <ChangeRoomPopup
+                        activeRoomList={activeRoomList}
+                        handleChangeRoomCancel={handleChangeRoomCancel}
+                        handleChangeRoom={handleChangeRoom}
+                        selectedRoom={selectedRoom}
+                        currentReservation={currentReservation}
+                      />
+                    )}
                 </>
               )}
             </div>
@@ -400,15 +399,12 @@ const ReservationDetail = () => {
                 );
               })}
             </div>
-            
-            
 
             <div className="mt-5">
               <div className="flex  justify-between gap-3 items-center">
                 <h2 className="text-base  text-red-600 border-l-4 border-red-400 pl-2 mb-4">
                   Payment
                 </h2>
-                
               </div>
 
               <div className="space-y-4">
@@ -418,7 +414,8 @@ const ReservationDetail = () => {
                     value: currentReservation?.pricePerNight || 0,
                     highlight: true,
                     color: "text-blue-600",
-                    showIf: currentReservation?.stayType === "LONG", 
+                    showIf: currentReservation?.stayType === "LONG",
+                    hasButton: true,
                   },
                   {
                     label: "Deposit Amount",
@@ -439,54 +436,76 @@ const ReservationDetail = () => {
                     highlight: true,
                     color: "text-red-600",
                   },
-                ] .filter(item => (item.showIf !== undefined ? item.showIf : true))  //for long stay show
-                .map((item, idx) => {
-                  // color logic mapping
-                  const colorClass =
-                    item.highlight && item.color
-                      ? `${item.color} font-bold text-xl`
-                      : {
-                          NORMAL: "text-sky-500",
-                          LONG: "text-yellow-600",
-                        }[item.value] || "text-black";
+                ]
+                  .filter((item) =>
+                    item.showIf !== undefined ? item.showIf : true
+                  ) //for long stay show
+                  .map((item, idx) => {
+                    // color logic mapping
+                    const colorClass =
+                      item.highlight && item.color
+                        ? `${item.color} font-bold text-xl`
+                        : {
+                            NORMAL: "text-sky-500",
+                            LONG: "text-yellow-600",
+                          }[item.value] || "text-black";
 
-                  const bgClass = item.highlight
-                    ? "bg-red-10"
-                    : idx >= 6
-                    ? "bg-gray-50"
-                    : "";
+                    const bgClass = item.highlight
+                      ? "bg-red-10"
+                      : idx >= 6
+                      ? "bg-gray-50"
+                      : "";
 
-                  return (
-                    <div
-                      key={idx}
-                      className={`flex justify-between items-center py-2 px-3 rounded-md transition-colors ${bgClass}`}
-                    >
-                      <span className="text-gray-700 font-medium ">
-                        {item.label}
-                      </span>
-                      <span className={`text-base  ${colorClass}`}>
-                        {item.value}
-                      </span>
-                    </div>
-                  );
-                })}
+                    return (
+                      <div
+                        key={idx}
+                        className={`flex justify-between items-center py-2 px-3 rounded-md transition-colors ${bgClass}`}
+                      >
+                        <>
+                         <div className="flex items-center gap-2">
+                        <span className="text-gray-700 font-medium ">
+                          {item.label}
+                        </span>
+                            {item.hasButton && (
+                            <button
+                type="button"
+                // onClick={() => handleAddPrice(currentReservation.id)}
+                className="group flex items-center gap-2 px-3 py-1 text-sm font-bold text-red-600  hover:text-[#C39596] rounded-lg transition-all duration-200 ease-in-out cursor-pointer"
+              >
+                <HiOutlinePlus className="w-4 h-4 transition-transform duration-300 group-hover:rotate-90" />
+                Add Price
+              </button>
+                          )}
+                          </div>
+                        </>
+                       
+                          <span className={`text-base ${colorClass}`}>
+                            {item.value}
+                          </span>
+
+                      
+                      </div>
+                    );
+                  })}
               </div>
             </div>
             <div className="py-5">
               <div className="flex  justify-between gap-3 items-center">
-                <h2 className="text-base  text-red-600 border-l-4 border-red-400 pl-2 mb-4">Refund</h2>
+                <h2 className="text-base  text-red-600 border-l-4 border-red-400 pl-2 mb-4">
+                  Refund
+                </h2>
                 <div className="flex gap-4 items-center">
-                {authData?.response?.role !== "STAFF" && (
-                  <button
-                    onClick={() => setOpen(true)}
-                    className="group flex items-center gap-2 px-3 py-1.5 cursor-pointer
+                  {authData?.response?.role !== "STAFF" && (
+                    <button
+                      onClick={() => setOpen(true)}
+                      className="group flex items-center gap-2 px-3 py-1.5 cursor-pointer
                     text-sm font-bold text-sky-600 rounded-lg transition-all duration-200 ease-in-out hover:text-regal-pink"
-                  >
-                    <PiHandDeposit className="w-5 h-5 transition-transform duration-200 group-hover:-rotate-12" />
-                    Deposit Refund
-                  </button>
-                )}
-                {/*{authData?.response?.role !== "STAFF" && (
+                    >
+                      <PiHandDeposit className="w-5 h-5 transition-transform duration-200 group-hover:-rotate-12" />
+                      Deposit Refund
+                    </button>
+                  )}
+                  {/*{authData?.response?.role !== "STAFF" && (
                   <button
                     onClick={handlePaymentRefundPopup}
                     className="group flex items-center gap-2 px-3 py-1.5 cursor-pointer
@@ -496,9 +515,8 @@ const ReservationDetail = () => {
                     Payment Refund
                   </button>
                   )}*/}
-                  </div>
+                </div>
               </div>
-             
             </div>
           </div>
         </div>

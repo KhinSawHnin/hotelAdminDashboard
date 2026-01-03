@@ -34,7 +34,7 @@ const StaffListRow = ({
         <div className="flex items-start gap-3 md:block">
           <span className="md:hidden text-gray-500 font-semibold">Image: </span>
           <img
-            src={staff.image || image}
+            src={staff.photoUrl || image}
             className="size-10 md:w-7 md:h-7 rounded-full shadow-sm"
           />
         </div>
