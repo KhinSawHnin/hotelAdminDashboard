@@ -63,6 +63,30 @@ export const createReservation = createAsyncThunk(
   }
 );
 
+//new update Price Per Night 
+export const updateLongStayPrice = createAsyncThunk(
+  "reservation/updateLongStayPrice",
+  async ({ id,price}, { rejectWithValue }) => {
+    try {
+     
+
+      const response = await axios.put(
+        `${reservationUrl}/update-long-stay-price/${id}`,
+        null,
+        {
+          params:{price},
+          headers: getAuthHeader(),
+        }
+      );
+
+      return response.data;
+    } catch (error) {
+      const message = error.response?.data?.message || error.message;
+      return rejectWithValue(message);
+    }
+  }
+);
+
 //delete reservation
 
 export const deleteReservation = createAsyncThunk(
@@ -284,6 +308,7 @@ const reservationSlice = createSlice({
     currentPage: 1,
     currentReservation: null,
     checkoutData: null,
+    updateLongStayPriceData:null,
     extendHoursData: null,
     extendDaysData: null,
     cancelReservationData: null,
@@ -343,6 +368,21 @@ const reservationSlice = createSlice({
         state.reservationData = action.payload;
       })
       .addCase(createReservation.rejected, (state, action) => {
+        state.loading = false;
+        state.error = action.payload;
+      })
+
+
+       //update Long Stay Prince
+      .addCase(updateLongStayPrice.pending, (state) => {
+        state.loading = true;
+        state.error = null;
+      })
+      .addCase(updateLongStayPrice.fulfilled, (state, action) => {
+        state.loading = false;
+        state. updateLongStayPriceData = action.payload;
+      })
+      .addCase(updateLongStayPrice.rejected, (state, action) => {
         state.loading = false;
         state.error = action.payload;
       })

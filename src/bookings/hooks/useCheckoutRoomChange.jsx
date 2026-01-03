@@ -107,14 +107,14 @@ export const useCheckoutRoomChange = () => {
     const { roomId, extraPrice } = data;
     try {
       setLoading(true);
-       console.log(
-      "Changing room for reservation:",
-      currentReservation.id,
-      "to room:",
-      roomId,
-      "extraPrice:",
-      extraPrice
-    );
+    //    console.log(
+    //   "Changing room for reservation:",
+    //   currentReservation.id,
+    //   "to room:",
+    //   roomId,
+    //   "extraPrice:",
+    //   extraPrice
+    // );
       const response = await dispatch(changeRoom( {id: currentReservation.id, newRoomId: roomId, extraPrice })).unwrap();
       toast.success(response.message);
       await dispatch(fetchReservationById(currentReservation.id));

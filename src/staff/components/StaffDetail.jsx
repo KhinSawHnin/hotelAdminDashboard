@@ -7,6 +7,8 @@ import { BsToggleOff, BsToggleOn } from "react-icons/bs";
 import { HiOutlineKey } from "react-icons/hi2";
 import ChangePasswordPopup from "./ChangePasswordPopup";
 import image from "../../assets/images.png";
+import nrc from "../../assets/nrc.png";
+
 const StaffDetail = () => {
   const {
     currentStaff,
@@ -29,7 +31,7 @@ const StaffDetail = () => {
     showPassword,
   } = useStaffDetail();
 
-  console.log("currentStaff is", currentStaff);
+  // console.log("currentStaff is", currentStaff);
 
   return (
     <div className="p-6 w-full ">
@@ -144,7 +146,7 @@ const StaffDetail = () => {
               <div className="space-y-4">
                 <div className="flex items-center gap-4 mb-4">
                   <img
-                    src={currentStaff?.nrcUrl || image}
+                    src={currentStaff?.nrcUrl || nrc}
                     className="w-24 h-24 rounded-md object-cover border"
                     alt="Staff"
                   />

@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect } from "react";
 import { useReservationDetail } from "../hooks/useReservationDetail";
 import { Link } from "react-router-dom";
 import { MdKeyboardDoubleArrowRight } from "react-icons/md";
@@ -15,11 +15,10 @@ import ExtendDaysPopup from "./ExtendDaysPopup";
 import { PiHandDeposit } from "react-icons/pi";
 import {
   HiOutlineArrowsRightLeft,
-  HiOutlineArrowUturnLeft,
   HiOutlineCalendarDays,
   HiOutlineClock,
   HiOutlineCreditCard,
-  HiOutlinePlus,
+  HiOutlineTicket,
   HiOutlineXMark,
 } from "react-icons/hi2";
 import CancelReservationPopup from "./CancelReservationPopup";
@@ -34,6 +33,10 @@ const ReservationDetail = () => {
     setSelectedRoom,
     cancelButton,
     hideActionButtons,
+    handleLongStayPrice,
+    handleLongStayPopup,
+    handleLongStayCancel,
+    updateLongStayPopup
   } = useReservationDetail();
 
   const {
@@ -466,16 +469,27 @@ const ReservationDetail = () => {
                         <span className="text-gray-700 font-medium ">
                           {item.label}
                         </span>
+                         <>
                             {item.hasButton && (
                             <button
                 type="button"
-                // onClick={() => handleAddPrice(currentReservation.id)}
+                onClick={() =>  handleLongStayPrice(currentReservation.id)}
                 className="group flex items-center gap-2 px-3 py-1 text-sm font-bold text-red-600  hover:text-[#C39596] rounded-lg transition-all duration-200 ease-in-out cursor-pointer"
               >
-                <HiOutlinePlus className="w-4 h-4 transition-transform duration-300 group-hover:rotate-90" />
+                <HiOutlineTicket className="w-4 h-4 transition-transform duration-300 group-hover:rotate-90" />
                 Add Price
               </button>
                           )}
+                          {updateLongStayPopup.isOpen && (
+                <CreateAddVoucherPopup
+                  handleAddVoucherCancel={handleAddVoucherCancel}
+                  handelAddVoucher={handelAddVoucher}
+                  currentReservation={currentReservation}
+                   register={register}
+                   handleSubmit={handleSubmit}
+                />
+              )}
+                         </>
                           </div>
                         </>
                        

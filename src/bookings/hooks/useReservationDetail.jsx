@@ -1,9 +1,11 @@
 import { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { useParams } from "react-router-dom";
-import { fetchReservationById } from "../../stores/reservationSlice";
+import { fetchReservationById, updateLongStayPrice } from "../../stores/reservationSlice";
 // import { fetchRoomName } from "../../stores/roomSlice";
 import { useForm } from "react-hook-form";
+import { usePopup } from "../../common/hooks/usePopup";
+import toast from "react-hot-toast";
 
 
 export const useReservationDetail = () => {
@@ -11,6 +13,7 @@ export const useReservationDetail = () => {
   const dispatch = useDispatch();
   const [showSelect, setShowSelect] = useState(false);
   const [selectedRoom, setSelectedRoom] = useState(null);
+  const updateLongStayPopup = usePopup();
   const currentReservation = useSelector(
     (state) => state.reservation?.currentReservation
   );
@@ -25,7 +28,25 @@ export const useReservationDetail = () => {
   }, [dispatch, id]);
 
 
-    
+     const handleLongStayPopup = () => {
+   updateLongStayPopup.open();
+  };
+  const handleLongStayCancel = () => {
+    updateLongStayPopup.close();
+  };
+
+  const handleLongStayPrice=async( reservationId,price)=>{
+    try{
+      const response =await dispatch(updateLongStayPrice({ reservationId, price })).unwrap();
+       toast.success(response.message);
+      updateLongStayPopup.close();
+   
+   
+    } catch (error) {
+      toast.error(error.message);
+    }
+  };
+
 
 
   const cancelButton = currentReservation?.status === "BOOKING";
@@ -46,7 +67,11 @@ export const useReservationDetail = () => {
     selectedRoom,
     setSelectedRoom,
     cancelButton,
-    hideActionButtons
+    hideActionButtons,
+    handleLongStayPrice,
+    handleLongStayPopup,
+    handleLongStayCancel,
+    updateLongStayPopup
     
   };
 };

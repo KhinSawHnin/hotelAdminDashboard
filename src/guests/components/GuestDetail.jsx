@@ -2,12 +2,14 @@ import React from "react";
 import { useGuestDetail } from "../hooks/useGuestsDetail";
 import { Link } from "react-router-dom";
 import { MdKeyboardDoubleArrowRight } from "react-icons/md";
+import image from "../../assets/images.png";
+import nrc from "../../assets/nrc.png";
 
 const GuestDetail = () => {
   const { currentGuest, handleStatusChange, isSending } = useGuestDetail();
   const authData = JSON.parse(localStorage.getItem("authData") || "{}");
 
-  console.log("currentGuest", currentGuest);
+  // console.log("currentGuest", currentGuest);
   return (
     <div className="p-6 w-full">
       {/* Header */}
@@ -32,7 +34,17 @@ const GuestDetail = () => {
             </h2>
 
             <div className="space-y-4">
+              <div className="flex justify-start mb-6">
+                <img
+                  src={currentGuest?.photoUrl || image}
+                  
+                  className="size-20 rounded-md object-cover border"
+                  alt="Guest"
+                />
+              </div>
+
               {[
+               
                 { label: "Name", value: currentGuest?.name || "None" },
                 { label: "Email", value: currentGuest?.email || "None" },
                 { label: "Phone", value: currentGuest?.phone || "None" },
@@ -82,6 +94,14 @@ const GuestDetail = () => {
             </h2>
 
             <div className="space-y-4">
+              <div className="flex justify-start mb-6">
+                <img
+                  src={currentGuest?.nrcUrl|| nrc}
+                  
+                  className="size-20 rounded-md object-cover border"
+                  alt="Guest"
+                />
+              </div>
               {[
                 {
                   label: "Date Of Birth",
@@ -117,7 +137,7 @@ const GuestDetail = () => {
                   htmlFor="guest-status"
                   className="w-43 text-gray-700 font-medium text-sm"
                 >
-                 Choose Guest Status
+                  Choose Guest Status
                 </label>
 
                 {/* Select */}
