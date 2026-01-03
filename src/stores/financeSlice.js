@@ -131,7 +131,7 @@ export const updateVoucher = createAsyncThunk(
     
     try {
       const response = await axios.put(
-        `${voucherUrl}/update/${voucherNo}`,
+        `${voucherUrl}/vouchers/update/${voucherNo}`,
         voucherData,
         {
           headers: getAuthHeader(),
