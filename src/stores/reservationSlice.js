@@ -63,20 +63,20 @@ export const createReservation = createAsyncThunk(
   }
 );
 
-//new update Price Per Night 
+//new update Price Per Night
 export const updateLongStayPrice = createAsyncThunk(
   "reservation/updateLongStayPrice",
-  async ({ id,price}, { rejectWithValue }) => {
+  async ({ id, price }, { rejectWithValue }) => {
     try {
-     
-
       const response = await axios.put(
-        `${reservationUrl}/update-long-stay-price/${id}`,{},{
-          params:{price},
+        `${reservationUrl}/update-long-stay-price/${id}`,
+        {},
+        {
+          params: { price },
           headers: getAuthHeader(),
         }
       );
-     toast.success(response.data.message);
+      toast.success(response.data.message);
       return response.data;
     } catch (error) {
       const message = error.response?.data?.message || error.message;
@@ -87,7 +87,7 @@ export const updateLongStayPrice = createAsyncThunk(
 
 //new update No Guest
 export const updateNoGuest = createAsyncThunk(
-  "guest/updateNoGuest",
+  "reservation/updateNoGuest",
   async ({ id, guests }, { rejectWithValue }) => {
     try {
       const response = await axios.put(
@@ -98,7 +98,30 @@ export const updateNoGuest = createAsyncThunk(
           headers: getAuthHeader(),
         }
       );
-     
+
+      toast.success(response.data.message);
+      return response.data;
+    } catch (error) {
+      const message = error.response?.message || error.message;
+      return rejectWithValue(message);
+    }
+  }
+);
+
+//new add people No Guest
+export const updateContactPeople = createAsyncThunk(
+  "reservation/updateContactPeople",
+  async ({ id, contacts }, { rejectWithValue }) => {
+    try {
+      const response = await axios.put(
+        `${reservationUrl}/update-contacts/${id}`,
+        contacts,
+        {},
+        {
+          headers: getAuthHeader(),
+        }
+      );
+
       toast.success(response.data.message);
       return response.data;
     } catch (error) {
@@ -250,24 +273,22 @@ export const extendHoursReservation = createAsyncThunk(
 //extend days
 export const extendDaysReservation = createAsyncThunk(
   "reservation/extendDaysReservation",
-  async ({id,day,price }, { rejectWithValue }) => {
+  async ({ id, day, price }, { rejectWithValue }) => {
     try {
-
-        const payload = {
+      const payload = {
         day,
         price,
       };
-      console.log("payload",payload)
+      console.log("payload", payload);
 
       const response = await axios.post(
         `${reservationUrl}/extend-days/${id}`,
         payload,
         {
-         
           headers: getAuthHeader(),
         }
       );
-      console.log("response",response.data)
+      console.log("response", response.data);
 
       return response.data;
     } catch (error) {
@@ -323,6 +344,7 @@ const reservationSlice = createSlice({
   initialState: {
     reservationData: [],
     reservationRecordData: [],
+    contacts: [],
     recordTotalItems: 0,
     recordTotalPages: 0,
     totalItems: 0,
@@ -330,7 +352,7 @@ const reservationSlice = createSlice({
     currentPage: 1,
     currentReservation: null,
     checkoutData: null,
-    updateLongStayPriceData:null,
+    updateLongStayPriceData: null,
     updateNoGuestData: null,
     extendHoursData: null,
     extendDaysData: null,
@@ -395,15 +417,14 @@ const reservationSlice = createSlice({
         state.error = action.payload;
       })
 
-
-       //update Long Stay Prince
+      //update Long Stay Prince
       .addCase(updateLongStayPrice.pending, (state) => {
         state.loading = true;
         state.error = null;
       })
       .addCase(updateLongStayPrice.fulfilled, (state, action) => {
         state.loading = false;
-        state. updateLongStayPriceData = action.payload;
+        state.updateLongStayPriceData = action.payload;
       })
       .addCase(updateLongStayPrice.rejected, (state, action) => {
         state.loading = false;
@@ -411,18 +432,18 @@ const reservationSlice = createSlice({
       })
 
       //update No of Guest
-            .addCase(updateNoGuest.pending, (state) => {
-              state.loading = true;
-              state.error = null;
-            })
-            .addCase(updateNoGuest.fulfilled, (state, action) => {
-              state.loading = false;
-              state.updateNoGuestData = action.payload;
-            })
-            .addCase(updateNoGuest.rejected, (state, action) => {
-              state.loading = false;
-              state.error = action.payload;
-            })
+      .addCase(updateNoGuest.pending, (state) => {
+        state.loading = true;
+        state.error = null;
+      })
+      .addCase(updateNoGuest.fulfilled, (state, action) => {
+        state.loading = false;
+        state.updateNoGuestData = action.payload;
+      })
+      .addCase(updateNoGuest.rejected, (state, action) => {
+        state.loading = false;
+        state.error = action.payload;
+      })
       //update the reservation
 
       .addCase(updateReservation.pending, (state, action) => {
@@ -443,6 +464,21 @@ const reservationSlice = createSlice({
         }
       })
       .addCase(updateReservation.rejected, (state, action) => {
+        state.loading = false;
+        state.error = action.payload || action.error?.message;
+      })
+
+       .addCase(updateContactPeople.pending, (state) => {
+        state.loading = true;
+        
+      })
+      .addCase(updateContactPeople.fulfilled, (state, action) => {
+        state.loading = false;
+        state.contacts = action.payload.contacts;
+        state.currentReservation = action.payload;
+        
+      })
+      .addCase(updateContactPeople.rejected, (state, action) => {
         state.loading = false;
         state.error = action.payload || action.error?.message;
       })
