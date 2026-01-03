@@ -35,6 +35,10 @@ export const login=createAsyncThunk(
       state.loading = false;
       state.initialized = true;
     },
+    updateAccessToken: (state, action) => {
+      state.accessToken = action.payload;
+      localStorage.setItem("accessToken", action.payload);
+    },
 },extraReducers:(builder)=>{
   builder
 

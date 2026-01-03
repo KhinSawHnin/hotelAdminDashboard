@@ -3,7 +3,7 @@ import axios from "axios";
 import { getAuthHeader } from "../utils/getAuthHeader";
 import toast from "react-hot-toast";
 export const guestUrl = `${import.meta.env.VITE_API_URL}/guests/api`;
-
+import api from "../services/api";
 export const guestRecordUrl = `${
   import.meta.env.VITE_API_URL
 }/guest-records/api`;

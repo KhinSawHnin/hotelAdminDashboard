@@ -1,10 +1,10 @@
 export const paymentUrl = `${import.meta.env.VITE_API_URL}/finance/api/payment`;
 
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
-import axios from "axios";
+
 import { getAuthHeader } from "../utils/getAuthHeader";
 import toast from "react-hot-toast";
-
+import api from "../services/api";
 export const fetchPayment = createAsyncThunk(
   "paymentList/fetchPayment",
   async ({ page = 0, size = 10 }, { rejectWithValue }) => {

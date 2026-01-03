@@ -7,7 +7,7 @@ import { getTodayAtNoon } from "../utils/date";
 export const reservationUrl = `${
   import.meta.env.VITE_API_URL
 }/reservations/api`;
-
+import api from "../services/api";
 //fetch all reservation list//current
 
 export const fetchReservation = createAsyncThunk(
@@ -26,7 +26,7 @@ export const fetchReservation = createAsyncThunk(
   }
 );
 
-//fetch record reservation List//all api
+//fetch record reservation List//all axios
 
 export const fetchReservationRecords = createAsyncThunk(
   "reservation/fetchReservationRecords",
