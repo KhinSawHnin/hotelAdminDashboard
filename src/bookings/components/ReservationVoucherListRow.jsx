@@ -17,11 +17,12 @@ const ReservationVoucherListRow = ({
   updateVoucherPopup,
   handleUpdateVoucher,
   handleUpdateVoucherCancel,
-  
 }) => {
-  const { paymentRefundPopup,
+  const {
+    paymentRefundPopup,
     handlePaymentRefundPopup,
-    handlePaymentReundCancel, } = useCheckoutRoomChange();
+    handlePaymentReundCancel,
+  } = useCheckoutRoomChange();
   //  console.log("voucher",voucher)
   return (
     <tr className={`hover:bg-gray-100 h-[50px] text-black`}>
@@ -45,39 +46,40 @@ const ReservationVoucherListRow = ({
       <td className="p-4 ">{voucher.price || 0}</td>
 
       <td className="p-4  flex gap-4">
-        {(authData?.response?.role !== "STAFF" && activeStatus === "Unpaid") ? (
+        {authData?.response?.role !== "STAFF" && activeStatus === "Unpaid" ? (
           <>
-            
-              <BiEdit onClick={() => handleUpdateVoucherPopup(voucher)} className="size-5 text-blue-600"  />
-              
+            <BiEdit
+              onClick={() => handleUpdateVoucherPopup(voucher)}
+              className="size-5 text-blue-600"
+            />
 
             {updateVoucherPopup.isOpen && (
               <EditVoucherPopup
                 handleUpdateVoucherCancel={handleUpdateVoucherCancel}
                 handleUpdateVoucher={handleUpdateVoucher}
-               
-               
               />
             )}
           </>
-        ) : (authData?.response?.role !== "STAFF" && activeStatus === "Paid") && (
+        ) : (
+          authData?.response?.role !== "STAFF" &&
+          activeStatus === "Paid" && (
             <>
-             <button
-                                onClick={handlePaymentRefundPopup}
-                                className="group flex items-center gap-2 px-3 py-1.5 cursor-pointer
+              <button
+                onClick={handlePaymentRefundPopup}
+                className="group flex items-center gap-2 px-3 py-1.5 cursor-pointer
                                 text-sm font-bold text-orange-600 rounded-lg transition-all duration-200 ease-in-out hover:text-regal-pink"
-                              >
-                                <MdPayments  className="w-5 h-5 transition-transform duration-200 group-hover:-rotate-12" />
-                               
-                              </button>
-                               {
-        paymentRefundPopup.isOpen && (
-                  <PaymentRefundPopup id={voucher?.paymentId} payment={voucher?.price
-} onClose={ handlePaymentReundCancel} />
-        )
-              }
-              </>
-
+              >
+                <MdPayments className="w-5 h-5 transition-transform duration-200 group-hover:-rotate-12" />
+              </button>
+              {paymentRefundPopup.isOpen && (
+                <PaymentRefundPopup
+                  id={voucher?.paymentId}
+                  payment={voucher?.price}
+                  onClose={handlePaymentReundCancel}
+                />
+              )}
+            </>
+          )
         )}
       </td>
     </tr>

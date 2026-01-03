@@ -15,7 +15,7 @@ import { useReservationDetail } from "../hooks/useReservationDetail";
 import CreateAddVoucherPopup from "./CreateAddVoucherPopup";
 import { useEditVoucher } from "../hooks/useEditVoucher";
 const ReservationVoucherListTable = () => {
-  const { currentReservation,hideActionButtons } = useReservationDetail();
+  const { currentReservation, hideActionButtons } = useReservationDetail();
   const {
     financeData,
     loading,
@@ -39,7 +39,10 @@ const ReservationVoucherListTable = () => {
     handleAddVoucherCancel,
     handelAddVoucher,
     addVoucherPopup,
+    handleTabChange,
   } = useReservationVoucherList(currentReservation);
+
+  // console.log("financeData",financeData)
 
   const authData = JSON.parse(localStorage.getItem("authData") || "{}");
 
@@ -48,9 +51,16 @@ const ReservationVoucherListTable = () => {
     handleUpdateVoucherPopup,
     handleUpdateVoucherCancel,
     updateVoucherPopup,
-     register,
+    register,
     handleSubmit,
-  }=useEditVoucher();
+  } = useEditVoucher();
+  //  before the return
+  const vouchers =
+    activeStatus === "Paid" ? financeData?.vouchers || [] : financeData || [];
+
+  //   console.log("Active Status:", activeStatus);
+  // console.log("financeData:", financeData);
+  // console.log("Normalized vouchers:", vouchers);
 
   return (
     <>
@@ -64,14 +74,19 @@ const ReservationVoucherListTable = () => {
             {/* Unpaid */}
             <button
               onClick={() => setActiveStatus("Unpaid")}
+              //               onClick={() => {
+              //   console.log("Click Unpaid Tab");
+              //   handleTabChange("Unpaid");
+              //   console.log("activeStatus after click:", "Unpaid");
+              // }}
               className={` group flex items-center gap-1.5 cursor-pointer px-3 py-1.5 text-sm font-bold
                   rounded-lg transition-all duration-200
 
               ${
-            activeStatus === "Unpaid"
-             ? "text-[#C51114] underline underline-offset-4"
-             : "text-gray-500 hover:text-[#C39596]"
-            } `}
+                activeStatus === "Unpaid"
+                  ? "text-[#C51114] underline underline-offset-4"
+                  : "text-gray-500 hover:text-[#C39596]"
+              } `}
             >
               <HiOutlineXCircle className="w-5 h-5" />
               Unpaid
@@ -84,39 +99,38 @@ const ReservationVoucherListTable = () => {
               rounded-lg transition-all duration-200
 
                 ${
-                activeStatus === "Paid"
-               ? "text-emerald-600 underline underline-offset-4"
-                   : "text-gray-500 hover:text-emerald-600"
-                 } `} >
+                  activeStatus === "Paid"
+                    ? "text-emerald-600 underline underline-offset-4"
+                    : "text-gray-500 hover:text-emerald-600"
+                } `}
+            >
               <HiOutlineCheckCircle className="w-5 h-5" />
               Paid
             </button>
 
-
-             {authData?.response?.role !== "STAFF" &&  !hideActionButtons && (
-                <>
-              <button
-                onClick={() => handleAddVoucherPopup(currentReservation.id)}
-                className="flex items-center gap-2 px-4 py-2 text-sm font-semibold text-white bg-regal-pink 
+            {authData?.response?.role !== "STAFF" && !hideActionButtons && (
+              <>
+                <button
+                  onClick={() => handleAddVoucherPopup(currentReservation.id)}
+                  className="flex items-center gap-2 px-4 py-2 text-sm font-semibold text-white bg-regal-pink 
              hover:bg-red-700 transition-all duration-200 rounded-lg shadow-md  cursor-pointer
              focus:outline-none focus:ring-2 focus:ring-red-400 focus:ring-offset-1"
-              >
-                <HiOutlineTicket className="w-5 h-5 transition-transform duration-300 group-hover:rotate-180" />
-                Add Voucher
-              </button>
+                >
+                  <HiOutlineTicket className="w-5 h-5 transition-transform duration-300 group-hover:rotate-180" />
+                  Add Voucher
+                </button>
 
-              {addVoucherPopup.isOpen && (
-                <CreateAddVoucherPopup
-                  handleAddVoucherCancel={handleAddVoucherCancel}
-                  handelAddVoucher={handelAddVoucher}
-                  currentReservation={currentReservation}
-                   register={register}
-                   handleSubmit={handleSubmit}
-                />
-              )}
-            </>
+                {addVoucherPopup.isOpen && (
+                  <CreateAddVoucherPopup
+                    handleAddVoucherCancel={handleAddVoucherCancel}
+                    handelAddVoucher={handelAddVoucher}
+                    currentReservation={currentReservation}
+                    register={register}
+                    handleSubmit={handleSubmit}
+                  />
+                )}
+              </>
             )}
-          
           </div>
 
           {activeStatus === "Unpaid" && (
@@ -175,7 +189,7 @@ const ReservationVoucherListTable = () => {
                   </th>
                 </tr>
               </thead>
-              <tbody>
+              {/* <tbody>
                 {loading ? (
                   <tr>
                     <td colSpan="11" className="py-10 text-center">
@@ -200,6 +214,46 @@ const ReservationVoucherListTable = () => {
                       handleUpdateVoucher={handleUpdateVoucher}
                       handleUpdateVoucherCancel={handleUpdateVoucherCancel}
                      
+                    />
+                  ))
+                ) : (
+                  <tr>
+                    <td
+                      colSpan="11"
+                      className="py-5 text-center text-[#C51114BD]"
+                    >
+                      <NotFoundData />
+                    </td>
+                  </tr>
+                )}
+              </tbody> */}
+              <tbody>
+                {loading ? (
+                  <tr>
+                    <td colSpan="11" className="py-10 text-center">
+                      <ImSpinner3 className="size-12 animate-spin mx-auto text-[#C51114BD]" />
+                    </td>
+                  </tr>
+                ) : vouchers.length > 0 ? (
+                  vouchers.map((voucher, idx) => (
+                    <ReservationVoucherListRow
+                      key={voucher.voucherNo}
+                      voucher={voucher}
+                      idx={idx}
+                      no={page * size + idx + 1}
+                      selectedIds={activeStatus === "Unpaid" ? selectedIds : []} // only Unpaid selectable
+                      handleCheckboxChange={
+                        activeStatus === "Unpaid"
+                          ? handleCheckboxChange
+                          : () => {}
+                      }
+                      activeStatus={activeStatus}
+                      authData={authData}
+                      handleUpdateVoucherPopup={handleUpdateVoucherPopup}
+                      currentReservation={currentReservation}
+                      updateVoucherPopup={updateVoucherPopup}
+                      handleUpdateVoucher={handleUpdateVoucher}
+                      handleUpdateVoucherCancel={handleUpdateVoucherCancel}
                     />
                   ))
                 ) : (
