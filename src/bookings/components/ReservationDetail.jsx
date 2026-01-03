@@ -27,6 +27,7 @@ import ChangeRoomPopup from "./ChangeRoomPopup";
 import { IoPeopleCircle } from "react-icons/io5";
 import {  IoMdPersonAdd } from "react-icons/io";
 import UpdateLongStayPricePopup from "./UpdateLongStayPricePopup";
+import UpdateNoGuestPopup from "./UpdateNoGuestPopup";
 
 const ReservationDetail = () => {
   const {
@@ -40,6 +41,10 @@ const ReservationDetail = () => {
     handleLongStayPopup,
     handleLongStayCancel,
     updateLongStayPopup,
+    handleNoGuestPopup,
+    handleNoGuestCancel,
+    updateNoGuestPopup,
+    handleNoGuestChange
   } = useReservationDetail();
 
   const {
@@ -305,7 +310,7 @@ const ReservationDetail = () => {
                             <button
                               type="button"
                               onClick={() =>
-                                handleLongStayPrice(currentReservation.id)
+                                handleNoGuestPopup(currentReservation.id)
                               }
                               className="group flex items-center gap-2 px-3 py-1 text-sm font-bold text-red-600  hover:text-[#C39596] rounded-lg transition-all duration-200 ease-in-out cursor-pointer"
                             >
@@ -313,15 +318,14 @@ const ReservationDetail = () => {
                               {/* Add Price */}
                             </button>
                           )}
-                          {/* {updateLongStayPopup.isOpen && (
-                            <CreateAddVoucherPopup
-                              handleAddVoucherCancel={handleAddVoucherCancel}
-                              handelAddVoucher={handelAddVoucher}
+                          {updateNoGuestPopup.isOpen && (
+                            <UpdateNoGuestPopup
+                              handleNoGuestCancel={handleNoGuestCancel}
+                              handleNoGuestChange={handleNoGuestChange}
                               currentReservation={currentReservation}
-                              register={register}
-                              handleSubmit={handleSubmit}
+                              
                             />
-                          )} */}
+                          )}
                         </>
                       </div>
                     </>

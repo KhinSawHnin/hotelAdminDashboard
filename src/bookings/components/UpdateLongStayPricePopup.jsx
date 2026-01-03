@@ -10,7 +10,7 @@ const UpdateLongStayPricePopup = ({
   const {
     register,
     handleSubmit,
-    formState: { errors },
+    formState: { errors,isSubmitting },
   } = useForm();
 
 //   console.log("currentReservation",currentReservation)
@@ -67,6 +67,9 @@ const UpdateLongStayPricePopup = ({
                 className="px-4 py-2 inline-flex items-center border text-white bg-[var(--color-regal-pink)] focus:ring-red-700 focus:border-red-500 rounded-lg hover:bg-red-700"
               >
                 Change Price
+                 {isSubmitting && (
+                                <FaSpinner className="animate-spin ml-2 size-6" />
+                              )}
               </button>
             </div>
 

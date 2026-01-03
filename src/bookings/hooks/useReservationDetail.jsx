@@ -9,6 +9,7 @@ import {
 import { useForm } from "react-hook-form";
 import { usePopup } from "../../common/hooks/usePopup";
 import toast from "react-hot-toast";
+import { updateNoGuest } from "../../stores/guestSlice";
 
 export const useReservationDetail = () => {
   const { id } = useParams();
@@ -18,6 +19,7 @@ export const useReservationDetail = () => {
   const [selectedRoom, setSelectedRoom] = useState(null);
    const [loading, setLoading] = useState(false);
   const updateLongStayPopup = usePopup();
+  const updateNoGuestPopup = usePopup();
   const currentReservation = useSelector(
     (state) => state.reservation?.currentReservation
   );
@@ -36,9 +38,17 @@ export const useReservationDetail = () => {
   const handleLongStayCancel = () => {
     updateLongStayPopup.close();
   };
+
+   const handleNoGuestPopup = () => {
+    updateNoGuestPopup.open();
+  };
+  const handleNoGuestCancel = () => {
+    updateNoGuestPopup.close();
+  };
   //change price pr night
   const handleLongStayPrice = async (data) => {
     const { reservationId, price } = data;
+    // console.log("data",data)
     try {
         setLoading(true);
        await dispatch(
@@ -51,6 +61,23 @@ export const useReservationDetail = () => {
     }
   };
 
+
+   //change no guest
+  const handleNoGuestChange = async (data) => {
+    const { guestId, guests } = data;
+    console.log("data",data)
+    try {
+        setLoading(true);
+      const response= await dispatch(
+        updateNoGuest({id: currentReservation.id, newGuestId: guestId, guests })).unwrap();
+   
+      navigate("/dashboard/reservation");
+      updateNoGuestPopup.close();
+      console.log("resp=onse is",response.data)
+    } catch (error) {
+      toast.error(error.message);
+    }
+  };
   const cancelButton = currentReservation?.status === "BOOKING";
 
   const hideActionButtons =
@@ -74,6 +101,10 @@ export const useReservationDetail = () => {
     handleLongStayPopup,
     handleLongStayCancel,
     updateLongStayPopup,
-    loading
+    loading,
+    handleNoGuestPopup,
+    handleNoGuestCancel,
+    updateNoGuestPopup,
+    handleNoGuestChange
   };
 };
