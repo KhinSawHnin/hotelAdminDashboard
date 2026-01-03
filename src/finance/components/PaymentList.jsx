@@ -3,6 +3,8 @@ import usePaymentList from '../hooks/usePaymentList';
 import { ImSpinner3 } from "react-icons/im";
 import NotFoundData from "../../common/components/NotFoundData";
 import Pagination from '../../common/components/Pagination';
+import { TbListDetails } from 'react-icons/tb';
+import { Link } from 'react-router-dom';
 const PaymentList = () => {
   const {paymentList,loading,
     error,totalItems,
@@ -27,7 +29,7 @@ const PaymentList = () => {
             <th className="p-3 ">Amount</th>
             <th className="p-3 ">Payment Method</th>
             <th className="p-3 ">Reservation ID</th>
-            <th className="p-3 ">Notes</th>
+            <th className="p-3 ">Action</th>
          </tr>
         </thead>
         <tbody>
@@ -50,7 +52,13 @@ const PaymentList = () => {
                   <td className="p-4 ">{payment.amount}</td>
                   <td className="p-4 ">{payment.paymentMethod}</td>
                   <td className="p-4 ">{payment.reservationId}</td>
-                  <td className="p-4 ">{payment.notes}</td>
+                  <td className="p-4 "><div className="flex gap-4">
+                           <Link
+                          to={`/dashboard/balance_refundDetail/${payment.paymentId}`}
+                          className="hover:scale-110 transition-transform duration-150"
+                        >
+                          <TbListDetails className="size-5 text-yellow-600" />
+                        </Link></div></td>
                 </tr>
               ))}
             </>

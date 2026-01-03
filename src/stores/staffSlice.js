@@ -2,7 +2,7 @@ import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
 import axios from "axios";
 import { getAuthHeader } from "../utils/getAuthHeader";
 import toast from "react-hot-toast";
-
+import api from "../services/api";
 export const staffUrl = `${import.meta.env.VITE_API_URL}/users/api`;
 
 //fetch all staff list

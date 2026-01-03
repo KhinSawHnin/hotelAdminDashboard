@@ -4,7 +4,7 @@ import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
 import axios from "axios";
 import { getAuthHeader } from "../utils/getAuthHeader";
 import toast from "react-hot-toast";
-
+import api from "../services/api";
 export const fetchDashboard = createAsyncThunk(
     "dashboard/fetchDashboard",
     async(_,{rejectWithValue})=>{
