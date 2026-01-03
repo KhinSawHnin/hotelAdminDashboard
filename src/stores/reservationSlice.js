@@ -71,14 +71,12 @@ export const updateLongStayPrice = createAsyncThunk(
      
 
       const response = await axios.put(
-        `${reservationUrl}/update-long-stay-price/${id}`,
-        null,
-        {
+        `${reservationUrl}/update-long-stay-price/${id}`,{},{
           params:{price},
           headers: getAuthHeader(),
         }
       );
-
+     toast.success(response.data.message);
       return response.data;
     } catch (error) {
       const message = error.response?.data?.message || error.message;

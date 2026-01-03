@@ -1,16 +1,17 @@
 import React, { useEffect } from "react";
 import { useReservationDetail } from "../hooks/useReservationDetail";
 import { Link } from "react-router-dom";
-import { MdKeyboardDoubleArrowRight } from "react-icons/md";
+import {
+  MdKeyboardDoubleArrowRight,
+  MdOutlinePriceChange,
+} from "react-icons/md";
 import { formatCreatedAt } from "../../utils/date";
 import { useCheckoutRoomChange } from "../hooks/useCheckoutRoomChange";
 import { useCreateReservation } from "../hooks/useCreateReservation";
-import { BiX } from "react-icons/bi";
 import RefundPopup from "../../finance/components/RefundPopup";
 // import { fetchRoomName } from "../../stores/roomSlice";
 import CheckoutPopup from "./CheckoutPopup";
 import ExtendHoursPopup from "./ExtendHoursPopup";
-import { MdPayments } from "react-icons/md";
 import ExtendDaysPopup from "./ExtendDaysPopup";
 import { PiHandDeposit } from "react-icons/pi";
 import {
@@ -18,12 +19,14 @@ import {
   HiOutlineCalendarDays,
   HiOutlineClock,
   HiOutlineCreditCard,
-  HiOutlineTicket,
   HiOutlineXMark,
 } from "react-icons/hi2";
 import CancelReservationPopup from "./CancelReservationPopup";
 import ChangeRoomPopup from "./ChangeRoomPopup";
-import PaymentRefundPopup from "../../finance/components/PaymentRefundPopup";
+
+import { IoPeopleCircle } from "react-icons/io5";
+import {  IoMdPersonAdd } from "react-icons/io";
+import UpdateLongStayPricePopup from "./UpdateLongStayPricePopup";
 
 const ReservationDetail = () => {
   const {
@@ -36,7 +39,7 @@ const ReservationDetail = () => {
     handleLongStayPrice,
     handleLongStayPopup,
     handleLongStayCancel,
-    updateLongStayPopup
+    updateLongStayPopup,
   } = useReservationDetail();
 
   const {
@@ -90,7 +93,7 @@ const ReservationDetail = () => {
   //   }
   // }, [showSelect]);
 
-  console.log("currentReservation is",currentReservation)
+  // console.log("currentReservation is", currentReservation);
 
   return (
     <div className="p-6 w-full">
@@ -250,6 +253,7 @@ const ReservationDetail = () => {
                 {
                   label: "No Of Guests",
                   value: currentReservation?.noOfGuests || "None",
+                  hasButton: true,
                 },
                 {
                   label: "Days Of Stay",
@@ -291,9 +295,36 @@ const ReservationDetail = () => {
                     key={idx}
                     className={`flex justify-between items-center py-2 px-3 rounded-md transition-colors ${bgClass}`}
                   >
-                    <span className="text-gray-700 font-medium ">
-                      {item.label}
-                    </span>
+                    <>
+                      <div className="flex items-center gap-2">
+                        <span className="text-gray-700 font-medium ">
+                          {item.label}
+                        </span>
+                        <>
+                          {item.hasButton && (
+                            <button
+                              type="button"
+                              onClick={() =>
+                                handleLongStayPrice(currentReservation.id)
+                              }
+                              className="group flex items-center gap-2 px-3 py-1 text-sm font-bold text-red-600  hover:text-[#C39596] rounded-lg transition-all duration-200 ease-in-out cursor-pointer"
+                            >
+                              <IoPeopleCircle className="size-6 transition-transform duration-300 group-hover:rotate-90" />
+                              {/* Add Price */}
+                            </button>
+                          )}
+                          {/* {updateLongStayPopup.isOpen && (
+                            <CreateAddVoucherPopup
+                              handleAddVoucherCancel={handleAddVoucherCancel}
+                              handelAddVoucher={handelAddVoucher}
+                              currentReservation={currentReservation}
+                              register={register}
+                              handleSubmit={handleSubmit}
+                            />
+                          )} */}
+                        </>
+                      </div>
+                    </>
                     <span className={`text-base  ${colorClass}`}>
                       {item.value}
                     </span>
@@ -303,9 +334,31 @@ const ReservationDetail = () => {
             </div>
 
             <div className="space-y-2 mt-4">
-              <h2 className="text-base  text-red-600 border-l-4 border-red-400 pl-2 mb-4">
-                Contacts
-              </h2>
+              <div className="flex items-center gap-2">
+                <h2 className="text-base  text-red-600 border-l-4 border-red-400 pl-2 mb-4">
+                  Contacts
+                </h2>
+                <>
+                  <button
+                    type="button"
+                    onClick={() => handleLongStayPrice(currentReservation.id)}
+                    className="group flex items-center gap-2 px-3 py-1 text-sm font-bold text-red-600  hover:text-[#C39596] rounded-lg transition-all duration-200 ease-in-out cursor-pointer"
+                  >
+                    <IoMdPersonAdd className="size-6 transition-transform duration-300 group-hover:rotate-90" />
+                    {/* Add Price */}
+                  </button>
+
+                  {/* {updateLongStayPopup.isOpen && (
+                    <CreateAddVoucherPopup
+                      handleAddVoucherCancel={handleAddVoucherCancel}
+                      handelAddVoucher={handelAddVoucher}
+                      currentReservation={currentReservation}
+                      register={register}
+                      handleSubmit={handleSubmit}
+                    />
+                  )} */}
+                </>
+              </div>
 
               {currentReservation?.contacts?.length > 0 ? (
                 currentReservation.contacts.map((contact, index) => (
@@ -465,39 +518,39 @@ const ReservationDetail = () => {
                         className={`flex justify-between items-center py-2 px-3 rounded-md transition-colors ${bgClass}`}
                       >
                         <>
-                         <div className="flex items-center gap-2">
-                        <span className="text-gray-700 font-medium ">
-                          {item.label}
-                        </span>
-                         <>
-                            {item.hasButton && (
-                            <button
-                type="button"
-                onClick={() =>  handleLongStayPrice(currentReservation.id)}
-                className="group flex items-center gap-2 px-3 py-1 text-sm font-bold text-red-600  hover:text-[#C39596] rounded-lg transition-all duration-200 ease-in-out cursor-pointer"
-              >
-                <HiOutlineTicket className="w-4 h-4 transition-transform duration-300 group-hover:rotate-90" />
-                Add Price
-              </button>
-                          )}
-                          {updateLongStayPopup.isOpen && (
-                <CreateAddVoucherPopup
-                  handleAddVoucherCancel={handleAddVoucherCancel}
-                  handelAddVoucher={handelAddVoucher}
-                  currentReservation={currentReservation}
-                   register={register}
-                   handleSubmit={handleSubmit}
-                />
-              )}
-                         </>
+                          <div className="flex items-center gap-2">
+                            <span className="text-gray-700 font-medium ">
+                              {item.label}
+                            </span>
+                            <>
+                              {item.hasButton && (
+                                <button
+                                  type="button"
+                                  onClick={() =>
+                                    handleLongStayPopup(currentReservation.id)
+                                  }
+                                  className="group flex items-center gap-2 px-3 py-1 text-sm font-bold text-red-600  hover:text-[#C39596] rounded-lg transition-all duration-200 ease-in-out cursor-pointer"
+                                >
+                                  <MdOutlinePriceChange className="size-6 transition-transform duration-300 group-hover:rotate-90" />
+                                  {/* Add Price */}
+                                </button>
+                              )}
+                              {updateLongStayPopup.isOpen && (
+                                <UpdateLongStayPricePopup
+                                  handleLongStayCancel={handleLongStayCancel}
+                                  handleLongStayPrice={handleLongStayPrice}
+                                  currentReservation={currentReservation}
+                                  
+                                
+                                />
+                              )}
+                            </>
                           </div>
                         </>
-                       
-                          <span className={`text-base ${colorClass}`}>
-                            {item.value}
-                          </span>
 
-                      
+                        <span className={`text-base ${colorClass}`}>
+                          {item.value}
+                        </span>
                       </div>
                     );
                   })}

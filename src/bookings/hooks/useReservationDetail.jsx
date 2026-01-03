@@ -1,23 +1,26 @@
 import { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { useParams } from "react-router-dom";
-import { fetchReservationById, updateLongStayPrice } from "../../stores/reservationSlice";
+import { useNavigate, useParams } from "react-router-dom";
+import {
+  fetchReservationById,
+  updateLongStayPrice,
+} from "../../stores/reservationSlice";
 // import { fetchRoomName } from "../../stores/roomSlice";
 import { useForm } from "react-hook-form";
 import { usePopup } from "../../common/hooks/usePopup";
 import toast from "react-hot-toast";
 
-
 export const useReservationDetail = () => {
   const { id } = useParams();
   const dispatch = useDispatch();
+    const navigate = useNavigate();
   const [showSelect, setShowSelect] = useState(false);
   const [selectedRoom, setSelectedRoom] = useState(null);
+   const [loading, setLoading] = useState(false);
   const updateLongStayPopup = usePopup();
   const currentReservation = useSelector(
     (state) => state.reservation?.currentReservation
   );
- 
 
   const { setValue } = useForm();
 
@@ -27,33 +30,32 @@ export const useReservationDetail = () => {
     dispatch(fetchReservationById(id));
   }, [dispatch, id]);
 
-
-     const handleLongStayPopup = () => {
-   updateLongStayPopup.open();
+  const handleLongStayPopup = () => {
+    updateLongStayPopup.open();
   };
   const handleLongStayCancel = () => {
     updateLongStayPopup.close();
   };
-
-  const handleLongStayPrice=async( reservationId,price)=>{
-    try{
-      const response =await dispatch(updateLongStayPrice({ reservationId, price })).unwrap();
-       toast.success(response.message);
+  //change price pr night
+  const handleLongStayPrice = async (data) => {
+    const { reservationId, price } = data;
+    try {
+        setLoading(true);
+       await dispatch(
+        updateLongStayPrice({id: currentReservation.id, newReservationId: reservationId, price })).unwrap();
+   
+      navigate("/dashboard/reservation");
       updateLongStayPopup.close();
-   
-   
     } catch (error) {
       toast.error(error.message);
     }
   };
 
-
-
   const cancelButton = currentReservation?.status === "BOOKING";
 
   const hideActionButtons =
-  currentReservation?.status === "FINISHED" ||
-  currentReservation?.status === "CANCELED";
+    currentReservation?.status === "FINISHED" ||
+    currentReservation?.status === "CANCELED";
 
   useEffect(() => {
     if (currentReservation?.roomDetails?.no) {
@@ -71,7 +73,7 @@ export const useReservationDetail = () => {
     handleLongStayPrice,
     handleLongStayPopup,
     handleLongStayCancel,
-    updateLongStayPopup
-    
+    updateLongStayPopup,
+    loading
   };
 };

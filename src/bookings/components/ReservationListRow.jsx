@@ -62,14 +62,14 @@ const ReservationListRow = ({
         >
           <TbListDetails className="size-5 text-yellow-600" />
         </Link>
-        {authData?.response?.role !== "STAFF" && (
+        {/* {authData?.response?.role !== "STAFF" && (
           <Link
             to={`/dashboard/reservation_edit/${reservation.id}`}
             className="hover:scale-110 transition-transform duration-150"
           >
             <BiEdit className="size-5 text-blue-600" />
           </Link>
-        )}
+        )} */}
         {authData?.response?.role !== "STAFF" && (
           <>
             <button
