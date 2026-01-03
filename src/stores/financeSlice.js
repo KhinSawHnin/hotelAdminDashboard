@@ -1,7 +1,7 @@
 //fetch all voucher list po
 
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
-import axios from "axios";
+
 import { getAuthHeader } from "../utils/getAuthHeader";
 import toast from "react-hot-toast";
 export const voucherUrl = `${
@@ -9,13 +9,14 @@ export const voucherUrl = `${
 }/finance/api/vouchers`;
 export const paymentUrl = `${
   import.meta.env.VITE_API_URL
-}/finance/api/payment/create`;
+  }/finance/api/payment/create`;
+import api from "../services/api";
 export const balanceUrl = `${import.meta.env.VITE_API_URL}/finance/api`;
 
 export const fetchReservationVoucherById = createAsyncThunk(
   "finance/fetchReservationVoucherById ",
   async (
-    { reservationId, isPaid = true, page = 0, size = 10 },
+    { reservationId, isPaid = false, page = 0, size = 10 },
     { rejectWithValue }
   ) => {
     try {
@@ -42,7 +43,7 @@ export const fetchSelectedVouchers = createAsyncThunk(
       const response = await axios.post(`${voucherUrl}/selected`, voucherNo, {
         headers: getAuthHeader(),
       });
-      // console.log("Response API",response.data)
+      // console.log("Response axios",response.data)
 
       return response.data;
     } catch (err) {

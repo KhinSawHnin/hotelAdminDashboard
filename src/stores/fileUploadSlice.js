@@ -5,7 +5,8 @@ import axios from "axios";
 import { getAuthHeader } from "../utils/getAuthHeader";
 import toast from "react-hot-toast";
 export const bucket = `${import.meta.env.VITE_AWS_BUCKET_NAME}`
-export const region =`${import.meta.env.VITE_AWS_REGION}`
+export const region = `${import.meta.env.VITE_AWS_REGION}`
+import api from "../services/api";
 export const fileUpload = createAsyncThunk(
   "fileUpload/fileUpload",
   async ({ data}, { rejectWithValue }) => {
@@ -28,7 +29,7 @@ export const fileUpload = createAsyncThunk(
       });
       const fileUrl =`https://${bucket}.s3.${region}.amazonaws.com/${data.key}`;
       //console.log("presign response",responsePreSign.config.url)
-      //const fileUrl = await axios.put(`${apiUrl}/users/api/update-photo/${id}`, {
+      //const fileUrl = await api.put(`${apiUrl}/users/api/update-photo/${id}`, {
       //  params: presignedUrl,
       //  headers: getAuthHeader(),
       //})

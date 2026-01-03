@@ -65,7 +65,8 @@ export const useReservationVoucherList = () => {
         size,
       })
     );
-  }, [dispatch, id, activeStatus, page, size]);
+  }, [id]);
+
 
   // Toggle a single row checkbox
   const handleCheckboxChange = (id) => {
@@ -97,7 +98,7 @@ export const useReservationVoucherList = () => {
   };
 
   const handleCreatePayment = async (formData) => {
-    console.log("formData is:", formData);
+    // console.log("formData is:", formData);
 
     try {
       // Prepare voucherIds

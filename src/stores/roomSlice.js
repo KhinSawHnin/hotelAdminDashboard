@@ -6,6 +6,7 @@ import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
 import axios from "axios";
 import { getAuthHeader } from "../utils/getAuthHeader";
 import toast from "react-hot-toast";
+import api from "../services/api";
 export const fetchRooms = createAsyncThunk(
   "roomList/fetchRooms",
   async ({ page = 0, size = 10 }, { rejectWithValue }) => {
@@ -51,7 +52,7 @@ export const fetchRoomById = createAsyncThunk(
 //           : `${roomUrl}/select-list`;
 
 //       const response = await axios.get(url, {
-//         headers: getAuthHeader(),
+        // headers: getAuthHeader(),
 //       });
 
 //       console.log("Fetched rooms:", url, response.data.response);
@@ -106,7 +107,7 @@ export const changeRoomStatus =createAsyncThunk(
           headers:getAuthHeader()
         }
       )
-      // console.log("api response is",response.data)
+      // console.log("axios response is",response.data)
       toast.success(response.data.message)
       return response.data
     }catch(err){

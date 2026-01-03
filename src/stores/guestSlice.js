@@ -3,7 +3,7 @@ import axios from "axios";
 import { getAuthHeader } from "../utils/getAuthHeader";
 import toast from "react-hot-toast";
 export const guestUrl = `${import.meta.env.VITE_API_URL}/guests/api`;
-
+import api from "../services/api";
 export const guestRecordUrl = `${
   import.meta.env.VITE_API_URL
 }/guest-records/api`;
@@ -14,7 +14,7 @@ export const fetchGuest = createAsyncThunk(
   "guest/fetchGuest",
   async (params = {}, { rejectWithValue }) => {
     try {
-       const { page = 0, size = 10 } = params;
+      const { page = 0, size = 10 } = params;
       const response = await axios.get(`${guestUrl}/list`, {
         params: size ? { page, size } : { page },
         headers: getAuthHeader(),
@@ -153,6 +153,8 @@ export const updateGuest = createAsyncThunk(
   }
 );
 
+
+
 // Current Guests
 
 export const fetchCurrentGuests = createAsyncThunk(
@@ -219,45 +221,52 @@ export const fetchChangeStatusGuest = createAsyncThunk(
   }
 );
 
-// fetch image guest 
+// fetch image guest
 export const fetchGuestImage = createAsyncThunk(
   "guestImage/fetchGuestImage",
   async ({ id, photo }, { rejectWithValue }) => {
     try {
-      const response = await axios.put(`${guestUrl}/update-photo/${id}`,{}, {
-        params: {photo},
-        headers:getAuthHeader()
-      })
-      return response.data
+      const response = await axios.put(
+        `${guestUrl}/update-photo/${id}`,
+        {},
+        {
+          params: { photo },
+          headers: getAuthHeader(),
+        }
+      );
+      return response.data;
     } catch (error) {
-      return rejectWithValue(error)
+      return rejectWithValue(error);
     }
   }
-)
+);
 
-//fetch guest nrc 
+//fetch guest nrc
 export const fetchGuestNrc = createAsyncThunk(
   "guestNrc/fetchGuestNrc",
   async ({ id, nrc }, { rejectWithValue }) => {
     try {
-      const response = await axios.put(`${guestUrl}/update-nrc/${id}`, {}, {
-        params:{nrc},
-        headers:getAuthHeader()
-      })
+      const response = await axios.put(
+        `${guestUrl}/update-nrc/${id}`,
+        {},
+        {
+          params: { nrc },
+          headers: getAuthHeader(),
+        }
+      );
       return response.data;
-    }catch(error){
-      return rejectWithValue(error)
+    } catch (error) {
+      return rejectWithValue(error);
     }
   }
-)
-
+);
 
 const guestSlice = createSlice({
   name: "guest",
   initialState: {
     guestData: [],
     img: null,
-    nrc:null,
+    nrc: null,
     currentGuest: null,
     totalItems: 0,
     totalPages: 0,
@@ -318,8 +327,8 @@ const guestSlice = createSlice({
       .addCase(searchGuest.fulfilled, (state, action) => {
         state.loading = false;
         state.guestData = action.payload.response?.contents || [];
-         state.totalItems = action.payload.response.totalItems;
-          state.totalPages = action.payload.response.totalPages;
+        state.totalItems = action.payload.response.totalItems;
+        state.totalPages = action.payload.response.totalPages;
       })
 
       .addCase(searchGuest.rejected, (state, action) => {
@@ -336,7 +345,7 @@ const guestSlice = createSlice({
         state.loading = false;
         state.recordGuestData = action.payload.response?.contents || [];
         state.totalItems = action.payload.response.totalItems;
-          state.totalPages = action.payload.response.totalPages;
+        state.totalPages = action.payload.response.totalPages;
       })
 
       .addCase(searchRecordGuest.rejected, (state, action) => {
@@ -379,6 +388,8 @@ const guestSlice = createSlice({
         state.loading = false;
         state.error = action.payload || action.error?.message;
       })
+
+     
 
       //delete guest
 
@@ -451,14 +462,14 @@ const guestSlice = createSlice({
         state.error = action.payload;
       })
       .addCase(fetchGuestImage.pending, (state) => {
-      state.loading =true;
+        state.loading = true;
         state.error = null;
       })
       .addCase(fetchGuestImage.fulfilled, (state, action) => {
         state.loading = false;
         state.img = action.payload;
       })
-    // fetch guest nrc
+      // fetch guest nrc
       .addCase(fetchGuestNrc.pending, (state) => {
         state.loading = true;
         state.error = null;
@@ -470,7 +481,7 @@ const guestSlice = createSlice({
       .addCase(fetchGuestNrc.rejected, (state, action) => {
         state.loading = false;
         state.error = action.payload;
-    })
+      });
   },
 });
 

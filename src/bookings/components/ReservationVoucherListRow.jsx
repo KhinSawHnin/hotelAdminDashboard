@@ -22,7 +22,7 @@ const ReservationVoucherListRow = ({
   const { paymentRefundPopup,
     handlePaymentRefundPopup,
     handlePaymentReundCancel, } = useCheckoutRoomChange();
-   console.log("voucher",voucher)
+  //  console.log("voucher",voucher)
   return (
     <tr className={`hover:bg-gray-100 h-[50px] text-black`}>
       {/* Checkbox column */}
@@ -42,7 +42,7 @@ const ReservationVoucherListRow = ({
       <td className="p-4 ">{formatCreatedAt(voucher.date) || "None"}</td>
       <td className="p-4 ">{voucher.guestName || "None"}</td>
       <td className="p-4 ">{voucher.roomNo || "None"}</td>
-      <td className="p-4 ">{voucher.price || "None"}</td>
+      <td className="p-4 ">{voucher.price || 0}</td>
 
       <td className="p-4  flex gap-4">
         {(authData?.response?.role !== "STAFF" && activeStatus === "Unpaid") ? (
