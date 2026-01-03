@@ -6,6 +6,8 @@ import { IoToggle } from "react-icons/io5";
 import { BsToggleOff, BsToggleOn } from "react-icons/bs";
 import { HiOutlineKey } from "react-icons/hi2";
 import ChangePasswordPopup from "./ChangePasswordPopup";
+import image from "../../assets/images.png";
+import nrc from "../../assets/nrc.png";
 
 const StaffDetail = () => {
   const {
@@ -16,19 +18,20 @@ const StaffDetail = () => {
     handleChangePasswordPopup,
     handleChangePasswordCancel,
     changePasswordPopup,
-     register,
-     isSubmitting,
-     errors ,
+    register,
+    isSubmitting,
+    errors,
     handleSubmit,
     handleChangePassword,
     toggleShowPassword,
-     toggleShowNewPassword,
-     showNewPassword,
+    toggleShowNewPassword,
+    showNewPassword,
     showConfirmPassword,
     toggleShowConfirmPassword,
     showPassword,
-   
   } = useStaffDetail();
+
+  // console.log("currentStaff is", currentStaff);
 
   return (
     <div className="p-6 w-full ">
@@ -52,6 +55,13 @@ const StaffDetail = () => {
             </h2>
             <div>
               <div className="space-y-4">
+                <div className="flex items-center gap-4 ">
+                  <img
+                    src={currentStaff?.photoUrl || image}
+                    className="w-24 h-24 rounded-md object-cover border"
+                    alt="Staff"
+                  />
+                </div>
                 <div className="flex justify-between py-2">
                   <span className="text-gray-700 font-medium ">Name</span>
                   <span className="text-black text-lg ">
@@ -106,7 +116,7 @@ const StaffDetail = () => {
               {authData?.response?.role !== "STAFF" && (
                 <>
                   <button
-                    onClick={()=> handleChangePasswordPopup(currentStaff.id)}
+                    onClick={() => handleChangePasswordPopup(currentStaff.id)}
                     className="group flex items-center gap-2 px-4 py-2 text-sm font-semibold text-red-600  hover:text-[#C39596]
                          rounded-lg transition-all duration-200 ease-in-out   cursor-pointer mb-4  pr-3 "
                   >
@@ -115,19 +125,18 @@ const StaffDetail = () => {
                   </button>
                   {changePasswordPopup.isOpen && (
                     <ChangePasswordPopup
-                     register={register}
-                     errors={errors}
+                      register={register}
+                      errors={errors}
                       handleSubmit={handleSubmit}
                       handleChangePasswordCancel={handleChangePasswordCancel}
                       handleChangePassword={handleChangePassword}
                       toggleShowPassword={toggleShowPassword}
                       showPassword={showPassword}
                       toggleShowNewPassword={toggleShowNewPassword}
-                       toggleShowConfirmPassword={toggleShowConfirmPassword}
-                       showNewPassword={showNewPassword}
+                      toggleShowConfirmPassword={toggleShowConfirmPassword}
+                      showNewPassword={showNewPassword}
                       showConfirmPassword={showConfirmPassword}
                       isSubmitting={isSubmitting}
-                    
                     />
                   )}
                 </>
@@ -135,7 +144,15 @@ const StaffDetail = () => {
             </div>
             <div>
               <div className="space-y-4">
-                <div className="flex justify-between py-2">
+              
+                   <div className="flex items-center gap-4 mb-9">
+                  <img
+                    src={currentStaff?.nrcUrl || nrc}
+                     className="w-60 h-16 rounded-md object-cover border"
+                    alt="Staff"
+                  />
+                </div>
+                <div className="flex justify-between py-2 ">
                   <span className="text-gray-700 font-medium ">
                     Date Of Birth
                   </span>

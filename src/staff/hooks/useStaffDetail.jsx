@@ -78,8 +78,7 @@ export const useStaffDetail = () => {
   };
 
   const handleChangePassword = async (data) => {
-  console.log("data is", data);
-
+  
   try {
     setIsSending(true);
 

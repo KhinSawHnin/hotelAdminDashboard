@@ -9,7 +9,7 @@ const ExtendDaysPopup = ({ handleExtendDays, handleExtendDateCancel }) => {
     formState: { errors },
   } = useForm({
     defaultValues: {
-        days: 1,
+        day: 1,
     },
   });
   return (
@@ -19,7 +19,7 @@ const ExtendDaysPopup = ({ handleExtendDays, handleExtendDateCancel }) => {
         <div className="bg-white w-[450px] rounded-xl shadow-2xl overflow-hidden animate-fadeIn">
           {/* Header */}
           <div className="flex justify-between items-center px-4 py-3 border-b">
-            <h1 className="font-semibold text-xl">Extend Hours</h1>
+            <h1 className="font-semibold text-xl">Extend Days</h1>
             <button onClick={handleExtendDateCancel} className="cursor-pointer">
               <RxCross2 size={24} className="hover:text-red-500"/>
             </button>
@@ -28,11 +28,11 @@ const ExtendDaysPopup = ({ handleExtendDays, handleExtendDateCancel }) => {
           <form onSubmit={handleSubmit(handleExtendDays)}>
             {/* Hours Selection */}
             <div className="flex justify-between items-center p-5">
-              <label className="font-semibold">Hours</label>
+              <label className="font-semibold">Days</label>
               <div className="flex flex-col w-[200px]">
                 <select
                   className="border rounded-lg p-2 shadow-sm focus:ring-2 focus:ring-[#C39596]"
-                  {...register("days", { required: true, valueAsNumber: true })}
+                  {...register("day", { required: true, valueAsNumber: true })}
                 >
                   {[...Array(31)].map((_, i) => (
                     <option key={i + 1} value={i + 1}>
@@ -40,11 +40,31 @@ const ExtendDaysPopup = ({ handleExtendDays, handleExtendDateCancel }) => {
                     </option>
                   ))}
                 </select>
-                {errors.days && (
+                {errors.day && (
                   <span className="text-red-500 mt-1">
-                    {errors.days.message}
+                    {errors.day.message}
                   </span>
                 )}
+              </div>
+
+              
+            </div>
+
+             {/* Price Input */}
+            <div className="flex justify-between items-center p-5">
+              <label className="font-semibold">Price (MMK)</label>
+              <div className="flex flex-col w-[200px]">
+                <input
+                  type="number"
+                  placeholder="Enter price"
+                  className="border rounded-lg p-2 shadow-sm focus:ring-2 focus:ring-[#C39596]"
+                  {...register("price", { required: "Price is required", valueAsNumber: true })}
+                />
+                {/* {errors.price && (
+                  <span className="text-red-500 mt-1">
+                    {errors.price.message}
+                  </span>
+                )} */}
               </div>
             </div>
 

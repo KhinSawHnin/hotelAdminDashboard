@@ -1,21 +1,21 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect } from "react";
 import { useReservationDetail } from "../hooks/useReservationDetail";
 import { Link } from "react-router-dom";
-import { MdKeyboardDoubleArrowRight } from "react-icons/md";
+import {
+  MdKeyboardDoubleArrowRight,
+  MdOutlinePriceChange,
+} from "react-icons/md";
 import { formatCreatedAt } from "../../utils/date";
 import { useCheckoutRoomChange } from "../hooks/useCheckoutRoomChange";
 import { useCreateReservation } from "../hooks/useCreateReservation";
-import { BiX } from "react-icons/bi";
 import RefundPopup from "../../finance/components/RefundPopup";
 // import { fetchRoomName } from "../../stores/roomSlice";
 import CheckoutPopup from "./CheckoutPopup";
 import ExtendHoursPopup from "./ExtendHoursPopup";
-import { MdPayments } from "react-icons/md";
 import ExtendDaysPopup from "./ExtendDaysPopup";
 import { PiHandDeposit } from "react-icons/pi";
 import {
   HiOutlineArrowsRightLeft,
-  HiOutlineArrowUturnLeft,
   HiOutlineCalendarDays,
   HiOutlineClock,
   HiOutlineCreditCard,
@@ -23,12 +23,39 @@ import {
 } from "react-icons/hi2";
 import CancelReservationPopup from "./CancelReservationPopup";
 import ChangeRoomPopup from "./ChangeRoomPopup";
-import PaymentRefundPopup from "../../finance/components/PaymentRefundPopup";
+
+import { IoPeopleCircle } from "react-icons/io5";
+import { IoIosRemoveCircleOutline, IoMdPersonAdd } from "react-icons/io";
+import UpdateLongStayPricePopup from "./UpdateLongStayPricePopup";
+import UpdateNoGuestPopup from "./UpdateNoGuestPopup";
+import UpdateContactPopup from "./UpdateContactPopup";
 
 const ReservationDetail = () => {
-  const { currentReservation, showSelect, selectedRoom, setSelectedRoom,cancelButton,
-    hideActionButtons } =
-    useReservationDetail();
+  const {
+    currentReservation,
+    showSelect,
+    selectedRoom,
+    setSelectedRoom,
+    cancelButton,
+    hideActionButtons,
+    handleLongStayPrice,
+    handleLongStayPopup,
+    handleLongStayCancel,
+    updateLongStayPopup,
+    handleNoGuestPopup,
+    handleNoGuestCancel,
+    updateNoGuestPopup,
+    handleNoGuestChange,
+    fields,
+    append,
+    remove,
+    register,
+    handleSubmit,
+    handleUpdateContacts ,
+    updateAddContactsPopup,
+    handleAddContactsPopup,
+    handleAddContactsCancel
+  } = useReservationDetail();
 
   const {
     onCheckout,
@@ -52,16 +79,14 @@ const ReservationDetail = () => {
     changeRoomPopup,
     handleChangeRoomPopup,
     handleChangeRoomCancel,
-    
   } = useCheckoutRoomChange();
   const {
-    
     activeRoomList,
     watch,
     setValue,
     open,
     setOpen,
-  
+
     authData,
   } = useCreateReservation();
 
@@ -83,11 +108,7 @@ const ReservationDetail = () => {
   //   }
   // }, [showSelect]);
 
- 
-
-
-
-  // console.log("currentReservation is",currentReservation.status)
+  // console.log("currentReservation is", currentReservation);
 
   return (
     <div className="p-6 w-full">
@@ -121,7 +142,7 @@ const ReservationDetail = () => {
                     text-red-600 rounded-lg transition-all duration-200 ease-in-out hover:text-[#C39596]"
               >
                 <HiOutlineClock className="w-5 h-5 transition-transform duration-200 group-hover:rotate-12" />
-                Extend Days
+                Extend Hours
               </button>
               {extendHourPopup.isOpen && (
                 <ExtendHoursPopup
@@ -129,8 +150,6 @@ const ReservationDetail = () => {
                   handleExtendHourCancel={handleExtendHourCancel}
                 />
               )}
-
-           
 
               {cancelButton && (
                 <>
@@ -204,7 +223,7 @@ const ReservationDetail = () => {
           deposit={currentReservation?.depositAmount}
         />
       )}
-     
+
       {/*  Popup Modal for Change Room  */}
 
       {/* Main Card */}
@@ -216,7 +235,7 @@ const ReservationDetail = () => {
               <h2 className="text-base  text-red-600 border-l-4 border-red-400 pl-2 mb-4">
                 Reservation Properties
               </h2>
-              {authData?.response?.role !== "STAFF" &&  !hideActionButtons && (
+              {authData?.response?.role !== "STAFF" && !hideActionButtons && (
                 <>
                   <button
                     onClick={handleCheckoutPopup}
@@ -249,6 +268,7 @@ const ReservationDetail = () => {
                 {
                   label: "No Of Guests",
                   value: currentReservation?.noOfGuests || "None",
+                  hasButton: true,
                 },
                 {
                   label: "Days Of Stay",
@@ -290,9 +310,34 @@ const ReservationDetail = () => {
                     key={idx}
                     className={`flex justify-between items-center py-2 px-3 rounded-md transition-colors ${bgClass}`}
                   >
-                    <span className="text-gray-700 font-medium ">
-                      {item.label}
-                    </span>
+                    <>
+                      <div className="flex items-center gap-2">
+                        <span className="text-gray-700 font-medium ">
+                          {item.label}
+                        </span>
+                        <>
+                          {item.hasButton && (
+                            <button
+                              type="button"
+                              onClick={() =>
+                                handleNoGuestPopup(currentReservation.id)
+                              }
+                              className="group flex items-center gap-2 px-3 py-1 text-sm font-bold text-red-600  hover:text-[#C39596] rounded-lg transition-all duration-200 ease-in-out cursor-pointer"
+                            >
+                              <IoPeopleCircle className="size-6 transition-transform duration-300 group-hover:rotate-90" />
+                              {/* Add Price */}
+                            </button>
+                          )}
+                          {updateNoGuestPopup.isOpen && (
+                            <UpdateNoGuestPopup
+                              handleNoGuestCancel={handleNoGuestCancel}
+                              handleNoGuestChange={handleNoGuestChange}
+                              currentReservation={currentReservation}
+                            />
+                          )}
+                        </>
+                      </div>
+                    </>
                     <span className={`text-base  ${colorClass}`}>
                       {item.value}
                     </span>
@@ -301,10 +346,39 @@ const ReservationDetail = () => {
               })}
             </div>
 
-            <div className="space-y-2 mt-4">
-              <h2 className="text-base  text-red-600 border-l-4 border-red-400 pl-2 mb-4">
-                Contacts
-              </h2>
+  
+
+        <div className="space-y-2 mt-4">
+              <div className="flex items-center gap-2">
+                <h2 className="text-base  text-red-600 border-l-4 border-red-400 pl-2 mb-4">
+                  Contacts
+                </h2>
+                <>
+                  <button
+                    type="button"
+                    onClick={() => handleAddContactsPopup(currentReservation.id)}
+                    className="group flex items-center gap-2 px-3 py-1 mb-4 text-sm font-bold text-red-600  hover:text-[#C39596] rounded-lg transition-all duration-200 ease-in-out cursor-pointer"
+                  >
+                    <IoMdPersonAdd className="size-6 transition-transform duration-300 group-hover:rotate-90" />
+                    {/* Add Price */}
+                  </button>
+
+                  {updateAddContactsPopup.isOpen && (
+                    <UpdateContactPopup
+                      handleAddContactsCancel={handleAddContactsCancel}
+                      handleUpdateContacts={handleUpdateContacts}
+                      currentReservation={currentReservation}
+                      register={register}
+                      handleSubmit={handleSubmit}
+                      fields={fields}
+                       append={append}
+                      remove={remove}
+   
+
+                    />
+                  )}
+                </>
+              </div>
 
               {currentReservation?.contacts?.length > 0 ? (
                 currentReservation.contacts.map((contact, index) => (
@@ -330,32 +404,36 @@ const ReservationDetail = () => {
             </div>
           </div>
 
+
+         
+
           {/* Right Column */}
           <div className="w-1/2 px-6">
             <div className="flex  justify-between gap-3 items-center">
               <h2 className="text-base  text-red-600 border-l-4 border-red-400 pl-2 mb-4">
                 Room and Guest Properties
               </h2>
-              {authData?.response?.role !== "STAFF" && !hideActionButtons &&  (
+              {authData?.response?.role !== "STAFF" && !hideActionButtons && (
                 <>
                   {" "}
                   <button
-                    onClick={()=>handleChangeRoomPopup(currentReservation.id)}
+                    onClick={() => handleChangeRoomPopup(currentReservation.id)}
                     className="group flex items-center gap-2 px-4 py-2 text-sm font-bold text-red-600  hover:text-[#C39596]
                          rounded-lg transition-all duration-200 ease-in-out   cursor-pointer"
                   >
                     <HiOutlineArrowsRightLeft className="w-5 h-5 transition-transform duration-300 group-hover:rotate-180" />
                     Change Room
                   </button>
-                  {changeRoomPopup.isOpen && changeRoomPopup.popupData === currentReservation.id &&(
-                    <ChangeRoomPopup
-                      activeRoomList={activeRoomList}
-                      handleChangeRoomCancel={handleChangeRoomCancel}
-                      handleChangeRoom={handleChangeRoom}
-                      selectedRoom={selectedRoom}
-                      currentReservation={currentReservation}
-                    />
-                  )}
+                  {changeRoomPopup.isOpen &&
+                    changeRoomPopup.popupData === currentReservation.id && (
+                      <ChangeRoomPopup
+                        activeRoomList={activeRoomList}
+                        handleChangeRoomCancel={handleChangeRoomCancel}
+                        handleChangeRoom={handleChangeRoom}
+                        selectedRoom={selectedRoom}
+                        currentReservation={currentReservation}
+                      />
+                    )}
                 </>
               )}
             </div>
@@ -400,24 +478,23 @@ const ReservationDetail = () => {
                 );
               })}
             </div>
-            
-            
 
             <div className="mt-5">
               <div className="flex  justify-between gap-3 items-center">
                 <h2 className="text-base  text-red-600 border-l-4 border-red-400 pl-2 mb-4">
                   Payment
                 </h2>
-                
               </div>
 
               <div className="space-y-4">
                 {[
                   {
                     label: "Price Per Night",
-                    value: currentReservation?.pricePerNight || 0,
+                    value: currentReservation?.price || 0,
                     highlight: true,
                     color: "text-blue-600",
+                    showIf: currentReservation?.stayType === "LONG",
+                    hasButton: true,
                   },
                   {
                     label: "Deposit Amount",
@@ -438,53 +515,85 @@ const ReservationDetail = () => {
                     highlight: true,
                     color: "text-red-600",
                   },
-                ].map((item, idx) => {
-                  // color logic mapping
-                  const colorClass =
-                    item.highlight && item.color
-                      ? `${item.color} font-bold text-xl`
-                      : {
-                          NORMAL: "text-sky-500",
-                          LONG: "text-yellow-600",
-                        }[item.value] || "text-black";
+                ]
+                  .filter((item) =>
+                    item.showIf !== undefined ? item.showIf : true
+                  ) //for long stay show
+                  .map((item, idx) => {
+                    // color logic mapping
+                    const colorClass =
+                      item.highlight && item.color
+                        ? `${item.color} font-bold text-xl`
+                        : {
+                            NORMAL: "text-sky-500",
+                            LONG: "text-yellow-600",
+                          }[item.value] || "text-black";
 
-                  const bgClass = item.highlight
-                    ? "bg-red-10"
-                    : idx >= 6
-                    ? "bg-gray-50"
-                    : "";
+                    const bgClass = item.highlight
+                      ? "bg-red-10"
+                      : idx >= 6
+                      ? "bg-gray-50"
+                      : "";
 
-                  return (
-                    <div
-                      key={idx}
-                      className={`flex justify-between items-center py-2 px-3 rounded-md transition-colors ${bgClass}`}
-                    >
-                      <span className="text-gray-700 font-medium ">
-                        {item.label}
-                      </span>
-                      <span className={`text-base  ${colorClass}`}>
-                        {item.value}
-                      </span>
-                    </div>
-                  );
-                })}
+                    return (
+                      <div
+                        key={idx}
+                        className={`flex justify-between items-center py-2 px-3 rounded-md transition-colors ${bgClass}`}
+                      >
+                        <>
+                          <div className="flex items-center gap-2">
+                            <span className="text-gray-700 font-medium ">
+                              {item.label}
+                            </span>
+                            <>
+                              {item.hasButton && (
+                                <button
+                                  type="button"
+                                  onClick={() =>
+                                    handleLongStayPopup(currentReservation.id)
+                                  }
+                                  className="group flex items-center gap-2 px-3 py-1 text-sm font-bold text-red-600  hover:text-[#C39596] rounded-lg transition-all duration-200 ease-in-out cursor-pointer"
+                                >
+                                  <MdOutlinePriceChange className="size-6 transition-transform duration-300 group-hover:rotate-90" />
+                                  {/* Add Price */}
+                                </button>
+                              )}
+                              {updateLongStayPopup.isOpen && (
+                                <UpdateLongStayPricePopup
+                                  handleLongStayCancel={handleLongStayCancel}
+                                  handleLongStayPrice={handleLongStayPrice}
+                                  currentReservation={currentReservation}
+                                />
+                              )}
+                            </>
+                          </div>
+                        </>
+
+                        <span className={`text-base ${colorClass}`}>
+                          {item.value}
+                        </span>
+                      </div>
+                    );
+                  })}
               </div>
             </div>
             <div className="py-5">
               <div className="flex  justify-between gap-3 items-center">
-                <h2 className="text-base  text-red-600 border-l-4 border-red-400 pl-2 mb-4">Refund</h2>
+                <h2 className="text-base  text-red-600 border-l-4 border-red-400 pl-2 mb-4">
+                  Refund
+                </h2>
                 <div className="flex gap-4 items-center">
-                {authData?.response?.role !== "STAFF" && (
-                  <button
-                    onClick={() => setOpen(true)}
-                    className="group flex items-center gap-2 px-3 py-1.5 cursor-pointer
+                  {authData?.response?.role !== "STAFF" && (
+                    <button
+                      onClick={() => setOpen(true)}
+                      className="group flex items-center gap-2 px-3 py-1.5 cursor-pointer
                     text-sm font-bold text-sky-600 rounded-lg transition-all duration-200 ease-in-out hover:text-regal-pink"
-                  >
-                    <PiHandDeposit className="w-5 h-5 transition-transform duration-200 group-hover:-rotate-12" />
-                    Deposit Refund
-                  </button>
-                )}
-                {/*{authData?.response?.role !== "STAFF" && (
+                    >
+                      <PiHandDeposit className="w-5 h-5 transition-transform duration-200 group-hover:-rotate-12" />
+                      Deposit Refund
+                    </button>
+                  )}
+                  {/*{authData?.response?.role !== "STAFF" && (
                   <button
                     onClick={handlePaymentRefundPopup}
                     className="group flex items-center gap-2 px-3 py-1.5 cursor-pointer
@@ -494,9 +603,8 @@ const ReservationDetail = () => {
                     Payment Refund
                   </button>
                   )}*/}
-                  </div>
+                </div>
               </div>
-             
             </div>
           </div>
         </div>

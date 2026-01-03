@@ -290,7 +290,7 @@ const NewCreateCustomer = () => {
               <textarea
                 type="text"
                 {...register("notes", { required: "notes is required" })}
-                placeholder="Please Enter nrc"
+                placeholder="Please Enter Note"
                 className="w-[200px] lg:w-[230px] md:w-[250px] xl:w-[250px] border rounded-lg p-2 shadow-sm focus:ring-2 focus:ring-red-300"
               />
             </div>
