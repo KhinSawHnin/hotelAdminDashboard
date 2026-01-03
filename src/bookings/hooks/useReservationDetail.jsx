@@ -4,12 +4,13 @@ import { useNavigate, useParams } from "react-router-dom";
 import {
   fetchReservationById,
   updateLongStayPrice,
+  updateNoGuest,
 } from "../../stores/reservationSlice";
 // import { fetchRoomName } from "../../stores/roomSlice";
 import { useForm } from "react-hook-form";
 import { usePopup } from "../../common/hooks/usePopup";
 import toast from "react-hot-toast";
-import { updateNoGuest } from "../../stores/guestSlice";
+
 
 export const useReservationDetail = () => {
   const { id } = useParams();

@@ -85,6 +85,29 @@ export const updateLongStayPrice = createAsyncThunk(
   }
 );
 
+//new update No Guest
+export const updateNoGuest = createAsyncThunk(
+  "guest/updateNoGuest",
+  async ({ id, guests }, { rejectWithValue }) => {
+    try {
+      const response = await axios.put(
+        `${reservationUrl}/update-guest-number/${id}`,
+        {},
+        {
+          params: { guests },
+          headers: getAuthHeader(),
+        }
+      );
+     
+      toast.success(response.data.message);
+      return response.data;
+    } catch (error) {
+      const message = error.response?.message || error.message;
+      return rejectWithValue(message);
+    }
+  }
+);
+
 //delete reservation
 
 export const deleteReservation = createAsyncThunk(
@@ -308,6 +331,7 @@ const reservationSlice = createSlice({
     currentReservation: null,
     checkoutData: null,
     updateLongStayPriceData:null,
+    updateNoGuestData: null,
     extendHoursData: null,
     extendDaysData: null,
     cancelReservationData: null,
@@ -385,6 +409,20 @@ const reservationSlice = createSlice({
         state.loading = false;
         state.error = action.payload;
       })
+
+      //update No of Guest
+            .addCase(updateNoGuest.pending, (state) => {
+              state.loading = true;
+              state.error = null;
+            })
+            .addCase(updateNoGuest.fulfilled, (state, action) => {
+              state.loading = false;
+              state.updateNoGuestData = action.payload;
+            })
+            .addCase(updateNoGuest.rejected, (state, action) => {
+              state.loading = false;
+              state.error = action.payload;
+            })
       //update the reservation
 
       .addCase(updateReservation.pending, (state, action) => {

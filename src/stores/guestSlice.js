@@ -153,28 +153,7 @@ export const updateGuest = createAsyncThunk(
   }
 );
 
-//new update No Guest
-export const updateNoGuest = createAsyncThunk(
-  "guest/updateNoGuest",
-  async ({ id, guests }, { rejectWithValue }) => {
-    try {
-      const response = await axios.put(
-        `${guestUrl}/update-guest-number/${id}`,
-        {},
-        {
-          params: { guests },
-          headers: getAuthHeader(),
-        }
-      );
-      console.log("response",response)
-      toast.success(response.message);
-      return response.data;
-    } catch (error) {
-      const message = error.response?.message || error.message;
-      return rejectWithValue(message);
-    }
-  }
-);
+
 
 // Current Guests
 
@@ -289,7 +268,6 @@ const guestSlice = createSlice({
     img: null,
     nrc: null,
     currentGuest: null,
-    updateNoGuestData: null,
     totalItems: 0,
     totalPages: 0,
     currentPage: 1,
@@ -411,19 +389,7 @@ const guestSlice = createSlice({
         state.error = action.payload || action.error?.message;
       })
 
-      //update No of Guest
-      .addCase(updateNoGuest.pending, (state) => {
-        state.loading = true;
-        state.error = null;
-      })
-      .addCase(updateNoGuest.fulfilled, (state, action) => {
-        state.loading = false;
-        state.updateNoGuestData = action.payload;
-      })
-      .addCase(updateNoGuest.rejected, (state, action) => {
-        state.loading = false;
-        state.error = action.payload;
-      })
+     
 
       //delete guest
 
