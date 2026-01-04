@@ -221,6 +221,7 @@ const ReservationDetail = () => {
         <RefundPopup
           setOpen={setOpen}
           deposit={currentReservation?.deposit}
+          depositId={currentReservation?.id}
         />
       )}
 

@@ -7,7 +7,7 @@ import { useDispatch } from "react-redux";
 import { storeRefund } from "../../stores/financeSlice";
 import { fetchExpense } from "../../stores/expenseSlice";
 import { fetchReservationById } from "../../stores/reservationSlice";
-const RefundPopup = ({ setOpen, deposit }) => {
+const RefundPopup = ({ setOpen, deposit,depositId }) => {
     console.log("deposit",deposit)
   const {
     register,
@@ -18,7 +18,7 @@ const RefundPopup = ({ setOpen, deposit }) => {
   const dispatch=useDispatch();
   const onSubmit = async (data) => {
     try{
-        await dispatch(storeRefund({id,data})).unwrap();
+        await dispatch(storeRefund({id:depositId,data})).unwrap();
         setOpen(false);
         await dispatch(fetchReservationById(id)).unwrap();
     }catch(err){
