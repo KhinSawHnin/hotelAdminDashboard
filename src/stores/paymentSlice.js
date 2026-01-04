@@ -1,5 +1,5 @@
 export const paymentUrl = `${import.meta.env.VITE_API_URL}/finance/api/payment`;
-
+import axios from "axios";
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
 
 import { getAuthHeader } from "../utils/getAuthHeader";
@@ -9,22 +9,37 @@ export const fetchPayment = createAsyncThunk(
   "paymentList/fetchPayment",
   async ({ page = 0, size = 10 }, { rejectWithValue }) => {
     try {
-      const response = await axios.get(`${paymentUrl}/list`, {
+      const response = await api.get(`${paymentUrl}/list`, {
          params: { page, size },
         headers: getAuthHeader(),
       });
       console.log("response data",response.data)
-return response.data;
+      return response.data;
     } catch (error) {
       return rejectWithValue(error);
     }
     
   })
 
+// payment detail
+export const fetchPaymentDetail = createAsyncThunk(
+  "paymentDetail/fetchPaymentDetail",
+  async ({ id }, { rejectWithValue }) => {
+    try {
+      const response = await api.get(`${paymentUrl}/details/${id}`, {
+         headers: getAuthHeader(),
+      })
+      return response.data;
+    } catch (error) {
+      return rejectWithValue(error);
+    }
+  }
+)
 const paymentSlice = createSlice({
   name: "payment",
   initialState: {
     paymentList: [],
+    currentPayment:[],
     loading: false,
     error: null,
     initialized: false,
@@ -48,6 +63,20 @@ const paymentSlice = createSlice({
       .addCase(fetchPayment.rejected, (state, action) => {
         state.loading = false;
         state.error = action.payload
+      })
+    
+    //fetch payment detail
+      .addCase(fetchPaymentDetail.pending, (state) => {
+        state.loading = true;
+        state.error = null;
+      })
+      .addCase(fetchPaymentDetail.fulfilled, (state, action) => {
+        state.loading = false;
+        state.currentPayment=action.payload.response || {}
+      })
+      .addCase(fetchPaymentDetail.rejected, (state, action) => {
+        state.loading = false;
+        state.error =action.payload
     })
   }
 })

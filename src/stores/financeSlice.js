@@ -20,7 +20,7 @@ export const fetchReservationVoucherById = createAsyncThunk(
   ) => {
     try {
       
-      const response = await axios.get(
+      const response = await api.get(
         `${voucherUrl}/vouchers/${id}/false`,
         {
           params: { page, size },
@@ -40,7 +40,7 @@ export const fetchPaymentListById = createAsyncThunk(
   async ({ reservationId, page = 0, size = 10 }, { rejectWithValue }) => {
    
     try {
-      const response = await axios.get(`${voucherUrl}/payment/list/${reservationId}`, {
+      const response = await api.get(`${voucherUrl}/payment/list/${reservationId}`, {
         params: { page, size },
         headers: getAuthHeader(),
       });
@@ -56,10 +56,10 @@ export const fetchSelectedVouchers = createAsyncThunk(
   "finance/fetchSelectedVouchers",
   async (voucherNo, { rejectWithValue }) => {
     try {
-      const response = await axios.post(`${voucherUrl}/vouchers/selected`, voucherNo, {
+      const response = await api.post(`${voucherUrl}/vouchers/selected`, voucherNo, {
         headers: getAuthHeader(),
       });
-      // console.log("Response axios",response.data)
+      // console.log("Response api",response.data)
 
       return response.data;
     } catch (err) {
@@ -74,7 +74,7 @@ export const createPayment = createAsyncThunk(
   "payment/createPayment",
   async (payload, { rejectWithValue }) => {
     try {
-      const response = await axios.post(`${paymentUrl}`, payload, {
+      const response = await api.post(`${paymentUrl}`, payload, {
         headers: getAuthHeader(),
       });
       toast.success(response.data.message);
@@ -92,7 +92,7 @@ export const addVoucher = createAsyncThunk(
   "finance/addVoucher",
   async (voucherData, { rejectWithValue }) => {
     try {
-      const response = await axios.post(`${voucherUrl}/vouchers`, voucherData, {
+      const response = await api.post(`${voucherUrl}/vouchers`, voucherData, {
         headers: getAuthHeader(),
       });
       toast.success(response.data.message);
@@ -109,7 +109,7 @@ export const fetchVoucherById = createAsyncThunk(
   "finance/fetchVoucherById",
   async (id, { rejectWithValue }) => {
     try {
-      const response = await axios.get(`${voucherUrl}/detail/${id}`, {
+      const response = await api.get(`${voucherUrl}/detail/${id}`, {
         headers: getAuthHeader(),
       });
       toast.success(response.data.message);
@@ -130,7 +130,7 @@ export const updateVoucher = createAsyncThunk(
   async ({voucherNo, voucherData }, { rejectWithValue }) => {
     
     try {
-      const response = await axios.put(
+      const response = await api.put(
         `${voucherUrl}/vouchers/update/${voucherNo}`,
         voucherData,
         {
@@ -154,7 +154,7 @@ export const fetchBalanceSheet = createAsyncThunk(
   "balance/fetchBalanceSheet",
   async({year,month},{rejectWithValue})=>{
     try{
-      const response =await axios.get(`${balanceUrl}/balance/${year}/${month}`,{
+      const response =await api.get(`${balanceUrl}/balance/${year}/${month}`,{
        
         headers: getAuthHeader()
       });
@@ -170,7 +170,7 @@ export const storeRefund =createAsyncThunk(
   "refund/storeRefund",
   async({id,data},{rejectWithValue})=>{
     try{
-      const response =await axios.post(`${balanceUrl}/refund/deposit/${id}`,data,{
+      const response =await api.post(`${balanceUrl}/refund/deposit/${id}`,data,{
         headers: getAuthHeader()
       })
       toast.success(response.data.message);
@@ -187,7 +187,7 @@ export const storePaymentRefund = createAsyncThunk(
   "paymentRefund/storePaymentRefund",
   async ({ id, data }, { rejectWithValue }) => {
     try {
-      const response = await axios.post(`${balanceUrl}/refund/payment/${id}`, data, {
+      const response = await api.post(`${balanceUrl}/refund/payment/${id}`, data, {
         headers: getAuthHeader()
       })
       toast.success(response.data.message);
@@ -203,7 +203,7 @@ export const fetchRefundList = createAsyncThunk(
   "refund/fetchRefundList",
   async ({ page = 0, size = 10 }, { rejectWithValue }) => {
     try {
-      const response = await axios.get(`${balanceUrl}/refund/list`, {
+      const response = await api.get(`${balanceUrl}/refund/list`, {
         params: { page, size },
         headers: getAuthHeader(),
       });

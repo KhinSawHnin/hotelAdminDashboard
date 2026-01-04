@@ -1,15 +1,16 @@
 import React from 'react'
 import { getAuthHeader } from '../utils/getAuthHeader';
-
+import { isTokenExpired } from '../utils/tokenCheck';
+import { Navigate } from 'react-router-dom';
 const ProtectedRoute = ({children}) => {
   const authData = JSON.parse(localStorage.getItem("authData") || "{}");
-  const role = authData?.response?.role;
-  const token = getAuthHeader();
-  if(!token){
-    return <Navigate to="/" replace/>
-   }
+  const token = authData?.response?.accessToken;
+ 
+  if (!token || isTokenExpired(token)) {
+    localStorage.removeItem("authData"); // logout
+    return <Navigate to="/" replace />;
+  }
 
-  
   return children;
   
 }

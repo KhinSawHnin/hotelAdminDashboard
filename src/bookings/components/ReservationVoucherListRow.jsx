@@ -6,6 +6,7 @@ import EditVoucherPopup from "./EditVoucherPopup";
 import { MdPayments } from "react-icons/md";
 import { useCheckoutRoomChange } from "../hooks/useCheckoutRoomChange";
 import PaymentRefundPopup from "../../finance/components/PaymentRefundPopup";
+import { TbListDetails } from "react-icons/tb";
 const ReservationVoucherListRow = ({
   voucher,
   selectedIds,
@@ -58,43 +59,55 @@ const ReservationVoucherListRow = ({
         {activeStatus === "Unpaid" ? voucher.price ?? 0 : voucher.amount ?? 0}
       </td>
 
-      <td className="p-4  flex gap-4">
-        {authData?.response?.role !== "STAFF" && activeStatus === "Unpaid" ? (
-          <>
-            <BiEdit
-              onClick={() => handleUpdateVoucherPopup(voucher)}
-              className="size-5 text-blue-600"
-            />
+      <td className="p-4 flex gap-4">
+  {authData?.response?.role !== "STAFF" && activeStatus === "Unpaid" && (
+    <>
+      <BiEdit
+        onClick={() => handleUpdateVoucherPopup(voucher)}
+        className="size-5 text-blue-600"
+      />
+      {updateVoucherPopup.isOpen && (
+        <EditVoucherPopup
+          handleUpdateVoucherCancel={handleUpdateVoucherCancel}
+          handleUpdateVoucher={handleUpdateVoucher}
+        />
+      )}
+    </>
+  )}
 
-            {updateVoucherPopup.isOpen && (
-              <EditVoucherPopup
-                handleUpdateVoucherCancel={handleUpdateVoucherCancel}
-                handleUpdateVoucher={handleUpdateVoucher}
-              />
-            )}
-          </>
-        ) : (
-          authData?.response?.role !== "STAFF" &&
-          activeStatus === "Paid" && (
-            <>
-              <button
-                onClick={handlePaymentRefundPopup}
-                className="group flex items-center gap-2 px-3 py-1.5 cursor-pointer
-                                text-sm font-bold text-orange-600 rounded-lg transition-all duration-200 ease-in-out hover:text-regal-pink"
-              >
-                <MdPayments className="w-5 h-5 transition-transform duration-200 group-hover:-rotate-12" />
-              </button>
-              {paymentRefundPopup.isOpen && (
-                <PaymentRefundPopup
-                  id={voucher?.reservationId}
-                  payment={voucher?.amount}
-                  onClose={handlePaymentReundCancel}
-                />
-              )}
-            </>
-          )
-        )}
-      </td>
+  {authData?.response?.role !== "STAFF" && activeStatus === "Paid" && (
+    <>
+      <button
+        onClick={handlePaymentRefundPopup}
+        className="group flex items-center gap-2 px-3 py-1.5 cursor-pointer
+                   text-sm font-bold text-orange-600 rounded-lg transition-all duration-200 ease-in-out hover:text-regal-pink"
+      >
+        <MdPayments className="w-5 h-5 transition-transform duration-200 group-hover:-rotate-12" />
+      </button>
+      {paymentRefundPopup.isOpen && (
+        <PaymentRefundPopup
+          id={voucher?.reservationId}
+          payment={voucher?.amount}
+          onClose={handlePaymentReundCancel}
+        />
+      )}
+    </>
+  )}
+</td>
+
+{/* Always render Paid “Action” column, even if empty */}
+{ activeStatus === "Paid" && (
+  <td className="p-4 ">
+    <Link
+      to={`/dashboard/balance_refundDetail/${voucher.id}`}
+      className="hover:scale-110 transition-transform duration-150"
+    >
+      <TbListDetails className="size-5 text-yellow-600" />
+    </Link>
+  </td>
+)}
+
+     
     </tr>
   );
 };
