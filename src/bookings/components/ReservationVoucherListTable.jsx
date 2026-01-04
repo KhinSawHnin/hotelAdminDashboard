@@ -179,7 +179,7 @@ const ReservationVoucherListTable = () => {
                   </th>
                  
                    <th className="p-3">
-                    {activeStatus === "Paid" ? "Payment ID" : "No."}
+                    {activeStatus === "Paid" ? "Payment ID" : ""}
                   </th>
                   <th className="p-3">
                     {activeStatus === "Paid" ? "Payment Method" : "Voucher No."}
