@@ -14,10 +14,14 @@ const PaymentRefundPopup = ({ payment, onClose ,id}) => {
     
     const dispatch=useDispatch();
     const onSubmit = async (data) => {
+  const payload = {
+    ...data,
+    amount: parseInt(data.amount), 
+  };
 
       console.log("data",data)
       try{
-          await dispatch(storePaymentRefund({id,data})).unwrap();
+          await dispatch(storePaymentRefund({id,data:payload})).unwrap();
         onClose();
           await dispatch(fetchReservationById(id)).unwrap();
       }catch(err){
@@ -71,6 +75,7 @@ const PaymentRefundPopup = ({ payment, onClose ,id}) => {
                   placeholder="Please Enter Refund Amount"
                   className="w-[200px] lg:w-[242px] md:w-[180px] border rounded-lg p-2 shadow-sm focus:ring-2 focus:ring-red-300"
                   {...register("amount", { required: "Refund Amount is required.",
+                     valueAsNumber: true,
                     validate: (value) =>{
                        if (!payment && payment !== 0) return "payment amount not found.";
                         return Number(value) <= payment || `Amount cannot exceed ${payment}`;

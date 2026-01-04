@@ -13,9 +13,9 @@ const UpdateContactPopup = ({
 }) => {
   return (
     <>
-      <div className="fixed inset-0  flex items-center justify-center bg-black/50 z-50">
+      <div className="fixed inset-0 lg:left-[14%]  flex items-center justify-center bg-black/50 z-50">
         {/* Modal Box */}
-        <div className="bg-white w-[450px] rounded-xl shadow-2xl overflow-hidden animate-fadeIn">
+        <div className="bg-white w-[560px] rounded-xl shadow-2xl overflow-hidden animate-fadeIn">
           {/* Header */}
           <div className="flex justify-between items-center px-4 py-3 border-b">
             <h1 className="font-semibold text-xl">Add Contacts</h1>
