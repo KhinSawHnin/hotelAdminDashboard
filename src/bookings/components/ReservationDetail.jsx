@@ -220,7 +220,8 @@ const ReservationDetail = () => {
       {open && (
         <RefundPopup
           setOpen={setOpen}
-          deposit={currentReservation?.depositAmount}
+          deposit={currentReservation?.deposit}
+          depositId={currentReservation?.id}
         />
       )}
 
@@ -498,7 +499,7 @@ const ReservationDetail = () => {
                   },
                   {
                     label: "Deposit Amount",
-                    value: currentReservation?.depositAmount || 0,
+                    value: currentReservation?.deposit|| 0,
                     highlight: true,
                     color: "text-[#C39596]",
                   },

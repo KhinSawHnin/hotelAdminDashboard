@@ -11,7 +11,7 @@ const PaymentRefundPopup = ({ payment, onClose ,id}) => {
       handleSubmit,
       formState: { errors, isSubmitting },
     } = useForm();
-    
+  const { id:reservationId } = useParams();
     const dispatch=useDispatch();
     const onSubmit = async (data) => {
   const payload = {
@@ -23,7 +23,7 @@ const PaymentRefundPopup = ({ payment, onClose ,id}) => {
       try{
           await dispatch(storePaymentRefund({id,data:payload})).unwrap();
         onClose();
-          await dispatch(fetchReservationById(id)).unwrap();
+          await dispatch(fetchReservationById({id:reservationId})).unwrap();
       }catch(err){
           console.log(err)
       }

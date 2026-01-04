@@ -90,7 +90,7 @@ const ReservationVoucherListRow = ({
       </button>
       {paymentRefundPopup.isOpen && (
         <PaymentRefundPopup
-          id={voucher?.reservationId}
+          id={voucher?.id}
           payment={voucher?.amount}
           onClose={handlePaymentReundCancel}
         />
