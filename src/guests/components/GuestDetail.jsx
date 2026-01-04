@@ -3,7 +3,7 @@ import { useGuestDetail } from "../hooks/useGuestsDetail";
 import { Link } from "react-router-dom";
 import { MdKeyboardDoubleArrowRight } from "react-icons/md";
 import image from "../../assets/images.png";
-import nrc from "../../assets/nrc.png";
+import nrc from "../../assets/Nrc.jpg";
 
 const GuestDetail = () => {
   const { currentGuest, handleStatusChange, isSending } = useGuestDetail();
@@ -95,10 +95,11 @@ const GuestDetail = () => {
               <div className="flex items-center gap-4 mb-9">
                 <img
                   src={currentGuest?.nrcUrl || nrc}
-                  className="w-60 h-16 rounded-md object-cover border"
+                  className="h-16 rounded-md border shadow-sm object-contain bg-gray-50"
                   alt="Staff"
                 />
               </div>
+
               {[
                 {
                   label: "Date Of Birth",
