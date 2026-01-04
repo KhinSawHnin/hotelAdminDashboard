@@ -57,8 +57,8 @@ const ReservationVoucherListTable = () => {
   //  before the return
  
 
-  // console.log("Active Status:", activeStatus);
-  // console.log("financeData:", financeData);
+  console.log("Active Status:", activeStatus);
+  console.log("financeData:", financeData);
   // console.log("Normalized vouchers:", vouchers);
 
   return (
@@ -177,7 +177,10 @@ const ReservationVoucherListTable = () => {
                       />
                     )}
                   </th>
-                  <th className="p-3 ">No.</th>
+                 
+                   <th className="p-3">
+                    {activeStatus === "Paid" ? "Payment ID" : "No."}
+                  </th>
                   <th className="p-3">
                     {activeStatus === "Paid" ? "Payment Method" : "Voucher No."}
                   </th>

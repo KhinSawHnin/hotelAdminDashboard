@@ -55,11 +55,11 @@ const StaffDetail = () => {
             </h2>
             <div>
               <div className="space-y-4">
-                <div className="flex items-center gap-4 ">
+                <div className="flex justify-start mb-6">
                   <img
                     src={currentStaff?.photoUrl || image}
-                    className="w-24 h-24 rounded-md object-cover border"
-                    alt="Staff"
+                    className="w-32 h-20 rounded-md object-cover border"
+                    alt="Guest"
                   />
                 </div>
                 <div className="flex justify-between py-2">
