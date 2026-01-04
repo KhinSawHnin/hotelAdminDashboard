@@ -4,8 +4,12 @@ import { MdKeyboardDoubleArrowRight } from 'react-icons/md'
 import usePaymentDetail from '../hooks/usePaymentDetail'
 import NotFoundData from '../../common/components/NotFoundData'
 import { ImSpinner3 } from 'react-icons/im'
+import { BiEdit } from 'react-icons/bi'
+import ExpediaPopup from './ExpediaPopup'
 const PaymentDetail = () => {
-  const { payment, loading, } = usePaymentDetail();
+  const { payment, loading,expediaPopup,
+    handleExpediaCancel,
+    handleExpediaPopup } = usePaymentDetail();
   return (
    <div className="px-8 py-5 ">
       <div className="flex items-center gap-2 font-semibold text-gray-600 text-xl "><Link to="/dashboard/balance_payment" className='underline'>
@@ -32,7 +36,16 @@ const PaymentDetail = () => {
           </div>
            <div className="flex items-center gap-4">
             <h3 className="w-1/5 font-semibold">Payment Method</h3>
-            <p className="">{ payment.paymentMethod}</p>
+            <p className="">{payment.paymentMethod}</p>
+            {payment.paymentMethod === "EXPEDIA" && (
+              <button type="button" onClick={handleExpediaPopup} className="flex gap-2 text-blue-600 items-center ">
+                <span className="">Edit</span>
+                <BiEdit className="size-5 " />
+              </button>
+            )}
+            {expediaPopup.isOpen && (
+              <ExpediaPopup handleExpediaCancel={handleExpediaCancel} amount={payment.amount} notes={ payment.notes} />
+            )}
           </div>
            <div className="flex items-center gap-4">
             <h3 className="w-1/5 font-semibold">Reservation Id</h3>
