@@ -38,7 +38,8 @@ const PaymentDetail = () => {
             <h3 className="w-1/5 font-semibold">Payment Method</h3>
             <p className="">{payment.paymentMethod}</p>
             {payment.paymentMethod === "EXPEDIA" && (
-              <button type="button" onClick={handleExpediaPopup} className="flex gap-2 text-blue-600 items-center ">
+              <button type="button" onClick={handleExpediaPopup}
+                className="flex gap-2 text-blue-600 items-center cursor-pointer">
                 <span className="">Edit</span>
                 <BiEdit className="size-5 " />
               </button>
