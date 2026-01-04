@@ -35,11 +35,29 @@ export const fetchPaymentDetail = createAsyncThunk(
     }
   }
 )
+
+// expedia update 
+export const updateExpedia = createAsyncThunk(
+  "expedia/UpdateExpedia",
+  async ({ id, expedia }, { rejectWithValue }) => {
+    try {
+      const response = await api.put(`${paymentUrl}/update/${id}`, expedia, {
+        headers: getAuthHeader()
+      })
+      toast.success(response.data.message)
+      return response.data;
+    } catch (error) {
+      toast.error(error.response.data.message)
+      return rejectWithValue(error)
+    }
+  }
+)
 const paymentSlice = createSlice({
   name: "payment",
   initialState: {
     paymentList: [],
-    currentPayment:[],
+    currentPayment: [],
+    expedia:{},
     loading: false,
     error: null,
     initialized: false,
@@ -77,6 +95,19 @@ const paymentSlice = createSlice({
       .addCase(fetchPaymentDetail.rejected, (state, action) => {
         state.loading = false;
         state.error =action.payload
+      })
+    // expedia update
+      .addCase(updateExpedia.pending, (state) => {
+        state.loading = true;
+        state.error = null;
+    })
+      .addCase(updateExpedia.fulfilled, (state, action) => {
+        state.loading = false;
+        state.expedia= action.payload
+      })
+      .addCase(updateExpedia.rejected, (state, action) => {
+        state.loading = false;
+        state.error = action.payload;
     })
   }
 })
