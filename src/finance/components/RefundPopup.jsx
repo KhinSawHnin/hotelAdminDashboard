@@ -93,7 +93,8 @@ const RefundPopup = ({ setOpen, deposit }) => {
           <div className="flex  mx-auto py-5">
             <div className="w-48"></div>
             <div className="flex justify-start gap-4">
-            <button  type="button"
+              <button type="button"
+                onClick={() => setOpen(false)}
               className="bg-white text-regal-pink border  px-5 py-1 rounded-lg">Cancel</button>
             <button
               type="submit"
