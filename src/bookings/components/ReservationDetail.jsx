@@ -359,7 +359,7 @@ const ReservationDetail = () => {
                     onClick={() => handleAddContactsPopup(currentReservation.id)}
                     className="group flex items-center gap-2 px-3 py-1 mb-4 text-sm font-bold text-red-600  hover:text-[#C39596] rounded-lg transition-all duration-200 ease-in-out cursor-pointer"
                   >
-                    <IoMdPersonAdd className="size-6 transition-transform duration-300 group-hover:rotate-90" />
+                    <IoMdPersonAdd className="size-6 transition-transform duration-300 group-hover:rotate-360" />
                     {/* Add Price */}
                   </button>
 

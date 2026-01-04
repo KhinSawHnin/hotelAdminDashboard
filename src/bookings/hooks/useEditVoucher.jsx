@@ -49,6 +49,8 @@ export const useEditVoucher = () => {
   };
 
   const handleUpdateVoucher = async (data) => {
+
+    // console.log("dta",data)
     const voucherNo = updateVoucherPopup.popupData;
 
     try {
@@ -62,16 +64,7 @@ export const useEditVoucher = () => {
       await dispatch(
         updateVoucher({ voucherNo, voucherData: voucherPayload })
       ).unwrap();
-
-      const isPaid = activeStatus === "Paid";
-      dispatch(
-        fetchReservationVoucherById({
-          reservationId: id,
-          isPaid,
-          page,
-          size,
-        })
-      );
+        dispatch(fetchReservationVoucherById({  id, page, size }));
       updateVoucherPopup.close();
     } catch (error) {
       console.error("Error:", error);

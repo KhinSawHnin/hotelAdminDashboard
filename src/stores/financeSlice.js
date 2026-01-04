@@ -4,25 +4,24 @@ import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
 
 import { getAuthHeader } from "../utils/getAuthHeader";
 import toast from "react-hot-toast";
-export const voucherUrl = `${
-  import.meta.env.VITE_API_URL
-}/finance/api/vouchers`;
-export const paymentUrl = `${
-  import.meta.env.VITE_API_URL
-  }/finance/api/payment/create`;
+export const voucherUrl = `${import.meta.env.VITE_API_URL}/finance/api`;
+export const paymentUrl = `${import.meta.env.VITE_API_URL}/finance/api/payment/create`;
 import api from "../services/api";
+import axios from "axios";
 export const balanceUrl = `${import.meta.env.VITE_API_URL}/finance/api`;
 
+
+//unpaid voucher list po
 export const fetchReservationVoucherById = createAsyncThunk(
   "finance/fetchReservationVoucherById ",
   async (
-    { reservationId, isPaid = false, page = 0, size = 10 },
+    { id,   page = 0, size = 10 },
     { rejectWithValue }
   ) => {
     try {
-      //  console.log("PAGE FROM API:", page, "SIZE FROM API:", size);
+      
       const response = await axios.get(
-        `${voucherUrl}/${reservationId}/${isPaid}`,
+        `${voucherUrl}/vouchers/${id}/false`,
         {
           params: { page, size },
           headers: getAuthHeader(),
@@ -35,12 +34,29 @@ export const fetchReservationVoucherById = createAsyncThunk(
   }
 );
 
+// Fetch Paid payment list po
+export const fetchPaymentListById = createAsyncThunk(
+  'finance/fetchPaymentListById',
+  async ({ reservationId, page = 0, size = 10 }, { rejectWithValue }) => {
+   
+    try {
+      const response = await axios.get(`${voucherUrl}/payment/list/${reservationId}`, {
+        params: { page, size },
+        headers: getAuthHeader(),
+      });
+      return response.data;
+    } catch (error) {
+      return rejectWithValue(error.response?.data?.message || error.message);
+    }
+  }
+);
+
 //daily voucher select  for payment   by po
 export const fetchSelectedVouchers = createAsyncThunk(
   "finance/fetchSelectedVouchers",
   async (voucherNo, { rejectWithValue }) => {
     try {
-      const response = await axios.post(`${voucherUrl}/selected`, voucherNo, {
+      const response = await axios.post(`${voucherUrl}/vouchers/selected`, voucherNo, {
         headers: getAuthHeader(),
       });
       // console.log("Response axios",response.data)
@@ -76,7 +92,7 @@ export const addVoucher = createAsyncThunk(
   "finance/addVoucher",
   async (voucherData, { rejectWithValue }) => {
     try {
-      const response = await axios.post(`${voucherUrl}`, voucherData, {
+      const response = await axios.post(`${voucherUrl}/vouchers`, voucherData, {
         headers: getAuthHeader(),
       });
       toast.success(response.data.message);
@@ -115,7 +131,7 @@ export const updateVoucher = createAsyncThunk(
     
     try {
       const response = await axios.put(
-        `${voucherUrl}/update/${voucherNo}`,
+        `${voucherUrl}/vouchers/update/${voucherNo}`,
         voucherData,
         {
           headers: getAuthHeader(),
@@ -218,7 +234,7 @@ const financeSlice = createSlice({
 
   extraReducers: (builder) => {
     builder
-
+  //po
       .addCase(fetchReservationVoucherById.pending, (state) => {
         state.loading = true;
         state.error = null;
@@ -231,6 +247,23 @@ const financeSlice = createSlice({
         state.currentPage = action.payload.response.currentPage;
       })
       .addCase(fetchReservationVoucherById.rejected, (state, action) => {
+        state.loading = false;
+        state.error = action.payload;
+      })
+      //po payment
+
+        .addCase(fetchPaymentListById .pending, (state) => {
+        state.loading = true;
+        state.error = null;
+      })
+      .addCase(fetchPaymentListById .fulfilled, (state, action) => {
+        state.loading = false;
+        state.financeData = action.payload.response.contents || [];
+        state.totalItems = action.payload.response.totalItems;
+        state.totalPages = action.payload.response.totalPages;
+        state.currentPage = action.payload.response.currentPage;
+      })
+      .addCase(fetchPaymentListById .rejected, (state, action) => {
         state.loading = false;
         state.error = action.payload;
       })

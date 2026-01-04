@@ -193,6 +193,7 @@ const NewCreateReservation = () => {
                     <Controller
                       name="checkOutDateTime"
                       control={control}
+                      defaultValue={null}
                       rules={{
                         validate: (value) => {
                           if (

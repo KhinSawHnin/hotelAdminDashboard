@@ -14,8 +14,14 @@ const PaymentRefundPopup = ({ payment, onClose ,id}) => {
     
     const dispatch=useDispatch();
     const onSubmit = async (data) => {
+  const payload = {
+    ...data,
+    amount: parseInt(data.amount), 
+  };
+
+      console.log("data",data)
       try{
-          await dispatch(storePaymentRefund({id,data})).unwrap();
+          await dispatch(storePaymentRefund({id,data:payload})).unwrap();
         onClose();
           await dispatch(fetchReservationById(id)).unwrap();
       }catch(err){
@@ -23,6 +29,8 @@ const PaymentRefundPopup = ({ payment, onClose ,id}) => {
       }
   
     };
+
+    console.log("payment",payment)
   return (
       <div className="fixed inset-0  flex items-center justify-center bg-black/50 z-50">
           {/* Modal Box */}
@@ -67,6 +75,7 @@ const PaymentRefundPopup = ({ payment, onClose ,id}) => {
                   placeholder="Please Enter Refund Amount"
                   className="w-[200px] lg:w-[242px] md:w-[180px] border rounded-lg p-2 shadow-sm focus:ring-2 focus:ring-red-300"
                   {...register("amount", { required: "Refund Amount is required.",
+                     valueAsNumber: true,
                     validate: (value) =>{
                        if (!payment && payment !== 0) return "payment amount not found.";
                         return Number(value) <= payment || `Amount cannot exceed ${payment}`;
@@ -90,7 +99,7 @@ const PaymentRefundPopup = ({ payment, onClose ,id}) => {
               <div className="flex  mx-auto py-5">
                 <div className="w-48"></div>
                 <div className="flex justify-start gap-4">
-                <button  type="button"
+                <button  type="button" onClick={onClose}
                   className="bg-white text-regal-pink border  px-5 py-1 rounded-lg">Cancel</button>
                 <button
                   type="submit"
