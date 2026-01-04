@@ -9,7 +9,7 @@ export const fetchDashboard = createAsyncThunk(
     "dashboard/fetchDashboard",
     async(_,{rejectWithValue})=>{
         try{
-            const response =await axios.get(`${dashUrl}`,{
+            const response =await api.get(`${dashUrl}`,{
                 headers:getAuthHeader()
             })
             return response.data;

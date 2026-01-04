@@ -11,7 +11,7 @@ export const fetchRooms = createAsyncThunk(
   "roomList/fetchRooms",
   async ({ page = 0, size = 10 }, { rejectWithValue }) => {
     try {
-      const response = await axios.get(`${roomUrl}/list`, {
+      const response = await api.get(`${roomUrl}/list`, {
          params: { page, size },
         headers: getAuthHeader(),
       });
@@ -27,7 +27,7 @@ export const fetchRoomById = createAsyncThunk(
   "roomDetail/fetchRoomById",
   async ({ id }, { rejectWithValue }) => {
     try {
-      const response = await axios.get(`${roomUrl}/details/${id}`, {
+      const response = await api.get(`${roomUrl}/details/${id}`, {
         headers: getAuthHeader(),
       });
 
@@ -51,7 +51,7 @@ export const fetchRoomById = createAsyncThunk(
 //           ? `${roomUrl}/select-list/double`
 //           : `${roomUrl}/select-list`;
 
-//       const response = await axios.get(url, {
+//       const response = await api.get(url, {
         // headers: getAuthHeader(),
 //       });
 
@@ -67,7 +67,7 @@ export const fetchRoomNameList = createAsyncThunk(
   "roomList/fetchRoomNameList",
   async (_, { rejectWithValue }) => {
     try {
-      const response = await axios.get(`${roomUrl}/select-list`, {
+      const response = await api.get(`${roomUrl}/select-list`, {
         
         headers: getAuthHeader(),
       });
@@ -83,7 +83,7 @@ export const fetchRoomNameDouble = createAsyncThunk(
   "roomList/fetchRoomNameDouble",
   async (_, { rejectWithValue }) => {
     try {
-      const response = await axios.get(`${roomUrl}/select-list/double`, {
+      const response = await api.get(`${roomUrl}/select-list/double`, {
         
         headers: getAuthHeader(),
       });
@@ -102,12 +102,12 @@ export const changeRoomStatus =createAsyncThunk(
   "roomStatus/changeRoomStatus",
   async({id,status},{rejectWithValue})=>{
     try{
-      const response =await axios.patch(`${roomUrl}/change-status/${id}/${status}`,{},
+      const response =await api.patch(`${roomUrl}/change-status/${id}/${status}`,{},
         {
           headers:getAuthHeader()
         }
       )
-      // console.log("axios response is",response.data)
+      // console.log("api response is",response.data)
       toast.success(response.data.message)
       return response.data
     }catch(err){
@@ -122,7 +122,7 @@ export const changeRoomPrice =createAsyncThunk(
   "roomPrice/changeRoomPrice",
   async({id,price},{rejectWithValue})=>{
     try{
-      const response=await axios.patch(`${roomUrl}/change-price/${id}`,{},{
+      const response=await api.patch(`${roomUrl}/change-price/${id}`,{},{
         params:{price},
         headers:getAuthHeader()
       })

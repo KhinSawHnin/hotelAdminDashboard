@@ -30,7 +30,7 @@ const Expenses = () => {
         Expense List
       </h2>
       <div className="overflow-x-auto max-w-full shadow-md rounded p-4 bg-white my-4">
-        <table className="w-full text-sm table-fixed border-collapse  rounded-lg ">
+        <table className="w-full text-sm table-auto border-collapse  rounded-lg ">
           <thead>
             <tr className="bg-[#C51114BD] text-white text-left rounded-lg px-4 ">
               <th className="p-3 ">No.</th>

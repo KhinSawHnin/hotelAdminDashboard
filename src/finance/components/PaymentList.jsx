@@ -54,7 +54,7 @@ const PaymentList = () => {
                   <td className="p-4 ">{payment.reservationId}</td>
                   <td className="p-4 "><div className="flex gap-4">
                            <Link
-                          to={`/dashboard/balance_refundDetail/${payment.paymentId}`}
+                          to={`/dashboard/balance_refundDetail/${payment.id}`}
                           className="hover:scale-110 transition-transform duration-150"
                         >
                           <TbListDetails className="size-5 text-yellow-600" />
