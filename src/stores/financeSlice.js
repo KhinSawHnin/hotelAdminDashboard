@@ -34,13 +34,13 @@ export const fetchReservationVoucherById = createAsyncThunk(
   }
 );
 
-// Fetch Paid payment details po
-export const fetchPaymentDetailsById = createAsyncThunk(
-  'finance/fetchPaymentDetailsById',
+// Fetch Paid payment list po
+export const fetchPaymentListById = createAsyncThunk(
+  'finance/fetchPaymentListById',
   async ({ reservationId, page = 0, size = 10 }, { rejectWithValue }) => {
    
     try {
-      const response = await axios.get(`${voucherUrl}/payment/details/${reservationId}`, {
+      const response = await axios.get(`${voucherUrl}/payment/list/${reservationId}`, {
         params: { page, size },
         headers: getAuthHeader(),
       });
@@ -252,18 +252,18 @@ const financeSlice = createSlice({
       })
       //po payment
 
-        .addCase(fetchPaymentDetailsById .pending, (state) => {
+        .addCase(fetchPaymentListById .pending, (state) => {
         state.loading = true;
         state.error = null;
       })
-      .addCase(fetchPaymentDetailsById .fulfilled, (state, action) => {
+      .addCase(fetchPaymentListById .fulfilled, (state, action) => {
         state.loading = false;
-        state.financeData = action.payload.response || [];
+        state.financeData = action.payload.response.contents || [];
         state.totalItems = action.payload.response.totalItems;
         state.totalPages = action.payload.response.totalPages;
         state.currentPage = action.payload.response.currentPage;
       })
-      .addCase(fetchPaymentDetailsById .rejected, (state, action) => {
+      .addCase(fetchPaymentListById .rejected, (state, action) => {
         state.loading = false;
         state.error = action.payload;
       })

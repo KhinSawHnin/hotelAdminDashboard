@@ -39,7 +39,7 @@ const ReservationVoucherListTable = () => {
     handleAddVoucherCancel,
     handelAddVoucher,
     addVoucherPopup,
-    handleTabChange,
+   
   } = useReservationVoucherList(currentReservation);
 
   // console.log("financeData",financeData)
@@ -55,10 +55,9 @@ const ReservationVoucherListTable = () => {
     handleSubmit,
   } = useEditVoucher();
   //  before the return
-  const vouchers =
-    activeStatus === "Paid" ? financeData?.vouchers || [] : financeData || [];
+ 
 
-  //   console.log("Active Status:", activeStatus);
+  // console.log("Active Status:", activeStatus);
   // console.log("financeData:", financeData);
   // console.log("Normalized vouchers:", vouchers);
 
@@ -179,7 +178,9 @@ const ReservationVoucherListTable = () => {
                     )}
                   </th>
                   <th className="p-3 ">No.</th>
-                  <th className="p-3 ">Voucher No.</th>
+                  <th className="p-3">
+                    {activeStatus === "Paid" ? "Payment Method" : "Voucher No."}
+                  </th>
                   <th className="p-3 "> Date</th>
                   <th className="p-3 ">Guest Name</th>
                   <th className="p-3 ">Room No.</th>
@@ -189,7 +190,7 @@ const ReservationVoucherListTable = () => {
                   </th>
                 </tr>
               </thead>
-              {/* <tbody>
+              <tbody>
                 {loading ? (
                   <tr>
                     <td colSpan="11" className="py-10 text-center">
@@ -213,47 +214,6 @@ const ReservationVoucherListTable = () => {
                       updateVoucherPopup={updateVoucherPopup}
                       handleUpdateVoucher={handleUpdateVoucher}
                       handleUpdateVoucherCancel={handleUpdateVoucherCancel}
-                     
-                    />
-                  ))
-                ) : (
-                  <tr>
-                    <td
-                      colSpan="11"
-                      className="py-5 text-center text-[#C51114BD]"
-                    >
-                      <NotFoundData />
-                    </td>
-                  </tr>
-                )}
-              </tbody> */}
-              <tbody>
-                {loading ? (
-                  <tr>
-                    <td colSpan="11" className="py-10 text-center">
-                      <ImSpinner3 className="size-12 animate-spin mx-auto text-[#C51114BD]" />
-                    </td>
-                  </tr>
-                ) : vouchers.length > 0 ? (
-                  vouchers.map((voucher, idx) => (
-                    <ReservationVoucherListRow
-                      key={voucher.voucherNo}
-                      voucher={voucher}
-                      idx={idx}
-                      no={page * size + idx + 1}
-                      selectedIds={activeStatus === "Unpaid" ? selectedIds : []} // only Unpaid selectable
-                      handleCheckboxChange={
-                        activeStatus === "Unpaid"
-                          ? handleCheckboxChange
-                          : () => {}
-                      }
-                      activeStatus={activeStatus}
-                      authData={authData}
-                      handleUpdateVoucherPopup={handleUpdateVoucherPopup}
-                      currentReservation={currentReservation}
-                      updateVoucherPopup={updateVoucherPopup}
-                      handleUpdateVoucher={handleUpdateVoucher}
-                      handleUpdateVoucherCancel={handleUpdateVoucherCancel}
                     />
                   ))
                 ) : (
@@ -267,6 +227,7 @@ const ReservationVoucherListTable = () => {
                   </tr>
                 )}
               </tbody>
+             
             </table>
           </div>
         </div>

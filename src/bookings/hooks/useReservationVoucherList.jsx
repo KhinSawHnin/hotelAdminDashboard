@@ -4,7 +4,7 @@ import { useNavigate, useParams } from "react-router-dom";
 import {
   addVoucher,
   createPayment,
-  fetchPaymentDetailsById,
+  fetchPaymentListById,
   fetchReservationVoucherById,
   fetchSelectedVouchers,
 } from "../../stores/financeSlice";
@@ -75,7 +75,7 @@ const fetchVoucherList = () => {
     dispatch(fetchReservationVoucherById({ id: reservationId, page, size }));
   } else if (activeStatus === "Paid") {
     // fetch all paid vouchers for the reservation
-    dispatch( fetchPaymentDetailsById({ reservationId, page, size }));
+    dispatch( fetchPaymentListById({ reservationId, page, size }));
   }
 };
 

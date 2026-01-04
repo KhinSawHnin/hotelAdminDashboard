@@ -15,7 +15,7 @@ const PaymentRefundPopup = ({ payment, onClose ,id}) => {
     const dispatch=useDispatch();
     const onSubmit = async (data) => {
 
-      // console.log("data",data)
+      console.log("data",data)
       try{
           await dispatch(storePaymentRefund({id,data})).unwrap();
         onClose();
@@ -25,6 +25,8 @@ const PaymentRefundPopup = ({ payment, onClose ,id}) => {
       }
   
     };
+
+    console.log("payment",payment)
   return (
       <div className="fixed inset-0  flex items-center justify-center bg-black/50 z-50">
           {/* Modal Box */}
@@ -92,7 +94,7 @@ const PaymentRefundPopup = ({ payment, onClose ,id}) => {
               <div className="flex  mx-auto py-5">
                 <div className="w-48"></div>
                 <div className="flex justify-start gap-4">
-                <button  type="button"
+                <button  type="button" onClick={onClose}
                   className="bg-white text-regal-pink border  px-5 py-1 rounded-lg">Cancel</button>
                 <button
                   type="submit"

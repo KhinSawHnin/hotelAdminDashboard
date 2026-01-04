@@ -23,7 +23,7 @@ const ReservationVoucherListRow = ({
     handlePaymentRefundPopup,
     handlePaymentReundCancel,
   } = useCheckoutRoomChange();
-  //  console.log("voucher",voucher)
+
   return (
     <tr className={`hover:bg-gray-100 h-[50px] text-black`}>
       {/* Checkbox column */}
@@ -38,12 +38,23 @@ const ReservationVoucherListRow = ({
       </td>
       <td className="p-4 ">{no}</td>
 
-      <td className="p-4 ">{voucher.voucherNo || "None"}</td>
+      <td className="p-4">
+        {activeStatus === "Unpaid"
+          ? voucher.voucherNo || "None"
+          : voucher.paymentMethod || "None"}
+      </td>
 
-      <td className="p-4 ">{formatCreatedAt(voucher.date) || "None"}</td>
+      <td className="p-4">
+        {" "}
+        {formatCreatedAt(
+          activeStatus === "Unpaid" ? voucher.date : voucher.paymentDate
+        ) || "None"}{" "}
+      </td>
       <td className="p-4 ">{voucher.guestName || "None"}</td>
       <td className="p-4 ">{voucher.roomNo || "None"}</td>
-      <td className="p-4 ">{voucher.price || 0}</td>
+      <td className="p-4">
+        {activeStatus === "Unpaid" ? voucher.price ?? 0 : voucher.amount ?? 0}
+      </td>
 
       <td className="p-4  flex gap-4">
         {authData?.response?.role !== "STAFF" && activeStatus === "Unpaid" ? (
@@ -74,7 +85,7 @@ const ReservationVoucherListRow = ({
               {paymentRefundPopup.isOpen && (
                 <PaymentRefundPopup
                   id={voucher?.paymentId}
-                  payment={voucher?.price}
+                  payment={voucher?.amount}
                   onClose={handlePaymentReundCancel}
                 />
               )}
