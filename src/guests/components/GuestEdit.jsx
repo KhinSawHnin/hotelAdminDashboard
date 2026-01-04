@@ -20,11 +20,13 @@ const GuestEdit = () => {
     control,
     navigate,
     handleStatusChange,
-      preview,
-   nrcPreview,
-   handleLogoChange,
-   handleNRCChange
+    preview,
+    nrcPreview,
+    handleLogoChange,
+    handleNRCChange,
   } = useEditGuest();
+
+  console.log("currentGuest",currentGuest)
 
   return (
     <div className="p-4 sm:p-4 md:p-6 lg:p-6 xl:p-6 mt-6 w-full flex flex-col md:mt-3  ">
@@ -36,9 +38,7 @@ const GuestEdit = () => {
           Guest Update
         </Link>
         <MdKeyboardDoubleArrowRight className="text-gray-500 size-6" />
-        <span className="text-gray-500 ">
-          {currentGuest?.name || "None"}
-        </span>
+        <span className="text-gray-500 ">{currentGuest?.name || "None"}</span>
       </div>
 
       <form
@@ -49,42 +49,38 @@ const GuestEdit = () => {
         <div className="flex flex-col gap-6 pl-6">
           {/* Image Upload */}
           <label
-                              htmlFor="guest-image"
-                              className="flex flex-col items-center justify-center bg-gray-300 rounded-xl 
+            htmlFor="guest-image"
+            className="flex flex-col items-center justify-center bg-gray-300 rounded-xl 
                                         lg:w-[200px] xl:w-[270px] h-32 w-[160px] sm:h-48 md:h-52 md:w-[380px] 
                                         lg:h-[150px] cursor-pointer"
-                            >
-                              {preview ? (
-                                <img
-                                  src={preview}
-                                  alt="guest image preview"
-                                  className="h-full w-full object-cover rounded-xl"
-                                />
-                              ) : (
-                                <>
-                                  <FaCamera className="w-8 h-8 text-gray-500" />
-                                  <div className="text-center mt-2 text-gray-600 text-xs">
-                                    please upload an image
-                                  </div>
-                                </>
-                              )}
-                    
-                              <input
-                                id="guest-image"
-                                type="file"
-                                accept="image/*"
-                                
-                                className="hidden"
-                              
-                              onChange={handleLogoChange}
-                              />
-                            </label>
+          >
+            {preview ? (
+              <img
+                src={preview}
+                alt="guest image preview"
+                className="h-full w-full object-cover rounded-xl"
+              />
+            ) : (
+              <>
+                <FaCamera className="w-8 h-8 text-gray-500" />
+                <div className="text-center mt-2 text-gray-600 text-xs">
+                  please upload an image
+                </div>
+              </>
+            )}
+
+            <input
+              id="guest-image"
+              type="file"
+              accept="image/*"
+              className="hidden"
+              onChange={handleLogoChange}
+            />
+          </label>
 
           {/* Name */}
           <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 ">
-            <label className="w-full sm:w-32 text-gray-700 ">
-              Name
-            </label>
+            <label className="w-full sm:w-32 text-gray-700 ">Name</label>
             <input
               type="text"
               {...register("name", { required: "Name is required" })}
@@ -98,7 +94,7 @@ const GuestEdit = () => {
             <label className="w-full sm:w-32 text-gray-700">Email</label>
             <input
               type="email"
-              {...register("email", { required: "Email is required" })}
+              {...register("email")}
               defaultValue={currentGuest?.email}
               placeholder="Please Enter an Email"
               className="w-[200px] lg:w-[242px] md:w-[180px] border rounded-lg p-2 shadow-sm focus:ring-2 focus:ring-red-300"
@@ -110,7 +106,7 @@ const GuestEdit = () => {
             <label className="w-full  sm:w-32 text-gray-700">Phone</label>
             <input
               type="phone"
-              {...register("phone", )}
+              {...register("phone")}
               defaultValue={currentGuest?.phone}
               placeholder="Please Enter phone"
               className="w-[200px] lg:w-[242px] md:w-[180px] border rounded-lg p-2 shadow-sm focus:ring-2 focus:ring-red-300"
@@ -122,54 +118,52 @@ const GuestEdit = () => {
             <label className="w-full  sm:w-32 text-gray-700">Occupation</label>
             <input
               type="text"
-              {...register("occupation", {
-                required: " Occupation is required",
-              })}
+              {...register("occupation")}
               defaultValue={currentGuest?.occupation}
               placeholder="Please Enter a Occupation"
               className="w-[200px] border lg:w-[242px] md:w-[180px]  rounded-lg p-2 shadow-sm focus:ring-2 focus:ring-red-300"
             />
           </div>
-           {/* NRC */}
+          {/* NRC */}
           <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 md:gap-20 lg:gap-4 xl:gap-4 ">
-            <label className="w-full sm:w-32 lg:w-14 xl:w-28 md:w-36 text-gray-700">NRC Image</label>
-           <label
-          htmlFor="nrc-image"
-          className="flex flex-col items-center justify-center bg-gray-300 rounded-md w-64 h-16
+            <label className="w-full sm:w-32 lg:w-14 xl:w-28 md:w-36 text-gray-700">
+              NRC Image
+            </label>
+            <label
+              htmlFor="nrc-image"
+              className="flex flex-col items-center justify-center bg-gray-300 rounded-md w-64 h-16
                     cursor-pointer"
-        >
-          { nrcPreview ? (
-            <img
-              src={ nrcPreview}
-              alt="staff image preview"
-              className="w-full h-full object-cover object-center rounded-xl"
-            />
-          ) : (
-            <>
-              <FaCamera className="size-4 text-gray-500" />
-              <div className="text-center mt-2 text-gray-600 text-xs">
-                please upload an NRC image
-              </div>
-            </>
-          )}
+            >
+              {nrcPreview ? (
+                <img
+                  src={nrcPreview}
+                  alt="staff image preview"
+                  className="w-full h-full object-cover object-center rounded-xl"
+                />
+              ) : (
+                <>
+                  <FaCamera className="size-4 text-gray-500" />
+                  <div className="text-center mt-2 text-gray-600 text-xs">
+                    please upload an NRC image
+                  </div>
+                </>
+              )}
 
-          <input
-            id="nrc-image"
-            type="file"
-            accept="image/*"
-            
-            className="hidden"
-          
-          onChange={handleNRCChange}
-          />
-        </label>
-</div>
+              <input
+                id="nrc-image"
+                type="file"
+                accept="image/*"
+                className="hidden"
+                onChange={handleNRCChange}
+              />
+            </label>
+          </div>
         </div>
 
         {/* Right Column */}
- 
+
         <div className="flex flex-col gap-2 sm:gap-6">
-           {/* NRC */}
+          {/* NRC */}
           <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 ">
             <label className="w-full sm:w-32 text-gray-700">NRC</label>
             <input
@@ -182,12 +176,10 @@ const GuestEdit = () => {
           </div>
           {/* Address */}
           <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4">
-            <label className="w-full sm:w-32 text-gray-700 ">
-              Address
-            </label>
+            <label className="w-full sm:w-32 text-gray-700 ">Address</label>
             <textarea
               type="text"
-              {...register("address", { required: "Address is required" })}
+              {...register("address")}
               defaultValue={currentGuest?.address}
               placeholder="Please Enter a address"
               className="w-[200px] lg:w-[242px] md:w-[180px] border rounded-lg p-2  shadow-sm focus:ring-2 focus:ring-red-300"
@@ -198,12 +190,10 @@ const GuestEdit = () => {
               </span>
             )}
           </div>
-              
+
           {/* Date of Birth */}
           <div className="flex flex-col sm:flex-row sm:items-center gap-2 lg:gap-8 xl:gap-14 sm:gap-4">
-            <label className="text-base text-gray-700 ">
-              Date of Birth
-            </label>
+            <label className="text-base text-gray-700 ">Date of Birth</label>
             <div className="relative w-48 ">
               <Controller
                 name="birthDate"
@@ -225,12 +215,10 @@ const GuestEdit = () => {
 
           {/* Passport*/}
           <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4">
-            <label className="w-full  sm:w-32 text-gray-700 ">
-              Passport
-            </label>
+            <label className="w-full  sm:w-32 text-gray-700 ">Passport</label>
             <input
               type="text"
-              {...register("passport", { required: "Password is required" })}
+              {...register("passport")}
               defaultValue={currentGuest?.passport}
               placeholder="Please Enter a Passport"
               className="w-[200px] border lg:w-[242px] md:w-[180px]  rounded-lg p-2 shadow-sm focus:ring-2 focus:ring-red-300"
@@ -240,13 +228,9 @@ const GuestEdit = () => {
           {/* maritalStatus */}
 
           <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4">
-            <label className="w-full sm:w-32 text-gray-700 ">
-              Material
-            </label>
+            <label className="w-full sm:w-32 text-gray-700 ">Marital Status</label>
             <select
-              {...register("maritalStatus", {
-                required: "maritalStatus is required",
-              })}
+              {...register("maritalStatus")}
               defaultValue={currentGuest?.maritalStatus}
               className="w-[200px] border lg:w-[242px] md:w-[180px] rounded-lg p-2 shadow-sm focus:ring-2 focus:ring-red-300"
             >
@@ -255,14 +239,13 @@ const GuestEdit = () => {
             </select>
           </div>
 
-         
           {/* Note*/}
           <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 ">
             <label className="w-full  sm:w-32 text-gray-700">Note</label>
 
             <textarea
               type="text"
-              {...register("notes", { required: "notes is required" })}
+              {...register("notes")}
               placeholder="Please Enter a address"
               className="w-[200px] lg:w-[242px] md:w-[180px] border rounded-lg p-2  shadow-sm focus:ring-2 focus:ring-red-300"
             />

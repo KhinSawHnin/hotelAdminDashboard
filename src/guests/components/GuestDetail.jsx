@@ -37,7 +37,7 @@ const GuestDetail = () => {
               <div className="flex justify-start mb-6">
                 <img
                   src={currentGuest?.photoUrl || image}
-                  className="size-20 rounded-md object-cover border"
+                  className="w-32 h-20 rounded-md object-cover border"
                   alt="Guest"
                 />
               </div>
