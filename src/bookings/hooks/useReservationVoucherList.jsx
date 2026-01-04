@@ -42,19 +42,18 @@ export const useReservationVoucherList = () => {
     totalItems,
   } = useSelector((state) => state.finance);
 
-  const{currentReservation}=useReservationDetail();
-const [activeStatus, setActiveStatus] = useState("Unpaid");
+  const { currentReservation } = useReservationDetail();
+  const [activeStatus, setActiveStatus] = useState("Unpaid");
   const [selectedIds, setSelectedIds] = useState([]);
 
   const [showPaymentModal, setShowPaymentModal] = useState(false);
 
   const [page, setPage] = useState(0);
   const [size, setSize] = useState(10);
-const reservationId = currentReservation?.id;
-
+  const reservationId = currentReservation?.id;
 
   // Handle tab click
- const handleTabChange = (status) => {
+  const handleTabChange = (status) => {
     setActiveStatus(status);
 
     if (status === "Paid") {
@@ -68,20 +67,18 @@ const reservationId = currentReservation?.id;
     }
   };
   // Fetch voucher list based on reservationId and status
-const fetchVoucherList = () => {
-  if (!reservationId) return;
+  const fetchVoucherList = () => {
+    if (!reservationId) return;
 
-  if (activeStatus === "Unpaid") {
-    dispatch(fetchReservationVoucherById({ id: reservationId, page, size }));
-  } else if (activeStatus === "Paid") {
-    // fetch all paid vouchers for the reservation
-    dispatch( fetchPaymentListById({ reservationId, page, size }));
-  }
-};
+    if (activeStatus === "Unpaid") {
+      dispatch(fetchReservationVoucherById({ id: reservationId, page, size }));
+    } else if (activeStatus === "Paid") {
+      // fetch all paid vouchers for the reservation
+      dispatch(fetchPaymentListById({ reservationId, page, size }));
+    }
+  };
 
-
-
-    useEffect(() => {
+  useEffect(() => {
     fetchVoucherList();
   }, [reservationId, activeStatus, page, size, selectedIds]);
 
@@ -144,16 +141,8 @@ const fetchVoucherList = () => {
 
       setSelectedIds([]);
       reset();
-      setShowPaymentModal(false);
-
-      dispatch(
-        fetchReservationVoucherById({
-          reservationId: selectedVouchers[0]?.reservationId,
-          page,
-          size,
-        })
-      );
-      navigate(`/dashboard/reservation`);
+      dispatch(fetchReservationVoucherById({ id, page, size }));
+       navigate("/dashboard/reservation");
     } catch (err) {
       console.error(err);
     }
@@ -167,9 +156,9 @@ const fetchVoucherList = () => {
         price: parseInt(data.price || 0, 10),
       };
       await dispatch(addVoucher(newAddVoucher)).unwrap();
-      
-        dispatch(fetchReservationVoucherById({  id, page, size }));
-     
+
+      dispatch(fetchReservationVoucherById({ id, page, size }));
+
       addVoucherPopup.close();
     } catch (error) {
       console.error("Registration error:", error);
@@ -203,6 +192,5 @@ const fetchVoucherList = () => {
     handleAddVoucherCancel,
     addVoucherPopup,
     handelAddVoucher,
-
   };
 };

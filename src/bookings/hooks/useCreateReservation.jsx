@@ -67,7 +67,7 @@ export const useCreateReservation = (onSuccess) => {
   } = useForm({
     defaultValues: {
       roomId: "",
-      checkOutDateTime: "",
+      checkOutDateTime:null,
       contacts: [],
       discount: 0,
       noOfGuests: 1,
@@ -164,32 +164,36 @@ export const useCreateReservation = (onSuccess) => {
     setValue,
   ]);
 
-  const handleNewReservation = async (data) => {
-    
-    try {
-      const payload = {
-        ...data,
-        checkInDateTime: getDateTime(data.checkInDateTime),
-        // checkOutDateTime: getDateTime(data.checkOutDateTime),
-        checkOutDateTime:
-          data.checkOutDateTime === ""
-            ? null
-            : getDateTime(data.checkOutDateTime),
-        price: parseInt(data.price || 0, 10),
-        deposit: parseInt(data.deposit || 0, 10),
-        noOfGuests: parseInt(data.noOfGuests || 1, 10),
-        roomId: parseInt(data.roomId || 0, 10),
-      };
+ const handleNewReservation = async (data) => {
+  try {
+   
+    const checkIn = data.checkInDateTime ? getDateTime(data.checkInDateTime): null;
+    const checkOut = data.checkOutDateTime ? getDateTime(data.checkOutDateTime) : null;
 
-      await dispatch(createReservation(payload)).unwrap();
+    const daysOfStay = checkOut && checkIn ? Math.ceil((checkOut - checkIn) / (1000 * 60 * 60 * 24)) : 1;
 
-      reset();
-      if (onSuccess) onSuccess();
-      navigate("/dashboard/reservation");
-    } catch (err) {
-      console.error("Reservation create failed:", err);
-    }
-  };
+
+    const payload = {
+      ...data,
+      checkOutDateTime: data.checkOutDateTime || null, 
+      daysOfStay,
+      price: parseInt(data.price || 0, 10),
+      deposit: parseInt(data.deposit || 0, 10),
+      noOfGuests: parseInt(data.noOfGuests || 1, 10),
+      roomId: parseInt(data.roomId || 0, 10),
+    };
+
+  
+    await dispatch(createReservation(payload)).unwrap();
+
+    reset();
+    if (onSuccess) onSuccess();
+    navigate("/dashboard/reservation");
+  } catch (err) {
+    console.error("Reservation create failed:", err);
+  }
+};
+
 
   return {
     register,

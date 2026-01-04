@@ -14,6 +14,7 @@ import toast from "react-hot-toast";
 import { useState } from "react";
 import { usePopup } from "../../common/hooks/usePopup";
 import { useReservationDetail } from "./useReservationDetail";
+import { fetchReservationVoucherById } from "../../stores/financeSlice";
 // import { fetchReservationVoucherById } from "../../stores/financeSlice";
 // import { useReservationVoucherList } from "./useReservationVoucherList";
 
@@ -118,7 +119,7 @@ export const useCheckoutRoomChange = () => {
       const response = await dispatch(changeRoom( {id: currentReservation.id, newRoomId: roomId, extraPrice })).unwrap();
       toast.success(response.message);
       await dispatch(fetchReservationById(currentReservation.id));
-      navigate("/dashboard/reservation");
+     
       changeRoomPopup.close();
     } catch (error) {
       toast.error(error);
@@ -141,6 +142,7 @@ export const useCheckoutRoomChange = () => {
       ).unwrap();
 
       toast.success(response.message);
+       dispatch(fetchReservationVoucherById({  id }));
       extendHourPopup.close();
     } catch (error) {
       toast.error(error.message);
@@ -173,6 +175,7 @@ export const useCheckoutRoomChange = () => {
       ).unwrap();
 
       toast.success(response.message);
+        dispatch(fetchReservationVoucherById({  id }));
       // refetchVouchers();
       extendDayPopup.close();
     } catch (error) {

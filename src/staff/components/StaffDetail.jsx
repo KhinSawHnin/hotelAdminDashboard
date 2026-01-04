@@ -7,7 +7,7 @@ import { BsToggleOff, BsToggleOn } from "react-icons/bs";
 import { HiOutlineKey } from "react-icons/hi2";
 import ChangePasswordPopup from "./ChangePasswordPopup";
 import image from "../../assets/images.png";
-import nrc from "../../assets/nrc.png";
+import nrc from "../../assets/Nrc.jpg";
 
 const StaffDetail = () => {
   const {
@@ -144,11 +144,10 @@ const StaffDetail = () => {
             </div>
             <div>
               <div className="space-y-4">
-              
-                   <div className="flex items-center gap-4 mb-9">
+                <div className="flex items-center gap-4 mb-9">
                   <img
                     src={currentStaff?.nrcUrl || nrc}
-                     className="w-60 h-16 rounded-md object-cover border"
+                    className="h-16 rounded-md border shadow-sm object-contain bg-gray-50"
                     alt="Staff"
                   />
                 </div>
