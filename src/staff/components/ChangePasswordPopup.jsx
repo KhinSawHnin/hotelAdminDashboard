@@ -24,12 +24,12 @@ const ChangePasswordPopup = ({
         <div className="bg-white w-[450px] rounded-xl shadow-2xl overflow-hidden animate-fadeIn">
           {/* Header */}
           <div className="flex justify-between items-center px-4 py-3 border-b">
-            <h1 className="font-semibold text-xl">Change Password</h1>
+            <h1 className="font-semibold text-xl text-gray-600">Change Password</h1>
             <button
               onClick={handleChangePasswordCancel}
               className="cursor-pointer"
             >
-              <RxCross2 size={24} className="hover:text-red-500" />
+              <RxCross2 size={24} className="text-gray-500 hover:text-red-500" />
             </button>
           </div>
 
@@ -39,7 +39,7 @@ const ChangePasswordPopup = ({
             <div className="flex justify-between items-center p-5">
               
                 
-              <label className="font-semibold">Old Password</label>
+              <label className="font-semibold text-gray-700">Old Password</label>
               <div className="relative">
               <input
                   type={showPassword ? "text" : "password"}
@@ -50,7 +50,7 @@ const ChangePasswordPopup = ({
                 placeholder="old password"
               />
               <div
-           className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-500 cursor-pointer"
+           className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-800 cursor-pointer"
               onClick={toggleShowPassword}
                                >
               {showPassword ? <FaEyeSlash /> : <FaEye />}
@@ -65,7 +65,7 @@ const ChangePasswordPopup = ({
             </div>
 
             <div className="flex justify-between items-center p-5">
-              <label className="font-semibold">New Password</label>
+              <label className="font-semibold text-gray-800">New Password</label>
              
                <div className="relative">
               <input
@@ -92,7 +92,7 @@ const ChangePasswordPopup = ({
         
 
             <div className="flex justify-between items-center p-5">
-              <label className="font-semibold">Confirm Password</label>
+              <label className="font-semibold text-gray-800">Confirm Password</label>
            
                <div className="relative">
               <input

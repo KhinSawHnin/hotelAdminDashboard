@@ -90,6 +90,7 @@ export const useCheckoutRoomChange = () => {
       ).unwrap();
       toast.success(response.message);
       navigate("/dashboard/reservation");
+      //  await dispatch(fetchReservationById(currentReservation.id));
       checkoutPopup.close();
     } catch (error) {
       toast.error(error.message);
@@ -163,7 +164,7 @@ export const useCheckoutRoomChange = () => {
 
   //extend days create
   const handleExtendDays = async (data) => {
-    console.log("User selected days:", data);
+    // console.log("User selected days:", data);
 
     try {
       const response = await dispatch(

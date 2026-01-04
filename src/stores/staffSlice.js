@@ -102,13 +102,19 @@ export const updateStaff = createAsyncThunk(
 
 //update change password
 
+
 export const updateChangePassword = createAsyncThunk(
   "staff/updateChangePassword",
-  async ({ id, passwordData }, { rejectWithValue }) => {
+  async ({ passwordData, token,userId }, { rejectWithValue }) => {
     try {
-      const response = await api.put(`${staffUrl}/change-password/${id}`, passwordData, {
-        headers: getAuthHeader(),
-      });
+      if (!token) throw new Error("No access token found");
+
+      const response = await api.put(
+        `${staffUrl}/change-password/${userId}`, 
+        passwordData,
+        { headers: { Authorization: `Bearer ${token}` } }
+      );
+
       toast.success(response.data.message);
       return response.data;
     } catch (error) {
@@ -118,6 +124,7 @@ export const updateChangePassword = createAsyncThunk(
     }
   }
 );
+
 
 //enable staff
 export const toggleStaffEnabled = createAsyncThunk(
