@@ -101,7 +101,7 @@ export const useReservationDetail = () => {
         })
       ).unwrap();
 
-      navigate("/dashboard/reservation");
+     await dispatch(fetchReservationById(currentReservation.id));
       updateNoGuestPopup.close();
     } catch (error) {
       toast.error(error.message);
@@ -133,7 +133,7 @@ export const useReservationDetail = () => {
         })
       ).unwrap();
 
-      navigate("/dashboard/reservation");
+      await dispatch(fetchReservationById(currentReservation.id));
       updateAddContactsPopup.close();
     } catch (error) {
       console.error("Update contacts error:", error);
