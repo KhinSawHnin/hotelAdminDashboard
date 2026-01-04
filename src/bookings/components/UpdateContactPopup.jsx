@@ -9,7 +9,6 @@ const UpdateContactPopup = ({
   register,
   handleSubmit,
   handleUpdateContacts,
-
   handleAddContactsCancel,
 }) => {
   return (

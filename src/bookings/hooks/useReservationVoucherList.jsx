@@ -4,21 +4,20 @@ import { useNavigate, useParams } from "react-router-dom";
 import {
   addVoucher,
   createPayment,
+  fetchPaymentListById,
   fetchReservationVoucherById,
   fetchSelectedVouchers,
 } from "../../stores/financeSlice";
 import { useForm } from "react-hook-form";
 import { usePopup } from "../../common/hooks/usePopup";
+import { useReservationDetail } from "./useReservationDetail";
 
 export const useReservationVoucherList = () => {
-
-   
   const { id } = useParams();
   const dispatch = useDispatch();
   const navigate = useNavigate();
 
   const addVoucherPopup = usePopup();
- 
 
   const handleAddVoucherPopup = (id) => {
     addVoucherPopup.open(id);
@@ -26,8 +25,6 @@ export const useReservationVoucherList = () => {
   const handleAddVoucherCancel = () => {
     addVoucherPopup.close();
   };
-
-
 
   const {
     register,
@@ -45,28 +42,48 @@ export const useReservationVoucherList = () => {
     totalItems,
   } = useSelector((state) => state.finance);
 
-  const [activeStatus, setActiveStatus] = useState("Unpaid");
-
+  const{currentReservation}=useReservationDetail();
+const [activeStatus, setActiveStatus] = useState("Unpaid");
   const [selectedIds, setSelectedIds] = useState([]);
 
   const [showPaymentModal, setShowPaymentModal] = useState(false);
 
   const [page, setPage] = useState(0);
   const [size, setSize] = useState(10);
+const reservationId = currentReservation?.id;
 
+
+  // Handle tab click
+ const handleTabChange = (status) => {
+    setActiveStatus(status);
+
+    if (status === "Paid") {
+      if (selectedIds.length === 0 && financeData?.length > 0) {
+        // auto-select first voucher for Paid API if nothing selected
+        setSelectedIds([financeData[0].voucherNo]);
+      }
+    } else {
+      // switching back to Unpaid, reset selectedIds
+      setSelectedIds([]);
+    }
+  };
   // Fetch voucher list based on reservationId and status
-  useEffect(() => {
-    const isPaid = activeStatus === "Paid";
-    dispatch(
-      fetchReservationVoucherById({
-        reservationId: id,
-        isPaid,
-        page,
-        size,
-      })
-    );
-  }, [id]);
+const fetchVoucherList = () => {
+  if (!reservationId) return;
 
+  if (activeStatus === "Unpaid") {
+    dispatch(fetchReservationVoucherById({ id: reservationId, page, size }));
+  } else if (activeStatus === "Paid") {
+    // fetch all paid vouchers for the reservation
+    dispatch( fetchPaymentListById({ reservationId, page, size }));
+  }
+};
+
+
+
+    useEffect(() => {
+    fetchVoucherList();
+  }, [reservationId, activeStatus, page, size, selectedIds]);
 
   // Toggle a single row checkbox
   const handleCheckboxChange = (id) => {
@@ -128,11 +145,10 @@ export const useReservationVoucherList = () => {
       setSelectedIds([]);
       reset();
       setShowPaymentModal(false);
-      const isPaid = activeStatus === "Paid";
+
       dispatch(
         fetchReservationVoucherById({
           reservationId: selectedVouchers[0]?.reservationId,
-          isPaid,
           page,
           size,
         })
@@ -143,23 +159,17 @@ export const useReservationVoucherList = () => {
     }
   };
 
-    const handelAddVoucher = async (data) => {
+  const handelAddVoucher = async (data) => {
     try {
       const newAddVoucher = {
         ...data,
-       reservationId: id, 
+        reservationId: id,
         price: parseInt(data.price || 0, 10),
       };
-       await dispatch(addVoucher(newAddVoucher)).unwrap();
-      const isPaid = activeStatus === "Paid";
-    dispatch(
-      fetchReservationVoucherById({
-        reservationId: id,
-        isPaid,
-        page,
-        size,
-      })
-    );
+      await dispatch(addVoucher(newAddVoucher)).unwrap();
+      
+        dispatch(fetchReservationVoucherById({  id, page, size }));
+     
       addVoucherPopup.close();
     } catch (error) {
       console.error("Registration error:", error);
@@ -168,6 +178,7 @@ export const useReservationVoucherList = () => {
 
   return {
     financeData,
+    handleTabChange,
     loading,
     activeStatus,
     setActiveStatus,
@@ -191,6 +202,7 @@ export const useReservationVoucherList = () => {
     handleAddVoucherPopup,
     handleAddVoucherCancel,
     addVoucherPopup,
-    handelAddVoucher
+    handelAddVoucher,
+
   };
 };
