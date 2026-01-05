@@ -193,6 +193,7 @@ const NewCreateReservation = () => {
                     <Controller
                       name="checkOutDateTime"
                       control={control}
+                      defaultValue={null}
                       rules={{
                         validate: (value) => {
                           if (
@@ -342,8 +343,8 @@ const NewCreateReservation = () => {
           </div>
 
           {/* RELATIONS SECTION */}
-          <div className="flex flex-col gap-6  ">
-            <div className="flex items-center justify-between  mb-2 border-b  mr-28">
+          {/* <div className="flex flex-col gap-6  ">
+            <div className="flex items-center justify-between  mb-2 border-b  lg:mr-28 md:mr-0">
               <h3 className="font-semibold text-lg   pb-1 mb-2">Relations</h3>
               <button
                 type="button"
@@ -358,57 +359,120 @@ const NewCreateReservation = () => {
               fields.map((item, index) => (
                 <div
                   key={item.id}
-                  className="grid grid-cols-1 md:grid-cols-4 gap-10 mb-4 items-center"
+                  className="grid lg:grid-cols-4 md:grid-cols-4  gap-10 md:gap-3 mb-4 items-center"
                 >
                   <input
                     {...register(`contacts.${index}.name`)}
                     placeholder="Name"
-                    className="w-[202px] h-11   rounded-lg p-2 shadow-md border border-gray-200 focus:ring-2 focus:ring-red-300"
+                  className="w-[202px] h-11   rounded-lg p-2 shadow-md border border-gray-200 focus:ring-2 focus:ring-red-300"
                   />
 
                   <input
                     {...register(`contacts.${index}.phone`)}
                     placeholder="Phone"
-                    className="w-[202px] h-11   rounded-lg p-2 shadow-md border border-gray-200 focus:ring-2 focus:ring-red-300"
+                  className="w-[202px] h-11   rounded-lg p-2 shadow-md border border-gray-200 focus:ring-2 focus:ring-red-300"
                   />
 
                   <input
                     {...register(`contacts.${index}.relation`)}
                     placeholder="Relation"
-                    className="w-[202px] h-11   rounded-lg p-2 shadow-md border border-gray-200 focus:ring-2 focus:ring-red-300"
+                  className="w-[202px] h-11   rounded-lg p-2 shadow-md border border-gray-200 focus:ring-2 focus:ring-red-300"
                   />
 
                   <button
                     type="button"
                     onClick={() => remove(index)}
-                    className="text-red-500 underline flex justify-between w-[202px] ml-24 "
+                    className="text-red-500 underline flex justify-between w-[202px] lg:ml-24  md:ml-29 "
                   >
                     <IoIosRemoveCircleOutline size={30} />
                   </button>
                 </div>
               ))}
-          </div>
+          </div> */}
+    <div className="flex flex-col gap-6">
+  {/* Header */}
+  <div className="flex items-center justify- border-b pb-3 gap-3">
+    <h3 className="font-semibold text-lg text-gray-800">
+      Relations
+    </h3>
+
+    <button
+      type="button"
+      onClick={() => append({ name: "", phone: "", relation: "" })}
+      className="flex items-center gap-2 text-[var(--color-regal-pink)] hover:opacity-80 transition"
+    >
+      <IoMdPersonAdd size={26} />
+      <span className="hidden sm:inline text-sm font-medium">
+        Add
+      </span>
+    </button>
+  </div>
+
+  {/* Fields */}
+  {fields.length > 0 &&
+    fields.map((item, index) => (
+      <div
+        key={item.id}
+        className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 items-center"
+      >
+        <input
+          {...register(`contacts.${index}.name`)}
+          placeholder="Name"
+          className="w-full h-11 rounded-lg px-3 shadow-sm border border-gray-200
+                     focus:ring-2 focus:ring-red-300 focus:outline-none"
+        />
+
+        <input
+          {...register(`contacts.${index}.phone`)}
+          placeholder="Phone"
+          className="w-full h-11 rounded-lg px-3 shadow-sm border border-gray-200
+                     focus:ring-2 focus:ring-red-300 focus:outline-none"
+        />
+
+        <input
+          {...register(`contacts.${index}.relation`)}
+          placeholder="Relation"
+          className="w-full h-11 rounded-lg px-3 shadow-sm border border-gray-200
+                     focus:ring-2 focus:ring-red-300 focus:outline-none"
+        />
+
+        <button
+          type="button"
+          onClick={() => remove(index)}
+          className="flex items-center justify-start lg:justify-end text-red-500
+                     hover:text-red-700 transition"
+        >
+          <IoIosRemoveCircleOutline size={28} />
+          <span className="ml-2 hidden lg:inline text-sm">
+            Remove
+          </span>
+        </button>
+      </div>
+    ))}
+</div>
+
 
           {/* BUTTONS */}
-          <div className="col-span-2 flex justify-end pr-28 gap-4 mt-6  mr-5">
+          <div className="col-span-2 flex justify-end xl:pr-38 lg:pr-28 md:lg:pr-0 gap-4 mt-6  mr-5">
             <button
               type="button"
               onClick={() => navigate("/dashboard/reservation")}
-              className="w-[100px] border rounded-md px-6 py-2 text-[#C39596]"
+              className="w-[100px] border rounded-md px-6 py-2 text-[#C39596] cursor-pointer"
             >
               Cancel
             </button>
-
-            <button
-              type="submit"
-              className="w-[100px] border inline-flex rounded-md px-6 py-2 text-white bg-[#C39596]"
-            >
-              Confirm
-              {isSubmitting && (
-                <FaSpinner className="animate-spin ml-2 size-6" />
-              )}
-            </button>
+                 <button
+                  type="submit"
+                  className="w-[100px] border  inline-flex justify-center items-center text-center rounded-md px-3 py-2 text-white bg-regal-pink focus:ring-red-700 focus:border-red-500 cursor-pointer"
+                >
+                  Confirm{" "}
+                  {isSubmitting && (
+                    <FaSpinner className="animate-spin ml-2  size-6" />
+                  )}
+                </button>
           </div>
+        
+
         </form>
       </div>
     </div>

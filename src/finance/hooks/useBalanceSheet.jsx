@@ -13,7 +13,7 @@ const today = new Date().toISOString().split("T")[0];
 
   const currentMonth =today.split("-")[1];
   const currentYear =today.split("-")[0]
-  console.log("month",selected)
+  console.log("month",selected.split("-")[0])
   // const currentMonth =today.getMonth();
   // const currentYear =today.getFullYear();
   // const [selected, setSelected] = useState(
@@ -39,8 +39,10 @@ const today = new Date().toISOString().split("T")[0];
     const balanceSheet = useSelector((state)=>state.finance.balanceSheet || []);
     const loading =useSelector((state)=>state.finance.loading);
     useEffect(()=>{
-      if(selected){
-        dispatch(fetchBalanceSheet({month:selected.split("-")[1],year:selected.split("-"[0])}))
+      if (selected) {
+        const [year, month] = selected.split("-");
+
+        dispatch(fetchBalanceSheet({month,year}))
       }else{
       dispatch(fetchBalanceSheet({month:currentMonth,year:currentYear}))
       }

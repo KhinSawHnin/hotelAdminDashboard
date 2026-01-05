@@ -8,12 +8,16 @@ import {
   extendHoursReservation,
   fetchReservation,
   fetchReservationById,
+
 } from "../../stores/reservationSlice";
 import { useNavigate, useParams } from "react-router-dom";
 import toast from "react-hot-toast";
 import { useState } from "react";
 import { usePopup } from "../../common/hooks/usePopup";
 import { useReservationDetail } from "./useReservationDetail";
+import { fetchReservationVoucherById } from "../../stores/financeSlice";
+// import { fetchReservationVoucherById } from "../../stores/financeSlice";
+// import { useReservationVoucherList } from "./useReservationVoucherList";
 
 
 
@@ -27,12 +31,15 @@ export const useCheckoutRoomChange = () => {
   const extendDayPopup = usePopup();
   const cancelPopup = usePopup();
   const changeRoomPopup = usePopup();
+  const paymentRefundPopup = usePopup();
+  
   const checkoutData = useSelector((state) => state.reservation.checkoutData);
   const changeRoomData = useSelector(
     (state) => state.reservation.changeRoomData
   );
 
   const {currentReservation}=useReservationDetail();
+  //  const{activeStatus,page,size,currentReservation}=useReservationVoucherList();
   const [loading, setLoading] = useState(false);
   const [isCancel, setIsCancel] = useState(false);
 
@@ -70,7 +77,14 @@ export const useCheckoutRoomChange = () => {
   const handleChangeRoomCancel = () => {
     changeRoomPopup.close();
   };
+  const handlePaymentRefundPopup = () => {
+   paymentRefundPopup.open()
+  }
+  const handlePaymentReundCancel = () => {
+    paymentRefundPopup.close();
+  }
 
+   
 
   //checkout
   const handleCheckout = async (checkoutTime) => {
@@ -80,6 +94,7 @@ export const useCheckoutRoomChange = () => {
       ).unwrap();
       toast.success(response.message);
       navigate("/dashboard/reservation");
+      //  await dispatch(fetchReservationById(currentReservation.id));
       checkoutPopup.close();
     } catch (error) {
       toast.error(error.message);
@@ -94,22 +109,22 @@ export const useCheckoutRoomChange = () => {
   //change room
 
   const handleChangeRoom = async (data) => {
-    console.log("data is",data)
+    // console.log("data is",data)
     const { roomId, extraPrice } = data;
     try {
       setLoading(true);
-       console.log(
-      "Changing room for reservation:",
-      currentReservation.id,
-      "to room:",
-      roomId,
-      "extraPrice:",
-      extraPrice
-    );
+    //    console.log(
+    //   "Changing room for reservation:",
+    //   currentReservation.id,
+    //   "to room:",
+    //   roomId,
+    //   "extraPrice:",
+    //   extraPrice
+    // );
       const response = await dispatch(changeRoom( {id: currentReservation.id, newRoomId: roomId, extraPrice })).unwrap();
       toast.success(response.message);
       await dispatch(fetchReservationById(currentReservation.id));
-      navigate("/dashboard/reservation");
+     
       changeRoomPopup.close();
     } catch (error) {
       toast.error(error);
@@ -132,47 +147,56 @@ export const useCheckoutRoomChange = () => {
       ).unwrap();
 
       toast.success(response.message);
+      //  dispatch(fetchReservationVoucherById({  id }));
+      await dispatch(fetchReservationVoucherById({ id }));
       extendHourPopup.close();
     } catch (error) {
       toast.error(error.message);
     }
   };
 
+
+
   //extend days create
-  const handleExtendDays = async (data) => {
-    console.log("User selected days:", data.days);
+const handleExtendDays = async (data) => {
+  try {
+    const extendDayPayload = {
+      id: currentReservation.id,
+      day: parseInt(data.day),
+      price: parseInt(data.price),
+    };
 
-    try {
-      const response = await dispatch(
-        extendDaysReservation({
-          id,
-          days: data.days,
-        })
-      ).unwrap();
+    const response = await dispatch(
+      extendDaysReservation(extendDayPayload)
+    ).unwrap();
 
-      toast.success(response.message);
-      extendDayPopup.close();
-    } catch (error) {
-      toast.error(error.message);
-    }
-  };
+    toast.success(response.message);
+      await dispatch(fetchReservationVoucherById({ id }));
+
+    extendDayPopup.close();
+  } catch (error) {
+    toast.error(error.message || "Something went wrong!");
+  }
+};
 
   //cancel
   const handleCancel = async (rId) => {
-     console.log("Cancel id:", rId);
-
+  
     try {
       setIsCancel(true);
       await dispatch(cancelReservation(rId)).unwrap();
       dispatch(fetchReservation({ page: 0, size: 12 }));
-      cancelPopup.close();
-       navigate("/dashboard/reservation");
+      navigate("/dashboard/reservation")
+      // cancelPopup.close();
+       
     } catch (err) {
       console.error("Cancel failed:", err);
     } finally {
       setIsCancel(false);
     }
   };
+
+
 
   return {
     onCheckout,
@@ -199,5 +223,10 @@ export const useCheckoutRoomChange = () => {
     changeRoomPopup,
     handleChangeRoomPopup,
     handleChangeRoomCancel,
+    paymentRefundPopup,
+    handlePaymentRefundPopup,
+    handlePaymentReundCancel,
+   
+
   };
 };

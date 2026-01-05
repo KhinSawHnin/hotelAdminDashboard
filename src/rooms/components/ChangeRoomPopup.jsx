@@ -1,19 +1,33 @@
 import React from 'react'
-
-const ChangeRoomPopup = ({status,id,handleChange,close}) => {
+import { changeRoomStatus } from '../../stores/roomSlice';
+import { fetchDashboard } from '../../stores/dashboardSlice';
+import { useDispatch } from 'react-redux';
+const ChangeRoomPopup = ({ status, id, close }) => {
+  const dispatch =useDispatch()
+   const handleChangeRoom = async () => {
+    try {
+      await dispatch(changeRoomStatus({ id, status }));
+      close();
+      await dispatch(fetchDashboard({}))
+      
+    } catch (error) {
+      return error;
+    }
+    
+  }
   return (
      <div className="fixed inset-0 bg-black/50 z-[1000] opacity-6  grid place-items-center p-4">
-          <div className="bg-white  rounded-xl shadow-2xl max-w-md w-full p-6 animate-scaleIn">
+          <div className="bg-white  rounded-xl shadow-2xl text-lg max-w-md w-full p-5 animate-scaleIn">
             <div className="flex flex-col items-start ">
             
             <p className="mb-5 text-gray-600 ">
-              Are You Sure You Want To Change Room?
+              Are You Sure You Want To Change Available?
             </p>
           </div>
             <div className="flex justify-end gap-3">
               <button
                 type="button"
-                onClick={()=>handleChange(status,id)}
+                onClick={handleChangeRoom}
                 className="px-4 py-2 inline-flex items-center border text-white bg-[var(--color-regal-pink)] focus:ring-red-700 focus:border-red-500 rounded-lg hover:bg-red-700"
               >
                 Yes 

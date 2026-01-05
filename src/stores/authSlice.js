@@ -12,7 +12,8 @@ export const login=createAsyncThunk(
       toast.success(response.data.message)
       // console.log("response",response.data)
       return response.data;
-    }catch(error){
+    } catch (error) {
+      toast.error(error.response.data.message)
       return rejectWithValue(error.response.data);
     }
 
@@ -33,6 +34,10 @@ export const login=createAsyncThunk(
       state.error = null;
       state.loading = false;
       state.initialized = true;
+    },
+    updateAccessToken: (state, action) => {
+      state.accessToken = action.payload;
+      localStorage.setItem("accessToken", action.payload);
     },
 },extraReducers:(builder)=>{
   builder

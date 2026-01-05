@@ -7,7 +7,7 @@ import { useDispatch } from "react-redux";
 import { storeRefund } from "../../stores/financeSlice";
 import { fetchExpense } from "../../stores/expenseSlice";
 import { fetchReservationById } from "../../stores/reservationSlice";
-const RefundPopup = ({ setOpen, deposit }) => {
+const RefundPopup = ({ setOpen, deposit,depositId }) => {
     console.log("deposit",deposit)
   const {
     register,
@@ -18,7 +18,7 @@ const RefundPopup = ({ setOpen, deposit }) => {
   const dispatch=useDispatch();
   const onSubmit = async (data) => {
     try{
-        await dispatch(storeRefund({id,data})).unwrap();
+        await dispatch(storeRefund({id:depositId,data})).unwrap();
         setOpen(false);
         await dispatch(fetchReservationById(id)).unwrap();
     }catch(err){
@@ -32,7 +32,7 @@ const RefundPopup = ({ setOpen, deposit }) => {
       <div className="bg-white w-[450px]  rounded-lg shadow-lg overflow-hidden animate-fadeIn">
         {/* Header */}
         <div className="flex justify-between items-center px-4 py-3 border-b">
-          <h1 className="font-semibold text-xl">Refund</h1>
+          <h1 className="font-semibold text-xl">Deposit Refund</h1>
           <button onClick={() => setOpen(false)}>
             <RxCross2 />
           </button>
@@ -57,7 +57,7 @@ const RefundPopup = ({ setOpen, deposit }) => {
               type="text"
               disabled
               className="w-[200px] lg:w-[242px] md:w-[180px] border rounded-lg p-2 shadow-sm focus:ring-2 focus:ring-red-300"
-              defaultValue={deposit}
+              defaultValue={deposit? deposit : 0}
             />
             
           </div>
@@ -93,7 +93,8 @@ const RefundPopup = ({ setOpen, deposit }) => {
           <div className="flex  mx-auto py-5">
             <div className="w-48"></div>
             <div className="flex justify-start gap-4">
-            <button  type="button"
+              <button type="button"
+                onClick={() => setOpen(false)}
               className="bg-white text-regal-pink border  px-5 py-1 rounded-lg">Cancel</button>
             <button
               type="submit"

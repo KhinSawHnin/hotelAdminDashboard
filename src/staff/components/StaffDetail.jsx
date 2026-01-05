@@ -4,11 +4,20 @@ import { Link } from "react-router-dom";
 import { MdKeyboardDoubleArrowRight } from "react-icons/md";
 import { IoToggle } from "react-icons/io5";
 import { BsToggleOff, BsToggleOn } from "react-icons/bs";
+import { HiOutlineKey } from "react-icons/hi2";
+import ChangePasswordPopup from "./ChangePasswordPopup";
+import image from "../../assets/images.png";
+import nrc from "../../assets/Nrc.jpg";
 
 const StaffDetail = () => {
-  const { currentStaff, handleToggleEnable, toggled } = useStaffDetail();
-
+   const {
+    currentStaff,
+    handleToggleEnable,
+    toggled,
+  } = useStaffDetail();
  
+
+  // console.log("currentStaff is", currentStaff);
 
   return (
     <div className="p-6 w-full ">
@@ -20,9 +29,7 @@ const StaffDetail = () => {
           Staff Overview
         </Link>
         <MdKeyboardDoubleArrowRight className="text-gray-500 size-6" />
-        <span className="text-gray-600 ">
-         {currentStaff?.name || "None"}
-        </span>
+        <span className="text-gray-600 ">{currentStaff?.name || "None"}</span>
       </div>
       <div className="space-y-4 bg-white shadow-2xl py-5  rounded-lg ">
         {/* Top Info Section */}
@@ -34,10 +41,15 @@ const StaffDetail = () => {
             </h2>
             <div>
               <div className="space-y-4">
+                <div className="flex justify-start mb-6">
+                  <img
+                    src={currentStaff?.photoUrl || image}
+                    className="w-32 h-20 rounded-md object-cover border"
+                    alt="Guest"
+                  />
+                </div>
                 <div className="flex justify-between py-2">
-                  <span className="text-gray-700 font-medium ">
-                    Name
-                  </span>
+                  <span className="text-gray-700 font-medium ">Name</span>
                   <span className="text-black text-lg ">
                     {currentStaff?.name || "None"}
                   </span>
@@ -52,52 +64,80 @@ const StaffDetail = () => {
                 </div>
 
                 <div className="flex justify-between py-2">
-                  <span className="text-gray-700 font-medium ">
-                    Email
-                  </span>
+                  <span className="text-gray-700 font-medium ">Email</span>
                   <span className="text-black text-lg ">
                     {currentStaff?.email || "None"}
                   </span>
                 </div>
 
-                  <div className="flex justify-between py-2">
-                  <span className="text-gray-700 font-medium ">
-                    Phone
-                  </span>
+                <div className="flex justify-between py-2">
+                  <span className="text-gray-700 font-medium ">Phone</span>
                   <span className="text-black text-lg ">
-                    {currentStaff?.phoneNumber|| "None"}
+                    {currentStaff?.phoneNumber || "None"}
                   </span>
                 </div>
 
                 <div className="flex justify-between py-2">
-                  <span className="text-gray-700 font-medium ">
-                    Position
-                  </span>
+                  <span className="text-gray-700 font-medium ">Position</span>
                   <span className="text-black text-lg ">
                     {currentStaff?.position || "None"}
                   </span>
                 </div>
 
                 <div className="flex justify-between py-2">
-                  <span className="text-gray-700 font-medium ">
-                    Role
-                  </span>
+                  <span className="text-gray-700 font-medium ">Role</span>
                   <span className="text-red-500 font-medium ">
                     {currentStaff?.role || "None"}
                   </span>
                 </div>
-               
               </div>
             </div>
           </div>
 
           <div className="w-1/2 px-6">
-            <h2 className="text-base   text-red-600 border-l-4 border-red-400 pl-2 mb-4">
-              Staff Properties
-            </h2>
+            <div className="flex  justify-between gap-3 items-center">
+              <h2 className="text-base   text-red-600 border-l-4 border-red-400 pl-2 mb-4">
+                Staff Properties
+              </h2>
+              {/* {authData?.response?.role !== "STAFF" && (
+                <>
+                  <button
+                    onClick={() => handleChangePasswordPopup(currentStaff.id)}
+                    className="group flex items-center gap-2 px-4 py-2 text-sm font-semibold text-red-600  hover:text-[#C39596]
+                         rounded-lg transition-all duration-200 ease-in-out   cursor-pointer mb-4  pr-3 "
+                  >
+                    <HiOutlineKey className="w-5 h-5 transition-transform duration-200 group-hover:scale-110 " />
+                    Change Password
+                  </button>
+                  {changePasswordPopup.isOpen && (
+                    <ChangePasswordPopup
+                      register={register}
+                      errors={errors}
+                      handleSubmit={handleSubmit}
+                      handleChangePasswordCancel={handleChangePasswordCancel}
+                      handleChangePassword={handleChangePassword}
+                      toggleShowPassword={toggleShowPassword}
+                      showPassword={showPassword}
+                      toggleShowNewPassword={toggleShowNewPassword}
+                      toggleShowConfirmPassword={toggleShowConfirmPassword}
+                      showNewPassword={showNewPassword}
+                      showConfirmPassword={showConfirmPassword}
+                      isSubmitting={isSubmitting}
+                    />
+                  )}
+                </>
+              )} */}
+            </div>
             <div>
               <div className="space-y-4">
-                <div className="flex justify-between py-2">
+                <div className="flex items-center gap-4 mb-9">
+                  <img
+                    src={currentStaff?.nrcUrl || nrc}
+                    className="h-16 rounded-md border shadow-sm object-contain bg-gray-50"
+                    alt="Staff"
+                  />
+                </div>
+                <div className="flex justify-between py-2 ">
                   <span className="text-gray-700 font-medium ">
                     Date Of Birth
                   </span>
@@ -116,26 +156,20 @@ const StaffDetail = () => {
                 </div>
 
                 <div className="flex justify-between py-2">
-                  <span className="text-gray-700 font-medium ">
-                    Address
-                  </span>
+                  <span className="text-gray-700 font-medium ">Address</span>
                   <span className="text-black text-lg ">
                     {currentStaff?.address || "None"}
                   </span>
                 </div>
-                 <div className="flex justify-between py-2">
-                  <span className="text-gray-700 font-medium ">
-                    NRC
-                  </span>
+                <div className="flex justify-between py-2">
+                  <span className="text-gray-700 font-medium ">NRC</span>
                   <span className="text-black text-lg ">
                     {currentStaff?.nrc || "None"}
                   </span>
                 </div>
 
-                  <div className="flex justify-between py-2">
-                  <span className="text-gray-700 font-medium ">
-                    Notes
-                  </span>
+                <div className="flex justify-between py-2">
+                  <span className="text-gray-700 font-medium ">Notes</span>
                   <span className="text-black text-lg ">
                     {currentStaff?.notes || "None"}
                   </span>
@@ -154,14 +188,14 @@ const StaffDetail = () => {
                   </span>
                 </div> */}
                 <div className="flex justify-between items-center py-2">
-                  <span className="text-gray-700 font-medium ">
-                    Status
-                  </span>
+                  <span className="text-gray-700 font-medium ">Status</span>
 
                   <button
                     onClick={handleToggleEnable}
                     className={`px-4 py-2 rounded  transition-colors duration-300 flex items-center gap-2
-                      ${toggled ? " text-green-700" : "bg-red-100 text-red-700"}`}
+                      ${
+                        toggled ? " text-green-700" : "bg-red-100 text-red-700"
+                      }`}
                   >
                     {toggled ? (
                       <BsToggleOn className="w-6 h-6" />

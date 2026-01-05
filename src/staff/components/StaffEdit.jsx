@@ -6,6 +6,7 @@ import "react-datepicker/dist/react-datepicker.css";
 import { FaRegCalendarAlt, FaSpinner } from "react-icons/fa";
 import { Link } from "react-router-dom";
 import { MdKeyboardDoubleArrowRight } from "react-icons/md";
+import { FaCamera } from "react-icons/fa";
 const StaffEdit = () => {
   const {
     register,
@@ -15,6 +16,10 @@ const StaffEdit = () => {
     errors,
     currentStaff,
     control,
+    preview,
+    nrcPreview,
+    handleLogoChange,
+    handleNRCChange,
     navigate,
   } = useEditStaff();
 
@@ -30,9 +35,7 @@ const StaffEdit = () => {
           Staff Update
         </Link>
         <MdKeyboardDoubleArrowRight className="text-gray-500 size-6" />
-        <span className="text-gray-600 ">
-          {currentStaff?.name || "None"}
-        </span>
+        <span className="text-gray-600 ">{currentStaff?.name || "None"}</span>
       </div>
       <form
         onSubmit={handleSubmit(handleUpdateStaff)}
@@ -41,12 +44,35 @@ const StaffEdit = () => {
         {/* left Column */}
         <div className="flex flex-col gap-6 pl-6 xl:items-start md:items-center lg:items-start lg:p-2">
           {/* Image Upload */}
-          <div className="flex flex-col items-center justify-center bg-gray-300 rounded-xl lg:w-[200px] xl:w-[270px] h-32 w-[160px] sm:h-48 md:h-52 md:w-[380px] lg:h-[150px]">
-            <span className="text-black text-sm sm:text-base ">
-              Please Select an Image
-            </span>
-            <input type="file" className="hidden" {...register("image")} />
-          </div>
+          <label
+            htmlFor="guest-image"
+            className="flex flex-col items-center justify-center bg-gray-300 rounded-xl 
+                                                 lg:w-[200px] xl:w-[270px] h-32 w-[160px] sm:h-48 md:h-52 md:w-[380px] 
+                                                 lg:h-[150px] cursor-pointer"
+          >
+            {preview ? (
+              <img
+                src={preview}
+                alt="guest image preview"
+                className="h-full w-full object-cover rounded-xl"
+              />
+            ) : (
+              <>
+                <FaCamera className="w-8 h-8 text-gray-500" />
+                <div className="text-center mt-2 text-gray-600 text-xs">
+                  please upload an image
+                </div>
+              </>
+            )}
+
+            <input
+              id="guest-image"
+              type="file"
+              accept="image/*"
+              className="hidden"
+              onChange={handleLogoChange}
+            />
+          </label>
 
           {/* Name */}
           <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 md:gap-20 lg:gap-4 xl:gap-4 ">
@@ -77,9 +103,7 @@ const StaffEdit = () => {
             <div className="flex flex-col">
               <input
                 type="text"
-                {...register("fatherName", {
-                  required: "Father Name is required",
-                })}
+                {...register("fatherName")}
                 defaultValue={currentStaff?.fatherName}
                 placeholder="Please Enter FatherName"
                 className="w-[200px] lg:w-[200px]  md:w-[250px] xl:w-[250px]  border rounded-lg p-2 shadow-sm focus:ring-2 focus:ring-red-300"
@@ -100,7 +124,7 @@ const StaffEdit = () => {
 
             <input
               type="email"
-              {...register("email", { required: "Email is required" })}
+              {...register("email")}
               defaultValue={currentStaff?.email}
               placeholder="Please Enter an Email"
               className="w-[200px] lg:w-[200px]  md:w-[250px] xl:w-[250px]  border rounded-lg p-2 shadow-sm focus:ring-2 focus:ring-red-300"
@@ -108,7 +132,7 @@ const StaffEdit = () => {
           </div>
 
           {/* Password*/}
-          <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4  md:gap-20 lg:gap-4 xl:gap-4">
+          {/* <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4  md:gap-20 lg:gap-4 xl:gap-4">
             <label className="w-full sm:w-32 lg:w-14 xl:w-28 md:w-36 text-gray-700">
               Password
             </label>
@@ -126,8 +150,66 @@ const StaffEdit = () => {
                 </span>
               )}
             </div>
+          </div> */}
+          {/* NRC */}
+          <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4  md:gap-20 lg:gap-4 xl:gap-4">
+            <label className="w-full sm:w-32 lg:w-14 xl:w-28 md:w-36 text-gray-700">
+              NRC
+            </label>
+            <div className="flex flex-col">
+              <input
+                type="text"
+                {...register("nrc")}
+                defaultValue={currentStaff?.nrc}
+                placeholder="Please Enter nrc"
+                className="w-[200px] lg:w-[200px]  md:w-[250px] xl:w-[250px]  border rounded-lg p-2 shadow-sm focus:ring-2 focus:ring-red-300"
+              />
+              {errors.nrc && (
+                <span className="text-red-500 text-xs mt-1 sm:mt-0">
+                  {errors.nrc.message}
+                </span>
+              )}
+            </div>
           </div>
+          {/* NRC */}
+          <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 md:gap-20 lg:gap-4 xl:gap-4 ">
+            <label className="w-full sm:w-32 lg:w-14 xl:w-28 md:w-36 text-gray-700">
+              NRC Image
+            </label>
+            <label
+              htmlFor="nrc-image"
+              className="flex flex-col items-center justify-center bg-gray-300 rounded-md w-64 h-16
+                                  cursor-pointer"
+            >
+              {nrcPreview ? (
+                <img
+                  src={nrcPreview}
+                  alt="staff image preview"
+                  className="w-full h-full object-cover object-center rounded-xl"
+                />
+              ) : (
+                <>
+                  <FaCamera className="size-4 text-gray-500" />
+                  <div className="text-center mt-2 text-gray-600 text-xs">
+                    please upload an NRC image
+                  </div>
+                </>
+              )}
 
+              <input
+                id="nrc-image"
+                type="file"
+                accept="image/*"
+                className="hidden"
+                onChange={handleNRCChange}
+              />
+            </label>
+          </div>
+        </div>
+
+        {/* Right Column */}
+
+        <div className="flex flex-col gap-2 sm:gap-6 lg:pt-4 md:items-center md:pl-6 xl:items-start">
           {/* Phone Number*/}
           <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4  md:gap-20 lg:gap-4 xl:gap-4">
             <label className="w-full sm:w-32 lg:w-14 xl:w-28 md:w-36 text-gray-700">
@@ -150,11 +232,6 @@ const StaffEdit = () => {
               )}
             </div>
           </div>
-        </div>
-
-        {/* Right Column */}
-
-        <div className="flex flex-col gap-2 sm:gap-6 lg:pt-4 md:items-center md:pl-6 xl:items-start">
           {/* Address */}
           <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 md:gap-20 lg:gap-4 xl:gap-4">
             <label className="w-full sm:w-32 lg:w-14 xl:w-28 md:w-36 text-gray-700 ">
@@ -163,7 +240,7 @@ const StaffEdit = () => {
             <div className="flex flex-col">
               <textarea
                 type="text"
-                {...register("address", { required: "Address is required" })}
+                {...register("address")}
                 defaultValue={currentStaff?.address}
                 placeholder="Please Enter a address"
                 className="w-[200px] lg:w-[200px]  md:w-[250px] xl:w-[250px]  border rounded-lg p-2  shadow-sm focus:ring-2 focus:ring-red-300"
@@ -185,7 +262,7 @@ const StaffEdit = () => {
                 <Controller
                   name="birthDate"
                   control={control}
-                  rules={{ required: "Date of Birth is required" }}
+                  // rules={{ required: "Date of Birth is required" }}
                   defaultValue={currentStaff?.birthDate}
                   render={({ field }) => (
                     <DatePicker
@@ -217,7 +294,7 @@ const StaffEdit = () => {
             <div className="flex flex-col">
               <input
                 type="text"
-                {...register("position", { required: "Position is required" })}
+                {...register("position")}
                 defaultValue={currentStaff?.position}
                 placeholder="Please Enter a position"
                 className="w-[200px] lg:w-[200px]  md:w-[250px] xl:w-[250px]  border rounded-lg p-2 shadow-sm focus:ring-2 focus:ring-red-300"
@@ -258,26 +335,6 @@ const StaffEdit = () => {
             </div>
           </div>
 
-          {/* NRC */}
-          <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4  md:gap-20 lg:gap-4 xl:gap-4">
-            <label className="w-full sm:w-32 lg:w-14 xl:w-28 md:w-36 text-gray-700">
-              NRC
-            </label>
-            <div className="flex flex-col">
-              <input
-                type="text"
-                {...register("nrc", { required: "NRC is required" })}
-                defaultValue={currentStaff?.nrc}
-                placeholder="Please Enter nrc"
-                className="w-[200px] lg:w-[200px]  md:w-[250px] xl:w-[250px]  border rounded-lg p-2 shadow-sm focus:ring-2 focus:ring-red-300"
-              />
-              {errors.nrc && (
-                <span className="text-red-500 text-xs mt-1 sm:mt-0">
-                  {errors.nrc.message}
-                </span>
-              )}
-            </div>
-          </div>
           {/* Joined Date */}
           <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4  md:gap-20 lg:gap-4 xl:gap-4">
             <label className="w-full sm:w-32 lg:w-14 xl:w-28 md:w-36  text-gray-700">
@@ -288,7 +345,7 @@ const StaffEdit = () => {
                 <Controller
                   name="joinDate"
                   control={control}
-                  rules={{ required: "Date of Birth is required" }}
+                  // rules={{ required: "Date of Birth is required" }}
                   render={({ field }) => (
                     <DatePicker
                       placeholderText="Select Date"
@@ -318,9 +375,9 @@ const StaffEdit = () => {
 
             <textarea
               type="text"
-              {...register("notes", { required: "notes is required" })}
+              {...register("notes")}
               defaultValue={currentStaff?.notes}
-              placeholder="Please Enter a address"
+              placeholder="Please Enter a Note"
               className="w-[200px] lg:w-[200px]  md:w-[250px] xl:w-[250px]  border rounded-lg p-2  shadow-sm focus:ring-2 focus:ring-red-300"
             />
           </div>
@@ -337,7 +394,7 @@ const StaffEdit = () => {
               </button>
               <button
                 type="submit"
-                className="w-[100px] border  inline-flex justify-center items-center text-center rounded-md px-3 py-2 text-white bg-[var(--color-regal-pink)] focus:ring-red-700 focus:border-red-500"
+                className="w-[100px] border  inline-flex justify-center items-center text-center rounded-md px-3 py-2 text-white bg-[var(--color-regal-pink)] focus:ring-red-700 focus:border-red-500 cursor-pointer"
               >
                 Confirm
                 {isSubmitting && (

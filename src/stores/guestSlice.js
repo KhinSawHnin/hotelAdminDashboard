@@ -3,7 +3,7 @@ import axios from "axios";
 import { getAuthHeader } from "../utils/getAuthHeader";
 import toast from "react-hot-toast";
 export const guestUrl = `${import.meta.env.VITE_API_URL}/guests/api`;
-
+import api from "../services/api";
 export const guestRecordUrl = `${
   import.meta.env.VITE_API_URL
 }/guest-records/api`;
@@ -14,8 +14,8 @@ export const fetchGuest = createAsyncThunk(
   "guest/fetchGuest",
   async (params = {}, { rejectWithValue }) => {
     try {
-       const { page = 0, size = 10 } = params;
-      const response = await axios.get(`${guestUrl}/list`, {
+      const { page = 0, size = 10 } = params;
+      const response = await api.get(`${guestUrl}/list`, {
         params: size ? { page, size } : { page },
         headers: getAuthHeader(),
       });
@@ -32,11 +32,11 @@ export const createGuest = createAsyncThunk(
   "guest/createGuest",
   async (guestData, { rejectWithValue }) => {
     try {
-      const response = await axios.post(`${guestUrl}/register`, guestData, {
+      const response = await api.post(`${guestUrl}/register`, guestData, {
         headers: getAuthHeader(),
       });
       toast.success(response.data.message);
-      return response.date;
+      return response.data;
     } catch (error) {
       const message = error.response?.data?.message || error.message;
       toast.error(message);
@@ -56,7 +56,7 @@ export const searchGuest = createAsyncThunk(
       if (size) requestParams.size = size;
       if (query) requestParams.query = query;
 
-      const response = await axios.get(
+      const response = await api.get(
         query ? `${guestUrl}/search` : `${guestUrl}/list`,
         {
           params: requestParams,
@@ -80,7 +80,7 @@ export const searchRecordGuest = createAsyncThunk(
       if (size) requestParams.size = size;
       if (query) requestParams.query = query;
 
-      const response = await axios.get(
+      const response = await api.get(
         query ? `${guestRecordUrl}/search` : `${guestRecordUrl}/list/all`,
         {
           params: requestParams,
@@ -101,7 +101,7 @@ export const deleteGuest = createAsyncThunk(
 
   async (id, { rejectWithValue }) => {
     try {
-      const response = await axios.delete(`${guestUrl}/delete/${id}`, {
+      const response = await api.delete(`${guestUrl}/delete/${id}`, {
         headers: getAuthHeader(),
       });
       toast.success(response.data.message);
@@ -121,11 +121,11 @@ export const fetchGuestById = createAsyncThunk(
 
   async (id, { rejectWithValue }) => {
     try {
-      const response = await axios.get(`${guestUrl}/detail/${id}`, {
+      const response = await api.get(`${guestUrl}/detail/${id}`, {
         headers: getAuthHeader(),
       });
-
-      return response.data;
+     
+     return response.data; 
     } catch (error) {
       const message = error.response?.data?.message || error.message;
 
@@ -140,7 +140,7 @@ export const updateGuest = createAsyncThunk(
   "guest/updateGuest",
   async ({ id, guestData }, { rejectWithValue }) => {
     try {
-      const response = await axios.put(`${guestUrl}/update/${id}`, guestData, {
+      const response = await api.put(`${guestUrl}/update/${id}`, guestData, {
         headers: getAuthHeader(),
       });
       toast.success(response.data.message);
@@ -153,13 +153,15 @@ export const updateGuest = createAsyncThunk(
   }
 );
 
+
+
 // Current Guests
 
 export const fetchCurrentGuests = createAsyncThunk(
   "guest/fetchCurrentGuests",
   async ({ page = 0, size = 10 }, { rejectWithValue }) => {
     try {
-      const response = await axios.get(`${guestRecordUrl}/list/current`, {
+      const response = await api.get(`${guestRecordUrl}/list/current`, {
         params: { page, size },
         headers: getAuthHeader(),
       });
@@ -176,7 +178,7 @@ export const fetchAllGuestRecords = createAsyncThunk(
   "guest/fetchAllGuestRecords",
   async ({ page = 0, size = 10 }, { rejectWithValue }) => {
     try {
-      const response = await axios.get(`${guestRecordUrl}/list/all`, {
+      const response = await api.get(`${guestRecordUrl}/list/all`, {
         params: { page, size },
         headers: getAuthHeader(),
       });
@@ -201,7 +203,7 @@ export const fetchChangeStatusGuest = createAsyncThunk(
           : "BLACKLIST";
       // console.log("status raw:", status); // user input
       // console.log("action mapped:", action);
-      const response = await axios.put(
+      const response = await api.put(
         `${guestUrl}/change-status/${id}/${action}`,
         null,
         {
@@ -219,10 +221,52 @@ export const fetchChangeStatusGuest = createAsyncThunk(
   }
 );
 
+// fetch image guest
+export const fetchGuestImage = createAsyncThunk(
+  "guestImage/fetchGuestImage",
+  async ({ id, photo }, { rejectWithValue }) => {
+    try {
+      const response = await api.put(
+        `${guestUrl}/update-photo/${id}`,
+        {},
+        {
+          params: { photo },
+          headers: getAuthHeader(),
+        }
+      );
+      return response.data;
+    } catch (error) {
+      return rejectWithValue(error);
+    }
+  }
+);
+
+//fetch guest nrc
+export const fetchGuestNrc = createAsyncThunk(
+  "guestNrc/fetchGuestNrc",
+  async ({ id, nrc }, { rejectWithValue }) => {
+    try {
+      const response = await api.put(
+        `${guestUrl}/update-nrc/${id}`,
+        {},
+        {
+          params: { nrc },
+          headers: getAuthHeader(),
+        }
+      );
+      return response.data;
+    } catch (error) {
+      return rejectWithValue(error);
+    }
+  }
+);
+
 const guestSlice = createSlice({
   name: "guest",
   initialState: {
     guestData: [],
+    img: null,
+    nrc: null,
     currentGuest: null,
     totalItems: 0,
     totalPages: 0,
@@ -283,8 +327,8 @@ const guestSlice = createSlice({
       .addCase(searchGuest.fulfilled, (state, action) => {
         state.loading = false;
         state.guestData = action.payload.response?.contents || [];
-         state.totalItems = action.payload.response.totalItems;
-          state.totalPages = action.payload.response.totalPages;
+        state.totalItems = action.payload.response.totalItems;
+        state.totalPages = action.payload.response.totalPages;
       })
 
       .addCase(searchGuest.rejected, (state, action) => {
@@ -301,7 +345,7 @@ const guestSlice = createSlice({
         state.loading = false;
         state.recordGuestData = action.payload.response?.contents || [];
         state.totalItems = action.payload.response.totalItems;
-          state.totalPages = action.payload.response.totalPages;
+        state.totalPages = action.payload.response.totalPages;
       })
 
       .addCase(searchRecordGuest.rejected, (state, action) => {
@@ -318,6 +362,7 @@ const guestSlice = createSlice({
       .addCase(fetchGuestById.fulfilled, (state, action) => {
         state.loading = false;
         state.currentGuest = action.payload.response;
+         
       })
       .addCase(fetchGuestById.rejected, (state, action) => {
         state.loading = false;
@@ -344,6 +389,8 @@ const guestSlice = createSlice({
         state.loading = false;
         state.error = action.payload || action.error?.message;
       })
+
+     
 
       //delete guest
 
@@ -410,7 +457,29 @@ const guestSlice = createSlice({
           if (idx !== -1) state.guestData[idx] = action.payload;
         }
       })
+      //fetch guest img
       .addCase(fetchChangeStatusGuest.rejected, (state, action) => {
+        state.loading = false;
+        state.error = action.payload;
+      })
+      .addCase(fetchGuestImage.pending, (state) => {
+        state.loading = true;
+        state.error = null;
+      })
+      .addCase(fetchGuestImage.fulfilled, (state, action) => {
+        state.loading = false;
+        state.img = action.payload;
+      })
+      // fetch guest nrc
+      .addCase(fetchGuestNrc.pending, (state) => {
+        state.loading = true;
+        state.error = null;
+      })
+      .addCase(fetchGuestNrc.fulfilled, (state, action) => {
+        state.loading = false;
+        state.nrc = action.payload;
+      })
+      .addCase(fetchGuestNrc.rejected, (state, action) => {
         state.loading = false;
         state.error = action.payload;
       });

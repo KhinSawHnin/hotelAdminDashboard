@@ -4,21 +4,22 @@ import { useNavigate, useParams } from "react-router-dom";
 import {
   addVoucher,
   createPayment,
+  fetchPaymentListById,
   fetchReservationVoucherById,
   fetchSelectedVouchers,
 } from "../../stores/financeSlice";
 import { useForm } from "react-hook-form";
 import { usePopup } from "../../common/hooks/usePopup";
+import { useReservationDetail } from "./useReservationDetail";
+import toast from "react-hot-toast";
 
 export const useReservationVoucherList = () => {
-
-   
   const { id } = useParams();
   const dispatch = useDispatch();
   const navigate = useNavigate();
 
   const addVoucherPopup = usePopup();
- 
+  const paymentPopup=usePopup();
 
   const handleAddVoucherPopup = (id) => {
     addVoucherPopup.open(id);
@@ -27,6 +28,12 @@ export const useReservationVoucherList = () => {
     addVoucherPopup.close();
   };
 
+  //   const handlePaymentPopup = () => {
+  //   paymentPopup.open();
+  // };
+  // const handlePaymentCancel = () => {
+  //   paymentPopup.close();
+  // };
 
 
   const {
@@ -45,27 +52,45 @@ export const useReservationVoucherList = () => {
     totalItems,
   } = useSelector((state) => state.finance);
 
+  const { currentReservation } = useReservationDetail();
   const [activeStatus, setActiveStatus] = useState("Unpaid");
-
   const [selectedIds, setSelectedIds] = useState([]);
 
-  const [showPaymentModal, setShowPaymentModal] = useState(false);
+
 
   const [page, setPage] = useState(0);
   const [size, setSize] = useState(10);
+  const reservationId = currentReservation?.id;
 
+  // Handle tab click
+  const handleTabChange = (status) => {
+    setActiveStatus(status);
+
+    if (status === "Paid") {
+      if (selectedIds.length === 0 && financeData?.length > 0) {
+        // auto-select first voucher for Paid API if nothing selected
+        setSelectedIds([financeData[0].voucherNo]);
+      }
+    } else {
+      // switching back to Unpaid, reset selectedIds
+      setSelectedIds([]);
+    }
+  };
   // Fetch voucher list based on reservationId and status
+  const fetchVoucherList = () => {
+    if (!reservationId) return;
+
+    if (activeStatus === "Unpaid") {
+      dispatch(fetchReservationVoucherById({ id: reservationId, page, size }));
+    } else if (activeStatus === "Paid") {
+      // fetch all paid vouchers for the reservation
+      dispatch(fetchPaymentListById({ reservationId, page, size }));
+    }
+  };
+
   useEffect(() => {
-    const isPaid = activeStatus === "Paid";
-    dispatch(
-      fetchReservationVoucherById({
-        reservationId: id,
-        isPaid,
-        page,
-        size,
-      })
-    );
-  }, [dispatch, id, activeStatus, page, size]);
+    fetchVoucherList();
+  }, [reservationId, activeStatus, page, size, selectedIds]);
 
   // Toggle a single row checkbox
   const handleCheckboxChange = (id) => {
@@ -90,17 +115,18 @@ export const useReservationVoucherList = () => {
   const handlePaymentClick = async () => {
     try {
       await dispatch(fetchSelectedVouchers(selectedIds)).unwrap();
-      setShowPaymentModal(true);
+      // setShowPaymentModal(true);
+       paymentPopup.open();
     } catch (err) {
       console.error(err);
     }
   };
 
   const handleCreatePayment = async (formData) => {
-    console.log("formData is:", formData);
+    // console.log("formData is:", formData);
 
     try {
-      // Prepare voucherIds
+     
       const voucherIds = selectedVouchers.map((v) => v.voucherNo);
       // Calculate total amount
       const amount = selectedVouchers.reduce((sum, v) => sum + v.price, 0);
@@ -109,7 +135,6 @@ export const useReservationVoucherList = () => {
         return;
       }
 
-      // Build final payload
       const payload = {
         paymentDate: new Date().toISOString().split("T")[0], // today
         amount,
@@ -118,47 +143,29 @@ export const useReservationVoucherList = () => {
         reservationId: selectedVouchers[0]?.reservationId, // assuming same reservation
         voucherIds,
       };
-
-      // console.log("Payload sent to API:", payload);
-
-      // Dispatch redux thunk
       await dispatch(createPayment(payload)).unwrap();
 
       setSelectedIds([]);
       reset();
-      setShowPaymentModal(false);
-      const isPaid = activeStatus === "Paid";
-      dispatch(
-        fetchReservationVoucherById({
-          reservationId: selectedVouchers[0]?.reservationId,
-          isPaid,
-          page,
-          size,
-        })
-      );
-      navigate(`/dashboard/reservation`);
+      dispatch(fetchReservationVoucherById({ id, page, size }));
+        paymentPopup.close();
+      
     } catch (err) {
       console.error(err);
     }
   };
 
-    const handelAddVoucher = async (data) => {
+  const handelAddVoucher = async (data) => {
     try {
       const newAddVoucher = {
         ...data,
-       reservationId: id, 
+        reservationId: id,
         price: parseInt(data.price || 0, 10),
       };
-       await dispatch(addVoucher(newAddVoucher)).unwrap();
-      const isPaid = activeStatus === "Paid";
-    dispatch(
-      fetchReservationVoucherById({
-        reservationId: id,
-        isPaid,
-        page,
-        size,
-      })
-    );
+      await dispatch(addVoucher(newAddVoucher)).unwrap();
+
+      dispatch(fetchReservationVoucherById({ id, page, size }));
+
       addVoucherPopup.close();
     } catch (error) {
       console.error("Registration error:", error);
@@ -167,14 +174,13 @@ export const useReservationVoucherList = () => {
 
   return {
     financeData,
+    handleTabChange,
     loading,
     activeStatus,
     setActiveStatus,
     selectedIds,
     handleSelectAll,
     handleCheckboxChange,
-    showPaymentModal,
-    setShowPaymentModal,
     handlePaymentClick,
     selectedVouchers,
     loadingPayment,
@@ -190,6 +196,9 @@ export const useReservationVoucherList = () => {
     handleAddVoucherPopup,
     handleAddVoucherCancel,
     addVoucherPopup,
-    handelAddVoucher
+    handelAddVoucher,
+    paymentPopup,
+  
+
   };
 };

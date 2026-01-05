@@ -3,6 +3,7 @@ import DatePicker from "react-datepicker";
 import "react-datepicker/dist/react-datepicker.css";
 import { FaRegCalendarAlt, FaSpinner } from "react-icons/fa";
 import { useCreateStaff } from "../hooks/useCreateStaff";
+import { FaCamera } from "react-icons/fa";
 const NewCreateStaff = ({ setActiveTab }) => {
   const {
     register,
@@ -11,6 +12,11 @@ const NewCreateStaff = ({ setActiveTab }) => {
     control,
     errors,
     handleSubmit,
+    selectedImage,
+    imagePreview,
+    handleNRCChange,
+    nrcPreview,
+    handleLogoChange,
   } = useCreateStaff(() => setActiveTab("staff"));
   //  const [activeTab, setActiveTab] = useState("");
   return (
@@ -22,12 +28,35 @@ const NewCreateStaff = ({ setActiveTab }) => {
         {/* left Column */}
         <div className="flex flex-col gap-6 pl-6 xl:items-start md:items-center lg:items-start lg:p-2">
           {/* Image Upload */}
-          <div className="flex flex-col items-center justify-center bg-gray-300 rounded-xl lg:w-[200px] xl:w-[270px] h-32 w-[160px] sm:h-48 md:h-52 md:w-[380px] lg:h-[150px]">
-            <span className="text-black text-sm sm:text-base ">
-              Please Select an Image
-            </span>
-            <input type="file" className="hidden" {...register("image")} />
-          </div>
+          <label
+            htmlFor="staff-image"
+            className="flex flex-col items-center justify-center bg-gray-300 rounded-xl 
+                    lg:w-[200px] xl:w-[270px] h-32 w-[160px] sm:h-48 md:h-52 md:w-[380px] 
+                    lg:h-[150px] cursor-pointer"
+          >
+            {imagePreview ? (
+              <img
+                src={imagePreview}
+                alt="staff image preview"
+                className="h-full w-full object-cover rounded-xl"
+              />
+            ) : (
+              <>
+                <FaCamera className="w-8 h-8 text-gray-500" />
+                <div className="text-center mt-2 text-gray-600 text-xs">
+                  please upload an image
+                </div>
+              </>
+            )}
+
+            <input
+              id="staff-image"
+              type="file"
+              accept="image/*"
+              className="hidden"
+              onChange={handleLogoChange}
+            />
+          </label>
 
           {/* Name */}
           <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 md:gap-20 lg:gap-4 xl:gap-4 ">
@@ -51,13 +80,13 @@ const NewCreateStaff = ({ setActiveTab }) => {
 
           {/* Father Name*/}
           <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 md:gap-20 lg:gap-4 xl:gap-4 ">
-            <label className="w-full sm:w-32 lg:w-14 xl:w-28 md:w-36 text-gray-700">Father Name</label>
+            <label className="w-full sm:w-32 lg:w-14 xl:w-28 md:w-36 text-gray-700">
+              Father Name
+            </label>
             <div className="flex flex-col">
               <input
                 type="text"
-                {...register("fatherName", {
-                  required: "Father Name is required",
-                })}
+                {...register("fatherName")}
                 placeholder="Please Enter FatherName"
                 className="w-[200px] lg:w-[200px]  md:w-[250px] xl:w-[250px]  border rounded-lg p-2 shadow-sm focus:ring-2 focus:ring-red-300"
               />
@@ -71,7 +100,9 @@ const NewCreateStaff = ({ setActiveTab }) => {
 
           {/* Email */}
           <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 md:gap-20 lg:gap-4 xl:gap-4 ">
-            <label className="w-full sm:w-32 lg:w-14 xl:w-28 md:w-36 text-gray-700">Email</label>
+            <label className="w-full sm:w-32 lg:w-14 xl:w-28 md:w-36 text-gray-700">
+              Email
+            </label>
 
             <input
               type="email"
@@ -81,24 +112,64 @@ const NewCreateStaff = ({ setActiveTab }) => {
             />
           </div>
 
-          {/* Password*/}
+          {/* NRC */}
           <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 md:gap-20 lg:gap-4 xl:gap-4 ">
-            <label className="w-full sm:w-32 lg:w-14 xl:w-28 md:w-36 text-gray-700">Password</label>
+            <label className="w-full sm:w-32 lg:w-14 xl:w-28 md:w-36 text-gray-700">
+              NRC
+            </label>
             <div className="flex flex-col">
               <input
                 type="text"
-                {...register("password", { required: "Password is required" })}
-                placeholder="Please Enter Password"
+                {...register("nrc")}
+                placeholder="Please Enter nrc"
                 className="w-[200px] lg:w-[200px]  md:w-[250px] xl:w-[250px]  border rounded-lg p-2 shadow-sm focus:ring-2 focus:ring-red-300"
               />
-              {errors.password && (
+              {errors.nrc && (
                 <span className="text-red-500 text-xs mt-1 sm:mt-0">
-                  {errors.password.message}
+                  {errors.nrc.message}
                 </span>
               )}
             </div>
           </div>
+          {/* NRC */}
+          <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 md:gap-20 lg:gap-4 xl:gap-4 ">
+            <label className="w-full sm:w-32 lg:w-14 xl:w-28 md:w-36 text-gray-700">
+              NRC Image
+            </label>
+            <label
+              htmlFor="nrc-image"
+              className="flex flex-col items-center justify-center bg-gray-300 rounded-md w-64 h-16
+                    cursor-pointer"
+            >
+              {nrcPreview ? (
+                <img
+                  src={nrcPreview}
+                  alt="staff image preview"
+                  className="w-full h-full object-cover object-center rounded-xl"
+                />
+              ) : (
+                <>
+                  <FaCamera className="size-4 text-gray-500" />
+                  <div className="text-center mt-2 text-gray-600 text-xs">
+                    please upload an NRC image
+                  </div>
+                </>
+              )}
 
+              <input
+                id="nrc-image"
+                type="file"
+                accept="image/*"
+                className="hidden"
+                onChange={handleNRCChange}
+              />
+            </label>
+          </div>
+        </div>
+
+        {/* Right Column */}
+
+        <div className="flex flex-col gap-2 sm:gap-6 lg:pt-4 md:items-center md:pl-6 xl:items-start">
           {/* Phone Number*/}
           <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 md:gap-20 lg:gap-4 xl:gap-4 ">
             <label className="w-full sm:w-32 lg:w-14 xl:w-28 md:w-36 text-gray-700">
@@ -120,11 +191,6 @@ const NewCreateStaff = ({ setActiveTab }) => {
               )}
             </div>
           </div>
-        </div>
-
-        {/* Right Column */}
-
-        <div className="flex flex-col gap-2 sm:gap-6 lg:pt-4 md:items-center md:pl-6 xl:items-start">
           {/* Address */}
           <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 md:gap-20 lg:gap-4 xl:gap-4">
             <label className="w-full sm:w-32 lg:w-14 xl:w-28 md:w-36 text-gray-700 ">
@@ -133,7 +199,7 @@ const NewCreateStaff = ({ setActiveTab }) => {
             <div className="flex flex-col">
               <textarea
                 type="text"
-                {...register("address", { required: "Address is required" })}
+                {...register("address")}
                 placeholder="Please Enter a address"
                 className="w-[200px] lg:w-[200px]  md:w-[250px] xl:w-[250px]  border rounded-lg p-2  shadow-sm focus:ring-2 focus:ring-red-300"
               />
@@ -145,14 +211,16 @@ const NewCreateStaff = ({ setActiveTab }) => {
             </div>
           </div>
           {/* Date of Birth */}
-         <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 md:gap-20 lg:gap-4 xl:gap-4 ">
-            <label className="w-full sm:w-32 lg:w-14 xl:w-28 md:w-36  text-gray-700">Date of Birth</label>
+          <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 md:gap-20 lg:gap-4 xl:gap-4 ">
+            <label className="w-full sm:w-32 lg:w-14 xl:w-28 md:w-36  text-gray-700">
+              Date of Birth
+            </label>
             <div className="flex flex-col">
               <div className="relative  ">
                 <Controller
                   name="birthDate"
                   control={control}
-                  rules={{ required: "Date of Birth is required" }}
+                  // rules={{ required: "Date of Birth is required" }}
                   render={({ field }) => (
                     <DatePicker
                       placeholderText="Select Date"
@@ -183,7 +251,7 @@ const NewCreateStaff = ({ setActiveTab }) => {
             <div className="flex flex-col">
               <input
                 type="text"
-                {...register("position", { required: "Position is required" })}
+                {...register("position")}
                 placeholder="Please Enter a position"
                 className="w-[200px] lg:w-[200px]  md:w-[250px] xl:w-[250px]  border rounded-lg p-2 shadow-sm focus:ring-2 focus:ring-red-300"
               />
@@ -210,7 +278,7 @@ const NewCreateStaff = ({ setActiveTab }) => {
                 <option value="" disabled>
                   Select Role
                 </option>
-                <option value="SUPER_ADMIN">Super Admin</option>
+                <option value="RECEPTION">Reception</option>
                 <option value="ADMIN">Admin</option>
                 <option value="MANAGER">Manager</option>
                 <option value="STAFF">Staff</option>
@@ -223,32 +291,17 @@ const NewCreateStaff = ({ setActiveTab }) => {
             </div>
           </div>
 
-          {/* NRC */}
-          <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 md:gap-20 lg:gap-4 xl:gap-4 ">
-            <label className="w-full sm:w-32 lg:w-14 xl:w-28 md:w-36 text-gray-700">NRC</label>
-            <div className="flex flex-col">
-              <input
-                type="text"
-                {...register("nrc", { required: "NRC is required" })}
-                placeholder="Please Enter nrc"
-                className="w-[200px] lg:w-[200px]  md:w-[250px] xl:w-[250px]  border rounded-lg p-2 shadow-sm focus:ring-2 focus:ring-red-300"
-              />
-              {errors.nrc && (
-                <span className="text-red-500 text-xs mt-1 sm:mt-0">
-                  {errors.nrc.message}
-                </span>
-              )}
-            </div>
-          </div>
           {/* Joined Date */}
           <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 md:gap-20 lg:gap-4 xl:gap-4 ">
-            <label className="w-full sm:w-32 lg:w-14 xl:w-28 md:w-36  text-gray-700">Joined Date</label>
+            <label className="w-full sm:w-32 lg:w-14 xl:w-28 md:w-36  text-gray-700">
+              Joined Date
+            </label>
             <div className="flex flex-col">
               <div className="relative  ">
                 <Controller
                   name="joinDate"
                   control={control}
-                  rules={{ required: "Date of Birth is required" }}
+                  // rules={{ required: "Date of Birth is required" }}
                   render={({ field }) => (
                     <DatePicker
                       placeholderText="Select Date"
@@ -272,36 +325,38 @@ const NewCreateStaff = ({ setActiveTab }) => {
 
           {/* Note*/}
           <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 md:gap-20 lg:gap-4 xl:gap-4 ">
-            <label className="w-full sm:w-32 lg:w-14 xl:w-28 md:w-36  text-gray-700">Note</label>
+            <label className="w-full sm:w-32 lg:w-14 xl:w-28 md:w-36  text-gray-700">
+              Note
+            </label>
 
             <textarea
               type="text"
-              {...register("notes", { required: "notes is required" })}
-              placeholder="Please Enter a address"
+              {...register("notes")}
+              placeholder="Please Enter a Note"
               className="w-[200px] lg:w-[200px]  md:w-[250px] xl:w-[250px]  border rounded-lg p-2  shadow-sm focus:ring-2 focus:ring-red-300"
             />
           </div>
           {/* Confirm Button */}
           <div className="flex xl:gap-32 lg:gap-20 md:gap-48  justify-start items-center py-5 ">
-             <div className=""></div>
-              <div className="flex gap-4 lg:gap-2">
-            <button
-              type="button"
-              className="w-[100px] border rounded-md px-6 py-2 text-[#C39596] focus:ring-[#C39596] focus:border-[#C39596] cursor-pointer"
-              onClick={() => setActiveTab("staff")}
-            >
-              Cancel
-            </button>
-            <button
-              type="submit"
-              className="w-[100px] border  inline-flex justify-center items-center text-center rounded-md px-3 py-2 text-white bg-[var(--color-regal-pink)] focus:ring-red-700 focus:border-red-500"
-            >
-              Confirm
-              {isSubmitting && (
-                <FaSpinner className="animate-spin ml-2  size-6" />
-              )}
-            </button>
-          </div>
+            <div className=""></div>
+            <div className="flex gap-4 lg:gap-2">
+              <button
+                type="button"
+                className="w-[100px] border rounded-md px-6 py-2 text-[#C39596] focus:ring-[#C39596] focus:border-[#C39596] cursor-pointer"
+                onClick={() => setActiveTab("staff")}
+              >
+                Cancel
+              </button>
+              <button
+                type="submit"
+                className="w-[100px] border  inline-flex justify-center items-center text-center rounded-md px-3 py-2 text-white bg-[var(--color-regal-pink)] focus:ring-red-700 focus:border-red-500 cursor-pointer"
+              >
+                Confirm
+                {isSubmitting && (
+                  <FaSpinner className="animate-spin ml-2  size-6" />
+                )}
+              </button>
+            </div>
           </div>
         </div>
       </form>

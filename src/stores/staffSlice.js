@@ -2,7 +2,7 @@ import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
 import axios from "axios";
 import { getAuthHeader } from "../utils/getAuthHeader";
 import toast from "react-hot-toast";
-
+import api from "../services/api";
 export const staffUrl = `${import.meta.env.VITE_API_URL}/users/api`;
 
 //fetch all staff list
@@ -12,7 +12,7 @@ export const fetchStaff = createAsyncThunk(
   async (params = {}, { rejectWithValue }) => {
     try {
        const { page = 0, size = 10 } = params;
-      const response = await axios.get(`${staffUrl}/list`, {
+      const response = await api.get(`${staffUrl}/list`, {
         params: size ? { page, size } : { page },
         headers: getAuthHeader(),
       });
@@ -29,7 +29,7 @@ export const createStaff = createAsyncThunk(
   async (staffData, { rejectWithValue }) => {
  
     try {
-      const response = await axios.post(`${staffUrl}/register`, staffData, {
+      const response = await api.post(`${staffUrl}/register`, staffData, {
         headers: getAuthHeader(),
       });
 
@@ -50,7 +50,7 @@ export const deleteStaff = createAsyncThunk(
   async (id, { rejectWithValue }) => {
     try {
         
-      const response = await axios.delete(`${staffUrl}/delete/${id}`, {
+      const response = await api.delete(`${staffUrl}/delete/${id}`, {
         headers: getAuthHeader(),
       });
       toast.success(response.data.message);
@@ -68,8 +68,9 @@ export const deleteStaff = createAsyncThunk(
 export const fetchStaffById = createAsyncThunk(
   "staff/fetchStaffById",
   async (id, { rejectWithValue }) => {
+    //  console.log("Staff ID =>", id);
     try {
-      const response = await axios.get(`${staffUrl}/detail/${id}`, {
+      const response = await api.get(`${staffUrl}/detail/${id}`, {
         headers: getAuthHeader(),
       });
       return response.data;
@@ -87,7 +88,7 @@ export const updateStaff = createAsyncThunk(
   "staff/updateStaff",
   async ({ id, staffData }, { rejectWithValue }) => {
     try {
-      const response = await axios.put(`${staffUrl}/update/${id}`, staffData, {
+      const response = await api.put(`${staffUrl}/update/${id}`, staffData, {
         headers: getAuthHeader(),
       });
       toast.success(response.data.message);
@@ -100,13 +101,39 @@ export const updateStaff = createAsyncThunk(
   }
 );
 
+//update change password
+
+
+export const updateChangePassword = createAsyncThunk(
+  "staff/updateChangePassword",
+  async ({ passwordData, token,userId }, { rejectWithValue }) => {
+    try {
+      if (!token) throw new Error("No access token found");
+
+      const response = await api.put(
+        `${staffUrl}/change-password/${userId}`, 
+        passwordData,
+        { headers: { Authorization: `Bearer ${token}` } }
+      );
+
+      toast.success(response.data.message);
+      return response.data;
+    } catch (error) {
+      const message = error.response?.data?.message || error.message;
+      toast.error(message);
+      return rejectWithValue(message);
+    }
+  }
+);
+
+
 //enable staff
 export const toggleStaffEnabled = createAsyncThunk(
   "staff/toggleStaffEnabled",
   async ({ id, enabled }, { rejectWithValue }) => {
     try {
       const action = enabled ? "disable" : "enable";
-      const response = await axios.patch(
+      const response = await api.patch(
         `${staffUrl}/${action}/${id}`,
         { enabled: !enabled },
         {
@@ -134,7 +161,7 @@ export const fetchStaffSearch=createAsyncThunk(
     if (size) requestParams.size = size;
       if (query) requestParams.query = query;
 
-      const response = await axios.get(query ? `${staffUrl}/search` : `${staffUrl}/list`, {
+      const response = await api.get(query ? `${staffUrl}/search` : `${staffUrl}/list`, {
         params: requestParams,
         headers: getAuthHeader(),
       });
@@ -147,6 +174,7 @@ export const fetchStaffSearch=createAsyncThunk(
     }
   }
 )
+
 
 const staffSlice = createSlice({
   name: "staff",
@@ -217,6 +245,28 @@ const staffSlice = createSlice({
         state.error = action.payload || action.error?.message;
       })
 
+       //update the change password
+
+      .addCase(updateChangePassword .pending, (state) => {
+         state.loading = true;
+        
+      })
+      .addCase(updateChangePassword .fulfilled, (state, action) => {
+        state.loading = false;
+        state.error = null;
+        state.currentStaff = action.payload;
+
+        const updatedChangePassword = action.payload;
+        const idx = state.staffData.findIndex((s) => s.id === updatedChangePassword.id);
+        if (idx !== -1) {
+          state.staffData[idx] = updatedChangePassword;
+        }
+      })
+      .addCase(updateChangePassword .rejected, (state, action) => {
+        state.loading = false;
+        state.error = action.payload || action.error?.message;
+      })
+
       //detail by id the staff
       .addCase(fetchStaffById.pending, (state, action) => {
         state.loading = true;
@@ -231,7 +281,7 @@ const staffSlice = createSlice({
         state.error = action.payload;
       })
 
-      //toogle enabled
+      //toggle enabled
       .addCase(toggleStaffEnabled.pending, (state, action) => {
          state.loading = true;
         state.error = action.payload;

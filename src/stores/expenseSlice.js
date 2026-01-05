@@ -4,12 +4,12 @@ import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
 import axios from "axios";
 import { getAuthHeader } from "../utils/getAuthHeader";
 import toast from "react-hot-toast";
-
+import api from "../services/api";
 export const fetchExpense = createAsyncThunk(
   "expenseList/fetchExpense",
   async ({ page = 0, size = 10 }, { rejectWithValue }) => {
     try {
-      const response = await axios.get(`${expenseUrl}/list`, {
+      const response = await api.get(`${expenseUrl}/list`, {
          params: { page, size },
         headers: getAuthHeader(),
       });
@@ -25,7 +25,7 @@ export const storeExpense = createAsyncThunk(
   "expense/storeExpense",
   async(expenseData,{rejectWithValue})=>{
     try{
-      const response =await axios.post(`${expenseUrl}/create`,
+      const response =await api.post(`${expenseUrl}/create`,
         expenseData,
         {
           headers: getAuthHeader(),
@@ -45,7 +45,7 @@ export const deleteExpense =createAsyncThunk(
   "expense/deleteExpense",
   async(id,{rejectWithValue})=>{
     try{
-      const response = await axios.delete(`${expenseUrl}/delete/${id}`,{
+      const response = await api.delete(`${expenseUrl}/delete/${id}`,{
         headers:getAuthHeader()
       });
       toast.success(response.data.message);
@@ -62,10 +62,10 @@ export const fetchExpenseById =createAsyncThunk(
   "expense/fetchExpenseById",
   async(id,{rejectWithValue})=>{
     try{
-      const response =await axios.get(`${expenseUrl}/detail/${id}`,{
+      const response =await api.get(`${expenseUrl}/detail/${id}`,{
         headers:getAuthHeader()
       })
-      console.log("response expense",response.data)
+      
       return response.data;
     }catch(err){
       return rejectWithValue(err);
@@ -78,7 +78,7 @@ export const updateExpense =createAsyncThunk(
   "expense/updateExpense",
   async({id,expenseData},{rejectWithValue})=>{
     try{
-      const response=await axios.put(`${expenseUrl}/update/${id}`,expenseData,{
+      const response=await api.put(`${expenseUrl}/update/${id}`,expenseData,{
         headers:getAuthHeader()
       })
       toast.success(response.data.message);

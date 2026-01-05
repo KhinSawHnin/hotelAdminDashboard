@@ -13,9 +13,9 @@ import {
 import { HiOutlineTicket } from "react-icons/hi";
 import { useReservationDetail } from "../hooks/useReservationDetail";
 import CreateAddVoucherPopup from "./CreateAddVoucherPopup";
+import { useEditVoucher } from "../hooks/useEditVoucher";
 const ReservationVoucherListTable = () => {
-
-  const { currentReservation } = useReservationDetail();
+  const { currentReservation, hideActionButtons } = useReservationDetail();
   const {
     financeData,
     loading,
@@ -24,8 +24,6 @@ const ReservationVoucherListTable = () => {
     handleCheckboxChange,
     activeStatus,
     setActiveStatus,
-    showPaymentModal,
-    setShowPaymentModal,
     handlePaymentClick,
     selectedVouchers,
     loadingPayment,
@@ -39,11 +37,31 @@ const ReservationVoucherListTable = () => {
     handleAddVoucherCancel,
     handelAddVoucher,
     addVoucherPopup,
+    paymentPopup,
+    handleCreatePayment 
+    
   } = useReservationVoucherList(currentReservation);
 
-  
+
+
+  // console.log("financeData",financeData)
 
   const authData = JSON.parse(localStorage.getItem("authData") || "{}");
+
+  const {
+    handleUpdateVoucher,
+    handleUpdateVoucherPopup,
+    handleUpdateVoucherCancel,
+    updateVoucherPopup,
+    register,
+    handleSubmit,
+  } = useEditVoucher();
+  //  before the return
+ 
+
+  // console.log("Active Status:", activeStatus);
+  // console.log("financeData:", financeData);
+  // console.log("Normalized vouchers:", vouchers);
 
   return (
     <>
@@ -57,19 +75,19 @@ const ReservationVoucherListTable = () => {
             {/* Unpaid */}
             <button
               onClick={() => setActiveStatus("Unpaid")}
-              className={`
-    group flex items-center gap-1.5 cursor-pointer
-    px-3 py-1.5
-    text-sm font-bold
-    rounded-lg
-    transition-all duration-200
+              //               onClick={() => {
+              //   console.log("Click Unpaid Tab");
+              //   handleTabChange("Unpaid");
+              //   console.log("activeStatus after click:", "Unpaid");
+              // }}
+              className={` group flex items-center gap-1.5 cursor-pointer px-3 py-1.5 text-sm font-bold
+                  rounded-lg transition-all duration-200
 
-    ${
-      activeStatus === "Unpaid"
-        ? "text-[#C51114] underline underline-offset-4"
-        : "text-gray-500 hover:text-[#C39596]"
-    }
-  `}
+              ${
+                activeStatus === "Unpaid"
+                  ? "text-[#C51114] underline underline-offset-4"
+                  : "text-gray-500 hover:text-[#C39596]"
+              } `}
             >
               <HiOutlineXCircle className="w-5 h-5" />
               Unpaid
@@ -78,44 +96,42 @@ const ReservationVoucherListTable = () => {
             {/* Paid */}
             <button
               onClick={() => setActiveStatus("Paid")}
-              className={`
-    group flex items-center gap-1.5 
-    px-3 py-1.5
-    text-sm font-bold cursor-pointer
-    rounded-lg
-    transition-all duration-200
+              className={`  group flex items-center gap-1.5   px-3 py-1.5  text-sm font-bold cursor-pointer
+              rounded-lg transition-all duration-200
 
-    ${
-      activeStatus === "Paid"
-        ? "text-emerald-600 underline underline-offset-4"
-        : "text-gray-500 hover:text-emerald-600"
-    }
-  `}
+                ${
+                  activeStatus === "Paid"
+                    ? "text-emerald-600 underline underline-offset-4"
+                    : "text-gray-500 hover:text-emerald-600"
+                } `}
             >
               <HiOutlineCheckCircle className="w-5 h-5" />
               Paid
             </button>
 
-            <>
-              <button
-                onClick={() => handleAddVoucherPopup(currentReservation.id)}
-                className="flex items-center gap-2 px-4 py-2 text-sm font-bold text-white bg-red-500 
+            {authData?.response?.role !== "STAFF" && !hideActionButtons && (
+              <>
+                <button
+                  onClick={() => handleAddVoucherPopup(currentReservation.id)}
+                  className="flex items-center gap-2 px-4 py-2 text-sm font-semibold text-white bg-regal-pink 
              hover:bg-red-700 transition-all duration-200 rounded-lg shadow-md  cursor-pointer
              focus:outline-none focus:ring-2 focus:ring-red-400 focus:ring-offset-1"
-              >
-                <HiOutlineTicket className="w-5 h-5 transition-transform duration-300 group-hover:rotate-180" />
-                Add Voucher
-              </button>
+                >
+                  <HiOutlineTicket className="w-5 h-5 transition-transform duration-300 group-hover:rotate-180" />
+                  Add Voucher
+                </button>
 
-              {addVoucherPopup.isOpen && (
-                <CreateAddVoucherPopup
-                  handleAddVoucherCancel={handleAddVoucherCancel}
-                  handelAddVoucher={handelAddVoucher}
-                  currentReservation  = {currentReservation}
-
-                />
-              )}
-            </>
+                {addVoucherPopup.isOpen && (
+                  <CreateAddVoucherPopup
+                    handleAddVoucherCancel={handleAddVoucherCancel}
+                    handelAddVoucher={handelAddVoucher}
+                    currentReservation={currentReservation}
+                    register={register}
+                    handleSubmit={handleSubmit}
+                  />
+                )}
+              </>
+            )}
           </div>
 
           {activeStatus === "Unpaid" && (
@@ -136,12 +152,13 @@ const ReservationVoucherListTable = () => {
         </div>
 
         {/* voucher popup */}
-        {showPaymentModal && (
+        {paymentPopup.isOpen && (
           <PaymentCreateVoucher
             selectedIds={selectedIds}
             selectedVouchers={selectedVouchers}
             loadingPayment={loadingPayment}
-            setShowPaymentModal={setShowPaymentModal}
+            paymentPopup={paymentPopup}
+            handleCreatePayment ={handleCreatePayment }
           />
         )}
 
@@ -163,15 +180,21 @@ const ReservationVoucherListTable = () => {
                       />
                     )}
                   </th>
-                  <th className="p-3 ">No.</th>
-                  <th className="p-3 ">Voucher No.</th>
+                 
+                   <th className="p-3">
+                    {activeStatus === "Paid" ? "Payment ID" : ""}
+                  </th>
+                  <th className="p-3">
+                    {activeStatus === "Paid" ? "Payment Method" : "Voucher No."}
+                  </th>
                   <th className="p-3 "> Date</th>
                   <th className="p-3 ">Guest Name</th>
                   <th className="p-3 ">Room No.</th>
                   <th className="p-3 ">Price</th>
                   <th className="p-3">
-                    {activeStatus === "Unpaid" ? "Action" : ""}
+                    {activeStatus === "Unpaid" ? "Action" : "Payment Refund"}
                   </th>
+                  {activeStatus === "Paid" && <th className="p-3"> Action</th>}
                 </tr>
               </thead>
               <tbody>
@@ -193,6 +216,11 @@ const ReservationVoucherListTable = () => {
                       handleCheckboxChange={handleCheckboxChange}
                       activeStatus={activeStatus}
                       authData={authData}
+                      handleUpdateVoucherPopup={handleUpdateVoucherPopup}
+                      currentReservation={currentReservation}
+                      updateVoucherPopup={updateVoucherPopup}
+                      handleUpdateVoucher={handleUpdateVoucher}
+                      handleUpdateVoucherCancel={handleUpdateVoucherCancel}
                     />
                   ))
                 ) : (
@@ -206,6 +234,7 @@ const ReservationVoucherListTable = () => {
                   </tr>
                 )}
               </tbody>
+             
             </table>
           </div>
         </div>

@@ -7,13 +7,14 @@ const usePaymentList = () => {
    const [size, setSize] = useState(10); 
     const [page, setPage] = useState(0);
   const paymentList = useSelector((state) => state.payment.paymentList || []);
+  console.log("payment ",paymentList)
   const totalItems=useSelector((state)=>state.payment.totalItems);
   const totalPages =useSelector((state)=>state.payment.totalPages);
   const loading = useSelector((state) => state.payment.loading);
   const error = useSelector((state) => state.payment.error);
   useEffect(() => {
-    dispatch(fetchPayment({}));
-  },[dispatch])
+    dispatch(fetchPayment({page:page,size:10}));
+  },[dispatch,page,size])
   return {
     paymentList,
     loading,
