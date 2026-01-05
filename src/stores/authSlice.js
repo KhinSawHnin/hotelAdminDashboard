@@ -13,7 +13,7 @@ export const login=createAsyncThunk(
       // console.log("response",response.data)
       return response.data;
     } catch (error) {
-      toast.error(error.message)
+      toast.error(error.response.data.message)
       return rejectWithValue(error.response.data);
     }
 
