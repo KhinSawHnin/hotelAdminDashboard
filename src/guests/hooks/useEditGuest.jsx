@@ -139,6 +139,8 @@ export const useEditGuest = () => {
     control,
     navigate,
     preview,
+    setNrcPreview,
+    setPreview,
     nrcPreview,
     handleLogoChange,
     handleNRCChange,
