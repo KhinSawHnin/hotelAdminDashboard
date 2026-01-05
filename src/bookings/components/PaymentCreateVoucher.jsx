@@ -5,9 +5,10 @@ const PaymentCreateVoucher = ({
   selectedIds,
   selectedVouchers,
   loadingPayment,
-  setShowPaymentModal,
+  handleCreatePayment ,
+  paymentPopup
 }) => {
-  const { register, handleSubmit, handleCreatePayment } =
+  const { register, handleSubmit} =
     useReservationVoucherList();
   // console.log("selectedVouchers, is",selectedVouchers)
   return (
@@ -101,7 +102,7 @@ const PaymentCreateVoucher = ({
       <div className="flex justify-end gap-3 mt-6">
         <button
           type="button"
-          onClick={() => setShowPaymentModal(false)}
+          onClick={() => paymentPopup.close()} 
           className="px-4 py-2 border text-[#C39596] rounded-lg hover:bg-[#C39596] hover:text-white cursor-pointer"
         >
           Cancel

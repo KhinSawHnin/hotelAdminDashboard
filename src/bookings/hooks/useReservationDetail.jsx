@@ -88,8 +88,8 @@ export const useReservationDetail = () => {
           price,
         })
       ).unwrap();
-
-      navigate("/dashboard/reservation");
+     await dispatch(fetchReservationById(currentReservation.id));
+      // navigate("/dashboard/reservation");
       updateLongStayPopup.close();
     } catch (error) {
       toast.error(error.message);

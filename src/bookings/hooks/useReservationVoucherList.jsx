@@ -11,6 +11,7 @@ import {
 import { useForm } from "react-hook-form";
 import { usePopup } from "../../common/hooks/usePopup";
 import { useReservationDetail } from "./useReservationDetail";
+import toast from "react-hot-toast";
 
 export const useReservationVoucherList = () => {
   const { id } = useParams();
@@ -18,6 +19,7 @@ export const useReservationVoucherList = () => {
   const navigate = useNavigate();
 
   const addVoucherPopup = usePopup();
+  const paymentPopup=usePopup();
 
   const handleAddVoucherPopup = (id) => {
     addVoucherPopup.open(id);
@@ -25,6 +27,14 @@ export const useReservationVoucherList = () => {
   const handleAddVoucherCancel = () => {
     addVoucherPopup.close();
   };
+
+  //   const handlePaymentPopup = () => {
+  //   paymentPopup.open();
+  // };
+  // const handlePaymentCancel = () => {
+  //   paymentPopup.close();
+  // };
+
 
   const {
     register,
@@ -46,7 +56,7 @@ export const useReservationVoucherList = () => {
   const [activeStatus, setActiveStatus] = useState("Unpaid");
   const [selectedIds, setSelectedIds] = useState([]);
 
-  const [showPaymentModal, setShowPaymentModal] = useState(false);
+
 
   const [page, setPage] = useState(0);
   const [size, setSize] = useState(10);
@@ -105,7 +115,8 @@ export const useReservationVoucherList = () => {
   const handlePaymentClick = async () => {
     try {
       await dispatch(fetchSelectedVouchers(selectedIds)).unwrap();
-      setShowPaymentModal(true);
+      // setShowPaymentModal(true);
+       paymentPopup.open();
     } catch (err) {
       console.error(err);
     }
@@ -115,7 +126,7 @@ export const useReservationVoucherList = () => {
     // console.log("formData is:", formData);
 
     try {
-      // Prepare voucherIds
+     
       const voucherIds = selectedVouchers.map((v) => v.voucherNo);
       // Calculate total amount
       const amount = selectedVouchers.reduce((sum, v) => sum + v.price, 0);
@@ -124,7 +135,6 @@ export const useReservationVoucherList = () => {
         return;
       }
 
-      // Build final payload
       const payload = {
         paymentDate: new Date().toISOString().split("T")[0], // today
         amount,
@@ -133,16 +143,13 @@ export const useReservationVoucherList = () => {
         reservationId: selectedVouchers[0]?.reservationId, // assuming same reservation
         voucherIds,
       };
-
-      // console.log("Payload sent to API:", payload);
-
-      // Dispatch redux thunk
       await dispatch(createPayment(payload)).unwrap();
 
       setSelectedIds([]);
       reset();
       dispatch(fetchReservationVoucherById({ id, page, size }));
-       navigate("/dashboard/reservation");
+        paymentPopup.close();
+      
     } catch (err) {
       console.error(err);
     }
@@ -174,8 +181,6 @@ export const useReservationVoucherList = () => {
     selectedIds,
     handleSelectAll,
     handleCheckboxChange,
-    showPaymentModal,
-    setShowPaymentModal,
     handlePaymentClick,
     selectedVouchers,
     loadingPayment,
@@ -192,5 +197,8 @@ export const useReservationVoucherList = () => {
     handleAddVoucherCancel,
     addVoucherPopup,
     handelAddVoucher,
+    paymentPopup,
+  
+
   };
 };
