@@ -56,11 +56,7 @@ const ChangePasswordPopup = ({
               {showPassword ? <FaEyeSlash /> : <FaEye />}
                </div>
                </div>
-                {errors.oldPassword && (
-                <p className="text-red-500 text-sm mt-1">
-                 {errors.oldPassword.message}
-                  </p>
-                )}
+                
             
             </div>
 
@@ -83,11 +79,7 @@ const ChangePasswordPopup = ({
               {showNewPassword ? <FaEyeSlash /> : <FaEye />}
                </div>
                </div>
-                {errors.newPassword && (
-                <p className="text-red-500 text-sm mt-1">
-                 {errors.newPassword.message}
-                  </p>
-                )}
+               
                 </div>
         
 
@@ -110,11 +102,7 @@ const ChangePasswordPopup = ({
               {showConfirmPassword ? <FaEyeSlash /> : <FaEye />}
                </div>
                </div>
-                {errors.newPassword && (
-                <p className="text-red-500 text-sm mt-1 flex">
-                 {errors.newPassword.message}
-                  </p>
-                )}
+               
             </div>
 
             {/* Confirm Button */}

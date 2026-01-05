@@ -8,6 +8,7 @@ import {
   extendHoursReservation,
   fetchReservation,
   fetchReservationById,
+  updateDeposit,
 } from "../../stores/reservationSlice";
 import { useNavigate, useParams } from "react-router-dom";
 import toast from "react-hot-toast";
@@ -31,6 +32,7 @@ export const useCheckoutRoomChange = () => {
   const cancelPopup = usePopup();
   const changeRoomPopup = usePopup();
   const paymentRefundPopup = usePopup();
+  
   const checkoutData = useSelector((state) => state.reservation.checkoutData);
   const changeRoomData = useSelector(
     (state) => state.reservation.changeRoomData
@@ -81,6 +83,8 @@ export const useCheckoutRoomChange = () => {
   const handlePaymentReundCancel = () => {
     paymentRefundPopup.close();
   }
+
+   
 
   //checkout
   const handleCheckout = async (checkoutTime) => {
@@ -201,6 +205,8 @@ export const useCheckoutRoomChange = () => {
     }
   };
 
+
+
   return {
     onCheckout,
     checkoutData,
@@ -229,5 +235,7 @@ export const useCheckoutRoomChange = () => {
     paymentRefundPopup,
     handlePaymentRefundPopup,
     handlePaymentReundCancel,
+   
+
   };
 };

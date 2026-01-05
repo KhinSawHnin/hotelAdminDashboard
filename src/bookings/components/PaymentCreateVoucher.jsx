@@ -102,14 +102,14 @@ const PaymentCreateVoucher = ({
         <button
           type="button"
           onClick={() => setShowPaymentModal(false)}
-          className="px-4 py-2 border text-[#C39596] rounded-lg hover:bg-[#C39596] hover:text-white"
+          className="px-4 py-2 border text-[#C39596] rounded-lg hover:bg-[#C39596] hover:text-white cursor-pointer"
         >
           Cancel
         </button>
 
         <button
           type="submit"
-          className="px-4 py-2 text-white bg-[var(--color-regal-pink)] rounded-lg hover:bg-red-700"
+          className="px-4 py-2 text-white bg-[var(--color-regal-pink)] rounded-lg hover:bg-red-700 cursor-pointer"
         >
           Confirm
         </button>

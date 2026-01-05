@@ -26,7 +26,7 @@ const CustomerRecords = () => {
 
     <table className="w-full text-sm table-auto border-collapse  rounded-lg ">
       <thead>
-        <tr className="bg-[#9D505196] text-white text-left rounded-lg px-4">
+        <tr className="bg-[#C50D0D] text-white text-left rounded-lg px-4">
           <th className="p-3 ">No.</th>
               <th className="p-3 ">Name</th>
               <th className="p-3 ">Check-in Date</th>

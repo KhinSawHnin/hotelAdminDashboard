@@ -87,7 +87,7 @@ const NewCreateCustomer = () => {
               <div className="flex flex-col">
                 <input
                   type="email"
-                  {...register("email", { required: "Email is required" })}
+                  {...register("email")}
                   placeholder="Please Enter an Email"
                   className="w-[200px] lg:w-[235px] xl:w-[250px] md:w-[250px] border rounded-lg p-2 shadow-sm focus:ring-2 focus:ring-red-300"
                 />
@@ -102,7 +102,7 @@ const NewCreateCustomer = () => {
               <div className="flex flex-col ">
                 <input
                   type="phone"
-                  {...register("phone", { required: "Phone is required" })}
+                  {...register("phone")}
                   placeholder="Please Enter phone"
                   className="w-[200px] lg:w-[235px]  xl:w-[250px] md:w-[250px] border rounded-lg p-2 shadow-sm focus:ring-2 focus:ring-red-300"
                 />
@@ -191,17 +191,13 @@ const NewCreateCustomer = () => {
               <div className="flex flex-col">
                 <textarea
                   type="text"
-                  {...register("address", { required: "Address is required" })}
+                  {...register("address")}
                   placeholder="Please Enter a address"
                   className="w-[200px] md:w-[240px] lg:w-[235px]  xl:w-[250px]
              border rounded-lg p-2 shadow-sm
              focus:ring-2 focus:ring-red-300"
                 />
-                {errors.address && (
-                  <span className="text-red-500 text-xs mt-1 sm:mt-0">
-                    {errors.address.message}
-                  </span>
-                )}
+               
               </div>
             </div>
             {/* Date of Birth */}
@@ -214,7 +210,7 @@ const NewCreateCustomer = () => {
                   <Controller
                     name="birthDate"
                     control={control}
-                    rules={{ required: "Date of Birth is required" }}
+                    // rules={{ required: "Date of Birth is required" }}
                     render={({ field }) => (
                       <DatePicker
                         placeholderText="Select Date"
@@ -245,17 +241,11 @@ const NewCreateCustomer = () => {
               <div className="flex flex-col">
                 <input
                   type="text"
-                  {...register("passport", {
-                    required: "Passport is required",
-                  })}
+                  {...register("passport")}
                   placeholder="Please Enter nrc"
                   className="w-[200px] lg:w-[230px]  md:w-[250px] xl:w-[250px]  border rounded-lg p-2 shadow-sm focus:ring-2 focus:ring-red-300"
                 />
-                {errors.nrc && (
-                  <span className="text-red-500 text-xs mt-1 sm:mt-0">
-                    {errors.nrc.message}
-                  </span>
-                )}
+                
               </div>
             </div>
 
@@ -267,9 +257,7 @@ const NewCreateCustomer = () => {
               </label>
               <div className="flex flex-col">
                 <select
-                  {...register("maritalStatus", {
-                    required: "maritalStatus is required",
-                  })}
+                  {...register("maritalStatus")}
                   className="w-[200px] border lg:w-[230px] md:w-[250px] xl:w-[250px] rounded-lg p-2 shadow-sm focus:ring-2 focus:ring-red-300"
                   defaultValue=""
                 >
@@ -289,7 +277,7 @@ const NewCreateCustomer = () => {
 
               <textarea
                 type="text"
-                {...register("notes", { required: "notes is required" })}
+                {...register("notes")}
                 placeholder="Please Enter Note"
                 className="w-[200px] lg:w-[230px] md:w-[250px] xl:w-[250px] border rounded-lg p-2 shadow-sm focus:ring-2 focus:ring-red-300"
               />
@@ -306,7 +294,7 @@ const NewCreateCustomer = () => {
                 </button>
                 <button
                   type="submit"
-                  className="w-[100px] border  inline-flex justify-center items-center text-center rounded-md px-3 py-2 text-white bg-regal-pink focus:ring-red-700 focus:border-red-500"
+                  className="w-[100px] border  inline-flex justify-center items-center text-center rounded-md px-3 py-2 text-white bg-regal-pink focus:ring-red-700 focus:border-red-500 cursor-pointer"
                 >
                   Confirm{" "}
                   {isSubmitting && (

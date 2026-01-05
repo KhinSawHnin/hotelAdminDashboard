@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { useParams } from "react-router-dom";
 import {
@@ -15,6 +15,7 @@ import { jwtDecode } from "jwt-decode";
 export const useStaffDetail = () => {
   const { id } = useParams();
   const dispatch = useDispatch();
+const dropdownRef = useRef(null);
 
   const changePasswordPopup = usePopup();
 
@@ -22,7 +23,7 @@ export const useStaffDetail = () => {
   const authData = JSON.parse(localStorage.getItem("authData") || "{}");
 
 
-
+// console.log("current",currentStaff)
   const [showPassword, setShowPassword] = useState(false);
   const [showNewPassword, setShowNewPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
@@ -46,9 +47,11 @@ export const useStaffDetail = () => {
     formState: { isSubmitting, errors },
   } = useForm();
 
-  useEffect(() => {
+ useEffect(() => {
+  if (id) {
     dispatch(fetchStaffById(id));
-  }, [dispatch, id]);
+  }
+}, [id, dispatch]);
 
   // update toggled state after staff is fetched
   useEffect(() => {
@@ -69,7 +72,7 @@ export const useStaffDetail = () => {
         })
       ).unwrap();
       setToggled(updatedStaffEnable.enabled);
-      await dispatch(fetchStaffById(id));
+      // await dispatch(fetchStaffById(id));
       //  console.log("updatedStaffEnable",updatedStaffEnable)
       toast.success(updatedStaffEnable.message);
     } catch (err) {
@@ -92,13 +95,9 @@ export const useStaffDetail = () => {
       const token = authData.response?.accessToken;
       
       let decoded;
-      try {
+      
         decoded = jwtDecode(token);
-        // console.log("dex", decoded);
-      } catch (error) {
-        console.error("Error:", error);
-        return;
-      }
+      
       const userId = decoded?.id;
       // console.log("userId", userId);
 
@@ -111,11 +110,12 @@ export const useStaffDetail = () => {
       await dispatch(
         updateChangePassword({ passwordData, userId, token })
       ).unwrap();
+      // dispatch(fetchStaffById(userId));
 
       changePasswordPopup.close();
     } catch (error) {
       console.error("Error:", error);
-      toast.error(error.message );
+     
     } finally {
       setIsSending(false);
     }
@@ -141,5 +141,6 @@ export const useStaffDetail = () => {
     showPassword,
     isSending,
     handleChangePassword,
+    dropdownRef
   };
 };

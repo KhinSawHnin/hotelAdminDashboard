@@ -9,7 +9,7 @@ const GuestDetail = () => {
   const { currentGuest, handleStatusChange, isSending } = useGuestDetail();
   const authData = JSON.parse(localStorage.getItem("authData") || "{}");
 
-  // console.log("currentGuest", currentGuest);
+  console.log("currentGuest", currentGuest);
   return (
     <div className="p-6 w-full">
       {/* Header */}
@@ -142,7 +142,7 @@ const GuestDetail = () => {
                 <div className="relative flex-1">
                   <select
                     id="guest-status"
-                    value={currentGuest.status}
+                    value={currentGuest?.status}
                     onChange={(e) =>
                       handleStatusChange(currentGuest.id, e.target.value)
                     }
