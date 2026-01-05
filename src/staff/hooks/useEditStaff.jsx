@@ -86,11 +86,12 @@ export const useEditStaff = () => {
   };
 
   // Fetch staff by ID on mount
-  useEffect(() => {
-    if (id) {
-      dispatch(fetchStaffById(id));
-    }
-  }, [id, dispatch]);
+ useEffect(() => {
+  if (id) {
+    dispatch(fetchStaffById(id));
+  }
+}, [id, dispatch]);
+
 
   const handleUpdateStaff = async (data) => {
     try {

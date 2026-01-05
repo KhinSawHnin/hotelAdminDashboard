@@ -10,26 +10,12 @@ import image from "../../assets/images.png";
 import nrc from "../../assets/Nrc.jpg";
 
 const StaffDetail = () => {
-  const {
+   const {
     currentStaff,
     handleToggleEnable,
     toggled,
-    authData,
-    handleChangePasswordPopup,
-    handleChangePasswordCancel,
-    changePasswordPopup,
-    register,
-    isSubmitting,
-    errors,
-    handleSubmit,
-    handleChangePassword,
-    toggleShowPassword,
-    toggleShowNewPassword,
-    showNewPassword,
-    showConfirmPassword,
-    toggleShowConfirmPassword,
-    showPassword,
   } = useStaffDetail();
+ 
 
   // console.log("currentStaff is", currentStaff);
 
@@ -113,7 +99,7 @@ const StaffDetail = () => {
               <h2 className="text-base   text-red-600 border-l-4 border-red-400 pl-2 mb-4">
                 Staff Properties
               </h2>
-              {authData?.response?.role !== "STAFF" && (
+              {/* {authData?.response?.role !== "STAFF" && (
                 <>
                   <button
                     onClick={() => handleChangePasswordPopup(currentStaff.id)}
@@ -140,7 +126,7 @@ const StaffDetail = () => {
                     />
                   )}
                 </>
-              )}
+              )} */}
             </div>
             <div>
               <div className="space-y-4">

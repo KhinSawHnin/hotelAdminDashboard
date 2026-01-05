@@ -124,8 +124,8 @@ export const fetchGuestById = createAsyncThunk(
       const response = await api.get(`${guestUrl}/detail/${id}`, {
         headers: getAuthHeader(),
       });
-
-      return response.data;
+     
+     return response.data; 
     } catch (error) {
       const message = error.response?.data?.message || error.message;
 
@@ -362,6 +362,7 @@ const guestSlice = createSlice({
       .addCase(fetchGuestById.fulfilled, (state, action) => {
         state.loading = false;
         state.currentGuest = action.payload.response;
+         
       })
       .addCase(fetchGuestById.rejected, (state, action) => {
         state.loading = false;

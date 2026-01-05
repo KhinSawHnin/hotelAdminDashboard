@@ -17,29 +17,21 @@ const UpdateContactPopup = ({
         {/* Modal Box */}
         <div className="bg-white w-[560px] rounded-xl shadow-2xl overflow-hidden animate-fadeIn">
           {/* Header */}
-          <div className="flex justify-between items-center px-4 py-3 border-b">
-            <h1 className="font-semibold text-xl">Add Contacts</h1>
-            <button
-              onClick={handleAddContactsCancel}
-              className="cursor-pointer"
-            >
-              <RxCross2 size={24} className="hover:text-red-500" />
-            </button>
-          </div>
+          
 
           <form onSubmit={handleSubmit(handleUpdateContacts)}>
-            <div className="space-y-4 mt-4">
+            <div className="space-y-4 ">
               {/* HEADER */}
-              <div className="flex items-center justify-end">
-                
+              <div className="flex justify-between items-center px-4 py-3 border-b">
+                <h1 className="font-semibold text-xl">Add Contacts</h1>
 
                 <button
                   type="button"
                   onClick={() => append({ name: "", phone: "", relation: "" })}
                   className="group flex items-center gap-2 px-3 py-1 text-sm font-bold text-[#C39596]"
                 >
-                  <IoMdPersonAdd className="size-6 group-hover:rotate-90" />
-                  Add
+                  <IoMdPersonAdd className="size-6 transition-transform duration-300 group-hover:rotate-360" />
+                 
                 </button>
               </div>
 
@@ -84,7 +76,7 @@ const UpdateContactPopup = ({
                   </div>
                 ))
               ) : (
-                <p className="text-gray-500 text-sm">No contacts available</p>
+                <p className="text-gray-500 text-xl text-center py-4">No contacts available</p>
               )}
               <div className="flex justify-end gap-4 px-5 py-5">
                 <button
@@ -98,7 +90,7 @@ const UpdateContactPopup = ({
                   type="submit"
                   className="px-4 py-2 inline-flex items-center border text-white bg-[var(--color-regal-pink)] focus:ring-red-700 focus:border-red-500 rounded-lg hover:bg-red-700"
                 >
-                  Add Contacts
+                  Update Contacts
                 </button>
               </div>
             </div>

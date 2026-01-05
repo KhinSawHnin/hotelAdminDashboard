@@ -68,6 +68,7 @@ export const deleteStaff = createAsyncThunk(
 export const fetchStaffById = createAsyncThunk(
   "staff/fetchStaffById",
   async (id, { rejectWithValue }) => {
+    //  console.log("Staff ID =>", id);
     try {
       const response = await api.get(`${staffUrl}/detail/${id}`, {
         headers: getAuthHeader(),

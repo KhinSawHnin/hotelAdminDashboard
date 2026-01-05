@@ -349,7 +349,7 @@ const NewCreateStaff = ({ setActiveTab }) => {
               </button>
               <button
                 type="submit"
-                className="w-[100px] border  inline-flex justify-center items-center text-center rounded-md px-3 py-2 text-white bg-[var(--color-regal-pink)] focus:ring-red-700 focus:border-red-500"
+                className="w-[100px] border  inline-flex justify-center items-center text-center rounded-md px-3 py-2 text-white bg-[var(--color-regal-pink)] focus:ring-red-700 focus:border-red-500 cursor-pointer"
               >
                 Confirm
                 {isSubmitting && (

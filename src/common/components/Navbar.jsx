@@ -1,5 +1,5 @@
 // Navbar.jsx
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { FaBars } from "react-icons/fa6";
 import { IoPersonOutline, IoLogOutOutline } from "react-icons/io5";
 import { formatCreatedAt } from "../../utils/date";
@@ -31,7 +31,25 @@ const Navbar = ({ onMenuClick }) => {
     showConfirmPassword,
     toggleShowConfirmPassword,
     showPassword,
+     dropdownRef
   } = useStaffDetail();
+   useEffect(() => {
+  const handleClickOutside = (event) => {
+    if (
+      dropdownRef.current &&
+      !dropdownRef.current.contains(event.target)
+    ) {
+      setShowChangeBtn(false);
+    }
+  };
+
+  document.addEventListener("mousedown", handleClickOutside);
+
+  return () => {
+    document.removeEventListener("mousedown", handleClickOutside);
+  };
+}, []);
+
 
   return (
     <div className="bg-white  top-0 z-30 sticky p-4 border-b border-b-red-700  shadow-lg">
@@ -65,8 +83,7 @@ const Navbar = ({ onMenuClick }) => {
 
           {/* User info */}
           <div className="flex items-center gap-6 text-red-600">
-           
-            <div className="relative ">
+            <div ref={dropdownRef} className="relative ">
               {/* Profile */}
               <div
                 onClick={() => setShowChangeBtn((prev) => !prev)}
@@ -79,7 +96,10 @@ const Navbar = ({ onMenuClick }) => {
               {/* Change Password Button (dropdown) */}
               {showChangeBtn && (
                 <button
-                   onClick={() => handleChangePasswordPopup(authData?.response?.userId)}
+                  onClick={() => {
+                    handleChangePasswordPopup();
+                    setShowChangeBtn(false);
+                  }}
                   className="absolute top-full mt-2 left-1/2 -translate-x-1/2
                  group flex items-center gap-2 px-4 py-2 text-sm font-semibold
                  text-red-600 hover:text-[#C39596] bg-white rounded-lg shadow-md

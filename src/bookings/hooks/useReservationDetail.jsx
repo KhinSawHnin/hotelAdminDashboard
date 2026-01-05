@@ -4,6 +4,7 @@ import { useNavigate, useParams } from "react-router-dom";
 import {
   fetchReservationById,
   updateContactPeople,
+  updateDeposit,
   updateLongStayPrice,
   updateNoGuest,
 } from "../../stores/reservationSlice";
@@ -22,6 +23,7 @@ export const useReservationDetail = () => {
   const updateLongStayPopup = usePopup();
   const updateNoGuestPopup = usePopup();
   const updateAddContactsPopup = usePopup();
+  const updateDepositPopup=usePopup();
   const currentReservation = useSelector(
     (state) => state.reservation?.currentReservation
   );
@@ -41,9 +43,15 @@ export const useReservationDetail = () => {
 
   //  const selectedRoom = watch("roomId");
 
+  // useEffect(() => {
+  //   dispatch(fetchReservationById(id));
+  // }, [dispatch, id]);
+
   useEffect(() => {
-    dispatch(fetchReservationById(id));
-  }, [dispatch, id]);
+    if (id) {
+      dispatch(fetchReservationById(id));
+    }
+  }, [id, dispatch]);
 
   const handleLongStayPopup = () => {
     updateLongStayPopup.open();
@@ -66,6 +74,13 @@ export const useReservationDetail = () => {
     updateAddContactsPopup.close();
   };
 
+   const handleDepositPopup = () => {
+   updateDepositPopup.open()
+  }
+  const handleDepositCancel = () => {
+    updateDepositPopup.close();
+  }
+
   //change price pr night
   const handleLongStayPrice = async (data) => {
     const { reservationId, price } = data;
@@ -79,8 +94,8 @@ export const useReservationDetail = () => {
           price,
         })
       ).unwrap();
-
-      navigate("/dashboard/reservation");
+     await dispatch(fetchReservationById(currentReservation.id));
+      // navigate("/dashboard/reservation");
       updateLongStayPopup.close();
     } catch (error) {
       toast.error(error.message);
@@ -111,7 +126,7 @@ export const useReservationDetail = () => {
   //update people
 
   const handleUpdateContacts = async (data) => {
-    console.log("data is", data);
+    // console.log("data is", data);
 
     try {
       if (!currentReservation?.id) {
@@ -161,6 +176,27 @@ export const useReservationDetail = () => {
     }
   }, [currentReservation, reset]);
 
+//update deposit
+   const handleUpdateDeposit = async (data) => {
+    const { dId, deposit } = data;
+    // console.log("data", data);
+    try {
+      setLoading(true);
+      await dispatch(
+        updateDeposit({
+          id: currentReservation.id,
+          newDepositId: dId,
+          deposit,
+        })
+      ).unwrap();
+
+     await dispatch(fetchReservationById(currentReservation.id));
+      updateDepositPopup.close();
+    } catch (error) {
+      toast.error(error.message);
+    }
+  };
+
   return {
     currentReservation,
     showSelect,
@@ -186,6 +222,10 @@ export const useReservationDetail = () => {
     handleUpdateContacts,
     updateAddContactsPopup,
     handleAddContactsPopup,
-    handleAddContactsCancel
+    handleAddContactsCancel,
+     handleDepositCancel,
+    updateDepositPopup,
+    handleUpdateDeposit,
+     handleDepositPopup
   };
 };
