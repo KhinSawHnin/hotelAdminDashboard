@@ -101,7 +101,7 @@ const ReservationDetail = () => {
   useEffect(() => {
     setSelectedRoom(roomId);
   }, [roomId]);
-  // console.log("RactiveRoomList is:", activeRoomList);
+  // console.log("currentReservation is:", currentReservation);
 
   useEffect(() => {
     if (currentReservation?.roomDetails?.no) {
@@ -182,8 +182,8 @@ const ReservationDetail = () => {
           )}
 
           {/* NORMAL or LONG: Extend Days + Cancel */}
-          {(currentReservation?.stayType === "NORMAL" ||
-            currentReservation?.stayType === "LONG") && (
+        
+          {currentReservation?.stayType === "NORMAL" &&(
             <>
               {/* Extend Days Button */}
               <button

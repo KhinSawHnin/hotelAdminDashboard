@@ -51,7 +51,7 @@ export const createReservation = createAsyncThunk(
       const response = await api.post(`${reservationUrl}`, reservationData, {
         headers: getAuthHeader(),
       });
-      console.log("getAuthHeader", getAuthHeader());
+     
       toast.success(response.data.message);
       return response.data;
     } catch (error) {
@@ -174,7 +174,7 @@ export const fetchReservationById = createAsyncThunk(
 export const updateReservation = createAsyncThunk(
   "reservation/updateReservation",
   async ({ id, reservationData }, { rejectWithValue }) => {
-    console.log("reservationData is ", reservationData);
+    // console.log("reservationData is ", reservationData);
     try {
       const response = await api.put(
         `${reservationUrl}/update/${id}`,
@@ -280,8 +280,7 @@ export const extendDaysReservation = createAsyncThunk(
         day,
         price,
       };
-      // console.log("payload", payload);
-
+    
       const response = await api.post(
         `${reservationUrl}/extend-days/${id}`,
         payload,
@@ -289,8 +288,6 @@ export const extendDaysReservation = createAsyncThunk(
           headers: getAuthHeader(),
         }
       );
-      console.log("response", response.data);
-
       return response.data;
     } catch (error) {
       return rejectWithValue(error.response?.data?.message || error.message);

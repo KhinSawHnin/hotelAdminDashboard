@@ -43,9 +43,15 @@ export const useReservationDetail = () => {
 
   //  const selectedRoom = watch("roomId");
 
+  // useEffect(() => {
+  //   dispatch(fetchReservationById(id));
+  // }, [dispatch, id]);
+
   useEffect(() => {
-    dispatch(fetchReservationById(id));
-  }, [dispatch, id]);
+    if (id) {
+      dispatch(fetchReservationById(id));
+    }
+  }, [id, dispatch]);
 
   const handleLongStayPopup = () => {
     updateLongStayPopup.open();
@@ -120,7 +126,7 @@ export const useReservationDetail = () => {
   //update people
 
   const handleUpdateContacts = async (data) => {
-    console.log("data is", data);
+    // console.log("data is", data);
 
     try {
       if (!currentReservation?.id) {

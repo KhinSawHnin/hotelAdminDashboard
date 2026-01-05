@@ -8,7 +8,7 @@ import {
   extendHoursReservation,
   fetchReservation,
   fetchReservationById,
-  updateDeposit,
+
 } from "../../stores/reservationSlice";
 import { useNavigate, useParams } from "react-router-dom";
 import toast from "react-hot-toast";
@@ -147,57 +147,48 @@ export const useCheckoutRoomChange = () => {
       ).unwrap();
 
       toast.success(response.message);
-       dispatch(fetchReservationVoucherById({  id }));
+      //  dispatch(fetchReservationVoucherById({  id }));
+      await dispatch(fetchReservationVoucherById({ id }));
       extendHourPopup.close();
     } catch (error) {
       toast.error(error.message);
     }
   };
 
-//   const refetchVouchers = () => {
-//   const isPaid = activeStatus === "Paid";
-//   dispatch(
-//     fetchReservationVoucherById({
-//       reservationId: id,
-//       isPaid,
-//       page,
-//       size,
-//     })
-//   );
-// };
+
 
   //extend days create
-  const handleExtendDays = async (data) => {
-    // console.log("User selected days:", data);
+const handleExtendDays = async (data) => {
+  try {
+    const extendDayPayload = {
+      id: currentReservation.id,
+      day: parseInt(data.day),
+      price: parseInt(data.price),
+    };
 
-    try {
-      const response = await dispatch(
-        extendDaysReservation({
-          id,
-          day: data.day,
-          price: parseInt(data.price),
-        })
-      ).unwrap();
+    const response = await dispatch(
+      extendDaysReservation(extendDayPayload)
+    ).unwrap();
 
-      toast.success(response.message);
-        dispatch(fetchReservationVoucherById({  id }));
-      // refetchVouchers();
-      extendDayPopup.close();
-    } catch (error) {
-      toast.error(error.message);
-    }
-  };
+    toast.success(response.message);
+      await dispatch(fetchReservationVoucherById({ id }));
+
+    extendDayPopup.close();
+  } catch (error) {
+    toast.error(error.message || "Something went wrong!");
+  }
+};
 
   //cancel
   const handleCancel = async (rId) => {
-    //  console.log("Cancel id:", rId);
-
+  
     try {
       setIsCancel(true);
       await dispatch(cancelReservation(rId)).unwrap();
       dispatch(fetchReservation({ page: 0, size: 12 }));
-      cancelPopup.close();
-       navigate("/dashboard/reservation");
+      navigate("/dashboard/reservation")
+      // cancelPopup.close();
+       
     } catch (err) {
       console.error("Cancel failed:", err);
     } finally {
