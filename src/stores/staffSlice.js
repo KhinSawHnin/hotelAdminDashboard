@@ -12,7 +12,7 @@ export const fetchStaff = createAsyncThunk(
   async (params = {}, { rejectWithValue }) => {
     try {
        const { page = 0, size = 10 } = params;
-      const response = await api.get(`${staffUrl}/list`, {
+      const response = await axios.get(`${staffUrl}/list`, {
         params: size ? { page, size } : { page },
         headers: getAuthHeader(),
       });
@@ -29,7 +29,7 @@ export const createStaff = createAsyncThunk(
   async (staffData, { rejectWithValue }) => {
  
     try {
-      const response = await api.post(`${staffUrl}/register`, staffData, {
+      const response = await axios.post(`${staffUrl}/register`, staffData, {
         headers: getAuthHeader(),
       });
 
@@ -50,7 +50,7 @@ export const deleteStaff = createAsyncThunk(
   async (id, { rejectWithValue }) => {
     try {
         
-      const response = await api.delete(`${staffUrl}/delete/${id}`, {
+      const response = await axios.delete(`${staffUrl}/delete/${id}`, {
         headers: getAuthHeader(),
       });
       toast.success(response.data.message);
@@ -70,7 +70,7 @@ export const fetchStaffById = createAsyncThunk(
   async (id, { rejectWithValue }) => {
     //  console.log("Staff ID =>", id);
     try {
-      const response = await api.get(`${staffUrl}/detail/${id}`, {
+      const response = await axios.get(`${staffUrl}/detail/${id}`, {
         headers: getAuthHeader(),
       });
       return response.data;
@@ -88,7 +88,7 @@ export const updateStaff = createAsyncThunk(
   "staff/updateStaff",
   async ({ id, staffData }, { rejectWithValue }) => {
     try {
-      const response = await api.put(`${staffUrl}/update/${id}`, staffData, {
+      const response = await axios.put(`${staffUrl}/update/${id}`, staffData, {
         headers: getAuthHeader(),
       });
       toast.success(response.data.message);
@@ -110,7 +110,7 @@ export const updateChangePassword = createAsyncThunk(
     try {
       if (!token) throw new Error("No access token found");
 
-      const response = await api.put(
+      const response = await axios.put(
         `${staffUrl}/change-password/${userId}`, 
         passwordData,
         { headers: { Authorization: `Bearer ${token}` } }
@@ -133,7 +133,7 @@ export const toggleStaffEnabled = createAsyncThunk(
   async ({ id, enabled }, { rejectWithValue }) => {
     try {
       const action = enabled ? "disable" : "enable";
-      const response = await api.patch(
+      const response = await axios.patch(
         `${staffUrl}/${action}/${id}`,
         { enabled: !enabled },
         {
@@ -161,7 +161,7 @@ export const fetchStaffSearch=createAsyncThunk(
     if (size) requestParams.size = size;
       if (query) requestParams.query = query;
 
-      const response = await api.get(query ? `${staffUrl}/search` : `${staffUrl}/list`, {
+      const response = await axios.get(query ? `${staffUrl}/search` : `${staffUrl}/list`, {
         params: requestParams,
         headers: getAuthHeader(),
       });

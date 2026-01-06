@@ -11,7 +11,7 @@ export const fileUpload = createAsyncThunk(
   "fileUpload/fileUpload",
   async ({ data}, { rejectWithValue }) => {
     try {
-      const presignRes =await api.post(`${apiUrl}/s3/put-presigned-url`,{
+      const presignRes =await axios.post(`${apiUrl}/s3/put-presigned-url`,{
         key: data.key,
         contentType: data.contentType,
       },{
@@ -22,7 +22,7 @@ export const fileUpload = createAsyncThunk(
       const presignedUrl = presignRes.data.response;
       //console.log("preding url", presignedUrl)
       //console.log("image type",data.contentType, data.key)
-      const responsePreSign =await api.put(presignedUrl, data.file, {
+      const responsePreSign =await axios.put(presignedUrl, data.file, {
       headers: {
         "Content-Type": data.contentType,
       },
@@ -45,7 +45,7 @@ export const fetchImage = createAsyncThunk(
   "image/fetchImage",
   async ({ id, photo }, { rejectWithValue }) => {
     try {
-      const response = await api.put(`${apiUrl}/users/api/update-photo/${id}`,{}, {
+      const response = await axios.put(`${apiUrl}/users/api/update-photo/${id}`,{}, {
         params: {photo},
         headers:getAuthHeader()
       })
@@ -61,7 +61,7 @@ export const fetchNrc = createAsyncThunk(
   "nrc/fetchNrc",
   async ({ id, nrc }, { rejectWithValue }) => {
     try {
-      const response = await api.put(`${apiUrl}/users/api/update-nrc/${id}`, {}, {
+      const response = await axios.put(`${apiUrl}/users/api/update-nrc/${id}`, {}, {
         params:{nrc},
         headers:getAuthHeader()
       })

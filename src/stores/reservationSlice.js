@@ -15,7 +15,7 @@ export const fetchReservation = createAsyncThunk(
   async (params = {}, { rejectWithValue }) => {
     try {
       const { page = 0, size = 10 } = params;
-      const response = await api.get(`${reservationUrl}/list/current`, {
+      const response = await axios.get(`${reservationUrl}/list/current`, {
         params: size ? { page, size } : { page },
         headers: getAuthHeader(),
       });
@@ -26,13 +26,13 @@ export const fetchReservation = createAsyncThunk(
   }
 );
 
-//fetch record reservation List//all api
+//fetch record reservation List//all axios
 
 export const fetchReservationRecords = createAsyncThunk(
   "reservation/fetchReservationRecords",
   async ({ page = 0, size = 10 }, { rejectWithValue }) => {
     try {
-      const response = await api.get(`${reservationUrl}/list`, {
+      const response = await axios.get(`${reservationUrl}/list`, {
         params: { page, size },
         headers: getAuthHeader(),
       });
@@ -48,7 +48,7 @@ export const createReservation = createAsyncThunk(
   "reservation/createReservation",
   async (reservationData, { rejectWithValue }) => {
     try {
-      const response = await api.post(`${reservationUrl}`, reservationData, {
+      const response = await axios.post(`${reservationUrl}`, reservationData, {
         headers: getAuthHeader(),
       });
      
@@ -68,7 +68,7 @@ export const updateLongStayPrice = createAsyncThunk(
   "reservation/updateLongStayPrice",
   async ({ id, price }, { rejectWithValue }) => {
     try {
-      const response = await api.put(
+      const response = await axios.put(
         `${reservationUrl}/update-long-stay-price/${id}`,
         {},
         {
@@ -90,7 +90,7 @@ export const updateNoGuest = createAsyncThunk(
   "reservation/updateNoGuest",
   async ({ id, guests }, { rejectWithValue }) => {
     try {
-      const response = await api.put(
+      const response = await axios.put(
         `${reservationUrl}/update-guest-number/${id}`,
         {},
         {
@@ -113,7 +113,7 @@ export const updateContactPeople = createAsyncThunk(
   "reservation/updateContactPeople",
   async ({ id, contacts }, { rejectWithValue }) => {
     try {
-      const response = await api.put(
+      const response = await axios.put(
         `${reservationUrl}/update-contacts/${id}`,
         contacts,
         {
@@ -138,7 +138,7 @@ export const deleteReservation = createAsyncThunk(
   "reservation/deleteReservation",
   async (id, { rejectWithValue }) => {
     try {
-      const response = await api.delete(`${reservationUrl}/delete/${id}`, {
+      const response = await axios.delete(`${reservationUrl}/delete/${id}`, {
         headers: getAuthHeader(),
       });
       toast.success(response.data.message);
@@ -157,7 +157,7 @@ export const fetchReservationById = createAsyncThunk(
   "reservation/fetchReservationById",
   async (id, { rejectWithValue }) => {
     try {
-      const response = await api.get(`${reservationUrl}/detail/${id}`, {
+      const response = await axios.get(`${reservationUrl}/detail/${id}`, {
         headers: getAuthHeader(),
       });
       return response.data;
@@ -176,7 +176,7 @@ export const updateReservation = createAsyncThunk(
   async ({ id, reservationData }, { rejectWithValue }) => {
     // console.log("reservationData is ", reservationData);
     try {
-      const response = await api.put(
+      const response = await axios.put(
         `${reservationUrl}/update/${id}`,
         reservationData,
         {
@@ -201,7 +201,7 @@ export const checkoutReservation = createAsyncThunk(
     const checkout = getTodayAtNoon();
 
     try {
-      const response = await api.put(
+      const response = await axios.put(
         `${reservationUrl}/checkout/${id}?checkout=${checkout}`,
         {},
         {
@@ -229,7 +229,7 @@ export const changeRoom = createAsyncThunk(
         extraPrice,
       };
       // console.log("payload is", payload);
-      const response = await api.put(
+      const response = await axios.put(
         `${reservationUrl}/${id}/change-room/${newRoomId}?extraPrice=${extraPrice}`,
         payload,
         {
@@ -255,7 +255,7 @@ export const extendHoursReservation = createAsyncThunk(
         price,
       };
 
-      const response = await api.post(
+      const response = await axios.post(
         `${reservationUrl}/extend-hours/${id}`,
         payload,
         {
@@ -281,7 +281,7 @@ export const extendDaysReservation = createAsyncThunk(
         price,
       };
     
-      const response = await api.post(
+      const response = await axios.post(
         `${reservationUrl}/extend-days/${id}`,
         payload,
         {
@@ -300,7 +300,7 @@ export const cancelReservation = createAsyncThunk(
   "reservation/cancelReservation",
   async (id, { rejectWithValue }) => {
     try {
-      const response = await api.put(
+      const response = await axios.put(
         `${reservationUrl}/cancel/${id}`,
         {},
         {
@@ -326,7 +326,7 @@ export const searchReservation = createAsyncThunk(
       const requestParams = {};
       if (query) requestParams.query = query;
 
-      const response = await api.get(`${reservationUrl}/search`, {
+      const response = await axios.get(`${reservationUrl}/search`, {
         params: requestParams,
         headers: getAuthHeader(),
       });
@@ -351,7 +351,7 @@ export const searchRecordReservation = createAsyncThunk(
       if (status !== undefined) requestParams.status = status;
      
 
-      const response = await api.get(query ?`${reservationUrl}/search` :`${reservationUrl}/list`,
+      const response = await axios.get(query ?`${reservationUrl}/search` :`${reservationUrl}/list`,
          {
         params: requestParams,
         headers: getAuthHeader(),
@@ -371,7 +371,7 @@ export const updateDeposit = createAsyncThunk(
   "reservation/updateDeposit",
   async ({id,deposit }, { rejectWithValue }) => {
     try {
-      const response = await api.put(
+      const response = await axios.put(
         `${reservationUrl}/update-deposit/${id}`,
         {},
         {
