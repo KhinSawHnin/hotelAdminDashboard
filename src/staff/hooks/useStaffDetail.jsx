@@ -1,47 +1,58 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { useParams } from "react-router-dom";
-import { fetchStaff, fetchStaffById, toggleStaffEnabled, updateChangePassword } from "../../stores/staffSlice";
+import {
+  fetchStaff,
+  fetchStaffById,
+  toggleStaffEnabled,
+  updateChangePassword,
+} from "../../stores/staffSlice";
 import toast from "react-hot-toast";
 import { usePopup } from "../../common/hooks/usePopup";
 import { useForm } from "react-hook-form";
+import { jwtDecode } from "jwt-decode";
 
 export const useStaffDetail = () => {
   const { id } = useParams();
   const dispatch = useDispatch();
+const dropdownRef = useRef(null);
 
   const changePasswordPopup = usePopup();
 
   const currentStaff = useSelector((state) => state.staff?.currentStaff);
   const authData = JSON.parse(localStorage.getItem("authData") || "{}");
 
-   const [showPassword, setShowPassword] = useState(false);
-     const [showNewPassword, setShowNewPassword] = useState(false);
-     const [showConfirmPassword, setShowConfirmPassword] = useState(false);
-      const [isSending, setIsSending] = useState(false);
 
-   const toggleShowPassword = () => {
-  setShowPassword((prev) => !prev);
-};
+// console.log("current",currentStaff)
+  const [showPassword, setShowPassword] = useState(false);
+  const [showNewPassword, setShowNewPassword] = useState(false);
+  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
+  const [isSending, setIsSending] = useState(false);
+ 
 
- const toggleShowNewPassword = () => {
-  setShowNewPassword((prev) => !prev);
-};
+  const toggleShowPassword = () => {
+    setShowPassword((prev) => !prev);
+  };
 
- const toggleShowConfirmPassword = () => {
-  setShowConfirmPassword((prev) => !prev);
-};
+  const toggleShowNewPassword = () => {
+    setShowNewPassword((prev) => !prev);
+  };
+
+  const toggleShowConfirmPassword = () => {
+    setShowConfirmPassword((prev) => !prev);
+  };
 
   const {
     register,
     handleSubmit,
     formState: { isSubmitting, errors },
-  
   } = useForm();
 
-  useEffect(() => {
+ useEffect(() => {
+  if (id) {
     dispatch(fetchStaffById(id));
-  }, [dispatch, id]);
+  }
+}, [id, dispatch]);
 
   // update toggled state after staff is fetched
   useEffect(() => {
@@ -62,7 +73,7 @@ export const useStaffDetail = () => {
         })
       ).unwrap();
       setToggled(updatedStaffEnable.enabled);
-      await dispatch(fetchStaffById(id));
+      // await dispatch(fetchStaffById(id));
       //  console.log("updatedStaffEnable",updatedStaffEnable)
       toast.success(updatedStaffEnable.message);
     } catch (err) {
@@ -77,27 +88,39 @@ export const useStaffDetail = () => {
     changePasswordPopup.close();
   };
 
+  //to change password
+
   const handleChangePassword = async (data) => {
-  
-  try {
-    setIsSending(true);
+    try {
+      setIsSending(true);
+      const token = authData.response?.accessToken;
+      
+      let decoded;
+      
+        decoded = jwtDecode(token);
+      
+      const userId = decoded?.id;
+      // console.log("userId", userId);
 
-    await dispatch(
-      updateChangePassword({
-        id,
-        passwordData: data, 
-      })
-    ).unwrap();
+      const passwordData = {
+        oldPassword: data.oldPassword,
+        newPassword: data.newPassword,
+        confirmPassword: data.confirmPassword,
+      };
 
-    await dispatch(fetchStaff({ page: 0, size: 10 })).unwrap();
-    changePasswordPopup.close();
-  } catch (error) {
-    console.error("Error:", error);
-  } finally {
-    setIsSending(false);
-  }
-};
+      await dispatch(
+        updateChangePassword({ passwordData, userId, token })
+      ).unwrap();
+      // dispatch(fetchStaffById(userId));
 
+      changePasswordPopup.close();
+    } catch (error) {
+      console.error("Error:", error);
+     
+    } finally {
+      setIsSending(false);
+    }
+  };
 
   return {
     currentStaff,
@@ -119,6 +142,6 @@ export const useStaffDetail = () => {
     showPassword,
     isSending,
     handleChangePassword,
-    
+    dropdownRef
   };
 };

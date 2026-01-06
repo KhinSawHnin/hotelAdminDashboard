@@ -16,7 +16,7 @@ const ReservationRecordList = () => {
       </div>
 
       <div className="flex justify-between items-start mb-4">
-        <div /> {/* Placeholder for left side */}
+        <div /> 
         <div className="flex flex-col items-end gap-6">
           <div className="relative">
             <input

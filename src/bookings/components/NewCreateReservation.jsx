@@ -391,7 +391,7 @@ const NewCreateReservation = () => {
           </div> */}
     <div className="flex flex-col gap-6">
   {/* Header */}
-  <div className="flex items-center justify- border-b pb-3">
+  <div className="flex items-center justify- border-b pb-3 gap-3">
     <h3 className="font-semibold text-lg text-gray-800">
       Relations
     </h3>
@@ -457,20 +457,19 @@ const NewCreateReservation = () => {
             <button
               type="button"
               onClick={() => navigate("/dashboard/reservation")}
-              className="w-[100px] border rounded-md px-6 py-2 text-[#C39596]"
+              className="w-[100px] border rounded-md px-6 py-2 text-[#C39596] cursor-pointer"
             >
               Cancel
             </button>
-
-            <button
-              type="submit"
-              className="w-[100px] border inline-flex rounded-md px-6 py-2 text-white bg-[#C39596]"
-            >
-              Confirm
-              {isSubmitting && (
-                <FaSpinner className="animate-spin ml-2 size-6" />
-              )}
-            </button>
+                 <button
+                  type="submit"
+                  className="w-[100px] border  inline-flex justify-center items-center text-center rounded-md px-3 py-2 text-white bg-regal-pink focus:ring-red-700 focus:border-red-500 cursor-pointer"
+                >
+                  Confirm{" "}
+                  {isSubmitting && (
+                    <FaSpinner className="animate-spin ml-2  size-6" />
+                  )}
+                </button>
           </div>
         
 

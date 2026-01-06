@@ -8,28 +8,12 @@ import { HiOutlineKey } from "react-icons/hi2";
 import ChangePasswordPopup from "./ChangePasswordPopup";
 import image from "../../assets/images.png";
 import nrc from "../../assets/Nrc.jpg";
+import { useEditStaff } from "../hooks/useEditStaff";
+import { BiX } from "react-icons/bi";
 
 const StaffDetail = () => {
-  const {
-    currentStaff,
-    handleToggleEnable,
-    toggled,
-    authData,
-    handleChangePasswordPopup,
-    handleChangePasswordCancel,
-    changePasswordPopup,
-    register,
-    isSubmitting,
-    errors,
-    handleSubmit,
-    handleChangePassword,
-    toggleShowPassword,
-    toggleShowNewPassword,
-    showNewPassword,
-    showConfirmPassword,
-    toggleShowConfirmPassword,
-    showPassword,
-  } = useStaffDetail();
+  const { currentStaff, handleToggleEnable, toggled } = useStaffDetail();
+  const { preview, nrcPreview, setNrcPreview, setPreview } = useEditStaff();
 
   // console.log("currentStaff is", currentStaff);
 
@@ -55,13 +39,42 @@ const StaffDetail = () => {
             </h2>
             <div>
               <div className="space-y-4">
+              <>
+                  {/* Small image */}
                 <div className="flex justify-start mb-6">
-                  <img
-                    src={currentStaff?.photoUrl || image}
-                    className="w-32 h-20 rounded-md object-cover border"
-                    alt="Guest"
-                  />
-                </div>
+                    <img
+                      src={currentStaff?.photoUrl || image}
+                      className="w-32 h-20 rounded-md object-cover border cursor-pointer"
+                      alt="Staff"
+                      onClick={() => setPreview(true)}
+                    />
+                  </div>
+
+                  {/* Preview Modal */}
+                  {preview && (
+                    <div
+                      className="fixed inset-0  bg-opacity-20 backdrop-blur-sm flex items-center justify-center z-50"
+                      onClick={() => setPreview(false)}
+                    >
+                      <div
+                        className="relative max-w-3xl max-h-[80vh] p-4"
+                        onClick={(e) => e.stopPropagation()} // prevent closing on image click
+                      >
+                        <img
+                          src={currentStaff?.photoUrl || image}
+                          alt="Preview"
+                          className="w-full h-auto rounded-md object-contain shadow-lg"
+                        />
+                        <button
+                          onClick={() => setPreview(false)}
+                          className="absolute top-2 right-2 text-white text-xl font-bold bg-red-500 rounded-full w-8 h-8 flex items-center justify-center"
+                        >
+                          <BiX className="size-5" />
+                        </button>
+                      </div>
+                    </div>
+                  )}
+                </>
                 <div className="flex justify-between py-2">
                   <span className="text-gray-700 font-medium ">Name</span>
                   <span className="text-black text-lg ">
@@ -113,7 +126,7 @@ const StaffDetail = () => {
               <h2 className="text-base   text-red-600 border-l-4 border-red-400 pl-2 mb-4">
                 Staff Properties
               </h2>
-              {authData?.response?.role !== "STAFF" && (
+              {/* {authData?.response?.role !== "STAFF" && (
                 <>
                   <button
                     onClick={() => handleChangePasswordPopup(currentStaff.id)}
@@ -140,17 +153,47 @@ const StaffDetail = () => {
                     />
                   )}
                 </>
-              )}
+              )} */}
             </div>
             <div>
               <div className="space-y-4">
-                <div className="flex items-center gap-4 mb-9">
-                  <img
-                    src={currentStaff?.nrcUrl || nrc}
-                    className="h-16 rounded-md border shadow-sm object-contain bg-gray-50"
-                    alt="Staff"
-                  />
-                </div>
+             
+                   <>
+                  {/* Small image */}
+                <div className="flex items-center gap-4 mb-6">
+                    <img
+                     src={currentStaff?.nrcUrl || nrc}
+                      className="w-32 h-20 rounded-md object-cover border cursor-pointer"
+                      alt="Staff"
+                      onClick={() =>  setNrcPreview(true)}
+                    />
+                  </div>
+
+                  {/* Preview Modal */}
+                  {nrcPreview && (
+                    <div
+                      className="fixed inset-0  bg-opacity-20 backdrop-blur-sm flex items-center justify-center z-50"
+                      onClick={() =>  setNrcPreview(false)}
+                    >
+                      <div
+                        className="relative max-w-3xl max-h-[80vh] p-4"
+                        onClick={(e) => e.stopPropagation()} 
+                      >
+                        <img
+                         src={currentStaff?.nrcUrl || nrc}
+                          alt="Preview"
+                          className="w-full h-auto rounded-md object-contain shadow-lg"
+                        />
+                        <button
+                          onClick={() =>  setNrcPreview(false)}
+                          className="absolute top-2 right-2 text-white text-xl font-bold bg-red-500 rounded-full w-8 h-8 flex items-center justify-center"
+                        >
+                          <BiX className="size-5" />
+                        </button>
+                      </div>
+                    </div>
+                  )}
+                </>
                 <div className="flex justify-between py-2 ">
                   <span className="text-gray-700 font-medium ">
                     Date Of Birth

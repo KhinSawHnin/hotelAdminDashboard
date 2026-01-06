@@ -4,12 +4,14 @@ import { Link } from "react-router-dom";
 import { MdKeyboardDoubleArrowRight } from "react-icons/md";
 import image from "../../assets/images.png";
 import nrc from "../../assets/Nrc.jpg";
+import { useEditGuest } from "../hooks/useEditGuest";
+import { BiX } from "react-icons/bi";
 
 const GuestDetail = () => {
   const { currentGuest, handleStatusChange, isSending } = useGuestDetail();
   const authData = JSON.parse(localStorage.getItem("authData") || "{}");
 
-  // console.log("currentGuest", currentGuest);
+  const { preview, setNrcPreview, setPreview, nrcPreview } = useEditGuest();
   return (
     <div className="p-6 w-full">
       {/* Header */}
@@ -34,13 +36,49 @@ const GuestDetail = () => {
             </h2>
 
             <div className="space-y-4">
-              <div className="flex justify-start mb-6">
+              {/* <div className="flex justify-start mb-6">
                 <img
                   src={currentGuest?.photoUrl || image}
                   className="w-32 h-20 rounded-md object-cover border"
                   alt="Guest"
                 />
-              </div>
+              </div> */}
+              <>
+                {/* Small image */}
+                <div className="flex justify-start mb-6">
+                  <img
+                    src={currentGuest?.photoUrl || image}
+                    className="w-32 h-20 rounded-md object-cover border cursor-pointer"
+                    alt="Guest"
+                    onClick={() => setPreview(true)}
+                  />
+                </div>
+
+                {/* Preview Modal */}
+                {preview && (
+                  <div
+                    className="fixed inset-0  bg-opacity-20 backdrop-blur-sm flex items-center justify-center z-50"
+                    onClick={() => setPreview(false)}
+                  >
+                    <div
+                      className="relative max-w-3xl max-h-[80vh] p-4"
+                      onClick={(e) => e.stopPropagation()} // prevent closing on image click
+                    >
+                      <img
+                        src={currentGuest?.photoUrl || image}
+                        alt="Preview"
+                        className="w-full h-auto rounded-md object-contain shadow-lg"
+                      />
+                      <button
+                        onClick={() => setPreview(false)}
+                        className="absolute top-2 right-2 text-white text-xl font-bold bg-red-500 rounded-full w-8 h-8 flex items-center justify-center"
+                      >
+                        <BiX className="size-5" />
+                      </button>
+                    </div>
+                  </div>
+                )}
+              </>
 
               {[
                 { label: "Name", value: currentGuest?.name || "None" },
@@ -92,13 +130,42 @@ const GuestDetail = () => {
             </h2>
 
             <div className="space-y-4">
-              <div className="flex items-center gap-4 mb-9">
-                <img
-                  src={currentGuest?.nrcUrl || nrc}
-                  className="h-16 rounded-md border shadow-sm object-contain bg-gray-50"
-                  alt="Staff"
-                />
-              </div>
+              <>
+                {/* Small image */}
+                <div className="flex items-center gap-4 mb-6">
+                  <img
+                    src={currentGuest?.nrcUrl || nrc}
+                    className="w-32 h-20 rounded-md object-cover border cursor-pointer"
+                    alt="Staff"
+                    onClick={() => setNrcPreview(true)}
+                  />
+                </div>
+
+                {/* Preview Modal */}
+                {nrcPreview && (
+                  <div
+                    className="fixed inset-0  bg-opacity-20 backdrop-blur-sm flex items-center justify-center z-50"
+                    onClick={() => setNrcPreview(false)}
+                  >
+                    <div
+                      className="relative max-w-3xl max-h-[80vh] p-4"
+                      onClick={(e) => e.stopPropagation()}
+                    >
+                      <img
+                        src={currentGuest?.nrcUrl || nrc}
+                        alt="Preview"
+                        className="w-full h-auto rounded-md object-contain shadow-lg"
+                      />
+                      <button
+                        onClick={() => setNrcPreview(false)}
+                        className="absolute top-2 right-2 text-white text-xl font-bold bg-red-500 rounded-full w-8 h-8 flex items-center justify-center"
+                      >
+                        <BiX className="size-5" />
+                      </button>
+                    </div>
+                  </div>
+                )}
+              </>
 
               {[
                 {
@@ -142,7 +209,7 @@ const GuestDetail = () => {
                 <div className="relative flex-1">
                   <select
                     id="guest-status"
-                    value={currentGuest.status}
+                    value={currentGuest?.status}
                     onChange={(e) =>
                       handleStatusChange(currentGuest.id, e.target.value)
                     }

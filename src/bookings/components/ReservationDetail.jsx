@@ -3,6 +3,7 @@ import { useReservationDetail } from "../hooks/useReservationDetail";
 import { Link } from "react-router-dom";
 import {
   MdKeyboardDoubleArrowRight,
+  MdOutlineCurrencyExchange,
   MdOutlinePriceChange,
 } from "react-icons/md";
 import { formatCreatedAt } from "../../utils/date";
@@ -25,10 +26,12 @@ import CancelReservationPopup from "./CancelReservationPopup";
 import ChangeRoomPopup from "./ChangeRoomPopup";
 
 import { IoPeopleCircle } from "react-icons/io5";
-import { IoIosRemoveCircleOutline, IoMdPersonAdd } from "react-icons/io";
+import { IoMdPersonAdd } from "react-icons/io";
 import UpdateLongStayPricePopup from "./UpdateLongStayPricePopup";
 import UpdateNoGuestPopup from "./UpdateNoGuestPopup";
 import UpdateContactPopup from "./UpdateContactPopup";
+import { GiCardExchange } from "react-icons/gi";
+import UpdateDepositPopup from "./UpdateDepositPopup";
 
 const ReservationDetail = () => {
   const {
@@ -51,10 +54,14 @@ const ReservationDetail = () => {
     remove,
     register,
     handleSubmit,
-    handleUpdateContacts ,
+    handleUpdateContacts,
     updateAddContactsPopup,
     handleAddContactsPopup,
-    handleAddContactsCancel
+    handleAddContactsCancel,
+    handleDepositCancel,
+    updateDepositPopup,
+    handleUpdateDeposit,
+   handleDepositPopup
   } = useReservationDetail();
 
   const {
@@ -94,7 +101,7 @@ const ReservationDetail = () => {
   useEffect(() => {
     setSelectedRoom(roomId);
   }, [roomId]);
-  // console.log("RactiveRoomList is:", activeRoomList);
+  // console.log("currentReservation is:", currentReservation);
 
   useEffect(() => {
     if (currentReservation?.roomDetails?.no) {
@@ -175,8 +182,8 @@ const ReservationDetail = () => {
           )}
 
           {/* NORMAL or LONG: Extend Days + Cancel */}
-          {(currentReservation?.stayType === "NORMAL" ||
-            currentReservation?.stayType === "LONG") && (
+        
+          {currentReservation?.stayType === "NORMAL" &&(
             <>
               {/* Extend Days Button */}
               <button
@@ -347,9 +354,7 @@ const ReservationDetail = () => {
               })}
             </div>
 
-  
-
-        <div className="space-y-2 mt-4">
+            <div className="space-y-2 mt-4">
               <div className="flex items-center gap-2">
                 <h2 className="text-base  text-red-600 border-l-4 border-red-400 pl-2 mb-4">
                   Contacts
@@ -357,7 +362,9 @@ const ReservationDetail = () => {
                 <>
                   <button
                     type="button"
-                    onClick={() => handleAddContactsPopup(currentReservation.id)}
+                    onClick={() =>
+                      handleAddContactsPopup(currentReservation.id)
+                    }
                     className="group flex items-center gap-2 px-3 py-1 mb-4 text-sm font-bold text-red-600  hover:text-[#C39596] rounded-lg transition-all duration-200 ease-in-out cursor-pointer"
                   >
                     <IoMdPersonAdd className="size-6 transition-transform duration-300 group-hover:rotate-360" />
@@ -372,10 +379,8 @@ const ReservationDetail = () => {
                       register={register}
                       handleSubmit={handleSubmit}
                       fields={fields}
-                       append={append}
+                      append={append}
                       remove={remove}
-   
-
                     />
                   )}
                 </>
@@ -391,22 +396,22 @@ const ReservationDetail = () => {
                       <p className="text-gray-700 font-medium ">
                         {contact.name}
                       </p>
-
-                      <p className="text-gray-600  text-sm">{contact.phone}</p>
-                      <p className="text-gray-700 font-medium ">
+                      <p className="text-gray-500 font-medium ">
                         {contact.relation}
+                      </p>
+                      <p className="text-black font-bold text-sm">
+                        {contact.phone}
                       </p>
                     </div>
                   </div>
                 ))
               ) : (
-                <p className="text-gray-500 text-sm ">No contacts available</p>
+                <p className="text-gray-500 text-xl text-center py-4 ">
+                  No contacts available
+                </p>
               )}
             </div>
           </div>
-
-
-         
 
           {/* Right Column */}
           <div className="w-1/2 px-6">
@@ -422,7 +427,7 @@ const ReservationDetail = () => {
                     className="group flex items-center gap-2 px-4 py-2 text-sm font-bold text-red-600  hover:text-[#C39596]
                          rounded-lg transition-all duration-200 ease-in-out   cursor-pointer"
                   >
-                    <HiOutlineArrowsRightLeft className="w-5 h-5 transition-transform duration-300 group-hover:rotate-180" />
+                    <GiCardExchange className="w-5 h-5 transition-transform duration-300 group-hover:rotate-180" />
                     Change Room
                   </button>
                   {changeRoomPopup.isOpen &&
@@ -498,10 +503,11 @@ const ReservationDetail = () => {
                     hasButton: true,
                   },
                   {
-                    label: "Deposit Amount",
-                    value: currentReservation?.deposit|| 0,
+                    label: "Deposit ",
+                    value: currentReservation?.deposit || 0,
                     highlight: true,
                     color: "text-[#C39596]",
+                    hasDepositButton: true,
                   },
                   {
                     label: "Total Price",
@@ -564,6 +570,29 @@ const ReservationDetail = () => {
                                   handleLongStayCancel={handleLongStayCancel}
                                   handleLongStayPrice={handleLongStayPrice}
                                   currentReservation={currentReservation}
+                                />
+                              )}
+                            </>
+                            <>
+                              {item.hasDepositButton && (
+                                <button
+                                  type="button"
+                                  onClick={() => handleDepositPopup(currentReservation.id)}
+                                  className="group flex items-center gap-2 px-3 py-1
+                                      text-sm font-bold text-[#C39596]
+                                   hover:text-red-600 rounded-lg
+                                    transition-all duration-200 ease-in-out cursor-pointer"
+                                >
+                                  <MdOutlineCurrencyExchange className="size-6 transition-transform duration-300 group-hover:rotate-360" />
+                                </button>
+                              )}
+
+                              {updateDepositPopup.isOpen && (
+                                <UpdateDepositPopup
+                                    handleDepositCancel={handleDepositCancel}
+                                currentReservation={currentReservation}
+                               handleUpdateDeposit={handleUpdateDeposit}
+
                                 />
                               )}
                             </>

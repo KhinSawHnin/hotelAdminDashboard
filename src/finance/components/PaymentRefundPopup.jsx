@@ -3,8 +3,8 @@ import { RxCross2 } from "react-icons/rx";
 import { useForm } from 'react-hook-form';
 import { useDispatch } from 'react-redux';
 import { useParams } from 'react-router-dom';
-import { storePaymentRefund } from '../../stores/financeSlice';
-import { fetchReservationById } from '../../stores/reservationSlice';
+import { fetchPaymentListById,  storePaymentRefund } from '../../stores/financeSlice';
+
 const PaymentRefundPopup = ({ payment, onClose ,id}) => {
   const {
       register,
@@ -19,18 +19,19 @@ const PaymentRefundPopup = ({ payment, onClose ,id}) => {
     amount: parseInt(data.amount), 
   };
 
-      console.log("data",data)
+      // console.log("data",data)
       try{
           await dispatch(storePaymentRefund({id,data:payload})).unwrap();
         onClose();
-          await dispatch(fetchReservationById({id:reservationId})).unwrap();
+          // await dispatch(fetchReservationById({id:reservationId})).unwrap();
+         await  dispatch(fetchPaymentListById({reservationId }));
       }catch(err){
           console.log(err)
       }
   
     };
 
-    console.log("payment",payment)
+    // console.log("payment",payment)
   return (
       <div className="fixed inset-0  flex items-center justify-center bg-black/50 z-50">
           {/* Modal Box */}

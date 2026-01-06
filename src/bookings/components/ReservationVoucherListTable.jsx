@@ -24,8 +24,6 @@ const ReservationVoucherListTable = () => {
     handleCheckboxChange,
     activeStatus,
     setActiveStatus,
-    showPaymentModal,
-    setShowPaymentModal,
     handlePaymentClick,
     selectedVouchers,
     loadingPayment,
@@ -39,8 +37,12 @@ const ReservationVoucherListTable = () => {
     handleAddVoucherCancel,
     handelAddVoucher,
     addVoucherPopup,
-   
+    paymentPopup,
+    handleCreatePayment 
+    
   } = useReservationVoucherList(currentReservation);
+
+
 
   // console.log("financeData",financeData)
 
@@ -57,8 +59,8 @@ const ReservationVoucherListTable = () => {
   //  before the return
  
 
-  console.log("Active Status:", activeStatus);
-  console.log("financeData:", financeData);
+  // console.log("Active Status:", activeStatus);
+  // console.log("financeData:", financeData);
   // console.log("Normalized vouchers:", vouchers);
 
   return (
@@ -150,12 +152,13 @@ const ReservationVoucherListTable = () => {
         </div>
 
         {/* voucher popup */}
-        {showPaymentModal && (
+        {paymentPopup.isOpen && (
           <PaymentCreateVoucher
             selectedIds={selectedIds}
             selectedVouchers={selectedVouchers}
             loadingPayment={loadingPayment}
-            setShowPaymentModal={setShowPaymentModal}
+            paymentPopup={paymentPopup}
+            handleCreatePayment ={handleCreatePayment }
           />
         )}
 
@@ -179,7 +182,7 @@ const ReservationVoucherListTable = () => {
                   </th>
                  
                    <th className="p-3">
-                    {activeStatus === "Paid" ? "Payment ID" : "No."}
+                    {activeStatus === "Paid" ? "Payment ID" : ""}
                   </th>
                   <th className="p-3">
                     {activeStatus === "Paid" ? "Payment Method" : "Voucher No."}

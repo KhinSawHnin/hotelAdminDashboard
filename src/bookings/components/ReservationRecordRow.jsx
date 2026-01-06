@@ -27,7 +27,7 @@ const ReservationRecordRow = ({ reservationRecord, no }) => {
           : "None"}
       </td>
       <td className="p-4 ">{reservationRecord.roomNo || "None"}</td>
-      <td className="p-4 ">{reservationRecord.daysOfStay || "None"}</td>
+      <td className="p-4 ">{reservationRecord.daysOfStay || 0}</td>
       <td className="p-4 font-semibold">
         <FaRegCircle
           className={`size-4 rounded-full text-cyan-50 ${
