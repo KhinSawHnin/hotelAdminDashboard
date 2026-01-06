@@ -7,14 +7,14 @@ export const useResponsive=()=>{
 
   const phoneToggleMenu = () => {
    setSidebarOpen((prev) => !prev);
-   console.log("Sidebar closed");
+  //  console.log("Sidebar closed");
   };
   const openMenuIcon=()=>{
     setSidebarOpen(true);
   }
   const closeMenuIcon = () => {
     setSidebarOpen(false);
-      console.log("Sidebar closed");
+      // console.log("Sidebar closed");
   };
 
   return{

@@ -13,7 +13,7 @@ const BalanceSheet = () => {
   
   const totalPages = totalItems / size;
   const [page, setPage] = useState(0);
-  console.log("balance sheet", balanceSheet);
+  // console.log("balance sheet", balanceSheet);
   return (
     <div className="p-8 py-5">
       <div className="flex  justify-between py-5">

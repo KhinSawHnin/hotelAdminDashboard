@@ -269,7 +269,12 @@ const StaffEdit = () => {
                       placeholderText="Select Date"
                       selected={field.value}
                       onChange={(date) => field.onChange(date)}
+                      showMonthDropdown
+                      showYearDropdown
+                       dropdownMode="select"
                       dateFormat="MM/dd/yyyy"
+                      yearDropdownItemNumber={100}
+                      scrollableYearDropdown
                       className="w-[200px] lg:w-[200px]  md:w-[250px] xl:w-[250px]  border rounded-lg p-2 shadow-sm focus:ring-2 focus:ring-red-300"
                     />
                   )}
@@ -351,7 +356,12 @@ const StaffEdit = () => {
                       placeholderText="Select Date"
                       selected={field.value}
                       onChange={(date) => field.onChange(date)}
+                      showMonthDropdown
+                      showYearDropdown
+                       dropdownMode="select"
                       dateFormat="MM/dd/yyyy"
+                      yearDropdownItemNumber={100}
+                      scrollableYearDropdown
                       className="w-[200px] lg:w-[200px]  md:w-[250px] xl:w-[250px]  border rounded-lg p-2 shadow-sm focus:ring-2 focus:ring-red-300"
                     />
                   )}

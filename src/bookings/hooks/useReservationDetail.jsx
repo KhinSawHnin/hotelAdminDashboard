@@ -105,7 +105,7 @@ export const useReservationDetail = () => {
   //change no guest
   const handleNoGuestChange = async (data) => {
     const { guestId, guests } = data;
-    console.log("data", data);
+    // console.log("data", data);
     try {
       setLoading(true);
       await dispatch(

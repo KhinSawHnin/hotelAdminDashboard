@@ -13,7 +13,7 @@ const ExpenseUpdate = () => {
      expenseType,
      currentExpense,
     }=useExpenseUpdate();
-    console.log("current expense",currentExpense)
+    // console.log("current expense",currentExpense)
   return (
     <div className=" py-10 px-5">
       <div className="flex items-center gap-2 font-semibold text-gray-600 text-xl "><Link to="/dashboard/balance_expenses" className='underline'>

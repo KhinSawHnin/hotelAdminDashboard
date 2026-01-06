@@ -8,7 +8,7 @@ import { storeRefund } from "../../stores/financeSlice";
 import { fetchExpense } from "../../stores/expenseSlice";
 import { fetchReservationById } from "../../stores/reservationSlice";
 const RefundPopup = ({ setOpen, deposit,depositId }) => {
-    console.log("deposit",deposit)
+    // console.log("deposit",deposit)
   const {
     register,
     handleSubmit,

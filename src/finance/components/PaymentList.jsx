@@ -12,7 +12,7 @@ const PaymentList = () => {
     page,
     setPage,
     size } = usePaymentList();
-  console.log("payment list",paymentList)
+  // console.log("payment list",paymentList)
   return (
     <div className='px-8'>
      <h2 className=" text-xl font-semibold  text-[#C51114BD]  py-5">Income List</h2>

@@ -14,12 +14,13 @@ export const useEditStaff = () => {
   const dispatch = useDispatch();
   const { id } = useParams();
   const [preview, setPreview] = useState(null);
+ 
   const [nrcPreview, setNrcPreview] = useState(null);
   const navigate = useNavigate();
   const [selectedImage, setSelectedImage] = useState(null);
   const [nrc, setNrc] = useState(null);
   const [isSending, setIsSending] = useState(false);
-
+  
   const currentStaff = useSelector((state) => state.staff.currentStaff);
 
   const {
@@ -50,6 +51,7 @@ export const useEditStaff = () => {
       // Optional: Preview existing logo
       if (currentStaff.photoUrl) {
         setPreview(currentStaff.photoUrl);
+        
       }
       if (currentStaff.nrcUrl) {
         setNrcPreview(currentStaff.nrcUrl);
@@ -98,8 +100,14 @@ export const useEditStaff = () => {
       setIsSending(true);
       const staffPayload = {
         ...data,
-        birthDate: new Date(data.birthDate).toISOString().split("T")[0],
-        joinDate: new Date(data.joinDate).toISOString().split("T")[0],
+           birthDate: data.birthDate
+        ? new Date(data.birthDate).toISOString().split("T")[0]
+        : null,
+      joinDate: data.joinDate
+        ? new Date(data.joinDate).toISOString().split("T")[0]
+        : null,
+   
+   
       };
       await dispatch(updateStaff({ id, staffData: staffPayload })).unwrap();
       if (selectedImage) {
@@ -109,7 +117,7 @@ export const useEditStaff = () => {
           file: selectedImage,
         };
         const resImg = await dispatch(fileUpload({ data: fileData })).unwrap();
-        console.log("response image", resImg);
+        // console.log("response image", resImg);
         await dispatch(fetchImage({ id, photo: resImg.photo })).unwrap();
       }
       if (nrc) {
@@ -119,7 +127,7 @@ export const useEditStaff = () => {
           file: nrc,
         };
         const resNrc = await dispatch(fileUpload({ data: nrcData })).unwrap();
-        console.log("nrc", resNrc);
+        // console.log("nrc", resNrc);
         await dispatch(fetchNrc({ id, nrc: resNrc.photo })).unwrap();
       }
       await dispatch(fetchStaff({ page: 0, size: 10 })).unwrap();

@@ -18,7 +18,7 @@ const useExpense = (onSuccess) => {
   const totalItems =useSelector((state)=>state.expense.totalItems);
    const deletePopup=usePopup();
   const {register,handleSubmit,formState:{errors,isSubmitting}}=useForm();
-  console.log("total pages expense",totalPages)
+  // console.log("total pages expense",totalPages)
   useEffect(() => {
     dispatch(fetchExpense({page:page,size: 10 }));
   },[dispatch,page,size])
