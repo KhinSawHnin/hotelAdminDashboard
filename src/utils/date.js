@@ -30,25 +30,39 @@ export function getTodayAtNoon() {
 //   return d;
 // }
 
-export function getDateTime(dateString) {
-    const date = new Date(dateString);
+// export function getDateTime(dateString) {
+//     const date = new Date(dateString);
   
-    const day = String(date.getDate()).padStart(2, '0');
-    const month = String(date.getMonth() + 1).padStart(2, '0');
-    const year = String(date.getFullYear()).slice();
+//     const day = String(date.getDate()).padStart(2, '0');
+//     const month = String(date.getMonth() + 1).padStart(2, '0');
+//     const year = String(date.getFullYear()).slice();
 
-    const hours = String(date.getHours()).padStart(2, "0");
-    const minutes = String(date.getMinutes()).padStart(2, "0");
+//     const hours = String(date.getHours()).padStart(2, "0");
+//     const minutes = String(date.getMinutes()).padStart(2, "0");
   
-    // let hours = date.getHours();
-    // const minutes = String(date.getMinutes()).padStart(2, '0');
-    // const ampm = hours >= 12 ? ' PM' : ' AM';
+//     // let hours = date.getHours();
+//     // const minutes = String(date.getMinutes()).padStart(2, '0');
+//     // const ampm = hours >= 12 ? ' PM' : ' AM';
   
-    // hours = hours % 12 || 12;
+//     // hours = hours % 12 || 12;
   
-      return `${year}-${month}-${day}T${hours}:${minutes}:00`;
-  }
-  
+//       return `${year}-${month}-${day}T${hours}:${minutes}:00`;
+//   }
+  export function getDateTime(dateString) {
+  const date = new Date(dateString);
+
+//   console.log("date",dateString);
+// console.log("date string",new Date(dateString).toString());
+// console.log("date is",new Date(dateString).toISOString());
+  const yyyy = date.getFullYear();
+  const mm = String(date.getMonth() + 1).padStart(2, "0");
+  const dd = String(date.getDate()).padStart(2, "0");
+  const hh = String(date.getHours()).padStart(2, "0");
+  const min = String(date.getMinutes()).padStart(2, "0");
+
+  return `${yyyy}-${mm}-${dd}T${hh}:${min}:00`;
+}
+
 
   export const formatDateTime12Hour = (isoString) => {
   const date = new Date(isoString);

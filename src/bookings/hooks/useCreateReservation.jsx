@@ -166,10 +166,9 @@ export const useCreateReservation = (onSuccess) => {
 
  const handleNewReservation = async (data) => {
   try {
-   
-    const checkIn = data.checkInDateTime ? getDateTime(data.checkInDateTime): null;
-    const checkOut = data.checkOutDateTime ? getDateTime(data.checkOutDateTime) : null;
-
+ 
+    const checkIn = data.checkInDateTime ? new Date(data.checkInDateTime).toISOString().split("T")[0]: null;
+    const checkOut = data.checkOutDateTime ? new Date(data.checkOutDateTime ).toISOString().split("T")[0] : null;
     const daysOfStay = checkOut && checkIn ? Math.ceil((checkOut - checkIn) / (1000 * 60 * 60 * 24)) : 1;
 
 
