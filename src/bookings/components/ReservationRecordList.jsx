@@ -1,10 +1,15 @@
 import { FaSearch } from "react-icons/fa";
-import { useReservationList } from "../hooks/useReservationList";
 import { BiX } from "react-icons/bi";
+import { useReservationRecord } from "../hooks/useReservationRecord";
 
 const ReservationRecordList = () => {
-  const { handleInputChange, clearSearchInput, params, searchRef } =
-    useReservationList();
+  const {
+    searchRef,
+    handleInputChange,
+    params,
+    clearSearchInput
+  } =useReservationRecord();
+
 
   return (
     <div className="flex justify-between items-start mt-6 px-5 py-6 w-full">
