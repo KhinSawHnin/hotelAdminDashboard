@@ -61,7 +61,7 @@ const ReservationDetail = () => {
     handleDepositCancel,
     updateDepositPopup,
     handleUpdateDeposit,
-   handleDepositPopup
+    handleDepositPopup,
   } = useReservationDetail();
 
   const {
@@ -182,8 +182,8 @@ const ReservationDetail = () => {
           )}
 
           {/* NORMAL or LONG: Extend Days + Cancel */}
-        
-          {currentReservation?.stayType === "NORMAL" &&(
+
+          {currentReservation?.stayType === "NORMAL" && (
             <>
               {/* Extend Days Button */}
               <button
@@ -419,7 +419,7 @@ const ReservationDetail = () => {
               <h2 className="text-base  text-red-600 border-l-4 border-red-400 pl-2 mb-4">
                 Room and Guest Properties
               </h2>
-              {authData?.response?.role !== "STAFF" && !hideActionButtons && (
+              {authData?.response?.role !== "STAFF" && !hideActionButtons &&   (currentReservation?.stayType === "NORMAL" || currentReservation?.stayType === "LONG") && (
                 <>
                   {" "}
                   <button
@@ -577,11 +577,11 @@ const ReservationDetail = () => {
                               {item.hasDepositButton && (
                                 <button
                                   type="button"
-                                  onClick={() => handleDepositPopup(currentReservation.id)}
-                                  className="group flex items-center gap-2 px-3 py-1
-                                      text-sm font-bold text-[#C39596]
-                                   hover:text-red-600 rounded-lg
-                                    transition-all duration-200 ease-in-out cursor-pointer"
+                                  onClick={() =>
+                                    handleDepositPopup(currentReservation.id)
+                                  }
+                                   className="group flex items-center gap-2 px-4 py-2 text-sm font-bold text-red-600  hover:text-[#C39596]
+                               rounded-lg transition-all duration-200 ease-in-out   cursor-pointer"
                                 >
                                   <MdOutlineCurrencyExchange className="size-6 transition-transform duration-300 group-hover:rotate-360" />
                                 </button>
@@ -589,10 +589,9 @@ const ReservationDetail = () => {
 
                               {updateDepositPopup.isOpen && (
                                 <UpdateDepositPopup
-                                    handleDepositCancel={handleDepositCancel}
-                                currentReservation={currentReservation}
-                               handleUpdateDeposit={handleUpdateDeposit}
-
+                                  handleDepositCancel={handleDepositCancel}
+                                  currentReservation={currentReservation}
+                                  handleUpdateDeposit={handleUpdateDeposit}
                                 />
                               )}
                             </>
