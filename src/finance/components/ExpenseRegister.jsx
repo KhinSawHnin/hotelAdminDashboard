@@ -123,7 +123,7 @@ const ExpenseRegister = ({ setActiveTab }) => {
               </button>
               <button
                 type="submit"
-                className="bg-[#C39596] items-center text-white border px-5 py-1 rounded-lg inline-flex"
+                className="bg-regal-pink items-center text-white border px-5 py-1 rounded-lg inline-flex"
               >
                 Save
                 {isSubmitting && (

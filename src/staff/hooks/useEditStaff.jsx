@@ -144,6 +144,8 @@ export const useEditStaff = () => {
     navigate,
     preview,
     nrcPreview,
+    setNrcPreview,
+    setPreview,
     handleLogoChange,
     handleNRCChange,
   };

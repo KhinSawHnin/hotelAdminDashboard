@@ -26,7 +26,7 @@ const GuestEdit = () => {
     handleNRCChange,
   } = useEditGuest();
 
-  console.log("currentGuest",currentGuest)
+  // console.log("currentGuest",currentGuest)
 
   return (
     <div className="p-4 sm:p-4 md:p-6 lg:p-6 xl:p-6 mt-6 w-full flex flex-col md:mt-3  ">
