@@ -338,6 +338,33 @@ export const searchReservation = createAsyncThunk(
 );
 
 
+// Search reservation Record
+
+export const searchRecordReservation = createAsyncThunk(
+  "reservation/searchRecordReservation",
+  async (params = {}, { rejectWithValue }) => {
+    try {
+      const { page = 0, size, query, status = false } = params;
+       const requestParams = { page };
+      if (size) requestParams.size = size;
+      if (query) requestParams.query = query;
+      if (status !== undefined) requestParams.status = status;
+     
+
+      const response = await api.get(query ?`${reservationUrl}/search` :`${reservationUrl}/list`,
+         {
+        params: requestParams,
+        headers: getAuthHeader(),
+      });
+      return response.data;
+    } catch (error) {
+      return rejectWithValue(error.response.data);
+    }
+  }
+);
+
+
+
 //update change Deposit
 
 export const updateDeposit = createAsyncThunk(
@@ -621,6 +648,23 @@ const reservationSlice = createSlice({
       })
 
       .addCase(searchReservation.rejected, (state, action) => {
+        state.loading = false;
+        state.error = action.payload;
+      })
+
+          //search Record Reservation
+      .addCase(searchRecordReservation.pending, (state) => {
+        state.loading = true;
+        state.error = null;
+      })
+      .addCase(searchRecordReservation.fulfilled, (state, action) => {
+        state.loading = false;
+        state.reservationRecordData = action.payload.response.contents || [];
+        state.recordTotalItems = action.payload.response.totalItems;
+        state.recordTotalPages = action.payload.response.totalPages;
+      })
+
+      .addCase(searchRecordReservation.rejected, (state, action) => {
         state.loading = false;
         state.error = action.payload;
       })
