@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import { useGuestDetail } from "../hooks/useGuestsDetail";
 import { Link } from "react-router-dom";
 import { MdKeyboardDoubleArrowRight } from "react-icons/md";
@@ -11,7 +11,8 @@ const GuestDetail = () => {
   const { currentGuest, handleStatusChange, isSending } = useGuestDetail();
   const authData = JSON.parse(localStorage.getItem("authData") || "{}");
 
-  const { preview, setNrcPreview, setPreview, nrcPreview } = useEditGuest();
+   const [imgPreview,setImgPreview]=useState(false);
+    const [nrcImgPreview, setImgNrcPreview]=useState(false);
   return (
     <div className="p-6 w-full">
       {/* Header */}
@@ -50,15 +51,15 @@ const GuestDetail = () => {
                     src={currentGuest?.photoUrl || image}
                     className="w-32 h-20 rounded-md object-cover border cursor-pointer"
                     alt="Guest"
-                    onClick={() => setPreview(true)}
+                    onClick={() => setImgPreview(true )}
                   />
                 </div>
 
                 {/* Preview Modal */}
-                {preview && (
+                {imgPreview && (
                   <div
                     className="fixed inset-0  bg-opacity-20 backdrop-blur-sm flex items-center justify-center z-50"
-                    onClick={() => setPreview(false)}
+                    onClick={() => setImgPreview(false)}
                   >
                     <div
                       className="relative max-w-3xl max-h-[80vh] p-4"
@@ -70,7 +71,7 @@ const GuestDetail = () => {
                         className="w-full h-auto rounded-md object-contain shadow-lg"
                       />
                       <button
-                        onClick={() => setPreview(false)}
+                        onClick={() => setImgPreview(false)}
                         className="absolute top-2 right-2 text-white text-xl font-bold bg-red-500 rounded-full w-8 h-8 flex items-center justify-center"
                       >
                         <BiX className="size-5" />
@@ -137,15 +138,15 @@ const GuestDetail = () => {
                     src={currentGuest?.nrcUrl || nrc}
                     className="w-32 h-20 rounded-md object-cover border cursor-pointer"
                     alt="Staff"
-                    onClick={() => setNrcPreview(true)}
+                    onClick={() => setImgNrcPreview(true )}
                   />
                 </div>
 
                 {/* Preview Modal */}
-                {nrcPreview && (
+                {nrcImgPreview && (
                   <div
                     className="fixed inset-0  bg-opacity-20 backdrop-blur-sm flex items-center justify-center z-50"
-                    onClick={() => setNrcPreview(false)}
+                    onClick={() => setImgNrcPreview(false)}
                   >
                     <div
                       className="relative max-w-3xl max-h-[80vh] p-4"
@@ -157,7 +158,7 @@ const GuestDetail = () => {
                         className="w-full h-auto rounded-md object-contain shadow-lg"
                       />
                       <button
-                        onClick={() => setNrcPreview(false)}
+                        onClick={() => setImgNrcPreview(false)}
                         className="absolute top-2 right-2 text-white text-xl font-bold bg-red-500 rounded-full w-8 h-8 flex items-center justify-center"
                       >
                         <BiX className="size-5" />

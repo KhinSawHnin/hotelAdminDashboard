@@ -3,6 +3,7 @@ import { createStaff, fetchStaff } from "../../stores/staffSlice";
 import { useForm } from "react-hook-form";
 import { useState,useEffect } from "react";
 import { fetchImage, fetchNrc, fileUpload } from "../../stores/fileUploadSlice";
+import { getDateTime } from "../../utils/date";
 
 export const useCreateStaff = (onSuccess) => {
   const dispatch = useDispatch();
@@ -16,7 +17,13 @@ export const useCreateStaff = (onSuccess) => {
     control,
     formState: { isSubmitting, errors },
     reset,
-  } = useForm();
+  } = useForm({
+    defaultValues: {
+      birthDate:null,
+      joinDate:null,
+      
+    },
+  });
  
   useEffect(() => {
     return () => imagePreview && URL.revokeObjectURL(imagePreview);
@@ -44,17 +51,26 @@ export const useCreateStaff = (onSuccess) => {
 };
 
   //console.log("selected image",selectedImage)
-console.log("nrc",nrcPreview)
+// console.log("nrc",nrcPreview)
   const handleNewStaff = async (data) => {
+  
     try {
+
+   
+          
       const newStaffPayload = {
         ...data,
-        birthDate: new Date(data.birthDate).toISOString().split("T")[0],
-        joinDate: new Date(data.joinDate).toISOString().split("T")[0],
+          birthDate: data.birthDate
+        ? new Date(data.birthDate).toISOString().split("T")[0]
+        : null,
+      joinDate: data.joinDate
+        ? new Date(data.joinDate).toISOString().split("T")[0]
+        : null,
+   
       };
       const resData = await dispatch(createStaff(newStaffPayload)).unwrap();
       const id = resData.message.match(/\d+/)[0];
-      console.log("id",id)
+      // console.log("id",id)
       if (selectedImage) {
         const fileData = {
           key: selectedImage.name,
@@ -62,7 +78,7 @@ console.log("nrc",nrcPreview)
           file:selectedImage
         }
         const resImg = await dispatch(fileUpload({ data: fileData })).unwrap()
-        console.log("response image",resImg)
+        // console.log("response image",resImg)
         await dispatch(fetchImage({id,photo:resImg.photo})).unwrap()
       }
       if (nrc) {
@@ -72,7 +88,7 @@ console.log("nrc",nrcPreview)
           file:nrc
         }
         const resNrc = await dispatch(fileUpload({ data: nrcData })).unwrap();
-        console.log("nrc",resNrc)
+        // console.log("nrc",resNrc)
         await dispatch(fetchNrc({ id, nrc:resNrc.photo})).unwrap();
       }
       

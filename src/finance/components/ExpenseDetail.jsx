@@ -4,7 +4,7 @@ import { Link } from 'react-router-dom';
 import { MdKeyboardDoubleArrowRight } from "react-icons/md";
 const ExpenseDetail = () => {
   const { currentExpense} = useExpenseUpdate();
-  console.log("date",currentExpense)
+  // console.log("date",currentExpense)
   return (
     <div className="px-8 py-5 ">
       <div className="flex items-center gap-2 font-semibold text-gray-600 text-xl "><Link to="/dashboard/balance_expenses" className='underline'>

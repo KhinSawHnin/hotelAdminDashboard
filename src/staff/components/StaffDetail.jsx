@@ -8,13 +8,13 @@ import { HiOutlineKey } from "react-icons/hi2";
 import ChangePasswordPopup from "./ChangePasswordPopup";
 import image from "../../assets/images.png";
 import nrc from "../../assets/Nrc.jpg";
-import { useEditStaff } from "../hooks/useEditStaff";
 import { BiX } from "react-icons/bi";
-
+import { useState } from "react";
 const StaffDetail = () => {
   const { currentStaff, handleToggleEnable, toggled } = useStaffDetail();
-  const { preview, nrcPreview, setNrcPreview, setPreview } = useEditStaff();
 
+ const [imgPreview,setImgPreview]=useState(false);
+  const [nrcImgPreview, setImgNrcPreview]=useState(false);
   // console.log("currentStaff is", currentStaff);
 
   return (
@@ -46,15 +46,17 @@ const StaffDetail = () => {
                       src={currentStaff?.photoUrl || image}
                       className="w-32 h-20 rounded-md object-cover border cursor-pointer"
                       alt="Staff"
-                      onClick={() => setPreview(true)}
+                      onClick={() => {
+                        setImgPreview(true)
+                      }}
                     />
                   </div>
 
                   {/* Preview Modal */}
-                  {preview && (
+                  {imgPreview && (
                     <div
                       className="fixed inset-0  bg-opacity-20 backdrop-blur-sm flex items-center justify-center z-50"
-                      onClick={() => setPreview(false)}
+                      onClick={() => setImgPreview(false)}
                     >
                       <div
                         className="relative max-w-3xl max-h-[80vh] p-4"
@@ -66,10 +68,10 @@ const StaffDetail = () => {
                           className="w-full h-auto rounded-md object-contain shadow-lg"
                         />
                         <button
-                          onClick={() => setPreview(false)}
+                          onClick={() => setImgPreview(false)}
                           className="absolute top-2 right-2 text-white text-xl font-bold bg-red-500 rounded-full w-8 h-8 flex items-center justify-center"
                         >
-                          <BiX className="size-5" />
+                          <BiX className="size-5 cursor-pointer" />
                         </button>
                       </div>
                     </div>
@@ -165,15 +167,15 @@ const StaffDetail = () => {
                      src={currentStaff?.nrcUrl || nrc}
                       className="w-32 h-20 rounded-md object-cover border cursor-pointer"
                       alt="Staff"
-                      onClick={() =>  setNrcPreview(true)}
+                      onClick={() =>  setImgNrcPreview(true)}
                     />
                   </div>
 
                   {/* Preview Modal */}
-                  {nrcPreview && (
+                  {nrcImgPreview && (
                     <div
                       className="fixed inset-0  bg-opacity-20 backdrop-blur-sm flex items-center justify-center z-50"
-                      onClick={() =>  setNrcPreview(false)}
+                      onClick={() =>  setImgNrcPreview(false)}
                     >
                       <div
                         className="relative max-w-3xl max-h-[80vh] p-4"
@@ -185,10 +187,10 @@ const StaffDetail = () => {
                           className="w-full h-auto rounded-md object-contain shadow-lg"
                         />
                         <button
-                          onClick={() =>  setNrcPreview(false)}
+                          onClick={() =>  setImgNrcPreview(false)}
                           className="absolute top-2 right-2 text-white text-xl font-bold bg-red-500 rounded-full w-8 h-8 flex items-center justify-center"
                         >
-                          <BiX className="size-5" />
+                          <BiX className="size-5 cursor-pointer" />
                         </button>
                       </div>
                     </div>

@@ -88,7 +88,9 @@ export const useCheckoutRoomChange = () => {
 
   //checkout
   const handleCheckout = async (checkoutTime) => {
+
     try {
+      //  console.log("Checkout datetime (payload):", checkoutTime);
       const response = await dispatch(
         checkoutReservation({ id, checkout: checkoutTime })
       ).unwrap();

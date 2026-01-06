@@ -25,8 +25,7 @@ const GuestListRow = ({
     <tr className={`hover:bg-gray-100 h-[50px] ${rowClass}`}>
       <td className="p-3">{no}</td>
       <td className="p-3 text-nowrap">{guest.name || "None"}</td>
-      <td className="p-3 text-nowrap">{guest.phone || "None"}</td>
-
+      <td className="p-3 text-nowrap">{guest.phone ||"09-XXXXXXXXX"}</td>
       <td className="p-3 text-nowrap">{guest.nrc || "None"}</td>
       <td className="p-3 text-nowrap">{guest.occupation || "None"}</td>
 

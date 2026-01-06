@@ -14,7 +14,7 @@ export const useCurrentGuestList = () => {
     (state) => state.guest
   );
 
-    console.log("currentGuestData",totalItemsCurrent)
+    // console.log("currentGuestData",totalItemsCurrent)
 
   const [page, setPage] = useState(0);
   const [size, setSize] = useState(10);

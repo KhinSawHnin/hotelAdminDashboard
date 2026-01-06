@@ -66,7 +66,7 @@ const UpdateContactPopup = ({
                     <button
                       type="button"
                       onClick={() => {
-                        console.log("Removing index:", index);
+                        // console.log("Removing index:", index);
                         remove(index);
                       }}
                       className="text-red-500 flex justify-center"

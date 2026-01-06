@@ -203,7 +203,12 @@ const GuestEdit = () => {
                     placeholderText="Select Date"
                     selected={field.value}
                     onChange={(date) => field.onChange(date)}
-                    dateFormat="MM/dd/yyyy"
+                    showMonthDropdown
+                      showYearDropdown
+                       dropdownMode="select"
+                      dateFormat="MM/dd/yyyy"
+                      yearDropdownItemNumber={100}
+                      scrollableYearDropdown
                     className=" border lg:w-[210px] md:w-[180px] w-[200px] xl:w-[240px] rounded-lg p-2 shadow-sm focus:ring-2 focus:ring-red-300"
                   />
                 )}

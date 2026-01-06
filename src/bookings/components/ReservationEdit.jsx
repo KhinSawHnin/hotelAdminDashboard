@@ -104,7 +104,7 @@ const ReservationEdit = () => {
                     })}
                     disabled
                     defaultValue={
-                      currentReservation.guestDetails?.phoneList?.[0] || ""
+                      currentReservation.guestDetails?.phone || "09-XXXXXXXXX"
                     }
                     placeholder="Please Enter a Phone"
                     className="w-[202px] h-11   rounded-lg p-2 shadow-md border border-gray-200 focus:ring-2 focus:ring-red-300"

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { useParams } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
 import {
   fetchStaff,
   fetchStaffById,
@@ -12,11 +12,11 @@ import { usePopup } from "../../common/hooks/usePopup";
 import { useForm } from "react-hook-form";
 import { jwtDecode } from "jwt-decode";
 
-export const useStaffDetail = () => {
+export const useStaffDetail = (onSuccess) => {
   const { id } = useParams();
   const dispatch = useDispatch();
 const dropdownRef = useRef(null);
-
+const navigate=useNavigate();
   const changePasswordPopup = usePopup();
 
   const currentStaff = useSelector((state) => state.staff?.currentStaff);
@@ -54,6 +54,8 @@ const dropdownRef = useRef(null);
   }
 }, [id, dispatch]);
 
+
+
   // update toggled state after staff is fetched
   useEffect(() => {
     if (currentStaff) {
@@ -76,6 +78,7 @@ const dropdownRef = useRef(null);
       // await dispatch(fetchStaffById(id));
       //  console.log("updatedStaffEnable",updatedStaffEnable)
       toast.success(updatedStaffEnable.message);
+     navigate("/dashboard/staff")
     } catch (err) {
       console.error("Error toggling enabled:", err);
     }

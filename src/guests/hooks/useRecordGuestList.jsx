@@ -14,7 +14,7 @@ export const useRecordGuestList = () => {
     (state) => state.guest
   );
 
-  console.log("recordGuestData",totalItemsRecords)
+  // console.log("recordGuestData",totalItemsRecords)
 
   const [page, setPage] = useState(0);
   const [size, setSize] = useState(10);
