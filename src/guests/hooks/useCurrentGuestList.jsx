@@ -1,91 +1,67 @@
-import { useEffect,  useRef,  useState} from "react";
+import { useEffect, useRef, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { fetchCurrentGuests, guestRecordUrl, searchRecordGuest } from "../../stores/guestSlice";
+import { fetchCurrentGuests, searchCurrentGuest } from "../../stores/guestSlice";
 import { useSearchParams } from "react-router-dom";
 import { debounce } from "lodash";
 
-
 export const useCurrentGuestList = () => {
-  
   const dispatch = useDispatch();
   const [params, setParams] = useSearchParams();
-  const [fetchUrl, setFetchUrl] = useState();
+  const searchRef = useRef();
   const [searchInput, setSearchInput] = useState(params.get("query") || "");
-    const searchRef = useRef();
 
-  const { currentGuestData, loading, error, totalItems, totalPages } = useSelector(
+  const { currentGuestData, loading, error, totalItemsCurrent, totalPagesCurrent } = useSelector(
     (state) => state.guest
   );
 
+    console.log("currentGuestData",totalItemsCurrent)
+
   const [page, setPage] = useState(0);
-  const [size, setSize] = useState(10); 
+  const [size, setSize] = useState(10);
 
-   useEffect(() => {
-    dispatch(fetchCurrentGuests({}));
-    
-  }, [dispatch]);
+  // Fetch current guests initially
+  useEffect(() => {
+    dispatch(fetchCurrentGuests({ page, size }));
+  }, [dispatch, page, size]);
 
-  //for search
-  useEffect(()=>{
-  const searchQuery=params.get("query") || "";
-  if(searchQuery){
-    dispatch(searchRecordGuest({query:searchQuery}));
-
-  }else{
-     dispatch(fetchCurrentGuests({}));
-  }
-  },[params,dispatch])
-
-
-
-  const handleSearchInput=debounce((e)=>{
-    const value=e.target.value;
-
-    // console.log("value",value)
-  
-    if(value){
-      setParams({query:value});
-      setFetchUrl(`${guestRecordUrl}/search/?query=${value}`)
-
-    }else{
+  // Search handler
+  const debouncedSearch = debounce((value) => {
+    if (value) {
+      setParams({ query: value });
+      dispatch(searchCurrentGuest({ query: value, current: true, page, size }));
+    } else {
       setParams({});
-      setFetchUrl(`${guestRecordUrl}/list/current`)
+      dispatch(fetchCurrentGuests({ page, size }));
     }
-  },1500);
+  }, 500);
 
-
-  const handleInputChange=(e)=>{
-    const value=e.target.value;
+  const handleInputChange = (e) => {
+    const value = e.target.value;
     setSearchInput(value);
-    handleSearchInput(e);
-  }
+    debouncedSearch(value);
+  };
 
-  const clearSearchInput=()=>{
+  const clearSearchInput = () => {
     setSearchInput("");
-    if (searchRef.current) {
-          searchRef.current.value = "";
-        }
-        setParams({});
-        setFetchUrl(`${guestRecordUrl}/list/current`)
-  }
-  
- 
-  
+    if (searchRef.current) searchRef.current.value = "";
+    setParams({});
+    dispatch(fetchCurrentGuests({ page, size }));
+  };
+
   return {
-    currentGuestData,
-    loading,
-    error,
-    setPage,
-    size,
-    setSize,
-    currentPage:page,
-    totalItems,
-    totalPages,
-    searchRef,
-    params,
-    handleInputChange,
-    clearSearchInput
-    
-   
+  currentGuestData,
+  loading,
+  error,
+  page,
+  setPage,
+  size,
+  setSize,
+  totalItemsCurrent,
+   totalPagesCurrent,
+  searchRef,
+  params,
+  handleInputChange,
+  clearSearchInput
   };
 };
+

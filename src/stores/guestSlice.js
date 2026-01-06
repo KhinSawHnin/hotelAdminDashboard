@@ -75,13 +75,39 @@ export const searchRecordGuest = createAsyncThunk(
   "guest/searchRecordGuest",
   async (params = {}, { rejectWithValue }) => {
     try {
-      const { page = 0, size, query } = params;
+      const { page = 0, size, query, current = false } = params;
       const requestParams = { page };
       if (size) requestParams.size = size;
       if (query) requestParams.query = query;
+      if (current !== undefined) requestParams.current = current;
 
       const response = await api.get(
         query ? `${guestRecordUrl}/search` : `${guestRecordUrl}/list/all`,
+        {
+          params: requestParams,
+          headers: getAuthHeader(),
+        }
+      );
+      return response.data;
+    } catch (error) {
+      return rejectWithValue(error.response.data);
+    }
+  }
+);
+
+//current
+export const searchCurrentGuest = createAsyncThunk(
+  "guest/searchCurrentGuest",
+  async (params = {}, { rejectWithValue }) => {
+    try {
+      const { page = 0, size, query, current = true } = params;
+      const requestParams = { page };
+      if (size) requestParams.size = size;
+      if (query) requestParams.query = query;
+      if (current !== undefined) requestParams.current = current;
+
+      const response = await api.get(
+        query ? `${guestRecordUrl}/search` : `${guestRecordUrl}/list/current`,
         {
           params: requestParams,
           headers: getAuthHeader(),
@@ -124,8 +150,8 @@ export const fetchGuestById = createAsyncThunk(
       const response = await api.get(`${guestUrl}/detail/${id}`, {
         headers: getAuthHeader(),
       });
-     
-     return response.data; 
+
+      return response.data;
     } catch (error) {
       const message = error.response?.data?.message || error.message;
 
@@ -153,8 +179,6 @@ export const updateGuest = createAsyncThunk(
   }
 );
 
-
-
 // Current Guests
 
 export const fetchCurrentGuests = createAsyncThunk(
@@ -173,7 +197,6 @@ export const fetchCurrentGuests = createAsyncThunk(
 );
 
 // All Guest Records
-
 export const fetchAllGuestRecords = createAsyncThunk(
   "guest/fetchAllGuestRecords",
   async ({ page = 0, size = 10 }, { rejectWithValue }) => {
@@ -271,6 +294,11 @@ const guestSlice = createSlice({
     totalItems: 0,
     totalPages: 0,
     currentPage: 1,
+
+    totalItemsCurrent: 0,
+    totalPagesCurrent: 0,
+    totalItemsRecords: 0,
+    totalPagesRecords: 0,
     // current guests
     currentGuestData: [],
     // all / record guests 4 data
@@ -344,11 +372,27 @@ const guestSlice = createSlice({
       .addCase(searchRecordGuest.fulfilled, (state, action) => {
         state.loading = false;
         state.recordGuestData = action.payload.response?.contents || [];
-        state.totalItems = action.payload.response.totalItems;
-        state.totalPages = action.payload.response.totalPages;
+        state.totalItemsRecords = action.payload?.response?.totalItems || 0;
+        state.totalPagesRecords = action.payload?.response?.totalPages || 1;
       })
 
       .addCase(searchRecordGuest.rejected, (state, action) => {
+        state.loading = false;
+        state.error = action.payload;
+      })
+      //search guest current
+      .addCase(searchCurrentGuest.pending, (state) => {
+        state.loading = true;
+        state.error = null;
+      })
+      .addCase(searchCurrentGuest.fulfilled, (state, action) => {
+        state.loading = false;
+        state.currentGuestData = action.payload.response?.contents || [];
+        state.totalItemsCurrent = action.payload?.response?.totalItems;
+        state.totalPagesCurrent = action.payload?.response?.totalPages ?? 1;
+      })
+
+      .addCase(searchCurrentGuest.rejected, (state, action) => {
         state.loading = false;
         state.error = action.payload;
       })
@@ -362,7 +406,6 @@ const guestSlice = createSlice({
       .addCase(fetchGuestById.fulfilled, (state, action) => {
         state.loading = false;
         state.currentGuest = action.payload.response;
-         
       })
       .addCase(fetchGuestById.rejected, (state, action) => {
         state.loading = false;
@@ -390,8 +433,6 @@ const guestSlice = createSlice({
         state.error = action.payload || action.error?.message;
       })
 
-     
-
       //delete guest
 
       .addCase(deleteGuest.fulfilled, (state, action) => {
@@ -410,9 +451,8 @@ const guestSlice = createSlice({
       .addCase(fetchCurrentGuests.fulfilled, (state, action) => {
         state.loading = false;
         state.currentGuestData = action.payload?.response?.contents || [];
-        state.totalItems = action.payload.response.totalItems;
-        state.totalPages = action.payload.response.totalPages;
-
+        state.totalItemsCurrent = action.payload?.response?.totalItems;
+        state.totalPagesCurrent = action.payload?.response?.totalPages ?? 1;
         state.currentPage = action.payload.response.currentPage;
         state.page = action.payload.response.page;
       })
@@ -430,8 +470,8 @@ const guestSlice = createSlice({
       .addCase(fetchAllGuestRecords.fulfilled, (state, action) => {
         state.loading = false;
         state.recordGuestData = action.payload?.response?.contents || [];
-        state.totalItems = action.payload.response.totalItems;
-        state.totalPages = action.payload.response.totalPages;
+        state.totalItemsRecords = action.payload?.response?.totalItems;
+        state.totalPagesRecords = action.payload?.response?.totalPages ?? 1;
         state.page = action.payload.response.page;
       })
       .addCase(fetchAllGuestRecords.rejected, (state, action) => {

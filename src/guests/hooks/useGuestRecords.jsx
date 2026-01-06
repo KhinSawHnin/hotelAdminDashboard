@@ -15,7 +15,8 @@ export const useGuestRecords = () => {
  const { recordGuestData ,totalItems,totalPages, loading } = useSelector(
     (state) => state.guest
   );
-
+console.log("recordGuestData",totalItems)
+ 
     const [page, setPage] = useState(0);
   const [size, setSize] = useState(10); 
 
@@ -68,7 +69,7 @@ export const useGuestRecords = () => {
   
   
   return {
-   
+    recordGuestData,
     loading,
     totalItems,
     totalPages,
@@ -76,7 +77,6 @@ export const useGuestRecords = () => {
     size,
     setSize,
     currentPage:page,
-    recordGuestData,
     handleInputChange,
     clearSearchInput,
     searchInput,

@@ -15,7 +15,7 @@ const ReservationRecordList = () => {
         </h2>
       </div>
 
-      {/* <div className="flex justify-between items-start mb-4">
+      <div className="flex justify-between items-start mb-4">
         <div /> 
         <div className="flex flex-col items-end gap-6">
           <div className="relative">
@@ -38,7 +38,7 @@ const ReservationRecordList = () => {
             )}
           </div>
         </div>
-      </div> */}
+      </div>
     </div>
   );
 };

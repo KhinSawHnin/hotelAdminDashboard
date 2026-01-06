@@ -6,7 +6,7 @@ const CurrentGuestRow = ({recordGuest,no}) => {
   return (
    <>
     <tr className={`hover:bg-gray-100 h-[50px] text-black`}>
-      <td className="p-4 ">{no}</td>
+      <td className="p-4 ">{no || 0}</td>
 
       <td className="p-4 ">{recordGuest.guestName || "None"}</td>
       {/* <td className="p-4 ">{recordGuest.email || "None"}</td> */}
