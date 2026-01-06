@@ -504,21 +504,21 @@ const ReservationDetail = () => {
                   },
                   {
                     label: "Deposit ",
-                    value: currentReservation?.deposit || 0,
+                    value: `${currentReservation?.deposit || 0} MMK`,
                     highlight: true,
                     color: "text-[#C39596]",
                     hasDepositButton: true,
                   },
                   {
                     label: "Total Price",
-                    value: currentReservation?.totalPrice || 0,
+                    value: `${currentReservation?.totalPrice || 0} MMK`,
                     highlight: true,
                     color: "text-black",
                   },
 
                   {
                     label: "Left Price",
-                    value: currentReservation?.leftPrice || 0,
+                    value: `${currentReservation?.leftPrice || 0} MMK`,
                     highlight: true,
                     color: "text-red-600",
                   },

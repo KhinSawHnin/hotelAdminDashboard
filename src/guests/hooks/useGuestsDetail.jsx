@@ -11,17 +11,15 @@ import toast from "react-hot-toast";
 export const useGuestDetail = () => {
   const { id } = useParams();
 
-
   const dispatch = useDispatch();
   const navigate = useNavigate();
 
-  const {currentGuest} = useSelector((state) => state.guest);
+  const { currentGuest } = useSelector((state) => state.guest);
   const [isSending, setIsSending] = useState(false);
 
-
-   useEffect(() => {
+  useEffect(() => {
     if (id) {
-       dispatch(fetchGuestById(id));
+      dispatch(fetchGuestById(id));
     }
   }, [id, dispatch]);
 
@@ -30,7 +28,6 @@ export const useGuestDetail = () => {
     if (!id) return;
     try {
       setIsSending(true);
-
       const updatedStatus = await dispatch(
         fetchChangeStatusGuest({ id, status })
       ).unwrap();

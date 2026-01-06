@@ -22,7 +22,7 @@ const RoomsList = () => {
     setPage, } =
     useRoomList();
 
-  console.log("roomData", roomData);
+  // console.log("roomData", roomData);
 
   return (
     <div className="px-8 ">

@@ -51,7 +51,7 @@ export const createReservation = createAsyncThunk(
       const response = await axios.post(`${reservationUrl}`, reservationData, {
         headers: getAuthHeader(),
       });
-     
+
       toast.success(response.data.message);
       return response.data;
     } catch (error) {
@@ -117,20 +117,18 @@ export const updateContactPeople = createAsyncThunk(
         `${reservationUrl}/update-contacts/${id}`,
         contacts,
         {
-          headers: getAuthHeader(), 
+          headers: getAuthHeader(),
         }
       );
 
       toast.success(response.data.message);
       return response.data;
     } catch (error) {
-      const message =
-        error.response?.data?.message || error.message;
+      const message = error.response?.data?.message || error.message;
       return rejectWithValue(message);
     }
   }
 );
-
 
 //delete reservation
 
@@ -280,7 +278,7 @@ export const extendDaysReservation = createAsyncThunk(
         day,
         price,
       };
-    
+
       const response = await axios.post(
         `${reservationUrl}/extend-days/${id}`,
         payload,
@@ -337,7 +335,6 @@ export const searchReservation = createAsyncThunk(
   }
 );
 
-
 // Search reservation Record
 
 export const searchRecordReservation = createAsyncThunk(
@@ -345,17 +342,18 @@ export const searchRecordReservation = createAsyncThunk(
   async (params = {}, { rejectWithValue }) => {
     try {
       const { page = 0, size, query, status = false } = params;
-       const requestParams = { page };
+      const requestParams = { page };
       if (size) requestParams.size = size;
       if (query) requestParams.query = query;
       if (status !== undefined) requestParams.status = status;
-     
 
-      const response = await axios.get(query ?`${reservationUrl}/search` :`${reservationUrl}/list`,
-         {
-        params: requestParams,
-        headers: getAuthHeader(),
-      });
+      const response = await axios.get(
+        query ? `${reservationUrl}/search` : `${reservationUrl}/list`,
+        {
+          params: requestParams,
+          headers: getAuthHeader(),
+        }
+      );
       return response.data;
     } catch (error) {
       return rejectWithValue(error.response.data);
@@ -363,13 +361,11 @@ export const searchRecordReservation = createAsyncThunk(
   }
 );
 
-
-
 //update change Deposit
 
 export const updateDeposit = createAsyncThunk(
   "reservation/updateDeposit",
-  async ({id,deposit }, { rejectWithValue }) => {
+  async ({ id, deposit }, { rejectWithValue }) => {
     try {
       const response = await axios.put(
         `${reservationUrl}/update-deposit/${id}`,
@@ -389,7 +385,6 @@ export const updateDeposit = createAsyncThunk(
   }
 );
 
-
 const reservationSlice = createSlice({
   name: "reservation",
   initialState: {
@@ -405,7 +400,7 @@ const reservationSlice = createSlice({
     checkoutData: null,
     updateLongStayPriceData: null,
     updateNoGuestData: null,
-    updateDepositData:null,
+    updateDepositData: null,
     extendHoursData: null,
     extendDaysData: null,
     cancelReservationData: null,
@@ -497,8 +492,7 @@ const reservationSlice = createSlice({
         state.error = action.payload;
       })
 
-
-        //update deposit
+      //update deposit
       .addCase(updateDeposit.pending, (state) => {
         state.loading = true;
         state.error = null;
@@ -536,15 +530,13 @@ const reservationSlice = createSlice({
         state.error = action.payload || action.error?.message;
       })
 
-       .addCase(updateContactPeople.pending, (state) => {
+      .addCase(updateContactPeople.pending, (state) => {
         state.loading = true;
-        
       })
       .addCase(updateContactPeople.fulfilled, (state, action) => {
         state.loading = false;
         state.contacts = action.payload.contacts;
         state.currentReservation = action.payload;
-        
       })
       .addCase(updateContactPeople.rejected, (state, action) => {
         state.loading = false;
@@ -652,7 +644,7 @@ const reservationSlice = createSlice({
         state.error = action.payload;
       })
 
-          //search Record Reservation
+      //search Record Reservation
       .addCase(searchRecordReservation.pending, (state) => {
         state.loading = true;
         state.error = null;

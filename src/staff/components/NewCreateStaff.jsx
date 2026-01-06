@@ -90,26 +90,29 @@ const NewCreateStaff = ({ setActiveTab }) => {
                 placeholder="Please Enter FatherName"
                 className="w-[200px] lg:w-[200px]  md:w-[250px] xl:w-[250px]  border rounded-lg p-2 shadow-sm focus:ring-2 focus:ring-red-300"
               />
-              {errors.fatherName && (
-                <span className="text-red-500 text-xs mt-1 sm:mt-0">
-                  {errors.fatherName.message}
-                </span>
-              )}
+              
             </div>
           </div>
 
           {/* Email */}
-          <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 md:gap-20 lg:gap-4 xl:gap-4 ">
-            <label className="w-full sm:w-32 lg:w-14 xl:w-28 md:w-36 text-gray-700">
-              Email
+        
+              <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 md:gap-20 lg:gap-4 xl:gap-4 ">
+            <label className="w-full sm:w-32 lg:w-14 xl:w-28  md:w-36 text-gray-700 ">
+               Email
             </label>
-
-            <input
-              type="email"
-              {...register("email", { required: "Email is required" })}
-              placeholder="Please Enter an Email"
-              className="w-[200px] lg:w-[200px]  md:w-[250px] xl:w-[250px]  border rounded-lg p-2 shadow-sm focus:ring-2 focus:ring-red-300"
-            />
+            <div className="flex flex-col">
+              <input
+                type="text"
+                {...register("email", { required: "Email is required" })}
+                placeholder="Please Enter a Email"
+                className="w-[200px] lg:w-[200px]  md:w-[250px] xl:w-[250px]  border rounded-lg p-2 shadow-sm focus:ring-2 focus:ring-red-300"
+              />
+              {errors.email && (
+                <span className="text-red-500 text-xs mt-1 sm:mt-0">
+                  {errors.email.message}
+                </span>
+              )}
+            </div>
           </div>
 
           {/* NRC */}
@@ -124,11 +127,7 @@ const NewCreateStaff = ({ setActiveTab }) => {
                 placeholder="Please Enter nrc"
                 className="w-[200px] lg:w-[200px]  md:w-[250px] xl:w-[250px]  border rounded-lg p-2 shadow-sm focus:ring-2 focus:ring-red-300"
               />
-              {errors.nrc && (
-                <span className="text-red-500 text-xs mt-1 sm:mt-0">
-                  {errors.nrc.message}
-                </span>
-              )}
+             
             </div>
           </div>
           {/* NRC */}
@@ -226,7 +225,13 @@ const NewCreateStaff = ({ setActiveTab }) => {
                       placeholderText="Select Date"
                       selected={field.value}
                       onChange={(date) => field.onChange(date)}
+                       showMonthDropdown
+                      showYearDropdown
+                       dropdownMode="select"
                       dateFormat="MM/dd/yyyy"
+                      yearDropdownItemNumber={100}
+                      scrollableYearDropdown
+                     
                       className="w-[200px] lg:w-[200px]  md:w-[250px] xl:w-[250px]  border rounded-lg p-2 shadow-sm focus:ring-2 focus:ring-red-300"
                     />
                   )}
@@ -307,7 +312,12 @@ const NewCreateStaff = ({ setActiveTab }) => {
                       placeholderText="Select Date"
                       selected={field.value}
                       onChange={(date) => field.onChange(date)}
+                      showMonthDropdown
+                      showYearDropdown
+                       dropdownMode="select"
                       dateFormat="MM/dd/yyyy"
+                      yearDropdownItemNumber={100}
+                      scrollableYearDropdown
                       className="w-[200px] lg:w-[200px]  md:w-[250px] xl:w-[250px]  border rounded-lg p-2 shadow-sm focus:ring-2 focus:ring-red-300"
                     />
                   )}

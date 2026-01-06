@@ -84,7 +84,7 @@ useEffect(() => {
     reset({
       guestName: currentReservation.guestDetails?.name,
       guestNrc: currentReservation.guestDetails?.nrc,
-      phone: currentReservation.guestDetails?.phoneList?.[0] || "",
+      phone: currentReservation.guestDetails?.phone?.[0] || "",
       noOfGuests: currentReservation.noOfGuests,
       stayType: currentReservation.stayType,
       checkInTime: currentReservation?.checkInTime || null,
@@ -110,7 +110,7 @@ useEffect(() => {
 
   const handleUpdateReservation = async (data) => {
     // console.log("reservation update data",getDateTime(data.checkInTime))
-console.log("data is for edit",data)
+// console.log("data is for edit",data)
     try {
       setIsSending(true);
       const reservationPayload = {

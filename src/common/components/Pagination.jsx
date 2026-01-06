@@ -27,7 +27,7 @@ const Pagination = ({
           <button
             disabled={currentPage === 0}
             onClick={() => {
-              console.log("Go to first page");
+              // console.log("Go to first page");
               handlePageChange(0);
             }}
             className="flex items-center justify-center size-10 border-y border-l border-stone-200 disabled:opacity-50 disabled:pointer-events-none"

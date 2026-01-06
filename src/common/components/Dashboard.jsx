@@ -12,7 +12,7 @@ ChartJS.register(ArcElement, Tooltip, Legend);
 const Dashboard = () => {
   const [selectedRoom, setSelectedRoom] = useState(null);
   const { dashboardList, loading, data, options, changeRoomPopup,roomPopup } = useDashboard();
-  console.log("dashboard", dashboardList);
+  // console.log("dashboard", dashboardList);
   const floors = {
     fourth: "4th Floor",
     fifth: "5th Floor",

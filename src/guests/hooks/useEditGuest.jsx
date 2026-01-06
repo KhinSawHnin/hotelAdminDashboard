@@ -92,7 +92,10 @@ export const useEditGuest = () => {
       setIsSending(true);
       const guestPayload = {
         ...data,
-        birthDate: new Date(data.birthDate).toISOString().split("T")[0],
+          birthDate: data.birthDate
+        ? new Date(data.birthDate).toISOString().split("T")[0]
+        : null,
+     
       };
       const resData = await dispatch(
         updateGuest({ id, guestData: guestPayload })
@@ -105,7 +108,7 @@ export const useEditGuest = () => {
           file: selectedImage,
         };
         const resImg = await dispatch(fileUpload({ data: fileData })).unwrap();
-        console.log("response image", resImg);
+        // console.log("response image", resImg);
         await dispatch(fetchGuestImage({ id, photo: resImg.photo })).unwrap();
       }
       if (nrc) {
@@ -115,7 +118,7 @@ export const useEditGuest = () => {
           file: nrc,
         };
         const resNrc = await dispatch(fileUpload({ data: nrcData })).unwrap();
-        console.log("nrc", resNrc);
+        // console.log("nrc", resNrc);
         await dispatch(fetchGuestNrc({ id, nrc: resNrc.photo })).unwrap();
       }
       await dispatch(fetchGuest({ page: 0, size: 10 })).unwrap();
