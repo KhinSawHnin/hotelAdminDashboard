@@ -15,7 +15,7 @@ export const fetchGuest = createAsyncThunk(
   async (params = {}, { rejectWithValue }) => {
     try {
       const { page = 0, size = 10 } = params;
-      const response = await api.get(`${guestUrl}/list`, {
+      const response = await axios.get(`${guestUrl}/list`, {
         params: size ? { page, size } : { page },
         headers: getAuthHeader(),
       });
@@ -32,7 +32,7 @@ export const createGuest = createAsyncThunk(
   "guest/createGuest",
   async (guestData, { rejectWithValue }) => {
     try {
-      const response = await api.post(`${guestUrl}/register`, guestData, {
+      const response = await axios.post(`${guestUrl}/register`, guestData, {
         headers: getAuthHeader(),
       });
       toast.success(response.data.message);
@@ -56,7 +56,7 @@ export const searchGuest = createAsyncThunk(
       if (size) requestParams.size = size;
       if (query) requestParams.query = query;
 
-      const response = await api.get(
+      const response = await axios.get(
         query ? `${guestUrl}/search` : `${guestUrl}/list`,
         {
           params: requestParams,
@@ -81,7 +81,7 @@ export const searchRecordGuest = createAsyncThunk(
       if (query) requestParams.query = query;
       if (current !== undefined) requestParams.current = current;
 
-      const response = await api.get(
+      const response = await axios.get(
         query ? `${guestRecordUrl}/search` : `${guestRecordUrl}/list/all`,
         {
           params: requestParams,
@@ -106,7 +106,7 @@ export const searchCurrentGuest = createAsyncThunk(
       if (query) requestParams.query = query;
       if (current !== undefined) requestParams.current = current;
 
-      const response = await api.get(
+      const response = await axios.get(
         query ? `${guestRecordUrl}/search` : `${guestRecordUrl}/list/current`,
         {
           params: requestParams,
@@ -127,7 +127,7 @@ export const deleteGuest = createAsyncThunk(
 
   async (id, { rejectWithValue }) => {
     try {
-      const response = await api.delete(`${guestUrl}/delete/${id}`, {
+      const response = await axios.delete(`${guestUrl}/delete/${id}`, {
         headers: getAuthHeader(),
       });
       toast.success(response.data.message);
@@ -147,7 +147,7 @@ export const fetchGuestById = createAsyncThunk(
 
   async (id, { rejectWithValue }) => {
     try {
-      const response = await api.get(`${guestUrl}/detail/${id}`, {
+      const response = await axios.get(`${guestUrl}/detail/${id}`, {
         headers: getAuthHeader(),
       });
 
@@ -166,7 +166,7 @@ export const updateGuest = createAsyncThunk(
   "guest/updateGuest",
   async ({ id, guestData }, { rejectWithValue }) => {
     try {
-      const response = await api.put(`${guestUrl}/update/${id}`, guestData, {
+      const response = await axios.put(`${guestUrl}/update/${id}`, guestData, {
         headers: getAuthHeader(),
       });
       toast.success(response.data.message);
@@ -185,7 +185,7 @@ export const fetchCurrentGuests = createAsyncThunk(
   "guest/fetchCurrentGuests",
   async ({ page = 0, size = 10 }, { rejectWithValue }) => {
     try {
-      const response = await api.get(`${guestRecordUrl}/list/current`, {
+      const response = await axios.get(`${guestRecordUrl}/list/current`, {
         params: { page, size },
         headers: getAuthHeader(),
       });
@@ -201,7 +201,7 @@ export const fetchAllGuestRecords = createAsyncThunk(
   "guest/fetchAllGuestRecords",
   async ({ page = 0, size = 10 }, { rejectWithValue }) => {
     try {
-      const response = await api.get(`${guestRecordUrl}/list/all`, {
+      const response = await axios.get(`${guestRecordUrl}/list/all`, {
         params: { page, size },
         headers: getAuthHeader(),
       });
@@ -226,7 +226,7 @@ export const fetchChangeStatusGuest = createAsyncThunk(
           : "BLACKLIST";
       // console.log("status raw:", status); // user input
       // console.log("action mapped:", action);
-      const response = await api.put(
+      const response = await axios.put(
         `${guestUrl}/change-status/${id}/${action}`,
         null,
         {
@@ -249,7 +249,7 @@ export const fetchGuestImage = createAsyncThunk(
   "guestImage/fetchGuestImage",
   async ({ id, photo }, { rejectWithValue }) => {
     try {
-      const response = await api.put(
+      const response = await axios.put(
         `${guestUrl}/update-photo/${id}`,
         {},
         {
@@ -269,7 +269,7 @@ export const fetchGuestNrc = createAsyncThunk(
   "guestNrc/fetchGuestNrc",
   async ({ id, nrc }, { rejectWithValue }) => {
     try {
-      const response = await api.put(
+      const response = await axios.put(
         `${guestUrl}/update-nrc/${id}`,
         {},
         {

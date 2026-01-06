@@ -9,7 +9,7 @@ export const fetchPayment = createAsyncThunk(
   "paymentList/fetchPayment",
   async ({ page = 0, size = 10 }, { rejectWithValue }) => {
     try {
-      const response = await api.get(`${paymentUrl}/list`, {
+      const response = await axios.get(`${paymentUrl}/list`, {
          params: { page, size },
         headers: getAuthHeader(),
       });
@@ -26,7 +26,7 @@ export const fetchPaymentDetail = createAsyncThunk(
   "paymentDetail/fetchPaymentDetail",
   async ({ id }, { rejectWithValue }) => {
     try {
-      const response = await api.get(`${paymentUrl}/details/${id}`, {
+      const response = await axios.get(`${paymentUrl}/details/${id}`, {
          headers: getAuthHeader(),
       })
       return response.data;
@@ -41,7 +41,7 @@ export const updateExpedia = createAsyncThunk(
   "expedia/UpdateExpedia",
   async ({ id, expedia }, { rejectWithValue }) => {
     try {
-      const response = await api.put(`${paymentUrl}/update/${id}`, expedia, {
+      const response = await axios.put(`${paymentUrl}/update/${id}`, expedia, {
         headers: getAuthHeader()
       })
       toast.success(response.data.message)
