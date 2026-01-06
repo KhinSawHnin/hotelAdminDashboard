@@ -2,7 +2,7 @@ import React from "react";
 import { Link } from "react-router-dom";
 import { BiEdit, BiTrash } from "react-icons/bi";
 import { TbListDetails } from "react-icons/tb";
-import { formatCreatedAt, formatDateTime12Hour, getDateTime } from "../../utils/date";
+import { formatMyanmarDateTime, getTodayAtNoon } from "../../utils/date";
 import DeletePopup from "../../common/components/DeletePopup";
 import { FaRegCircle } from "react-icons/fa";
 
@@ -27,15 +27,11 @@ const ReservationListRow = ({
       <td className="p-4 ">{no}</td>
 
       <td className="p-4 ">{reservation.guestName || "None"}</td>
-      {/* <td className="p-4 ">{reservation.email || "None"}</td> */}
-      <td className="p-4 ">
-        {formatCreatedAt(reservation.checkInTime) || "None"}
-      </td>
-      <td className="p-4 ">
-        {reservation.checkOutTime
-          ? formatCreatedAt(reservation.checkOutTime)
-          : "None"}
-      </td>
+
+      <td className="p-4">{formatMyanmarDateTime(reservation.checkInTime)}</td>
+
+      <td className="p-4">{formatMyanmarDateTime(reservation.checkOutTime)}</td>
+
       <td className="p-4 ">{reservation.roomNo || "None"}</td>
       <td className="p-4 ">{reservation.daysOfStay || 0}</td>
       <td className="p-4 ">
