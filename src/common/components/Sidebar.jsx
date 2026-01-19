@@ -8,7 +8,7 @@ import { MdOutlineBedroomParent, MdOutlineStickyNote2 } from "react-icons/md";
 import { FaPeopleLine, FaPeopleRoof } from "react-icons/fa6";
 import { TbReportMoney } from "react-icons/tb";
 import { formatCreatedAt } from "../../utils/date";
-import { PiUserListLight } from "react-icons/pi";
+import { PiMoneyLight, PiUserListLight } from "react-icons/pi";
 import balanceSheet from "../../assets/balance_sheet.svg";
 import expensesIcon from "../../assets/fly-money.svg";
 import refundIcon from "../../assets/gridicons_refund.svg";
@@ -42,6 +42,7 @@ const Sidebar = () => {
       "/dashboard/balance_expenses",
       "/dashboard/balance_payment",
       "/dashboard/balance_refund",
+      "/dashboard/pricing_list"
     ];
 
     const isActive =
@@ -113,6 +114,11 @@ const Sidebar = () => {
       ),
       name: "Refund",
       path: "/dashboard/balance_refund",
+    },
+    {
+     icon: <PiMoneyLight className="w-5 h-5 inline mr-2" />,
+      name: "Pricing List",
+      path: "/dashboard/pricing_list",
     },
   ];
   //guest

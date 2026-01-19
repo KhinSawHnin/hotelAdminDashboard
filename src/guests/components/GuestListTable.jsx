@@ -32,7 +32,7 @@ const GuestListTable = () => {
           <div className="overflow-x-auto shadow-md rounded  bg-white">
            <table className="w-full text-sm table-auto border-collapse  rounded-lg ">
             <thead >
-              <tr className="bg-[#C51114BD] text-white text-left rounded-lg px-4">
+              <tr className="bg-regal-pink opacity-85 text-white text-left rounded-lg px-4">
                 <th className="p-3">No.</th>
                 <th className="p-3">Name</th>
                 <th className="p-3">Phone No.</th>

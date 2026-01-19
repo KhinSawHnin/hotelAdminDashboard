@@ -5,6 +5,7 @@ import PaymentListPage from "../finance/pages/PaymentListPage";
 import RefundPage from "../finance/pages/RefundPage";
 import ExpenseDetailPage from "../finance/pages/ExpenseDetailPage";
 import PaymentDetailPage from "../finance/pages/PaymentDetailPage";
+import PricingPage from "../finance/pages/PricingPage";
 
 
 const financeRoute=[
@@ -35,7 +36,11 @@ const financeRoute=[
     {
         path: "balance_refundDetail/:id",
         element: <PaymentDetailPage/>
-     }
+     },
+      {
+        path:"pricing_list",
+        element:<PricingPage/>
+    },
 ]
 
 export default financeRoute;

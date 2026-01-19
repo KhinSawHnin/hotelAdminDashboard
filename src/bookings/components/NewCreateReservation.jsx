@@ -364,12 +364,14 @@ const NewCreateReservation = () => {
           </div>
 
           {/* RELATIONS SECTION */}
-
-          <div className="flex flex-col gap-6">
+          <div className="flex flex-col gap-6 w-full max-w-5xl">
+          <div className="lg:col-span-2 pb-4 grid  md:grid-cols-2 gap-2 border-b-1  ">
             {/* Header */}
-            <div className="flex items-center justify-start border-b pb-3 gap-3">
+            <div className="pb-4  grid lg:grid-cols-1 md:grid-cols-2 gap-4">
               <h3 className="font-semibold text-lg text-gray-800">Relations</h3>
-
+          
+            </div>
+              <div className="flex sm:justify-end mr-8">
               <button
                 type="button"
                 onClick={() => append({ name: "", phone: "", relation: "" })}
@@ -380,6 +382,8 @@ const NewCreateReservation = () => {
                   Add
                 </span>
               </button>
+              </div>
+              
             </div>
 
             {/* Fields */}
@@ -429,7 +433,7 @@ const NewCreateReservation = () => {
                   </div>
                 </>
               ))}
-          </div>
+         </div>
 
           {/* BUTTONS */}
           <div className="col-span-2 flex justify-end xl:pr-38 lg:pr-28 md:lg:pr-0 gap-4 mt-6  mr-5">

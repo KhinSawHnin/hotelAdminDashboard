@@ -23,7 +23,7 @@ const {handleStaffSearch,
             onClick={() => setActiveTab("staff")}
             className={`px-6 py-1.5 text-md font-medium transition-all rounded-s-lg shadow  ${
               activeTab === "staff"
-                ? "bg-[#C51114BD] text-white shadow-xl"
+                ? "bg-regal-pink opacity-85 text-white shadow-xl"
                 : "bg-white text-[#b33e3e] shadow-md "
             }`}
           >
@@ -33,7 +33,7 @@ const {handleStaffSearch,
             onClick={() => setActiveTab("register")}
             className={`px-4 py-1.5 text-md font-medium transition-all rounded-e-lg shadow  ${
               activeTab === "register"
-                ? "bg-[#C51114BD] text-white shadow-xl "
+                ? "bg-regal-pink opacity-85 text-white shadow-xl "
                 : "bg-white text-[#b33e3e]  shadow-md"
             }`}
           >
