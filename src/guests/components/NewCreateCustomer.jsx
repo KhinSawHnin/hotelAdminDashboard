@@ -63,7 +63,7 @@ const NewCreateCustomer = () => {
             {/* Name */}
             <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 md:gap-20 lg:gap-4 xl:gap-4 ">
               <label className="w-full sm:w-32 lg:w-20 xl:w-28 md:w-32 text-gray-700 ">
-                Name
+                Name<span className="text-red-500"> *</span>
               </label>
               <div className="flex flex-col ">
                 <input
@@ -95,7 +95,7 @@ const NewCreateCustomer = () => {
             {/* Phone*/}
             <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 md:gap-20 lg:gap-4 xl:gap-4 ">
               <label className="w-full sm:w-32 lg:w-20 xl:w-28 md:w-32 text-gray-700">
-                Phone
+                Phone<span className="text-red-500"> *</span>
               </label>
               <div className="flex flex-col ">
                 <input
@@ -165,7 +165,7 @@ const NewCreateCustomer = () => {
             {/* NRC */}
             <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 md:gap-20 lg:gap-4 xl:gap-4 ">
               <label className="w-full sm:w-32 lg:w-20 xl:w-28 md:w-32 text-gray-700">
-                NRC
+                NRC<span className="text-red-500"> *</span>
               </label>
               <div className="flex flex-col">
                 <input

@@ -71,7 +71,9 @@ const NewCreateReservation = () => {
             <div className="flex flex-col gap-6 ">
               {/* Name */}
               <div className="flex flex-col sm:flex-row sm:items-center gap-4">
-                <label className="w-40 text-gray-700">Guest Name</label>
+                <label className="w-40 text-gray-700">
+                  Guest Name<span className="text-red-500"> *</span>
+                </label>
                 <div className="flex flex-col">
                   <input
                     type="text"
@@ -89,7 +91,9 @@ const NewCreateReservation = () => {
 
               {/* NRC */}
               <div className="flex flex-col sm:flex-row sm:items-center gap-4">
-                <label className="w-40 text-gray-700">NRC</label>
+                <label className="w-40 text-gray-700">
+                  NRC<span className="text-red-500"> *</span>
+                </label>
                 <div className="flex flex-col">
                   <input
                     type="text"
@@ -107,7 +111,9 @@ const NewCreateReservation = () => {
 
               {/* phone */}
               <div className="flex flex-col sm:flex-row sm:items-center gap-4">
-                <label className="w-40 text-gray-700">Phone</label>
+                <label className="w-40 text-gray-700">
+                  Phone<span className="text-red-500"> *</span>
+                </label>
                 <div className="flex flex-col">
                   <input
                     type="text"
@@ -126,7 +132,9 @@ const NewCreateReservation = () => {
 
               {/* stayType */}
               <div className="flex flex-col sm:flex-row sm:items-center gap-4">
-                <label className="w-40 text-gray-700">Stay Type</label>
+                <label className="w-40 text-gray-700">
+                  Stay Type<span className="text-red-500"> *</span>
+                </label>
                 <div className="flex flex-col">
                   <select
                     {...register("stayType", { required: "Type is required" })}
@@ -147,7 +155,9 @@ const NewCreateReservation = () => {
 
               {/* Check-in */}
               <div className="flex flex-col sm:flex-row sm:items-center gap-4">
-                <label className="w-40 text-gray-700">Check in Date</label>
+                <label className="w-40 text-gray-700">
+                  Check in Date<span className="text-red-500"> *</span>
+                </label>
                 <div className="flex flex-col">
                   <div className="relative">
                     <Controller
@@ -187,7 +197,18 @@ const NewCreateReservation = () => {
 
               {/* Check-out Dates */}
               <div className="flex flex-col sm:flex-row sm:items-center gap-4">
-                <label className="w-40 text-gray-700">Check Out Time</label>
+                <label className="w-40 text-gray-700">
+                  Check Out Time
+                  <span
+                    className={`text-red-500 ${
+                      stayType === "SECTION" || stayType === "NORMAL"
+                        ? "inline"
+                        : "hidden"
+                    }`}
+                  >
+                    *
+                  </span>
+                </label>
                 <div className="flex flex-col">
                   <div className="relative">
                     <Controller
@@ -241,7 +262,7 @@ const NewCreateReservation = () => {
             <div className="flex flex-col gap-6 ">
               {/* Available Rooms */}
               <div className="flex flex-col sm:flex-row sm:items-center gap-4">
-                <label className="w-40 text-gray-700">Available Rooms</label>
+                <label className="w-40 text-gray-700">Available Rooms<span className="text-red-500"> *</span></label>
                 <div className="flex flex-col">
                   <select
                     {...register("roomId", {

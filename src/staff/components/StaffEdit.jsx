@@ -77,7 +77,7 @@ const StaffEdit = () => {
           {/* Name */}
           <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 md:gap-20 lg:gap-4 xl:gap-4 ">
             <label className="w-full sm:w-32 lg:w-14 xl:w-28  md:w-36 text-gray-700 ">
-              Name
+              Name<span className="text-red-500"> *</span>
             </label>
             <div className="flex flex-col">
               <input
@@ -119,7 +119,7 @@ const StaffEdit = () => {
           {/* Email */}
           <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4  md:gap-20 lg:gap-4 xl:gap-4">
             <label className="w-full sm:w-32 lg:w-14 xl:w-28 md:w-36 text-gray-700">
-              Email
+              Email<span className="text-red-500"> *</span>
             </label>
 
             <input
@@ -213,7 +213,7 @@ const StaffEdit = () => {
           {/* Phone Number*/}
           <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4  md:gap-20 lg:gap-4 xl:gap-4">
             <label className="w-full sm:w-32 lg:w-14 xl:w-28 md:w-36 text-gray-700">
-              Phone Number
+              Phone No.<span className="text-red-500"> *</span>
             </label>
             <div className="flex flex-col">
               <input
@@ -315,7 +315,7 @@ const StaffEdit = () => {
 
           <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 md:gap-20 lg:gap-4 xl:gap-4">
             <label className="w-full sm:w-32 lg:w-14 xl:w-28 md:w-36 text-gray-700 ">
-              Role
+              Role<span className="text-red-500"> *</span>
             </label>
             <div className="flex flex-col">
               <select

@@ -80,7 +80,7 @@ const GuestEdit = () => {
 
           {/* Name */}
           <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 ">
-            <label className="w-full sm:w-32 text-gray-700 ">Name</label>
+            <label className="w-full sm:w-32 text-gray-700 ">Name<span className="text-red-500"> *</span></label>
             <input
               type="text"
               {...register("name", { required: "Name is required" })}
@@ -103,7 +103,7 @@ const GuestEdit = () => {
 
           {/* Phone*/}
           <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 ">
-            <label className="w-full  sm:w-32 text-gray-700">Phone</label>
+            <label className="w-full  sm:w-32 text-gray-700">Phone<span className="text-red-500"> *</span></label>
             <input
               type="phone"
               {...register("phone")}
@@ -165,7 +165,7 @@ const GuestEdit = () => {
         <div className="flex flex-col gap-2 sm:gap-6">
           {/* NRC */}
           <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 ">
-            <label className="w-full sm:w-32 text-gray-700">NRC</label>
+            <label className="w-full sm:w-32 text-gray-700">NRC<span className="text-red-500"> *</span></label>
             <input
               type="text"
               {...register("nrc", { required: "Nrc is required" })}

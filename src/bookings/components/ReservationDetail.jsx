@@ -583,7 +583,7 @@ const ReservationDetail = () => {
                                    className="group flex items-center gap-2 px-4 py-2 text-sm font-bold text-red-600  hover:text-[#C39596]
                                rounded-lg transition-all duration-200 ease-in-out   cursor-pointer"
                                 >
-                                  <MdOutlineCurrencyExchange className="size-6 transition-transform duration-300 group-hover:rotate-360" />
+                                  <MdOutlineCurrencyExchange className="size-5 transition-transform duration-300 group-hover:rotate-360" />
                                 </button>
                               )}
 

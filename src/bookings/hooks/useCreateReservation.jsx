@@ -2,12 +2,9 @@ import { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { useForm, useFieldArray } from "react-hook-form";
 import { useNavigate } from "react-router-dom";
-
 import { createReservation } from "../../stores/reservationSlice";
 import { fetchRoomNameList } from "../../stores/roomSlice";
 import { fetchRoomNameDouble } from "../../stores/roomSlice";
-
-import { getDateTime } from "../../utils/date";
 import { useGuestList } from "../../guests/hooks/useGuestList";
 
 // --- PRICE RULES ---
