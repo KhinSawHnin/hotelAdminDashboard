@@ -3,8 +3,10 @@ import usePricingList from "../hooks/usePricingList";
 import { Link } from "react-router-dom";
 import { BiEdit, BiTrash } from "react-icons/bi";
 import { MdAddCard } from "react-icons/md";
+import DeletePopup from "../../common/components/DeletePopup";
 
-const groupRoomsByType = (rooms) => {
+const groupRoomsByType = (rooms = []) => {
+  if (!Array.isArray(rooms)) return {};
   return rooms.reduce((acc, room) => {
     if (!acc[room.roomTypeId]) acc[room.roomTypeId] = [];
     acc[room.roomTypeId].push(room);
@@ -13,7 +15,16 @@ const groupRoomsByType = (rooms) => {
 };
 
 const PricingListTable = () => {
-  const { pricingData, loading, authData } = usePricingList();
+  const {
+    pricingData,
+    loading,
+    authData,
+    isDeleting,
+    handleDelete,
+    handleDeletePopup,
+    handleDeleteCancel,
+    deletePopup,
+  } = usePricingList();
 
   if (loading) return <div>Loading...</div>;
   if (!pricingData || pricingData.length === 0)
@@ -24,23 +35,7 @@ const PricingListTable = () => {
 
   return (
     <>
-      <div className="px-8">
-       <div className="flex justify-between items-center border-b border-gray-200 pb-4 my-6">
-   <h2 className=" text-xl font-semibold  text-[#C51114BD]  py-5">
-    Pricing List
-  </h2>
-  <button
-    // onClick={() => handleAddVoucherPopup(currentReservation.id)}
-    className="bg-regal-pink opacity-85 group flex items-center gap-2 px-3 py-1.5 cursor-pointer
-                   text-sm font-bold text-white rounded-lg transition-all duration-200 ease-in-out hover:text-regal-pink"
-  >
-    <MdAddCard className="w-5 h-5 transition-transform duration-300 group-hover:rotate-90" />
-    Add Pricing List
-  </button>
-</div>
-
-      </div>
-      <div className="flex flex-col gap-8 p-4 px-8">
+      <div className="flex flex-col gap-8">
         {roomOrder.map((typeId) => {
           const roomsOfType = groupedByType[typeId];
           if (!roomsOfType) return null;
@@ -48,7 +43,7 @@ const PricingListTable = () => {
           return (
             <div
               key={typeId}
-              className="bg-white shadow rounded-lg overflow-hidden"
+              className="overflow-x-auto max-w-full shadow-md rounded p-4 bg-white my-4"
             >
               <h2 className=" text-xl font-semibold  text-[#C51114BD]  p-5">
                 {roomsOfType[0].roomTypeName} ({typeId})
@@ -56,7 +51,7 @@ const PricingListTable = () => {
 
               <table className="w-full text-left  ">
                 <thead>
-                  <tr className="bg-[#C51114BD] text-white text-left">
+                  <tr className="bg-regal-pink opacity-85 text-white text-left">
                     <th className="p-3">No.</th>
                     <th className="p-3">Stay Type</th>
                     <th className="p-3">Room Type</th>
@@ -88,7 +83,7 @@ const PricingListTable = () => {
                       <td className="p-4 flex gap-3">
                         {authData.response.role !== "STAFF" && (
                           <Link
-                            // to={`/dashboard/guests_edit/${guest.id}`}
+                            to={`/dashboard/guests_edit/${room.id}`}
                             className="hover:scale-110 transition-transform duration-150"
                           >
                             <BiEdit className="size-5 text-blue-600" />
@@ -97,20 +92,28 @@ const PricingListTable = () => {
                         {authData.response.role !== "STAFF" && (
                           <>
                             <button
-                              //   onClick={() => handleDeletePopup(guest.id)}
+                              // onClick={() => handleDeletePopup(room.id)}
+                              onClick={() => {
+                                console.log(
+                                  "Delete button clicked, room id:",
+                                  room.id,
+                                );
+                                handleDeletePopup(room.id);
+                              }}
                               className="hover:scale-110 transition-transform duration-150"
                             >
                               <BiTrash className="size-5 text-red-600" />
                             </button>
-                            {/* {deletePopup.isOpen && deletePopup.popupData === guest.id && (
-              <>
-                <DeletePopup
-                  handleDelete={() => handleDelete(guest.id)}
-                  handleDeleteCancel={handleDeleteCancel}
-                  isDeleting={isDeleting}
-                />
-              </>
-            )} */}
+                            {deletePopup.isOpen &&
+                              deletePopup.popupData === room.id && (
+                                <>
+                                  <DeletePopup
+                                    handleDelete={() => handleDelete(room.id)}
+                                    handleDeleteCancel={handleDeleteCancel}
+                                    isDeleting={isDeleting}
+                                  />
+                                </>
+                              )}
                           </>
                         )}
                       </td>

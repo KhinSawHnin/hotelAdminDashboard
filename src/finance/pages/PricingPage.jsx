@@ -1,12 +1,12 @@
 import React from 'react'
 import Container from '../../common/components/Container'
-import PricingListTable from '../components/PricingListTable'
+import PricingListTab from '../components/PricingListTab'
 
 const PricingPage = () => {
   return (
      <section>
       <Container>
-          <PricingListTable/>
+          <PricingListTab/>
       </Container>
        
     </section>

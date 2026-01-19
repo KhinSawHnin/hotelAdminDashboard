@@ -26,7 +26,7 @@ export const fetchReservationVoucherById = createAsyncThunk(
     } catch (error) {
       return rejectWithValue(error.message);
     }
-  }
+  },
 );
 
 // Fetch Paid payment list po
@@ -39,13 +39,13 @@ export const fetchPaymentListById = createAsyncThunk(
         {
           params: { page, size },
           headers: getAuthHeader(),
-        }
+        },
       );
       return response.data;
     } catch (error) {
       return rejectWithValue(error.response?.data?.message || error.message);
     }
-  }
+  },
 );
 
 //daily voucher select  for payment   by po
@@ -58,7 +58,7 @@ export const fetchSelectedVouchers = createAsyncThunk(
         voucherNo,
         {
           headers: getAuthHeader(),
-        }
+        },
       );
       // console.log("Response axios",response.data)
 
@@ -66,7 +66,7 @@ export const fetchSelectedVouchers = createAsyncThunk(
     } catch (err) {
       return rejectWithValue(err.response?.data || err.message);
     }
-  }
+  },
 );
 
 //payment create by po
@@ -84,7 +84,7 @@ export const createPayment = createAsyncThunk(
     } catch (err) {
       return rejectWithValue(err.response?.data);
     }
-  }
+  },
 );
 
 //create add for voucher by po
@@ -102,7 +102,7 @@ export const addVoucher = createAsyncThunk(
     } catch (err) {
       return rejectWithValue(err.response?.data);
     }
-  }
+  },
 );
 
 //detail for voucher by po
@@ -121,7 +121,7 @@ export const fetchVoucherById = createAsyncThunk(
       toast.error(message);
       return rejectWithValue(message);
     }
-  }
+  },
 );
 
 //update for voucher by po
@@ -135,7 +135,7 @@ export const updateVoucher = createAsyncThunk(
         voucherData,
         {
           headers: getAuthHeader(),
-        }
+        },
       );
 
       toast.success(response.data.message);
@@ -145,7 +145,44 @@ export const updateVoucher = createAsyncThunk(
       toast.error(message);
       return rejectWithValue(message);
     }
-  }
+  },
+);
+
+//create pricing list for po
+export const createPricingRule = createAsyncThunk(
+  "finance/createPricingRule",
+  async (priceData, { rejectWithValue }) => {
+    try {
+      const response = await axios.post(`${pricingUrl}/add-rule`, priceData, {
+        headers: getAuthHeader(),
+      });
+      toast.success(response.data.message);
+      return response.data;
+    } catch (error) {
+      const message = error.response?.message || error.message;
+      toast.error(message);
+      return rejectWithValue(message);
+    }
+  },
+);
+
+//delete pricing list for po
+
+export const deletePricingRule = createAsyncThunk(
+  "finance/deletePricingRule",
+  async (id, { rejectWithValue }) => {
+    try {
+      const response = await axios.delete(`${pricingUrl}/delete-rule/${id}`, {
+        headers: getAuthHeader(),
+      });
+      toast.success(response.data.message);
+      return response.data;
+    } catch (error) {
+      const message = error.response?.data?.message || error.message;
+      toast.error(message);
+      return rejectWithValue(message);
+    }
+  },
 );
 
 // pricing list for po
@@ -163,7 +200,7 @@ export const fetchPricingRuleList = createAsyncThunk(
       toast.error(message);
       return rejectWithValue(message);
     }
-  }
+  },
 );
 
 // fetch balance sheet data
@@ -176,13 +213,13 @@ export const fetchBalanceSheet = createAsyncThunk(
         `${balanceUrl}/balance/${year}/${month}`,
         {
           headers: getAuthHeader(),
-        }
+        },
       );
       return response.data;
     } catch (err) {
       return rejectWithValue(err.response?.data);
     }
-  }
+  },
 );
 
 //create deposit refund
@@ -195,7 +232,7 @@ export const storeRefund = createAsyncThunk(
         data,
         {
           headers: getAuthHeader(),
-        }
+        },
       );
       toast.success(response.data.message);
       return response.data;
@@ -203,7 +240,7 @@ export const storeRefund = createAsyncThunk(
       toast.error(err.response.data.message);
       return rejectWithValue(err);
     }
-  }
+  },
 );
 
 //create payment refund
@@ -216,7 +253,7 @@ export const storePaymentRefund = createAsyncThunk(
         data,
         {
           headers: getAuthHeader(),
-        }
+        },
       );
       toast.success(response.data.message);
       return response.data;
@@ -224,7 +261,7 @@ export const storePaymentRefund = createAsyncThunk(
       toast.error(err.response.data.message);
       return rejectWithValue(err);
     }
-  }
+  },
 );
 //fetch refund list
 export const fetchRefundList = createAsyncThunk(
@@ -239,7 +276,7 @@ export const fetchRefundList = createAsyncThunk(
     } catch (err) {
       return rejectWithValue(err);
     }
-  }
+  },
 );
 
 const financeSlice = createSlice({
@@ -265,8 +302,8 @@ const financeSlice = createSlice({
   extraReducers: (builder) => {
     builder
 
-      //fetch pricing list
-      .addCase(fetchPricingRuleList.pending, (state,action) => {
+      //fetch pricing list po
+      .addCase(fetchPricingRuleList.pending, (state, action) => {
         state.loading = true;
         state.error = action.payload;
       })
@@ -279,6 +316,26 @@ const financeSlice = createSlice({
       .addCase(fetchPricingRuleList.rejected, (state, action) => {
         state.loading = false;
         state.error = action.payload;
+      })
+
+      //create ricing list po
+      .addCase(createPricingRule.pending, (state) => {
+        state.loading = true;
+      })
+      .addCase(createPricingRule.fulfilled, (state, action) => {
+        state.loading = false;
+        state.pricingData = action.payload;
+      })
+      .addCase(createPricingRule.rejected, (state, action) => {
+        state.loading = false;
+        state.error = action.payload;
+      })
+      //delete ricing list po
+      .addCase(deletePricingRule.fulfilled, (state, action) => {
+        state.loading = false;
+        state.pricingData = state.staffData.filter(
+          (s) => s.id !== action.meta.arg,
+        );
       })
       //po
       .addCase(fetchReservationVoucherById.pending, (state) => {
@@ -366,7 +423,7 @@ const financeSlice = createSlice({
         const updatedVoucher = action.payload;
 
         const idx = state.financeData.findIndex(
-          (v) => v.voucherNo === updatedVoucher.voucherNo
+          (v) => v.voucherNo === updatedVoucher.voucherNo,
         );
         if (idx !== -1) {
           state.financeData[idx] = updatedVoucher;
