@@ -2,7 +2,7 @@ import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
 import axios from "axios";
 import { getAuthHeader } from "../utils/getAuthHeader";
 import toast from "react-hot-toast";
-import { getTodayAtNoon } from "../utils/date";
+import { getCheckoutDay, getTodayAtNoon } from "../utils/date";
 
 export const reservationUrl = `${
   import.meta.env.VITE_API_URL
@@ -196,7 +196,8 @@ export const updateReservation = createAsyncThunk(
 export const checkoutReservation = createAsyncThunk(
   "reservation/checkoutReservation",
   async ({ id }, { rejectWithValue }) => {
-    const checkout = getTodayAtNoon();
+    const checkout = getCheckoutDay();
+    console.log("time",checkout)
 
     try {
       const response = await axios.put(
@@ -206,6 +207,7 @@ export const checkoutReservation = createAsyncThunk(
           headers: getAuthHeader(),
         }
       );
+      console.log("reservation",response)
 
       return response.data;
     } catch (error) {

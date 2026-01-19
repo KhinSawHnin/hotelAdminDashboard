@@ -151,17 +151,17 @@ export const updateVoucher = createAsyncThunk(
 // pricing list for po
 export const fetchPricingRuleList = createAsyncThunk(
   "finance/fetchPricingRuleList",
-  async (params = {}, { rejectWithValue }) => {
+  async (_, { rejectWithValue }) => {
     try {
-      const { page = 0, size = 10 } = params;
       const response = await axios.get(`${pricingUrl}/rule-list`, {
-        params: size ? { page, size } : { page },
         headers: getAuthHeader(),
       });
-      console.log("response", response.data);
+
       return response.data;
     } catch (error) {
-      return rejectWithValue(error.message);
+      const message = error.response?.message || error.message;
+      toast.error(message);
+      return rejectWithValue(message);
     }
   }
 );
@@ -266,14 +266,15 @@ const financeSlice = createSlice({
     builder
 
       //fetch pricing list
-      .addCase(fetchPricingRuleList.pending, (state, action) => {
+      .addCase(fetchPricingRuleList.pending, (state,action) => {
         state.loading = true;
         state.error = action.payload;
       })
 
       .addCase(fetchPricingRuleList.fulfilled, (state, action) => {
         state.loading = false;
-        state.pricingData = action.payload.response || [];
+        state.pricingData = action.payload?.response || [];
+        // console.log("pricingData list", state.pricingData);
       })
       .addCase(fetchPricingRuleList.rejected, (state, action) => {
         state.loading = false;

@@ -90,9 +90,9 @@ export const useCheckoutRoomChange = () => {
   const handleCheckout = async (checkoutTime) => {
 
     try {
-      //  console.log("Checkout datetime (payload):", checkoutTime);
+      
       const response = await dispatch(
-        checkoutReservation({ id, checkout: checkoutTime })
+        checkoutReservation({ id, checkout:checkoutTime })
       ).unwrap();
       toast.success(response.message);
       navigate("/dashboard/reservation");
@@ -105,6 +105,7 @@ export const useCheckoutRoomChange = () => {
   //check out
   const onCheckout = () => {
     const checkoutTime = new Date().toISOString();
+      console.log("Checkout datetime (payload):", checkoutTime);
     handleCheckout(checkoutTime);
   };
 

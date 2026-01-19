@@ -53,7 +53,7 @@ const NewCreateReservation = () => {
   }, [stayType, setValue]);
   return (
     <div className="mx-2 lg:py-0 mt-2 w-full xl:p-4">
-      <div className="p-4 sm:p-4 md:p-6 lg:p-3 mt-3 w-full flex flex-col md:mt-3 xl:mt-0 xl:pt-0 xl:p-0">
+      <div className="p-4 sm:p-4 md:p-6 lg:p-0 mt-6 flex flex-col md:mt-3  xl:p-0">
         <form
           onSubmit={handleSubmit(handleNewReservation)}
           className="bg-white shadow-xl rounded-2xl p-6 sm:p-8 md:p-10 w-full grid grid-cols-1 gap-6 pl-10"
@@ -262,7 +262,9 @@ const NewCreateReservation = () => {
             <div className="flex flex-col gap-6 ">
               {/* Available Rooms */}
               <div className="flex flex-col sm:flex-row sm:items-center gap-4">
-                <label className="w-40 text-gray-700">Available Rooms<span className="text-red-500"> *</span></label>
+                <label className="w-40 text-gray-700">
+                  Available Rooms<span className="text-red-500"> *</span>
+                </label>
                 <div className="flex flex-col">
                   <select
                     {...register("roomId", {
@@ -364,26 +366,26 @@ const NewCreateReservation = () => {
           </div>
 
           {/* RELATIONS SECTION */}
-          <div className="flex flex-col gap-6 w-full max-w-5xl">
-          <div className="lg:col-span-2 pb-4 grid  md:grid-cols-2 gap-2 border-b-1  ">
-            {/* Header */}
-            <div className="pb-4  grid lg:grid-cols-1 md:grid-cols-2 gap-4">
-              <h3 className="font-semibold text-lg text-gray-800">Relations</h3>
-          
-            </div>
-              <div className="flex sm:justify-end mr-8">
-              <button
-                type="button"
-                onClick={() => append({ name: "", phone: "", relation: "" })}
-                className="flex items-center gap-2 text-[var(--color-regal-pink)] hover:opacity-80 transition cursor-pointer "
-              >
-                <IoMdPersonAdd size={26} />
-                <span className="hidden sm:inline text-sm font-medium">
-                  Add
-                </span>
-              </button>
+          <div className="flex flex-col gap-6 w-full lg:max-w-5xl 2xl:max-w-5xl md:max-w-4xl max-w-8xl">
+            <div className="lg:col-span-2 pb-4 grid  md:grid-cols-2 gap-2 border-b-1  ">
+              {/* Header */}
+              <div className="  grid lg:grid-cols-1 md:grid-cols-2 gap-4">
+                <h3 className="font-semibold text-lg text-gray-800">
+                  Relations
+                </h3>
               </div>
-              
+              <div className="flex sm:justify-end mr-8">
+                <button
+                  type="button"
+                  onClick={() => append({ name: "", phone: "", relation: "" })}
+                  className="flex items-center gap-2 text-[var(--color-regal-pink)] hover:opacity-80 transition cursor-pointer "
+                >
+                  <IoMdPersonAdd size={26} />
+                  <span className="hidden sm:inline text-sm font-medium">
+                    Add
+                  </span>
+                </button>
+              </div>
             </div>
 
             {/* Fields */}
@@ -433,7 +435,7 @@ const NewCreateReservation = () => {
                   </div>
                 </>
               ))}
-         </div>
+          </div>
 
           {/* BUTTONS */}
           <div className="col-span-2 flex justify-end xl:pr-38 lg:pr-28 md:lg:pr-0 gap-4 mt-6  mr-5">
