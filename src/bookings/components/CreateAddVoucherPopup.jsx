@@ -14,6 +14,7 @@ const CreateAddVoucherPopup = ({
   } = useForm({
     defaultValues: {
       price: 0,
+      discount:0,
     },
   });
 

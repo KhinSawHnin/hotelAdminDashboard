@@ -3,6 +3,7 @@ import {
 
   cancelReservation,
   changeRoom,
+  checkInReservation,
   checkoutReservation,
   extendDaysReservation,
   extendHoursReservation,
@@ -27,6 +28,7 @@ export const useCheckoutRoomChange = () => {
   const navigate = useNavigate();
   const dispatch = useDispatch();
   const checkoutPopup = usePopup();
+  const checkInPopup = usePopup();
   const extendHourPopup = usePopup();
   const extendDayPopup = usePopup();
   const cancelPopup = usePopup();
@@ -48,6 +50,13 @@ export const useCheckoutRoomChange = () => {
   };
   const handleCheckoutCancel = () => {
     checkoutPopup.close();
+  };
+
+    const handleCheckInPopup = () => {
+    checkInPopup.open();
+  };
+  const handleCheckInCancel = () => {
+    checkInPopup.close();
   };
 
   const handleExtendHourPopup = () => {
@@ -84,7 +93,22 @@ export const useCheckoutRoomChange = () => {
     paymentRefundPopup.close();
   }
 
-   
+   //checkIn
+     const handleCheckIn = async () => {
+
+    try {
+      
+      const response = await dispatch(
+        checkInReservation(id)
+      ).unwrap();
+      toast.success(response.message);
+      navigate("/dashboard/reservation");
+      //  await dispatch(fetchReservationById(currentReservation.id));
+      checkoutPopup.close();
+    } catch (error) {
+      toast.error(error.message);
+    }
+  };
 
   //checkout
   const handleCheckout = async (checkoutTime) => {
@@ -229,6 +253,10 @@ const handleExtendDays = async (data) => {
     paymentRefundPopup,
     handlePaymentRefundPopup,
     handlePaymentReundCancel,
+    handleCheckIn,
+    handleCheckInPopup,
+    checkInPopup,
+    handleCheckInCancel
    
 
   };

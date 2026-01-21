@@ -190,18 +190,41 @@ export const updateReservation = createAsyncThunk(
     }
   }
 );
+//update checkIn
+export const checkInReservation = createAsyncThunk(
+  "reservation/checkInReservation",
+  async ( id , { rejectWithValue }) => {
+    // const checkout = getCheckoutDay();
+    // console.log("time",checkout)
 
+    try {
+      const response = await axios.put(
+        `${reservationUrl}/checkin/${id}`,
+        {},
+        {
+          headers: getAuthHeader(),
+        }
+      );
+      console.log("reservation",response)
+
+      return response.data;
+    } catch (error) {
+      const message = error.response?.data?.message || error.message;
+      return rejectWithValue(message);
+    }
+  }
+);
 //update checkout
 
 export const checkoutReservation = createAsyncThunk(
   "reservation/checkoutReservation",
   async ({ id }, { rejectWithValue }) => {
-    const checkout = getCheckoutDay();
+    // const checkout = getCheckoutDay();
     // console.log("time",checkout)
 
     try {
       const response = await axios.put(
-        `${reservationUrl}/checkout/${id}?checkout=${checkout}`,
+        `${reservationUrl}/checkout/${id}`,
         {},
         {
           headers: getAuthHeader(),
@@ -400,6 +423,7 @@ const reservationSlice = createSlice({
     currentPage: 1,
     currentReservation: null,
     checkoutData: null,
+    checkInData: null,
     updateLongStayPriceData: null,
     updateNoGuestData: null,
     updateDepositData: null,
@@ -555,6 +579,19 @@ const reservationSlice = createSlice({
         state.currentReservation = action.payload.response;
       })
       .addCase(fetchReservationById.rejected, (action, state) => {
+        state.loading = false;
+        state.error = action.payload;
+      })
+    //update checkIn
+        .addCase(checkInReservation.pending, (state) => {
+        state.loading = true;
+        state.error = null;
+      })
+      .addCase(checkInReservation.fulfilled, (state, action) => {
+        state.loading = false;
+        state.checkInData = action.payload;
+      })
+      .addCase(checkInReservation.rejected, (state, action) => {
         state.loading = false;
         state.error = action.payload;
       })
