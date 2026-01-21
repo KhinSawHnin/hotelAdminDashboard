@@ -58,7 +58,7 @@ const PricingListTable = () => {
 
                     <th className="p-3">Hours</th>
                     <th className="p-3">Guest</th>
-                    <th className="p-3">Base Price</th>
+                    <th className="p-3">Price</th>
                     <th className="p-3">Action</th>
                   </tr>
                 </thead>
@@ -71,12 +71,14 @@ const PricingListTable = () => {
                         {room.roomTypeName}
                       </td>
                       <td className="p-3">
-                        {room.hours ? `${room.hours} Hours` : "00 Hours"}
+                        <span className="!font-semibold">
+                          {room.hours ? `${room.hours} Hours` : "-"}
+                        </span>
                       </td>
+
                       <td className="p-3">
-                        {`${room.noOfGuests ?? 0} Guest${
-                          room.noOfGuests === 1 ? "" : "s"
-                        }`}
+                        {" "}
+                        <span className="!font-semibold">{room.noOfGuests || "--"}</span>
                       </td>
                       <td className="p-3">{room.price.toLocaleString()}</td>
 

@@ -1,43 +1,43 @@
 import React, { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { deletePricingRule, fetchPricingRuleList } from "../../stores/financeSlice";
+import {
+  deletePricingRule,
+  fetchPricingRuleList,
+} from "../../stores/financeSlice";
 import { usePopup } from "../../common/hooks/usePopup";
 
 const usePricingList = () => {
   const dispatch = useDispatch();
-     const deletePopup=usePopup();
- const [isDeleting, setIsDeleting] = useState(false);
- 
+  const deletePopup = usePopup();
+  const [isDeleting, setIsDeleting] = useState(false);
+
   const { pricingData, loading } = useSelector((state) => state.finance);
- const authData = JSON.parse(localStorage.getItem("authData") || "{}");
+  const authData = JSON.parse(localStorage.getItem("authData") || "{}");
   useEffect(() => {
     dispatch(fetchPricingRuleList());
   }, [dispatch]);
 
-     const handleDeletePopup=(id)=>{
-        console.log("Opening delete popup for id:", id);
+  const handleDeletePopup = (id) => {
+    console.log("Opening delete popup for id:", id);
     deletePopup.open(id);
-  }
-   const handleDeleteCancel=()=>{
+  };
+  const handleDeleteCancel = () => {
     deletePopup.close();
-  }
+  };
 
-  const handleDelete=async(id)=>{
-           if (!id) return;
-    try{
+  const handleDelete = async (id) => {
+    if (!id) return;
+    try {
       setIsDeleting(true);
       await dispatch(deletePricingRule(id)).unwrap();
-      dispatch(fetchPricingRuleList());
-      handleDeleteCancel();
-    }catch(err){
-      console.log(err)
-    }
-     finally {
+      // handleDeleteCancel();
+      await dispatch(fetchPricingRuleList()).unwrap();
+    } catch (err) {
+      console.log(err);
+    } finally {
       setIsDeleting(false);
     }
-  }
-
-  
+  };
 
   return {
     pricingData,
@@ -47,7 +47,7 @@ const usePricingList = () => {
     handleDelete,
     handleDeletePopup,
     handleDeleteCancel,
-    deletePopup
+    deletePopup,
   };
 };
 

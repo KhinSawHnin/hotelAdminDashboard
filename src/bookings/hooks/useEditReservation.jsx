@@ -8,7 +8,7 @@ import {
   updateReservation,
 } from "../../stores/reservationSlice";
 import { getDateTime } from "../../utils/date";
-import { calculatePrice } from "./useCreateReservation";
+// import { calculatePrice } from "./useCreateReservation";
 
 export const useEditReservation = () => {
   const { id } = useParams();
@@ -74,8 +74,8 @@ useEffect(() => {
     return;
   }
 
-  const finalPrice = calculatePrice(selectedRoom.price, guests, discount);
-  setValue("pricePerNight", finalPrice);
+  // const finalPrice = calculatePrice(selectedRoom.price, guests, discount);
+  // setValue("pricePerNight", finalPrice);
 }, [roomId, guestCount, discount, roomListName  , setValue]);
 
 

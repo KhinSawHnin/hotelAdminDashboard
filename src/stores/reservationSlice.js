@@ -197,7 +197,7 @@ export const checkoutReservation = createAsyncThunk(
   "reservation/checkoutReservation",
   async ({ id }, { rejectWithValue }) => {
     const checkout = getCheckoutDay();
-    console.log("time",checkout)
+    // console.log("time",checkout)
 
     try {
       const response = await axios.put(

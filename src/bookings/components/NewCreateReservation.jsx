@@ -5,52 +5,28 @@ import { FaRegCalendarAlt, FaSpinner } from "react-icons/fa";
 import { useCreateReservation } from "../../bookings/hooks/useCreateReservation";
 import { IoIosRemoveCircleOutline, IoMdPersonAdd } from "react-icons/io";
 import { getDateTime } from "../../utils/date";
-import { useEffect } from "react";
+
 
 const NewCreateReservation = () => {
   const {
     register,
-    handleNewReservation,
-    isSubmitting,
     handleSubmit,
-    activeRoomList,
+    handleNewReservation,
     control,
-    message,
-    navigate,
+    errors,
+    isSubmitting,
+    activeRoomList,
     fields,
     append,
     remove,
-    errors,
-    getGuestLimit,
+    message,
+    navigate,
     watch,
-    setValue,
-    isSection,
+    price,
+    stayType,
+    discount,
   } = useCreateReservation();
 
-  // const guestLimit = getGuestLimit(roomListName.price);
-  const selectedRoomId = watch("roomId");
-  const stayType = watch("stayType");
-
-  const selectedRoomList = Array.isArray(activeRoomList)
-    ? activeRoomList.find((room) => Number(room.no) === Number(selectedRoomId))
-    : null;
-
-  const priceList = Number(selectedRoomList?.price);
-  const priceDouble = Number(activeRoomList?.price);
-  // console.log("Converted price:", price);
-
-  const guestLimit = getGuestLimit(priceList || priceDouble);
-  // console.log("guestLimit:", guestLimit);
-
-  // console.log(" roomListName is", roomListName);
-  //  console.log(getToday("2025-11-22"));
-  //  console.log(getDateTime(""))
-  // console.log("filed",fields.name)
-  useEffect(() => {
-    if (stayType !== "SECTION") {
-      setValue("checkOutDateTime", null);
-    }
-  }, [stayType, setValue]);
   return (
     <div className="mx-2 lg:py-0 mt-2 w-full xl:p-4">
       <div className="p-4 sm:p-4 md:p-6 lg:p-0 mt-6 flex flex-col md:mt-3  xl:p-0">
@@ -59,9 +35,20 @@ const NewCreateReservation = () => {
           className="bg-white shadow-xl rounded-2xl p-6 sm:p-8 md:p-10 w-full grid grid-cols-1 gap-6 pl-10"
         >
           {/* Popup Message */}
+
           {message && (
-            <div className="col-span-2 mt-2 p-3 bg-red-100 text-red-700 border border-red-300 rounded">
-              <span className="flex items-center gap-2">{message}</span>
+            <div
+              className={`p-2 rounded ${
+                message.includes("blacklisted")
+                  ? "text-red-800 bg-red-200"
+                  : message.includes("warning")
+                    ? "text-yellow-500 bg-orange-100"
+                    : message.includes("New guest")
+                      ? "text-blue-700 bg-blue-100"
+                      : ""
+              }`}
+            >
+              {message}
             </div>
           )}
 
@@ -303,7 +290,7 @@ const NewCreateReservation = () => {
                     <option value="">No of Guests</option>
 
                     {[1, 2, 3, 4].map((n) => (
-                      <option key={n} value={n} disabled={n > guestLimit}>
+                      <option key={n} value={n}>
                         {n}
                       </option>
                     ))}
@@ -327,19 +314,28 @@ const NewCreateReservation = () => {
                 />
               </div>
 
-              {/* Amount*/}
+              {/* Price*/}
               <div className="flex flex-col sm:flex-row sm:items-center gap-4">
                 <label className="w-40 text-gray-700">
-                  {stayType === "LONG" ? "Price Per Night" : "Price"}
+                  {/* {stayType === "LONG" ? "Price Per Night" : "Price"} */}
+                  Price
                 </label>
+                <div className="flex flex-col w-[202px]">
+                  <input
+                    type="number"
+                    {...register("price", { valueAsNumber: true })}
+                    placeholder="Auto-calculated"
+                    className="w-[202px] h-11 rounded-lg p-2 shadow-md border border-gray-200 focus:ring-2 focus:ring-red-300 bg-gray-50"
+                    readOnly
+                    value={watch("price")}
+                  />
 
-                <input
-                  type="number"
-                  {...register("price", { valueAsNumber: true })}
-                  placeholder="Please Enter a amount"
-                  className="w-[202px] h-11   rounded-lg p-2 shadow-md border border-gray-200 focus:ring-2 focus:ring-red-300"
-                  // readOnly={!isSection}
-                />
+                  {(price || 0) > 0 && (discount || 0) > 0 && (
+                    <span className="text-blue-600">
+                      Total Amount: {Number(price) - discount} MMK
+                    </span>
+                  )}
+                </div>
               </div>
 
               {/* Amount*/}

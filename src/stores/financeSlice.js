@@ -202,6 +202,29 @@ export const fetchPricingRuleList = createAsyncThunk(
     }
   },
 );
+// pricing get amount for po
+
+export const fetchPricingAmount = createAsyncThunk(
+  "finance/fetchPricingAmount",
+  async ({ roomType, stayType, noOfGuests, hours }, { rejectWithValue }) => {
+    try {
+      const response = await axios.get(`${pricingUrl}/get-amount`, {
+        params: {
+          roomType,
+          stayType,
+          guests: noOfGuests,
+          hours,
+        },
+      });
+      // console.log("API Payload:", { roomType, stayType, guests: noOfGuests, hours });
+      return response.data;
+    } catch (error) {
+      const message = error.response?.message || error.message;
+      toast.error(message);
+      return rejectWithValue(message);
+    }
+  },
+);
 
 // fetch balance sheet data
 
@@ -284,6 +307,7 @@ const financeSlice = createSlice({
   initialState: {
     financeData: [], //po
     pricingData: [], //po
+    pricingAmountData: null, //po
     currentVoucher: null, //po
     refundList: [],
     totalItems: 0,
@@ -333,9 +357,24 @@ const financeSlice = createSlice({
       //delete ricing list po
       .addCase(deletePricingRule.fulfilled, (state, action) => {
         state.loading = false;
-        state.pricingData = state.staffData.filter(
+        state.pricingData = state.pricingData.filter(
           (s) => s.id !== action.meta.arg,
         );
+      })
+      //po pricing amount
+
+      .addCase(fetchPricingAmount.pending, (state) => {
+        state.loading = true;
+        state.error = null;
+      })
+      .addCase(fetchPricingAmount.fulfilled, (state, action) => {
+        state.loading = false;
+        state.pricingAmountData = action.payload;
+        console.log("pricingAmount",state.pricingAmountData)
+      })
+      .addCase(fetchPricingAmount.rejected, (state, action) => {
+        state.loading = false;
+        state.error = action.payload;
       })
       //po
       .addCase(fetchReservationVoucherById.pending, (state) => {
