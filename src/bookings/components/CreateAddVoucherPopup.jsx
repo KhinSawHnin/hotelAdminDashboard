@@ -19,12 +19,9 @@ const CreateAddVoucherPopup = ({
   });
 
   const VOUCHER_TYPES = [
-    "SECTION",
-    "DAILY",
-    "CASH_DOWN",
-    "EXTEND",
-    "FOOD_BEVERAGE",
-    "SERVICE",
+    "ROOM_RENT",
+    "SERVICE_CHARGES",
+    "FOOD_CHARGES"
   ];
 
   return (

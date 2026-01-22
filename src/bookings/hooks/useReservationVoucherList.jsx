@@ -139,10 +139,12 @@ export const useReservationVoucherList = () => {
         paymentDate: new Date().toISOString().split("T")[0], // today
         amount,
         paymentMethod: formData.paymentMethod,
+        incomeType: formData.incomeType,
         notes: formData.note || "",
         reservationId: selectedVouchers[0]?.reservationId, // assuming same reservation
         voucherIds,
       };
+     
       await dispatch(createPayment(payload)).unwrap();
 
       setSelectedIds([]);

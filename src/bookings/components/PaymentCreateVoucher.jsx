@@ -10,10 +10,10 @@ const PaymentCreateVoucher = ({
 }) => {
   const { register, handleSubmit} =
     useReservationVoucherList();
-  // console.log("selectedVouchers, is",selectedVouchers)
+  console.log("selectedVouchers, is",selectedVouchers)
   return (
-   <div className="fixed inset-0 lg:left-[14%] z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm p-3">
-  <div className="bg-white rounded-lg p-4 sm:p-6 w-[95%] sm:w-[90%] md:w-[700px] max-h-[90vh] ">
+   <div className="fixed inset-0 lg:left-[14%] z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm ">
+  <div className="bg-white rounded-lg p-2 sm:p-2 w-[95%] sm:w-[90%] md:w-[700px] max-h-[90vh] ">
     <h2 className="text-lg sm:text-xl font-semibold mb-4">
       Pay for  vouchers
     </h2>
@@ -29,10 +29,11 @@ const PaymentCreateVoucher = ({
             <tr>
               <th className="p-3">Voucher No</th>
               <th className="p-3">Date</th>
-              <th className="p-3">ReservationId</th>
+              {/* <th className="p-3">ReservationId</th> */}
               <th className="p-3">Guest Name</th>
+              <th className="p-3">Type</th>
               <th className="p-3">Room No.</th>
-              <th className="p-3 text-right">Price (MMK)</th>
+              <th className="p-3 text-right">Price</th>
             </tr>
           </thead>
           <tbody>
@@ -45,8 +46,9 @@ const PaymentCreateVoucher = ({
                 >
                   <td className="p-3">{voucher.voucherNo}</td>
                   <td className="p-3">{voucher.date}</td>
-                  <td className="p-3">{voucher.reservationId}</td>
+                  {/* <td className="p-3">{voucher.reservationId}</td> */}
                   <td className="p-3">{voucher.guestName}</td>
+                   <td className="p-3 text-center">{voucher.type}</td>
                   <td className="p-3 text-center">{voucher.roomNo}</td>
                   <td className="p-3 text-right">
                     {voucher.price.toLocaleString()}
@@ -86,6 +88,19 @@ const PaymentCreateVoucher = ({
             <option value="KPAY">KPay</option>
             <option value="DEPOSIT">Deposit</option>
             <option value="EXPEDIA">Expedia</option>
+          </select>
+        </div>
+         <div className="flex flex-col gap-1">
+          <label className="text-sm font-medium">Payment  Type</label>
+          <select
+            {...register("incomeType", { required: true })}
+            className="w-full sm:w-[200px] h-11 rounded-lg p-2 border shadow-md"
+          >
+            <option value="">Select Payment Type</option>
+            <option value="ROOM_RENT">Room Rent</option>
+            <option value="SERVICE_CHARGES">Service Charges</option>
+            <option value="FOOD_CHARGES">Food Charges</option>
+         
           </select>
         </div>
 
