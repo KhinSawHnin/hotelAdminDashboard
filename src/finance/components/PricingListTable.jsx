@@ -85,7 +85,7 @@ const PricingListTable = () => {
                       <td className="p-4 flex gap-3">
                         {authData.response.role !== "STAFF" && (
                           <Link
-                            to={`/dashboard/guests_edit/${room.id}`}
+                            to={`/dashboard/pricing_edit/${room.id}`}
                             className="hover:scale-110 transition-transform duration-150"
                           >
                             <BiEdit className="size-5 text-blue-600" />
@@ -102,7 +102,7 @@ const PricingListTable = () => {
                                 );
                                 handleDeletePopup(room.id);
                               }}
-                              className="hover:scale-110 transition-transform duration-150"
+                              className="hover:scale-110 transition-transform duration-150 cursor-pointer"
                             >
                               <BiTrash className="size-5 text-red-600" />
                             </button>

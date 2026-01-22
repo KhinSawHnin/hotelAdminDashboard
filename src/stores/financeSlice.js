@@ -226,6 +226,47 @@ export const fetchPricingAmount = createAsyncThunk(
   },
 );
 
+// pricing detail for po
+
+export const fetchPricingById = createAsyncThunk(
+  "finance/fetchPricingById",
+  async (id, { rejectWithValue }) => {
+    try {
+      const response = await axios.get(`${pricingUrl}/rule/${id}`, {
+        headers: getAuthHeader(),
+      });
+      return response.data;
+    } catch (error) {
+      const message = error.response?.data?.message || error.message;
+      // toast.error(message);
+      return rejectWithValue(message);
+    }
+  },
+);
+
+// pricing edit for po
+
+export const updatePricingList = createAsyncThunk(
+  "finance/updatePricingList",
+  async ({ id, pricingData }, { rejectWithValue }) => {
+    try {
+      const response = await axios.put(
+        `${pricingUrl}/update-rule/${id}`,
+        pricingData,
+        {
+          headers: getAuthHeader(),
+        },
+      );
+      toast.success(response.data.message);
+      return response.data;
+    } catch (error) {
+      const message = error.response?.data?.message || error.message;
+      toast.error(message);
+      return rejectWithValue(message);
+    }
+  },
+);
+
 // fetch balance sheet data
 
 export const fetchBalanceSheet = createAsyncThunk(
@@ -309,6 +350,7 @@ const financeSlice = createSlice({
     pricingData: [], //po
     pricingAmountData: null, //po
     currentVoucher: null, //po
+    currentPricingList: null, //po
     refundList: [],
     totalItems: 0,
     totalPages: 0,
@@ -370,11 +412,48 @@ const financeSlice = createSlice({
       .addCase(fetchPricingAmount.fulfilled, (state, action) => {
         state.loading = false;
         state.pricingAmountData = action.payload;
-        console.log("pricingAmount",state.pricingAmountData)
+        console.log("pricingAmount", state.pricingAmountData);
       })
       .addCase(fetchPricingAmount.rejected, (state, action) => {
         state.loading = false;
         state.error = action.payload;
+      })
+
+      //pricing detail po
+      .addCase(fetchPricingById.pending, (state, action) => {
+        state.loading = true;
+        state.error = action.payload;
+      })
+      .addCase(fetchPricingById.fulfilled, (state, action) => {
+        state.loading = false;
+        state.currentPricingList = action.payload.response;
+      })
+      .addCase(fetchPricingById.rejected, (action, state) => {
+        state.loading = false;
+        state.error = action.payload;
+      })
+      //pricing update po
+
+      .addCase(updatePricingList.pending, (state, action) => {
+        state.loading = true;
+        state.error = action.payload;
+      })
+      .addCase(updatePricingList.fulfilled, (state, action) => {
+        state.loading = false;
+        state.error = null;
+        state.currentPricingList = action.payload;
+
+        const updatedPricingList = action.payload;
+        const idx = state.pricingData.findIndex(
+          (s) => s.id === updatedPricingList.id,
+        );
+        if (idx !== -1) {
+          state.pricingData[idx] = updatedPricingList;
+        }
+      })
+      .addCase(updatePricingList.rejected, (state, action) => {
+        state.loading = false;
+        state.error = action.payload || action.error?.message;
       })
       //po
       .addCase(fetchReservationVoucherById.pending, (state) => {

@@ -271,7 +271,7 @@ const StaffEdit = () => {
                       onChange={(date) => field.onChange(date)}
                       showMonthDropdown
                       showYearDropdown
-                       dropdownMode="select"
+                      dropdownMode="select"
                       dateFormat="MM/dd/yyyy"
                       yearDropdownItemNumber={100}
                       scrollableYearDropdown
@@ -358,7 +358,7 @@ const StaffEdit = () => {
                       onChange={(date) => field.onChange(date)}
                       showMonthDropdown
                       showYearDropdown
-                       dropdownMode="select"
+                      dropdownMode="select"
                       dateFormat="MM/dd/yyyy"
                       yearDropdownItemNumber={100}
                       scrollableYearDropdown
