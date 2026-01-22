@@ -38,7 +38,7 @@ export const useEditReservation = () => {
       checkOutDateTime: null,
       contacts: [],
       extraPrice: 0,
-      roomId:currentReservation?.roomDetails?.no,
+       roomId: currentReservation.roomDetails?.no,
       // roomId: 0,
       noOfGuests: "",
       stayType: "",
@@ -168,13 +168,13 @@ export const useEditReservation = () => {
 
   const handleUpdateReservation = async (data) => {
     // console.log("reservation update data",getDateTime(data.checkInTime))
-    // console.log("data is for edit",data)
+    console.log("data is for edit",data)
     try {
       setIsSending(true);
       const reservationPayload = {
         ...data,
-        checkInDateTime: getDateTime(data.checkInDateTime),
-        checkOutDateTime: data.checkOutDateTime || null,
+        checkInDateTime:data.checkInDateTime,
+        checkOutDateTime:data.checkOutDateTime || null,
         price: parseInt(data.price),
         deposit: parseInt(data.deposit),
         extraPrice: parseInt(data.extraPrice),
@@ -214,6 +214,7 @@ export const useEditReservation = () => {
     watch,
     activeRoomList,
     price,
-    discount
+    discount,
+    setValue
   };
 };

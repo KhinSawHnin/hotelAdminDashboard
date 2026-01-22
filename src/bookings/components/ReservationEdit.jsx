@@ -7,6 +7,7 @@ import { Link } from "react-router-dom";
 import { MdKeyboardDoubleArrowRight } from "react-icons/md";
 import { IoIosRemoveCircleOutline, IoMdPersonAdd } from "react-icons/io";
 import { getDateTime } from "../../utils/date";
+import { useRef } from "react";
 
 const ReservationEdit = () => {
   const {
@@ -24,40 +25,15 @@ const ReservationEdit = () => {
     watch,
     activeRoomList,
     price,
-    discount
+    discount,
   } = useEditReservation();
-
+  // console.log("current reservation",currentReservation?.checkInDateTime)
+  const prevRoomRef = useRef("");
   const roomName = currentReservation?.roomDetails
     ? `${currentReservation.roomDetails.no} (${currentReservation.roomDetails.floor}) - ${currentReservation.roomDetails.basePrice} MMK`
     : "Loading...";
 
   const stayType = currentReservation?.stayType;
-
-  // const selectedRoomId = useWatch({
-  //   control,
-  //   name: "roomId",
-  // });
-
-  // // find the selected room's name
-  // const selectedRoom = activeRoomList?.find(
-  //   (room) => room.no === selectedRoomId,
-  // );
-  // const selectedRoomName =
-  //   selectedRoom?.name || currentReservation?.roomDetails?.name || "";
-
-  //   const selectedRoomNo =
-  // selectedRoom?.no || currentReservation?.roomDetails?.no || "";
-  // console.log("currentReservation", currentReservation);
-  const currentRoom = currentReservation?.roomDetails;
-
-  const selectedRoomId = useWatch({
-    control,
-    name: "roomId",
-  });
-
-  const selectedRoom = activeRoomList?.find(
-    (room) => room.no === selectedRoomId,
-  );
 
   return (
     <div className="p-4 sm:p-4 md:p-6 lg:p-6 xl:p-6 mt-6 w-full flex flex-col md:mt-3  ">
@@ -182,6 +158,33 @@ const ReservationEdit = () => {
                 </div>
               </div>
 
+              {/* No. of Guest */}
+
+              <div className="flex flex-col sm:flex-row sm:items-center gap-4">
+                <label className="w-40 text-gray-700">No of Guests</label>
+                <div className="flex flex-col">
+                  <select
+                    {...register("noOfGuests", {
+                      required: "Guest is required",
+                      valueAsNumber: true,
+                    })}
+                    // defaultValue={currentReservation?.noOfGuests}
+                    className="w-[202px] h-11   rounded-lg p-2 shadow-md border border-gray-200 focus:ring-2 focus:ring-red-300"
+                  >
+                    <option value="">No of Guests</option>
+                    <option value="1">1</option>
+                    <option value="2">2</option>
+                    <option value="3">3</option>
+                    <option value="4">4</option>
+                  </select>
+                  {errors.noOfGuests && (
+                    <span className="text-red-600 text-sm">
+                      {errors.noOfGuests.message}
+                    </span>
+                  )}
+                </div>
+              </div>
+
               {/* Check-in Dates */}
 
               <div className="flex flex-col sm:flex-row sm:items-center gap-4">
@@ -191,13 +194,16 @@ const ReservationEdit = () => {
                   <Controller
                     name="checkInDateTime"
                     control={control}
-                    rules={{ required: "Date of Birth is required" }}
+                    rules={{ required: "CheckIn Time is required" }}
+                    defaultValue={currentReservation?.checkInDateTime}
                     render={({ field }) => (
                       <DatePicker
-                        placeholderText="Select Date"
-                        selected={field.value}
-                        onChange={(date) => field.onChange(date)}
-                        dateFormat="MM/dd/yyyy"
+                        placeholderText="Select Date & Time"
+                        selected={field.value ? new Date(field.value) : null}
+                        onChange={(date) =>
+                          field.onChange(date ? getDateTime(date) : null)
+                        }
+                        dateFormat="yyyy-MM-dd HH:mm:ss"
                         disabled={currentReservation?.status === "ACTIVE"}
                         // className="w-[202px] h-11 rounded-lg p-2 shadow-md border border-gray-200
                         //                     focus:ring-2 focus:ring-red-300"
@@ -270,7 +276,7 @@ const ReservationEdit = () => {
                           showTimeSelectSide //ui side by side
                           timeFormat="HH:mm"
                           timeIntervals={15} //15 min
-                          dateFormat="yyyy-MM-dd HH:mm"
+                          dateFormat="yyyy-MM-dd HH:mm:ss"
                           //  minDate={new Date()}//  past dates are disabled
                           className="w-[202px] h-11 rounded-lg p-2 shadow-md border border-gray-200 
                                            focus:ring-2 focus:ring-red-300"
@@ -286,65 +292,97 @@ const ReservationEdit = () => {
 
             {/* RIGHT COLUMN */}
             <div className="flex flex-col gap-6 ">
-              {/* Available Rooms */}
-              <div className="flex flex-col sm:flex-row sm:items-center gap-4">
-                <label className="w-40 text-gray-700 mb-2">Current Room</label>
-                <div className="flex flex-col">
-                  <select
-                    {...register("roomId", {
-                      valueAsNumber: true,
-                    })}
-                    defaultValue={roomName}
-                    className="w-[202px] h-11 rounded-lg p-2 shadow-md border border-gray-200 focus:ring-2 focus:ring-red-300 overflow-y-auto"
-                  >
-                    <option value="">Select Room</option>
-                    {Array.isArray(activeRoomList) &&
-                      activeRoomList.map((room) => (
-                        <option key={room.no} value={room.no}>
-                          {room.name}
-                        </option>
-                      ))}
-                  </select>
+              {/* Current Rooms */}
+              <div className="flex flex-col gap-6 ">
+                <div className="flex flex-col sm:flex-row sm:items-center gap-4">
+                  <label className="w-40 text-gray-700">Current Room</label>
 
-                  {currentRoom && (
-                    <span className="text-blue-600  text-sm">
-                      Current Room: {currentRoom.no} 
-                    </span>
-                  )}
-
-                  {/* Show CHANGE ROOM only when user selects different room */}
-                  {/* {selectedRoom && selectedRoom.no !== currentRoom?.no && (
-                    <span className="text-red-600 mt-1 text-sm">
-                      Change Room: {selectedRoom.no} - {selectedRoom.name}
-                    </span>
-                  )} */}
+                  <div className="flex flex-col">
+                    <input
+                      type="text"
+                      disabled
+                      defaultValue={roomName}
+                      className="w-[202px] h-11 rounded-lg p-2 shadow-md border border-gray-200 focus:ring-2 focus:ring-red-300"
+                    />
+                  </div>
                 </div>
               </div>
-
-              {/* No. of Guest */}
-
+              {/* Available Rooms */}
               <div className="flex flex-col sm:flex-row sm:items-center gap-4">
-                <label className="w-40 text-gray-700">No of Guests</label>
+                <label className="w-40 text-gray-700 mb-2">New Change Room</label>
                 <div className="flex flex-col">
-                  <select
-                    {...register("noOfGuests", {
-                      required: "Guest is required",
-                      valueAsNumber: true,
-                    })}
-                    // defaultValue={currentReservation?.noOfGuests}
-                    className="w-[202px] h-11   rounded-lg p-2 shadow-md border border-gray-200 focus:ring-2 focus:ring-red-300"
-                  >
-                    <option value="">No of Guests</option>
-                    <option value="1">1</option>
-                    <option value="2">2</option>
-                    <option value="3">3</option>
-                    <option value="4">4</option>
-                  </select>
-                  {errors.noOfGuests && (
-                    <span className="text-red-600 text-sm">
-                      {errors.noOfGuests.message}
-                    </span>
-                  )}
+                  <Controller
+                    name="roomId"
+                    control={control}
+                    defaultValue={currentReservation?.roomDetails?.no}
+                    rules={{ required: "Room is required" }}
+                    render={({ field }) => (
+                      <select
+                        {...field}
+                        className="w-[202px] h-11 rounded-lg p-2 shadow-md border border-gray-200 focus:ring-2 focus:ring-red-300"
+                      >
+                        <option value=""disabled={!!field.value}
+                         hidden={!!field.value}>Select Room</option>
+
+                        {Array.isArray(activeRoomList) &&
+                          activeRoomList.map((room) => (
+                            <option key={room.no} value={room.no}>
+                              {room.name}
+                            </option>
+                          ))}
+                      </select>
+                    )}
+                  />
+                  {/* <Controller
+                    name="roomId"
+                    control={control}
+                    defaultValue=""
+                    render={({ field }) => (
+                      <select
+                        {...field}
+                        onFocus={() => {
+                          prevRoomRef.current = field.value;
+                        }}
+                        onChange={(e) => {
+                          const newValue = e.target.value;
+
+                          
+                          if (!prevRoomRef.current) {
+                            field.onChange(newValue);
+                            return;
+                          }
+
+                         
+                          const ok = window.confirm(
+                            "Are you sure you want to change the room?",
+                          );
+
+                          if (ok) {
+                            field.onChange(newValue); 
+                          } else {
+                            field.onChange(prevRoomRef.current); // 
+                          }
+                        }}
+                        className="w-[202px] h-11 rounded-lg p-2 shadow-md border border-gray-200
+                   focus:ring-2 focus:ring-red-300"
+                      >
+                        <option
+                          value=""
+                          disabled={!!field.value}
+                          hidden={!!field.value}
+                        >
+                          Select Room
+                        </option>
+
+                        {Array.isArray(activeRoomList) &&
+                          activeRoomList.map((room) => (
+                            <option key={room.no} value={room.no}>
+                              {room.name}
+                            </option>
+                          ))}
+                      </select>
+                    )}
+                  /> */}
                 </div>
               </div>
 
@@ -363,23 +401,23 @@ const ReservationEdit = () => {
               {/* Price*/}
               <div className="flex flex-col sm:flex-row sm:items-center gap-4">
                 <label className="w-40 text-gray-700">Price</label>
-               <div className="flex flex-col w-[202px]">
-                <input
-                  type="number"
-                  {...register("price", { valueAsNumber: true })}
-                  disabled
-                  defaultValue={currentReservation?.price}
-                  placeholder="Please Enter a amount"
-                  className="w-[202px] h-11   rounded-lg p-2 shadow-md border border-gray-200 focus:ring-2 focus:ring-red-300"
-                  readOnly
-                  value={watch("price")}
-                />
-                 {(price || 0) > 0 && (discount || 0) > 0 && (
+                <div className="flex flex-col w-[202px]">
+                  <input
+                    type="number"
+                    {...register("price", { valueAsNumber: true })}
+                    disabled
+                    defaultValue={currentReservation?.price}
+                    placeholder="Please Enter a amount"
+                    className="w-[202px] h-11   rounded-lg p-2 shadow-md border border-gray-200 focus:ring-2 focus:ring-red-300"
+                    readOnly
+                    value={watch("price")}
+                  />
+                  {(price || 0) > 0 && (discount || 0) > 0 && (
                     <span className="text-blue-600">
                       Total Amount: {Number(price) - discount} MMK
                     </span>
                   )}
-              </div>
+                </div>
               </div>
               {/* Extra price */}
               <div className="flex flex-col sm:flex-row sm:items-center gap-4">
