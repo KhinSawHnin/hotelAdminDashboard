@@ -20,11 +20,11 @@ export const useEditReservation = () => {
   const navigate = useNavigate();
 
   const { pricingAmountData } = useSelector((state) => state.finance);
-   const currentReservation = useSelector(
-    (state) => state.reservation.currentReservation
+  const currentReservation = useSelector(
+    (state) => state.reservation.currentReservation,
   );
 
-    const {
+  const {
     register,
     handleSubmit,
     setValue,
@@ -32,36 +32,41 @@ export const useEditReservation = () => {
     watch,
     reset,
     formState: { isSubmitting, errors },
-  } = useForm({ defaultValues: {
-    checkInDateTime: null,
-    checkOutDateTime: null,
-    contacts: [],
-    extraPrice:0,
-    // roomId: 0,
-    noOfGuests: "",
-    stayType: "",
-    discount: "",
-    price: "",
-    deposit: "",
-    note: ""
-  } });
+  } = useForm({
+    defaultValues: {
+      checkInDateTime: null,
+      checkOutDateTime: null,
+      contacts: [],
+      extraPrice: 0,
+      roomId:currentReservation?.roomDetails?.no,
+      // roomId: 0,
+      noOfGuests: "",
+      stayType: "",
+      discount: "",
+      price: "",
+      deposit: "",
+      note: "",
+    },
+  });
 
   const { fields, append, remove } = useFieldArray({
     control,
     name: "contacts",
   });
-const roomId = Number(watch("roomId") || currentReservation?.roomDetails?.no || 0);
-const guests = Number(watch("noOfGuests") || 1);
-const stayType = watch("stayType");
-const checkIn = watch("checkInDateTime");
-const checkOut = watch("checkOutDateTime");
+  const roomId = Number(
+    watch("roomId") || currentReservation?.roomDetails?.no || 0,
+  );
+  const guests = Number(watch("noOfGuests") || 1);
+  const stayType = watch("stayType");
+  const checkIn = watch("checkInDateTime");
+  const checkOut = watch("checkOutDateTime");
   const [isSending, setIsSending] = useState(false);
 
-const { roomListName } = useSelector((state) => state.room);
- const { roomListNameList, roomListNameDouble } = useSelector(
+  const { roomListName } = useSelector((state) => state.room);
+  const { roomListNameList, roomListNameDouble } = useSelector(
     (state) => state.room,
   );
- const activeRoomList = useMemo(() => {
+  const activeRoomList = useMemo(() => {
     return stayType === "SECTION" ? roomListNameDouble : roomListNameList;
   }, [stayType, roomListNameList, roomListNameDouble]);
   const selectedRoom = useMemo(() => {
@@ -77,7 +82,7 @@ const { roomListName } = useSelector((state) => state.room);
       setValue("price", 0);
       return;
     }
-     setValue("price", price > 0 ? price : 0);
+    setValue("price", price > 0 ? price : 0);
     // if (price > 0) {
     //   setValue("price", price);
     // } else {
@@ -85,11 +90,10 @@ const { roomListName } = useSelector((state) => state.room);
     // }
   }, [price, roomId, stayType, guests, setValue]);
 
-    useEffect(() => {
-      dispatch(fetchRoomNameList());
-      dispatch(fetchRoomNameDouble());
-    }, [dispatch]);
-  
+  useEffect(() => {
+    dispatch(fetchRoomNameList());
+    dispatch(fetchRoomNameDouble());
+  }, [dispatch]);
 
   useEffect(() => {
     // console.log("Pricing trigger:", {
@@ -105,7 +109,7 @@ const { roomListName } = useSelector((state) => state.room);
     // SECTION = Hours only (guest=null/ignored)
     if (stayType === "SECTION") {
       const hours = getHours(checkIn, checkOut);
-      console.log("Hour",hours)
+      console.log("Hour", hours);
       if (!hours) {
         console.log("SECTION: Need checkIn/checkOut dates");
         return;
@@ -115,7 +119,7 @@ const { roomListName } = useSelector((state) => state.room);
         fetchPricingAmount({
           roomType,
           stayType,
-           noOfGuests: Number(guests),
+          noOfGuests: Number(guests),
           hours: Number(hours),
         }),
       );
@@ -127,35 +131,32 @@ const { roomListName } = useSelector((state) => state.room);
           roomType,
           stayType,
           noOfGuests: Number(guests || 1),
-          hours: null, 
+          hours: null,
         }),
       );
     }
   }, [roomId, stayType, guests, roomType, checkIn, checkOut, dispatch]);
 
-
-useEffect(() => {
-  if (currentReservation) {
-    reset({
-      guestName: currentReservation.guestDetails?.name,
-      guestNrc: currentReservation.guestDetails?.nrc,
-      phone: currentReservation.guestDetails?.phone || "",
-      noOfGuests: currentReservation.noOfGuests,
-      stayType: currentReservation.stayType,
-      checkInDateTime: currentReservation?.checkInDateTime|| null,
-      checkOutDateTime: currentReservation?.checkOutDateTime|| null,
-      roomId: currentReservation.roomDetails?.no,
-      discount: currentReservation.discount,
-      price: currentReservation.price,
-      deposit: currentReservation.deposit,
-      extraPrice: currentReservation.extraPrice || 0,
-      note: currentReservation.guestDetails?.notes,
-      contacts: currentReservation.contacts || []
-    });
-  }
-}, [currentReservation, reset]);
-
-
+  useEffect(() => {
+    if (currentReservation) {
+      reset({
+        guestName: currentReservation.guestDetails?.name,
+        guestNrc: currentReservation.guestDetails?.nrc,
+        phone: currentReservation.guestDetails?.phone || "",
+        noOfGuests: currentReservation.noOfGuests,
+        stayType: currentReservation.stayType,
+        checkInDateTime: currentReservation?.checkInDateTime || null,
+        checkOutDateTime: currentReservation?.checkOutDateTime || null,
+        roomId: currentReservation.roomDetails?.no,
+        discount: currentReservation.discount,
+        price: currentReservation.price,
+        deposit: currentReservation.deposit,
+        extraPrice: currentReservation.extraPrice || 0,
+        note: currentReservation.guestDetails?.notes,
+        contacts: currentReservation.contacts || [],
+      });
+    }
+  }, [currentReservation, reset]);
 
   //fetch staff by id
   useEffect(() => {
@@ -166,26 +167,23 @@ useEffect(() => {
 
   const handleUpdateReservation = async (data) => {
     // console.log("reservation update data",getDateTime(data.checkInTime))
-// console.log("data is for edit",data)
+    // console.log("data is for edit",data)
     try {
       setIsSending(true);
       const reservationPayload = {
         ...data,
         checkInDateTime: getDateTime(data.checkInDateTime),
-       checkOutDateTime: data.checkOutDateTime || null,
+        checkOutDateTime: data.checkOutDateTime || null,
         price: parseInt(data.price),
         deposit: parseInt(data.deposit),
         extraPrice: parseInt(data.extraPrice),
         noOfGuests: parseInt(data.noOfGuests),
         roomId: parseInt(data.roomId),
         discount: parseInt(data.discount),
-        
       };
-   
-      
 
       await dispatch(
-        updateReservation({ id, reservationData: reservationPayload })
+        updateReservation({ id, reservationData: reservationPayload }),
       ).unwrap();
       await dispatch(fetchReservation({ page: 0, size: 10 })).unwrap();
       navigate("/dashboard/reservation");
@@ -196,9 +194,8 @@ useEffect(() => {
     }
   };
 
-
   return {
-     register,
+    register,
     handleSubmit,
     isSubmitting,
     handleUpdateReservation,
@@ -212,8 +209,6 @@ useEffect(() => {
     remove,
     isSending,
     watch,
-    activeRoomList
-  
-   
+    activeRoomList,
   };
 };

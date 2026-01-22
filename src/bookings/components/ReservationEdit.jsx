@@ -30,19 +30,31 @@ const ReservationEdit = () => {
 
   const stayType = currentReservation?.stayType;
 
+  // const selectedRoomId = useWatch({
+  //   control,
+  //   name: "roomId",
+  // });
+
+  // // find the selected room's name
+  // const selectedRoom = activeRoomList?.find(
+  //   (room) => room.no === selectedRoomId,
+  // );
+  // const selectedRoomName =
+  //   selectedRoom?.name || currentReservation?.roomDetails?.name || "";
+
+  //   const selectedRoomNo =
+  // selectedRoom?.no || currentReservation?.roomDetails?.no || "";
+  // console.log("currentReservation", currentReservation);
+  const currentRoom = currentReservation?.roomDetails;
+
   const selectedRoomId = useWatch({
     control,
     name: "roomId",
-    defaultValue: currentReservation?.roomDetails?.no || "",
   });
 
-  // find the selected room's name
   const selectedRoom = activeRoomList?.find(
     (room) => room.no === selectedRoomId,
   );
-  const selectedRoomName =
-    selectedRoom?.name || currentReservation?.roomDetails?.name || "";
-  console.log("currentReservation", currentReservation);
 
   return (
     <div className="p-4 sm:p-4 md:p-6 lg:p-6 xl:p-6 mt-6 w-full flex flex-col md:mt-3  ">
@@ -278,9 +290,8 @@ const ReservationEdit = () => {
                   <select
                     {...register("roomId", {
                       valueAsNumber: true,
-                      required: "Room is required",
                     })}
-                    defaultValue={currentReservation?.roomDetails?.no || ""}
+                    defaultValue={roomName}
                     className="w-[202px] h-11 rounded-lg p-2 shadow-md border border-gray-200 focus:ring-2 focus:ring-red-300 overflow-y-auto"
                   >
                     <option value="">Select Room</option>
@@ -292,11 +303,18 @@ const ReservationEdit = () => {
                       ))}
                   </select>
 
-                  {currentReservation?.roomDetails && (
+                  {currentRoom && (
                     <span className="text-gray-500 mt-1 text-sm">
-                      Change Room: {selectedRoomName}
+                      Current Room: {currentRoom.no} 
                     </span>
                   )}
+
+                  {/* Show CHANGE ROOM only when user selects different room */}
+                  {/* {selectedRoom && selectedRoom.no !== currentRoom?.no && (
+                    <span className="text-red-600 mt-1 text-sm">
+                      Change Room: {selectedRoom.no} - {selectedRoom.name}
+                    </span>
+                  )} */}
                 </div>
               </div>
 
