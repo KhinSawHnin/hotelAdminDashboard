@@ -230,7 +230,7 @@ import { useGuestList } from "../../guests/hooks/useGuestList";
 import { fetchPricingAmount } from "../../stores/financeSlice";
 
 //  helpers
-const getHours = (checkIn, checkOut) => {
+export const getHours = (checkIn, checkOut) => {
   if (!checkIn || !checkOut) return null;
   const start = new Date(checkIn);
   const end = new Date(checkOut);
@@ -322,25 +322,6 @@ export const useCreateReservation = (onSuccess) => {
   }, [dispatch]);
 
   //  guest existence message
-  // const [message, setMessage] = useState("");
-
-  // useEffect(() => {
-  //   if (!guestName || !guestNrc) {
-  //     setMessage("");
-  //     return;
-  //   }
-
-  //   const exists =
-  //     Array.isArray(guestData) &&
-  //     guestData.some(
-  //       (g) =>
-  //         String(g?.name || "").toLowerCase() ===
-  //           String(guestName).toLowerCase() &&
-  //         String(g?.nrc || "") === String(guestNrc),
-  //     );
-
-  //   setMessage(exists ? "" : "Guest does not exist! New guest will be created");
-  // }, [guestName, guestNrc, guestData]);
 
   const [message, setMessage] = useState("");
 
@@ -425,6 +406,7 @@ useEffect(() => {
   
   //  submit
   const handleNewReservation = async (data) => {
+    // console.log("data is for create",data)
     try {
       const payload = {
         ...data,

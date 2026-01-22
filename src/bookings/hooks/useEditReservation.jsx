@@ -8,6 +8,10 @@ import {
   updateReservation,
 } from "../../stores/reservationSlice";
 import { getDateTime } from "../../utils/date";
+import { getHours } from "./useCreateReservation";
+import { fetchPricingAmount } from "../../stores/financeSlice";
+import { useMemo } from "react";
+import { fetchRoomNameDouble, fetchRoomNameList } from "../../stores/roomSlice";
 // import { calculatePrice } from "./useCreateReservation";
 
 export const useEditReservation = () => {
@@ -15,17 +19,12 @@ export const useEditReservation = () => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
 
-  const [isSending, setIsSending] = useState(false);
-const { roomListName } = useSelector((state) => state.room);
-  const currentReservation = useSelector(
+  const { pricingAmountData } = useSelector((state) => state.finance);
+   const currentReservation = useSelector(
     (state) => state.reservation.currentReservation
   );
 
-  
-
-
-
-  const {
+    const {
     register,
     handleSubmit,
     setValue,
@@ -34,10 +33,11 @@ const { roomListName } = useSelector((state) => state.room);
     reset,
     formState: { isSubmitting, errors },
   } = useForm({ defaultValues: {
-    checkInTime: "",
-    checkOutTime: "",
+    checkInDateTime: null,
+    checkOutDateTime: null,
     contacts: [],
-    roomId: 0,
+    extraPrice:0,
+    // roomId: 0,
     noOfGuests: "",
     stayType: "",
     discount: "",
@@ -50,33 +50,88 @@ const { roomListName } = useSelector((state) => state.room);
     control,
     name: "contacts",
   });
+const roomId = Number(watch("roomId") || currentReservation?.roomDetails?.no || 0);
+const guests = Number(watch("noOfGuests") || 1);
+const stayType = watch("stayType");
+const checkIn = watch("checkInDateTime");
+const checkOut = watch("checkOutDateTime");
+  const [isSending, setIsSending] = useState(false);
 
+const { roomListName } = useSelector((state) => state.room);
+ const { roomListNameList, roomListNameDouble } = useSelector(
+    (state) => state.room,
+  );
+ const activeRoomList = useMemo(() => {
+    return stayType === "SECTION" ? roomListNameDouble : roomListNameList;
+  }, [stayType, roomListNameList, roomListNameDouble]);
+  const selectedRoom = useMemo(() => {
+    return Array.isArray(activeRoomList)
+      ? activeRoomList.find((room) => Number(room.no) === Number(roomId))
+      : null;
+  }, [roomId, activeRoomList]);
+  const roomType = selectedRoom?.type || selectedRoom?.roomType || "";
+
+  const price = pricingAmountData?.response?.price || 0;
+  useEffect(() => {
+    if (!roomId || !stayType || !guests) {
+      setValue("price", 0);
+      return;
+    }
+     setValue("price", price > 0 ? price : 0);
+    // if (price > 0) {
+    //   setValue("price", price);
+    // } else {
+    //   setValue("price", 0);
+    // }
+  }, [price, roomId, stayType, guests, setValue]);
+
+    useEffect(() => {
+      dispatch(fetchRoomNameList());
+      dispatch(fetchRoomNameDouble());
+    }, [dispatch]);
   
-const roomId = Number(watch("roomId"));
 
-const guestCount = watch("noOfGuests") || 1;
-const discount = watch("discount") || 0;
+  useEffect(() => {
+    // console.log("Pricing trigger:", {
+    //   roomType,
+    //   stayType,
+    //   guests,
+    //   checkIn,
+    //   checkOut,
+    // });
 
-useEffect(() => {
-  if (!roomListName   || !roomListName  .length) return;
+    if (!roomId || !stayType || !roomType) return;
 
-  const id = Number(roomId);
-  const guests = Number(guestCount);
+    // SECTION = Hours only (guest=null/ignored)
+    if (stayType === "SECTION") {
+      const hours = getHours(checkIn, checkOut);
+      console.log("Hour",hours)
+      if (!hours) {
+        console.log("SECTION: Need checkIn/checkOut dates");
+        return;
+      }
 
-  if (!id) {
-    setValue("pricePerNight", 0);
-    return;
-  }
-
-  const selectedRoom = roomListName.find((r) => Number(r.no) === id);
-  if (!selectedRoom) {
-    setValue("pricePerNight", 0);
-    return;
-  }
-
-  // const finalPrice = calculatePrice(selectedRoom.price, guests, discount);
-  // setValue("pricePerNight", finalPrice);
-}, [roomId, guestCount, discount, roomListName  , setValue]);
+      dispatch(
+        fetchPricingAmount({
+          roomType,
+          stayType,
+           noOfGuests: Number(guests),
+          hours: Number(hours),
+        }),
+      );
+    }
+    //  NORMAL/LONG = Hours null OK, guests required
+    else if (stayType === "NORMAL" || stayType === "LONG") {
+      dispatch(
+        fetchPricingAmount({
+          roomType,
+          stayType,
+          noOfGuests: Number(guests || 1),
+          hours: null, 
+        }),
+      );
+    }
+  }, [roomId, stayType, guests, roomType, checkIn, checkOut, dispatch]);
 
 
 useEffect(() => {
@@ -84,15 +139,16 @@ useEffect(() => {
     reset({
       guestName: currentReservation.guestDetails?.name,
       guestNrc: currentReservation.guestDetails?.nrc,
-      phone: currentReservation.guestDetails?.phone?.[0] || "",
+      phone: currentReservation.guestDetails?.phone || "",
       noOfGuests: currentReservation.noOfGuests,
       stayType: currentReservation.stayType,
-      checkInTime: currentReservation?.checkInTime || null,
-      checkOutTime: currentReservation?.checkOutTime || null,
+      checkInDateTime: currentReservation?.checkInDateTime|| null,
+      checkOutDateTime: currentReservation?.checkOutDateTime|| null,
       roomId: currentReservation.roomDetails?.no,
       discount: currentReservation.discount,
       price: currentReservation.price,
       deposit: currentReservation.deposit,
+      extraPrice: currentReservation.extraPrice || 0,
       note: currentReservation.guestDetails?.notes,
       contacts: currentReservation.contacts || []
     });
@@ -115,10 +171,11 @@ useEffect(() => {
       setIsSending(true);
       const reservationPayload = {
         ...data,
-        checkInTime: getDateTime(data.checkInTime),
-        checkOutTime: getDateTime(data.checkOutTime),
+        checkInDateTime: getDateTime(data.checkInDateTime),
+       checkOutDateTime: data.checkOutDateTime || null,
         price: parseInt(data.price),
         deposit: parseInt(data.deposit),
+        extraPrice: parseInt(data.extraPrice),
         noOfGuests: parseInt(data.noOfGuests),
         roomId: parseInt(data.roomId),
         discount: parseInt(data.discount),
@@ -153,7 +210,9 @@ useEffect(() => {
     fields,
     append,
     remove,
-    isSending
+    isSending,
+    watch,
+    activeRoomList
   
    
   };

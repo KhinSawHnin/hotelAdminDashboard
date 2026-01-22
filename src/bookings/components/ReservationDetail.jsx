@@ -768,17 +768,19 @@ const ReservationDetail = () => {
                   onClick={handleCheckInPopup}
                   className="group flex items-center gap-2 px-4 py-2 text-sm font-bold text-red-600"
                 >
-                  <FaCalendarCheck  className="w-5 h-5" />
+                  <FaCalendarCheck className="w-5 h-5" />
                   CheckIn
                 </button>
                 {checkInPopup.isOpen && (
                   <CheckInPopup
-                   handleCheckIn={() => {
-                       handleCheckIn(currentReservation.id)
-                      console.log("Button clicked, checkoutData:", currentReservation.id);
+                    handleCheckIn={() => {
+                      handleCheckIn(currentReservation.id);
+                      console.log(
+                        "Button clicked, checkoutData:",
+                        currentReservation.id,
+                      );
                     }}
                     handleCheckInCancel={handleCheckInCancel}
-                    
                   />
                 )}
               </>
@@ -880,12 +882,13 @@ const ReservationDetail = () => {
                 {
                   label: "CheckIn Time",
                   value:
-                    formatCreatedAt(currentReservation?.checkInTime) || "None",
+                    formatCreatedAt(currentReservation?.checkInDateTime) ||
+                    "None",
                 },
                 {
                   label: "CheckOut Time",
-                  value: currentReservation?.checkOutTime
-                    ? formatCreatedAt(currentReservation?.checkOutTime)
+                  value: currentReservation?.checkOutDateTime
+                    ? formatCreatedAt(currentReservation?.checkOutDateTime)
                     : "None",
                 },
 
