@@ -21,7 +21,10 @@ const ReservationEdit = () => {
     fields,
     append,
     remove,
+    watch,
     activeRoomList,
+    price,
+    discount
   } = useEditReservation();
 
   const roomName = currentReservation?.roomDetails
@@ -285,7 +288,7 @@ const ReservationEdit = () => {
             <div className="flex flex-col gap-6 ">
               {/* Available Rooms */}
               <div className="flex flex-col sm:flex-row sm:items-center gap-4">
-                <label className="w-40 text-gray-700">Current Room</label>
+                <label className="w-40 text-gray-700 mb-2">Current Room</label>
                 <div className="flex flex-col">
                   <select
                     {...register("roomId", {
@@ -304,7 +307,7 @@ const ReservationEdit = () => {
                   </select>
 
                   {currentRoom && (
-                    <span className="text-gray-500 mt-1 text-sm">
+                    <span className="text-blue-600  text-sm">
                       Current Room: {currentRoom.no} 
                     </span>
                   )}
@@ -360,7 +363,7 @@ const ReservationEdit = () => {
               {/* Price*/}
               <div className="flex flex-col sm:flex-row sm:items-center gap-4">
                 <label className="w-40 text-gray-700">Price</label>
-
+               <div className="flex flex-col w-[202px]">
                 <input
                   type="number"
                   {...register("price", { valueAsNumber: true })}
@@ -369,7 +372,14 @@ const ReservationEdit = () => {
                   placeholder="Please Enter a amount"
                   className="w-[202px] h-11   rounded-lg p-2 shadow-md border border-gray-200 focus:ring-2 focus:ring-red-300"
                   readOnly
+                  value={watch("price")}
                 />
+                 {(price || 0) > 0 && (discount || 0) > 0 && (
+                    <span className="text-blue-600">
+                      Total Amount: {Number(price) - discount} MMK
+                    </span>
+                  )}
+              </div>
               </div>
               {/* Extra price */}
               <div className="flex flex-col sm:flex-row sm:items-center gap-4">

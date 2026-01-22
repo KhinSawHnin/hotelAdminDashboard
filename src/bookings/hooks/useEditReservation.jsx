@@ -60,6 +60,7 @@ export const useEditReservation = () => {
   const stayType = watch("stayType");
   const checkIn = watch("checkInDateTime");
   const checkOut = watch("checkOutDateTime");
+   const discount = watch("discount") || 0;
   const [isSending, setIsSending] = useState(false);
 
   const { roomListName } = useSelector((state) => state.room);
@@ -194,6 +195,8 @@ export const useEditReservation = () => {
     }
   };
 
+  
+
   return {
     register,
     handleSubmit,
@@ -210,5 +213,7 @@ export const useEditReservation = () => {
     isSending,
     watch,
     activeRoomList,
+    price,
+    discount
   };
 };
