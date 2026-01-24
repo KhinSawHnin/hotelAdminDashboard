@@ -5,7 +5,7 @@ import NotFoundData from "../../common/components/NotFoundData";
 import Pagination from "../../common/components/Pagination";
 import { useState } from "react";
 const BalanceSheet = () => {
-  const { balanceSheet, loading, monthYearList, selected, setSelected ,today} =
+  const { balanceSheet, loading, monthYearList, selected, setSelectedToDate, setSelected ,today} =
     useBalanceSheet();
  
   const totalItems = balanceSheet?.dailyBalances?.length || 0;
@@ -20,21 +20,13 @@ const BalanceSheet = () => {
         <h2 className="font-semibold  text-[#C51114BD] text-xl">
           Balance Sheet
         </h2>
-        {/* <select
-          value={selected}
-          onChange={(e) => setSelected(e.target.value)}
-          name=""
-          id=""
-          className='className="text-xl bg-red-500 text-white border rounded-lg p-2 shadow-sm focus:ring-2 focus:ring-red-300"'
-        >
-          {monthYearList.map((item, i) => (
-            <option value={item.value} key={i} className="bg-gray-500">
-              {item.label}
-            </option>
-          ))}
-        </select> */}
-        <input type="date" defaultValue={today} className="text-xl text-red-800 bg-white border-red-800  border rounded-lg p-2 shadow-sm focus:ring-2 focus:ring-red-300"
+       
+        <div className="flex gap-4">
+        <input type="date"  className="text-xl text-red-800 bg-white border-red-800  border rounded-lg px-2 py-1.5 shadow-sm focus:ring-2 focus:ring-red-300"
           onChange={(e) => setSelected(e.target.value)}/>
+          <input type="date"  className="text-xl text-red-800 bg-white border-red-800  border rounded-lg px-2 py-1.5 shadow-sm focus:ring-2 focus:ring-red-300"
+          onChange={(e) =>  setSelectedToDate(e.target.value)}/>
+          </div>
       </div>
       <div className="flex  justify-between bg-regal-pink px-7 py-7 my-5 rounded-bl-4xl max-w-full rounded-tr-4xl">
         <div className="flex flex-col gap-4">
@@ -71,7 +63,7 @@ const BalanceSheet = () => {
       <div className="overflow-x-auto max-w-full shadow-md rounded p-4 bg-white my-4">
         <table className="w-full text-sm table-auto border-collapse  rounded-lg ">
           <thead>
-            <tr className="bg-[#C51114BD]  text-white text-left rounded-lg px-4 ">
+            <tr className="bg-regal-pink opacity-85  text-white text-left rounded-lg px-4 ">
               <th className="p-3 ">No.</th>
               <th className="p-3 ">Date</th>
               <th className="p-3 ">Incomes</th>

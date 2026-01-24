@@ -32,7 +32,7 @@ const RoomsList = () => {
       <div className="overflow-x-auto shadow-md rounded p-4 xl:max-w-full  bg-white my-4">
         <table className="w-full text-sm table-auto border-collapse  rounded-lg ">
           <thead>
-            <tr className="bg-[#C51114BD] text-white text-left rounded-lg px-4 ">
+            <tr className="bg-regal-pink opacity-85 text-white text-left rounded-lg px-4 ">
               <th className="p-3 ">Room No.</th>
               <th className="p-3 ">Price</th>
               <th className="p-3 ">Capacity</th>

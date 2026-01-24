@@ -271,11 +271,12 @@ export const updatePricingList = createAsyncThunk(
 
 export const fetchBalanceSheet = createAsyncThunk(
   "balance/fetchBalanceSheet",
-  async ({ year, month }, { rejectWithValue }) => {
+  async ({ from, to }, { rejectWithValue }) => {
     try {
       const response = await axios.get(
-        `${balanceUrl}/balance/${year}/${month}`,
+        `${balanceUrl}/balance`,
         {
+          params:{from,to},
           headers: getAuthHeader(),
         },
       );
@@ -330,10 +331,10 @@ export const storePaymentRefund = createAsyncThunk(
 //fetch refund list
 export const fetchRefundList = createAsyncThunk(
   "refund/fetchRefundList",
-  async ({ page = 0, size = 10 }, { rejectWithValue }) => {
+  async ({ page = 0, size = 10 ,from,to,type,query}, { rejectWithValue }) => {
     try {
       const response = await axios.get(`${balanceUrl}/refund/list`, {
-        params: { page, size },
+        params: { page, size,from,to,type,query },
         headers: getAuthHeader(),
       });
       return response.data;
