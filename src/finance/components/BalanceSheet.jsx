@@ -3,16 +3,27 @@ import useBalanceSheet from "../hooks/useBalanceSheet";
 import { ImSpinner3 } from "react-icons/im";
 import NotFoundData from "../../common/components/NotFoundData";
 import Pagination from "../../common/components/Pagination";
-import { useState } from "react";
+import { useState,useEffect } from "react";
 const BalanceSheet = () => {
   const { balanceSheet, loading, monthYearList, selected, setSelectedToDate, setSelected ,today} =
     useBalanceSheet();
  
-  const totalItems = balanceSheet?.dailyBalances?.length || 0;
-  const size = 10;
-  
-  const totalPages = totalItems / size;
-  const [page, setPage] = useState(0);
+  const [page, setPage] = useState(0); // 0-based
+const size = 10;
+
+const totalItems = balanceSheet?.dailyBalances?.length || 0;
+const totalPages = Math.ceil(totalItems / size);
+
+const currentItems = balanceSheet?.dailyBalances
+  ? balanceSheet.dailyBalances.slice(page * size, (page + 1) * size)
+  : [];
+
+// Reset page if out of bounds
+useEffect(() => {
+  if (page >= totalPages) setPage(totalPages - 1 || 0);
+}, [page, totalPages]);
+
+
   // console.log("balance sheet", balanceSheet);
   return (
     <div className="p-8 py-5">
@@ -83,7 +94,7 @@ const BalanceSheet = () => {
               </tr>
             ) : balanceSheet?.dailyBalances?.length > 0 ? (
               <>
-                {balanceSheet?.dailyBalances?.map((daily, i) => (
+                {currentItems?.map((daily, i) => (
                   <tr key={i} className="hover:bg-gray-100 h-[50px] text-black">
                     <td className="p-4 ">{i + 1}</td>
                     <td className="p-4 ">{daily?.date}</td>
