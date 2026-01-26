@@ -47,25 +47,29 @@ const Expenses = () => {
         <h2 className="text-xl font-semibold text-[#C51114BD]">Expense List</h2>
 
         {/* Limit date inputs container width */}
-        <div className="flex gap-4 items-center">
+        <div className="flex md:flex-col sm:flex-col lg:flex-row gap-4 md:items-start sm:items-start items-center">
           {/* Date inputs */}
-          <div className="flex gap-2 w-[300px]">
+          <div className="flex gap-2 w-[300px] ">
+           
             <input
               type="date"
-              className="text-base flex-1 min-w-0 text-red-800 bg-white border-red-800 border py-1.5 rounded-lg px-2 shadow-sm focus:ring-2 focus:ring-red-300"
+              className="text-base flex-1 min-w-0 text-red-800 bg-white border-red-800 border md:py-1 sm:py-1 py-1.5 rounded-lg px-2 shadow-sm focus:ring-2 focus:ring-red-300"
               onChange={(e) => setSelected(e.target.value)}
-            />
+              />
+           
+          
             <input
               type="date"
-              className="text-base flex-1 min-w-0 text-red-800 bg-white border-red-800 border py-1.5 rounded-lg px-2 shadow-sm focus:ring-2 focus:ring-red-300"
+              className="text-base flex-1 min-w-0 text-red-800 bg-white border-red-800 border md:py-1 sm:py-1 py-1.5 rounded-lg px-2 shadow-sm focus:ring-2 focus:ring-red-300"
               onChange={(e) => setSelectedToDate(e.target.value)}
-            />
+              />
+              
           </div>
-
+          <div className="flex gap-2">
           {/* Select input */}
           <select
             onChange={(e) => setType(e.target.value)}
-            className="w-[180px] rounded-lg p-2 shadow-sm focus:ring-2 text-red-800 bg-white border-red-800 border focus:ring-red-300"
+            className="w-[180px] rounded-lg p-2 md:py-1 sm:py-1 shadow-sm focus:ring-2 text-red-800 bg-white border-red-800 border focus:ring-red-300"
           >
             <option value="">Select Income Type</option>
             {expenseType?.map((item, i) => (
@@ -84,7 +88,8 @@ const Expenses = () => {
               className="w-full border-b px-3 py-1 focus:outline-none text-[#C51114BD] placeholder:text-[#C51114BD]"
             />
             <FaSearch className="absolute right-2 top-2 text-[#C51114BD] text-sm" />
-          </div>
+            </div>
+            </div>
         </div>
       </div>
 

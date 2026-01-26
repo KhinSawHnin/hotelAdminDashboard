@@ -35,7 +35,7 @@ const Dashboard = () => {
     <div className="m-5 xs:m-0 sm:m-5">
       <div className="flex sm:flex-col xs:flex-col xs:gap-6 sm:gap-10 md:flex-row  lg:flex-row lg:justify-between items-center my-5 px-5 mt-10">
         <div className="bg-red-700 py-2 rounded-lg items-center justify-center shadow-md hover:bg-red-400 text-white flex flex-col gap-4 lg:w-1/3 md:w-1/3  xl:w-1/4  sm:w-1/2 xs:w-2/3">
-          <h2 className="font-semibold xl:text-2xl lg:text-lg md:text-lg  sm:text-xl ">
+          <h2 className="font-semibold xl:text-2xl lg:text-lg md:text-lg xs:text-xl  sm:text-xl ">
             No. of Check-ins
           </h2>
           <div className="flex justify-center items-center gap-10">
@@ -57,8 +57,8 @@ const Dashboard = () => {
             </div>
           </div>
         </div>
-        <div className="bg-regal-pink opacity-85 py-2 rounded-lg items-center justify-center shadow-md hover:bg-pink-300 text-white flex flex-col gap-4 xl:w-1/4 lg:w-1/3 md:w-1/3 sm:w-1/2 xs:w-2/3">
-          <h2 className="font-semibold xl:text-2xl lg:text-lg md:text-lg  sm:text-xl ">
+        <div className="bg-[#b52247] opacity-85 py-2 rounded-lg items-center justify-center shadow-md hover:bg-pink-300 text-white flex flex-col gap-4 xl:w-1/4 lg:w-1/3 md:w-1/3 sm:w-1/2 xs:w-2/3">
+          <h2 className="font-semibold xl:text-2xl lg:text-lg md:text-lg xs:text-xl  sm:text-xl ">
             Today Income
           </h2>
           <div className="flex justify-center items-center gap-8">
@@ -85,15 +85,17 @@ const Dashboard = () => {
             </div>
           </div>
         </div>
-        <div className="bg-[#c9184a] opacity-85 py-2 rounded-lg items-center justify-center shadow-md hover:bg-red-300 text-white flex flex-col gap-4 xl:w-1/4 lg:w-1/3 md:w-1/3 sm:w-1/2 xs:w-2/3">
-          <h2 className="font-semibold xl:text-2xl lg:text-lg md:text-lg  sm:text-xl ">
+        <div className="bg-[#6e0505] opacity-85 py-3 rounded-lg px-2 items-center justify-center shadow-md hover:bg-red-300 text-white flex xl:flex-row lg:flex-col md:flex-col sm:flex-row xs:flex-col gap-4 xl:w-1/2 lg:w-1/3 md:w-1/3 sm:w-full xs:w-full">
+          <div className="flex flex-col items-center gap-4">
+          <h2 className="font-semibold xl:text-2xl lg:text-lg md:text-lg xs:text-xl sm:text-xl ">
             Room List
           </h2>
           <div className="flex justify-center items-center gap-8">
             <MdOutlineBedroomParent className="size-12 md:size-9 sm:size-10" />
             <h1 className="font-semibold text-2xl">48</h1>
           </div>
-          <div className="flex gap-4 px-0 xs:px-2  lg:px-2 md:px-2">
+          <div className="gap-4 px-0 xs:px-2  lg:px-2 md:px-2 xl:flex sm:flex xs:hidden lg:hidden md:hidden">
+           
             <div className="flex gap-2 items-center font-semibold border-e-2 pr-3">
               <span className="bg-[#00b300] size-4 rounded-full flex-shrink-0" />
               <h2>Available</h2>
@@ -106,8 +108,59 @@ const Dashboard = () => {
               <span className="bg-black size-4 rounded-full flex-shrink-0" />
               <h2>Occupied</h2>
               <h3 className="text-sm">{occupied}</h3>
-            </div>
+              </div>
+           
           </div>
+          </div>
+          <div className="flex gap-4 px-1">
+          <div className="flex flex-col gap-3">
+          <div className="flex gap-2 items-center">
+             <span className="bg-[#00b300] size-4 rounded-full flex-shrink-0" />
+                 <h2>Available</h2>
+              <h3 className="text-sm">
+                {dashboardList?.rooms?.availableRooms}
+              </h3>
+            </div>
+             <div className="flex gap-2 items-center">
+             <span className="bg-[#0600b3] size-4 rounded-full flex-shrink-0" />
+                 <h2>Bookings</h2>
+              <h3 className="text-sm">
+                {dashboardList?.rooms?.bookingRooms}
+              </h3>
+            </div>
+            <div className="flex gap-2 items-center">
+             <span className="bg-[#ff6699] size-4 rounded-full flex-shrink-0" />
+                 <h2>Long Stay</h2>
+              <h3 className="text-sm">
+                {dashboardList?.rooms?.longStayRooms}
+              </h3>
+              </div>
+              </div>
+               <div className="flex flex-col gap-3">
+            <div className="flex gap-2 items-center">
+             <span className="bg-[#ad35ea] size-4 rounded-full flex-shrink-0" />
+                 <h2>Normal Stay</h2>
+              <h3 className="text-sm">
+                {dashboardList?.rooms?.normalStayRooms}
+              </h3>
+            </div>
+            <div className="flex gap-2 items-center">
+             <span className="bg-gray-500 size-4 rounded-full flex-shrink-0" />
+                 <h2>Sections</h2>
+              <h3 className="text-sm">
+                {dashboardList?.rooms?.sectionRooms}
+              </h3>
+            </div>
+            <div className="flex gap-2 items-center">
+             <span className="bg-[#ffb31a] size-4 rounded-full flex-shrink-0" />
+                 <h2>In Service</h2>
+              <h3 className="text-sm">
+                {dashboardList?.rooms?.serviceRooms}
+              </h3>
+                </div>
+                </div>
+            </div>
+          
         </div>
         {/* donut chart */}
         {/* <div className="w-2/5 xs:w-2/6 flex justify-center items-center">
@@ -145,14 +198,14 @@ const Dashboard = () => {
                             r.currentStatus === "AVAILABLE"
                               ? "bg-[#00b300]"
                               : r.currentStatus === "NORMAL_STAY"
-                                ? "bg-[#cc66ff]"
+                                ? "bg-[#ad35ea]"
                                 : r.currentStatus === "LONG_STAY"
                                   ? "bg-[#ff6699]"
                                   : r.currentStatus === "IN_SERVICE"
                                     ? "bg-[#ffb31a]"
                                     : r.currentStatus === "BOOKING"
-                                      ? "bg-[#66ccff]"
-                                      : "bg-gray-400"
+                                      ? "bg-[#0600b3]"
+                                      : "bg-gray-500"
                           }`}
                         >
                           <button

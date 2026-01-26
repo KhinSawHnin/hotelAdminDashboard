@@ -28,7 +28,7 @@ const PaymentList = () => {
       <div className="flex justify-between items-center py-5">
         <h2 className="text-xl font-semibold text-[#C51114BD]">Income List</h2>
 
-        <div className="flex gap-4 items-center">
+        <div className="flex md:flex-col sm:flex-col lg:flex-row gap-4 md:items-start sm:items-start items-center">
           {/* Date inputs */}
           <div className="flex gap-2 w-[300px]">
             <input
@@ -42,7 +42,7 @@ const PaymentList = () => {
               onChange={(e) => setSelectedToDate(e.target.value)}
             />
           </div>
-
+          <div className="flex gap-2">
           {/* Select input */}
           <select
             onChange={(e) => setType(e.target.value)}
@@ -65,7 +65,8 @@ const PaymentList = () => {
               className="w-full border-b px-3 py-1 focus:outline-none text-[#C51114BD] placeholder:text-[#C51114BD]"
             />
             <FaSearch className="absolute right-2 top-2 text-[#C51114BD] text-sm" />
-          </div>
+            </div>
+            </div>
         </div>
       </div>
 

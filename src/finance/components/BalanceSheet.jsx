@@ -32,11 +32,17 @@ useEffect(() => {
           Balance Sheet
         </h2>
        
-        <div className="flex gap-4">
-        <input type="date"  className="text-xl text-red-800 bg-white border-red-800  border rounded-lg px-2 py-1.5 shadow-sm focus:ring-2 focus:ring-red-300"
-          onChange={(e) => setSelected(e.target.value)}/>
-          <input type="date"  className="text-xl text-red-800 bg-white border-red-800  border rounded-lg px-2 py-1.5 shadow-sm focus:ring-2 focus:ring-red-300"
-          onChange={(e) =>  setSelectedToDate(e.target.value)}/>
+        <div className="flex flex-col gap-4 md:flex-row md:items-center">
+          <div className="flex flex-col">
+            <label htmlFor="" className="font-semibold text-base text-red-800">Start Date</label>
+        <input type="date"  className="xl:text-xl md:text-base w-full md:w-56 text-red-800 bg-white border-red-800  border rounded-lg px-2 py-1.5 shadow-sm focus:ring-2 focus:ring-red-300"
+              onChange={(e) => setSelected(e.target.value)} />
+          </div>
+          <div className="flex flex-col">
+          <label htmlFor="" className="font-semibold text-base text-red-800">End Date</label>
+          <input type="date"  className="xl:text-xl w-full md:text-base md:w-56 text-red-800 bg-white border-red-800  border rounded-lg px-2 py-1.5 shadow-sm focus:ring-2 focus:ring-red-300"
+              onChange={(e) => setSelectedToDate(e.target.value)} />
+            </div>
           </div>
       </div>
       <div className="flex  justify-between bg-regal-pink px-7 py-7 my-5 rounded-bl-4xl max-w-full rounded-tr-4xl">
