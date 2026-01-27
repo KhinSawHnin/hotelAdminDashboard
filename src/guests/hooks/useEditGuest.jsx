@@ -88,6 +88,7 @@ export const useEditGuest = () => {
   }, [id, dispatch]);
 
   const handleUpdateGuest = async (data) => {
+    console.log("data",data)
     try {
       setIsSending(true);
       const guestPayload = {
@@ -97,7 +98,7 @@ export const useEditGuest = () => {
         : null,
      
       };
-      const resData = await dispatch(
+       await dispatch(
         updateGuest({ id, guestData: guestPayload })
       ).unwrap();
       //const id = resData.message.match(/\d+/)[0];
