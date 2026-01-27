@@ -102,9 +102,9 @@ export const useCheckoutRoomChange = () => {
         checkInReservation(id)
       ).unwrap();
       toast.success(response.message);
-      navigate("/dashboard/reservation");
+      // navigate("/dashboard/reservation");
       //  await dispatch(fetchReservationById(currentReservation.id));
-      checkoutPopup.close();
+      handleCheckInCancel();
     } catch (error) {
       toast.error(error.message);
     }

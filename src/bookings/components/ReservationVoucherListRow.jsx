@@ -42,8 +42,8 @@ const ReservationVoucherListRow = ({
       
        <td className="p-4">
         {activeStatus === "Unpaid"
-          ? voucher.voucherNo
-          : voucher.id || "None"}
+          ? ""
+          : voucher.incomeType || "None"}
       </td>
     
         <td className="p-4">

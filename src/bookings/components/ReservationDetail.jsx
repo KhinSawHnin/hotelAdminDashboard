@@ -671,7 +671,7 @@ import React, { useEffect } from "react";
 import { useReservationDetail } from "../hooks/useReservationDetail";
 import { Link } from "react-router-dom";
 import { MdKeyboardDoubleArrowRight } from "react-icons/md";
-import { formatCreatedAt } from "../../utils/date";
+import {  formatMyanmarDateTime } from "../../utils/date";
 import { useCheckoutRoomChange } from "../hooks/useCheckoutRoomChange";
 import { useCreateReservation } from "../hooks/useCreateReservation";
 import RefundPopup from "../../finance/components/RefundPopup";
@@ -883,13 +883,13 @@ const ReservationDetail = () => {
                 {
                   label: "CheckIn Time",
                   value:
-                    formatCreatedAt(currentReservation?.checkInDateTime) ||
+                    formatMyanmarDateTime(currentReservation?.checkInDateTime) ||
                     "None",
                 },
                 {
                   label: "CheckOut Time",
                   value: currentReservation?.checkOutDateTime
-                    ? formatCreatedAt(currentReservation?.checkOutDateTime)
+                    ? formatMyanmarDateTime(currentReservation?.checkOutDateTime)
                     : "None",
                 },
 
