@@ -34,8 +34,12 @@ export const usePricingEdit = () => {
     if (currentPricingList) {
       reset({
        
-        noOfGuests: currentPricingList.noOfGuests || null,
-        hours:currentPricingList.hours || null,
+        roomTypeId: currentPricingList.roomTypeId ?? "",
+      roomTypeName: currentPricingList.roomTypeName ?? "",
+      stayType: currentPricingList.stayType ?? "",
+      noOfGuests: currentPricingList.noOfGuests ?? null,
+      price: currentPricingList.price ?? null,
+      hours: currentPricingList.hours ?? null,
    
        
       });

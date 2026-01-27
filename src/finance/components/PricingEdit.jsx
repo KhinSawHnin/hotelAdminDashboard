@@ -14,8 +14,11 @@ const PricingEdit = () => {
     errors,
     navigate
   } = usePricingEdit();
+  
   const ROOM_TYPES = ["SR1", "SR2", "DR1", "FR1"];
+
   console.log("currentSPricingList", currentPricingList);
+
   return (
     <div className="mx-6 py-5">
       <div className="flex items-center gap-2 text-2xl font-medium  mb-6 xl:py-6 lg:py-2 ">
