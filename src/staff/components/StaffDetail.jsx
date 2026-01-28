@@ -15,7 +15,7 @@ const StaffDetail = () => {
 
  const [imgPreview,setImgPreview]=useState(false);
   const [nrcImgPreview, setImgNrcPreview]=useState(false);
-  // console.log("currentStaff is", currentStaff);
+  console.log("ccurrentStaff is", currentStaff);
 
   return (
     <div className="p-6 w-full ">
@@ -246,7 +246,8 @@ const StaffDetail = () => {
                     {currentStaff.enabled ? "Yes" : "No"}
                   </span>
                 </div> */}
-                <div className="flex justify-between items-center py-2">
+             {currentStaff?.role !== "ADMIN" && (
+                 <div className="flex justify-between items-center py-2">
                   <span className="text-gray-700 font-medium ">Status</span>
 
                   <button
@@ -266,6 +267,7 @@ const StaffDetail = () => {
                     </span>
                   </button>
                 </div>
+             )}
               </div>
             </div>
           </div>

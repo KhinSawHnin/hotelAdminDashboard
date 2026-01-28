@@ -241,6 +241,7 @@ export const getHours = (checkIn, checkOut) => {
 export const useCreateReservation = (onSuccess) => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
+   const [open, setOpen] = useState(false);
 
   const {
     register,
@@ -450,6 +451,8 @@ useEffect(() => {
     price,
     stayType,
     discount,
+    open,
+    setOpen
    
   };
 };
