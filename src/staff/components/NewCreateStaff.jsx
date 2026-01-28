@@ -283,9 +283,8 @@ const NewCreateStaff = ({ setActiveTab }) => {
                 <option value="" disabled>
                   Select Role
                 </option>
-                <option value="RECEPTION">Reception</option>
                 <option value="ADMIN">Admin</option>
-                <option value="MANAGER">Manager</option>
+                <option value="RECEPTION">Reception</option>
                 <option value="STAFF">Staff</option>
               </select>
               {errors.role && (

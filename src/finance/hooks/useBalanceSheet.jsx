@@ -9,16 +9,23 @@ const [selected,setSelected]=useState(null);
 const [selectToDate,setSelectedToDate]=useState(null);
 console.log("from",selected);
 console.log("to",selectToDate)
+const today = new Date();
+
+// Start of current month
+const startOfMonth = new Date(today.getFullYear(), today.getMonth(), 1).toISOString().split("T")[0];
+
+// End of current month
+const endOfMonth = new Date(today.getFullYear(), today.getMonth() + 1, 0).toISOString().split("T")[0];
     const balanceSheet = useSelector((state)=>state.finance.balanceSheet || []);
     const loading =useSelector((state)=>state.finance.loading);
     useEffect(()=>{
      if(selected || selectToDate){
         dispatch(fetchBalanceSheet({from:selected,to:selectToDate}))
+     }else {
+      dispatch(fetchBalanceSheet({from:startOfMonth,to:endOfMonth}))
      }
-      
-      
-        
-    },[dispatch,selected,selectToDate])
+  
+    },[dispatch,selected,selectToDate,startOfMonth,endOfMonth])
   return {
     balanceSheet,
     loading,
