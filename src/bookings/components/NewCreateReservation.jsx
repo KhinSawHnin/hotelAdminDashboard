@@ -28,8 +28,8 @@ const NewCreateReservation = () => {
   } = useCreateReservation();
 
   return (
-    <div className="mx-2 lg:py-0 mt-2 w-full xl:p-4">
-      <div className="p-4 sm:p-4 md:p-6 lg:p-0 mt-6 flex flex-col md:mt-3  xl:p-0">
+    <div className="p-4 sm:p-4 md:p-6 lg:p-6 w-full flex flex-col  mx-2 lg:py-0 mt-2   xl:p-4">
+     
         <form
           onSubmit={handleSubmit(handleNewReservation)}
           className="bg-white shadow-xl rounded-2xl p-6 sm:p-8 md:p-10 w-full grid grid-cols-1 gap-6 pl-10"
@@ -363,7 +363,8 @@ const NewCreateReservation = () => {
 
           {/* RELATIONS SECTION */}
           <div className="flex flex-col gap-6 w-full lg:max-w-5xl 2xl:max-w-5xl md:max-w-4xl max-w-8xl">
-            <div className="lg:col-span-2 pb-4 grid  md:grid-cols-2 gap-2 border-b-1  ">
+          <div>
+              <div className="lg:col-span-2 pb-4 grid  md:grid-cols-2 gap-2 border-b-1  ">
               {/* Header */}
               <div className="  grid lg:grid-cols-1 md:grid-cols-2 gap-4">
                 <h3 className="font-semibold text-lg text-gray-800">
@@ -383,6 +384,7 @@ const NewCreateReservation = () => {
                 </button>
               </div>
             </div>
+          </div>
 
             {/* Fields */}
             {fields.length > 0 &&
@@ -435,6 +437,7 @@ const NewCreateReservation = () => {
 
           {/* BUTTONS */}
           <div className="col-span-2 flex justify-end xl:pr-38 lg:pr-28 md:lg:pr-0 gap-4 mt-6  mr-5">
+             <div className=""></div>
             <button
               type="button"
               onClick={() => navigate("/dashboard/reservation")}
@@ -454,7 +457,7 @@ const NewCreateReservation = () => {
           </div>
         </form>
       </div>
-    </div>
+   
   );
 };
 
