@@ -8,10 +8,16 @@ import ChangeRoomPopup from "../../rooms/components/ChangeRoomPopup";
 import { Chart as ChartJS, ArcElement, Tooltip, Legend } from "chart.js";
 import { changeRoomStatus } from "../../stores/roomSlice";
 import { useState } from "react";
+import { WiDayCloudy } from "react-icons/wi";
 ChartJS.register(ArcElement, Tooltip, Legend);
+import kpay from "../../assets/kpay.webp";
+import { IoCloudyNightOutline } from "react-icons/io5";
+import { BsCash } from "react-icons/bs";
+import { MdOutlineBedroomParent } from "react-icons/md";
 const Dashboard = () => {
   const [selectedRoom, setSelectedRoom] = useState(null);
-  const { dashboardList, loading, data, options, changeRoomPopup,roomPopup } = useDashboard();
+  const { dashboardList, loading, data, options, changeRoomPopup, roomPopup } =
+    useDashboard();
   // console.log("dashboard", dashboardList);
   const floors = {
     fourth: "4th Floor",
@@ -19,21 +25,42 @@ const Dashboard = () => {
     seventh: "7th Floor",
     eighth: "8th Floor",
   };
+  const occupied =
+    dashboardList?.rooms?.bookingRooms +
+    dashboardList?.rooms?.longStayRooms +
+    dashboardList?.rooms?.normalStayRooms +
+    dashboardList?.rooms?.sectionRooms +
+    dashboardList?.rooms?.serviceRooms;
   return (
     <div className="m-5 xs:m-0 sm:m-5">
-      <div className="flex sm:flex-col xs:flex-col xs:gap-6 sm:gap-10 md:flex-row  lg:flex-row justify-between items-center my-5 mt-10">
-        <div className="bg-red-700 py-2 rounded-lg items-center justify-center shadow-md hover:bg-red-400 text-white flex flex-col gap-4 md:w-1/4    sm:w-1/2 xs:w-1/2">
+      <div className="flex sm:flex-col xs:flex-col xs:gap-6 sm:gap-10 md:flex-row  lg:flex-row lg:justify-between items-center my-5 px-5 mt-10">
+        <div className="bg-red-700 py-2 rounded-lg items-center justify-center shadow-md hover:bg-red-400 text-white flex flex-col gap-4 lg:w-1/3 md:w-1/3  xl:w-1/4  sm:w-1/2 xs:w-2/3">
+          <h2 className="font-semibold xl:text-2xl lg:text-lg md:text-lg xs:text-xl  sm:text-xl ">
+            No. of Check-ins
+          </h2>
           <div className="flex justify-center items-center gap-10">
             <IoIosPeople className="size-12 md:size-9 sm:size-10" />
             <h1 className="font-semibold text-2xl">
               {dashboardList?.noOfCheckins}
             </h1>
           </div>
-          <h2 className="font-semibold xl:text-2xl lg:text-lg md:text-lg  sm:text-xl ">
-            No. of check-ins
-          </h2>
+          <div className="flex gap-4 px-0 xs:px-2 lg:px-2 md:px-2">
+            <div className="flex gap-2 items-center font-semibold border-e-2 pr-3">
+              <WiDayCloudy className="size-8 font-semibold" />
+              <h2 className="">Day Shift </h2>
+              <h3 className="">{dashboardList?.dayShiftCheckins}</h3>
+            </div>
+            <div className="flex gap-2 items-center font-semibold">
+              <IoCloudyNightOutline className="size-6 font-semibold" />
+              <h2 className="">Night Shift </h2>
+              <h3 className="">{dashboardList?.nightShiftCheckins}</h3>
+            </div>
+          </div>
         </div>
-        <div className="bg-regal-pink py-2 rounded-lg items-center justify-center shadow-md hover:bg-pink-300 text-white flex flex-col gap-4 md:w-1/4 sm:w-1/2 xs:w-1/2">
+        <div className="bg-[#b52247] opacity-85 py-2 rounded-lg items-center justify-center shadow-md hover:bg-pink-300 text-white flex flex-col gap-4 xl:w-1/4 lg:w-1/3 md:w-1/3 sm:w-1/2 xs:w-2/3">
+          <h2 className="font-semibold xl:text-2xl lg:text-lg md:text-lg xs:text-xl  sm:text-xl ">
+            Today Income
+          </h2>
           <div className="flex justify-center items-center gap-8">
             <TbReportMoney className="size-12 md:size-9 sm:size-10" />
             <h1 className="font-semibold text-2xl">
@@ -41,14 +68,106 @@ const Dashboard = () => {
               <span className=" xl:text-2xl sm:text-xl">MMK</span>
             </h1>
           </div>
-          <h2 className="font-semibold xl:text-2xl lg:text-lg md:text-lg  sm:text-xl ">Today Revenue</h2>
+          <div className="flex gap-4 px-0 xs:px-2  lg:px-2 md:px-2">
+            <div className="flex gap-2 items-center font-semibold border-e-2 ">
+              <img src={kpay} className="size-8 font-semibold rounded-2xl" />
+              <h2 className="">Kpay </h2>
+              <h3 className="text-sm pr-3">
+                {dashboardList?.kpayIncome?.toLocaleString()}
+              </h3>
+            </div>
+            <div className="flex gap-2 items-center font-semibold">
+              <BsCash className="size-6 font-semibold" />
+              <h2 className="">Cash</h2>
+              <h3 className="text-sm">
+                {dashboardList?.cashIncome?.toLocaleString()}
+              </h3>
+            </div>
+          </div>
+        </div>
+        <div className="bg-[#6e0505] opacity-85 py-3 rounded-lg px-2 items-center justify-center shadow-md hover:bg-red-300 text-white flex xl:flex-row lg:flex-col md:flex-col sm:flex-row xs:flex-col gap-4 xl:w-1/2 lg:w-1/3 md:w-1/3 sm:w-full xs:w-full">
+          <div className="flex flex-col items-center gap-4">
+          <h2 className="font-semibold xl:text-2xl lg:text-lg md:text-lg xs:text-xl sm:text-xl ">
+            Room List
+          </h2>
+          <div className="flex justify-center items-center gap-8">
+            <MdOutlineBedroomParent className="size-12 md:size-9 sm:size-10" />
+            <h1 className="font-semibold text-2xl">48</h1>
+          </div>
+          <div className="gap-4 px-0 xs:px-2  lg:px-2 md:px-2 xl:flex sm:flex xs:hidden lg:hidden md:hidden">
+           
+            <div className="flex gap-2 items-center font-semibold border-e-2 pr-3">
+              <span className="bg-[#00b300] size-4 rounded-full flex-shrink-0" />
+              <h2>Available</h2>
+              <h3 className="text-sm">
+                {dashboardList?.rooms?.availableRooms}
+              </h3>
+            </div>
+
+            <div className="flex gap-2 items-center font-semibold">
+              <span className="bg-black size-4 rounded-full flex-shrink-0" />
+              <h2>Occupied</h2>
+              <h3 className="text-sm">{occupied}</h3>
+              </div>
+           
+          </div>
+          </div>
+          <div className="flex gap-4 px-1">
+          <div className="flex flex-col gap-3">
+          <div className="flex gap-2 items-center">
+             <span className="bg-[#00b300] size-4 rounded-full flex-shrink-0" />
+                 <h2>Available</h2>
+              <h3 className="text-sm">
+                {dashboardList?.rooms?.availableRooms}
+              </h3>
+            </div>
+             <div className="flex gap-2 items-center">
+             <span className="bg-[#0600b3] size-4 rounded-full flex-shrink-0" />
+                 <h2>Bookings</h2>
+              <h3 className="text-sm">
+                {dashboardList?.rooms?.bookingRooms}
+              </h3>
+            </div>
+            <div className="flex gap-2 items-center">
+             <span className="bg-[#ff6699] size-4 rounded-full flex-shrink-0" />
+                 <h2>Long Stay</h2>
+              <h3 className="text-sm">
+                {dashboardList?.rooms?.longStayRooms}
+              </h3>
+              </div>
+              </div>
+               <div className="flex flex-col gap-3">
+            <div className="flex gap-2 items-center">
+             <span className="bg-[#ad35ea] size-4 rounded-full flex-shrink-0" />
+                 <h2>Normal Stay</h2>
+              <h3 className="text-sm">
+                {dashboardList?.rooms?.normalStayRooms}
+              </h3>
+            </div>
+            <div className="flex gap-2 items-center">
+             <span className="bg-gray-500 size-4 rounded-full flex-shrink-0" />
+                 <h2>Sections</h2>
+              <h3 className="text-sm">
+                {dashboardList?.rooms?.sectionRooms}
+              </h3>
+            </div>
+            <div className="flex gap-2 items-center">
+             <span className="bg-[#ffb31a] size-4 rounded-full flex-shrink-0" />
+                 <h2>In Service</h2>
+              <h3 className="text-sm">
+                {dashboardList?.rooms?.serviceRooms}
+              </h3>
+                </div>
+                </div>
+            </div>
+          
         </div>
         {/* donut chart */}
-        <div className="w-2/5 xs:w-2/6 flex justify-center items-center">
+        {/* <div className="w-2/5 xs:w-2/6 flex justify-center items-center">
           <div className="w-[350px] h-[200px]">
             <Doughnut data={data} options={options} />
           </div>
-        </div>
+        </div> */}
       </div>
 
       <div className="bg-white  shadow-2xl py-5 px-4 sm:px-6 lg:px-8 3xl:px-16 max-w-[1920px] mx-auto rounded-lg">
@@ -73,34 +192,45 @@ const Dashboard = () => {
                         //   to={`/dashboard/rooms-detail/${r.no}`}
                         //   key={r.no}
                         // >
-                        <div className={`h-10 md:h-12 lg:h-14 rounded px-2 transition duration-200 hover:scale-105 hover:shadow-lg py-2 text-center text-2xl text-white font-medium shadow flex items-center justify-center 
+                        <div
+                          className={`h-10 md:h-12 lg:h-14 rounded px-2 transition duration-200 hover:scale-105 hover:shadow-lg py-2 text-center text-2xl text-white font-medium shadow flex items-center justify-center 
                           ${
                             r.currentStatus === "AVAILABLE"
                               ? "bg-[#00b300]"
                               : r.currentStatus === "NORMAL_STAY"
-                              ? "bg-[#cc66ff]"
-                              : r.currentStatus === "LONG_STAY"
-                              ? "bg-[#ff6699]"
-                              : r.currentStatus === "IN_SERVICE"
-                              ? "bg-[#ffb31a]"
-                              : r.currentStatus === "BOOKING"
-                              ? "bg-[#66ccff]"
-                              : "bg-gray-400"
-                          }`}>
-                        <button type="button" className="w-full"
-                          onClick={() => {
-                            if (r.currentStatus === "IN_SERVICE") {
-                              setSelectedRoom({id:r.no,status:"AVAILABLE"})
-                              changeRoomPopup()
-                            }
-                          }}
-                          key={r.no}
-                         
+                                ? "bg-[#ad35ea]"
+                                : r.currentStatus === "LONG_STAY"
+                                  ? "bg-[#ff6699]"
+                                  : r.currentStatus === "IN_SERVICE"
+                                    ? "bg-[#ffb31a]"
+                                    : r.currentStatus === "BOOKING"
+                                      ? "bg-[#0600b3]"
+                                      : "bg-gray-500"
+                          }`}
                         >
-                          {r.no}
-                        </button>
-                        {roomPopup.isOpen && (<ChangeRoomPopup status={selectedRoom.status} id={selectedRoom.id}
-                         close={roomPopup.close}/>)}
+                          <button
+                            type="button"
+                            className="w-full"
+                            onClick={() => {
+                              if (r.currentStatus === "IN_SERVICE") {
+                                setSelectedRoom({
+                                  id: r.no,
+                                  status: "AVAILABLE",
+                                });
+                                changeRoomPopup();
+                              }
+                            }}
+                            key={r.no}
+                          >
+                            {r.no}
+                          </button>
+                          {roomPopup.isOpen && (
+                            <ChangeRoomPopup
+                              status={selectedRoom.status}
+                              id={selectedRoom.id}
+                              close={roomPopup.close}
+                            />
+                          )}
                         </div>
                         // </Link>
                       );

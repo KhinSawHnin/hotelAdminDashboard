@@ -1,6 +1,5 @@
-import React, { useEffect } from "react";
 import { useEditReservation } from "../hooks/useEditReservation";
-import { Controller } from "react-hook-form";
+import { Controller, useWatch } from "react-hook-form";
 import DatePicker from "react-datepicker";
 import "react-datepicker/dist/react-datepicker.css";
 import { FaRegCalendarAlt, FaSpinner } from "react-icons/fa";
@@ -8,6 +7,8 @@ import { Link } from "react-router-dom";
 import { MdKeyboardDoubleArrowRight } from "react-icons/md";
 import { IoIosRemoveCircleOutline, IoMdPersonAdd } from "react-icons/io";
 import { getDateTime } from "../../utils/date";
+import { useRef } from "react";
+
 const ReservationEdit = () => {
   const {
     register,
@@ -21,11 +22,18 @@ const ReservationEdit = () => {
     fields,
     append,
     remove,
+    watch,
+    activeRoomList,
+    price,
+    discount,
   } = useEditReservation();
-
+  // console.log("current reservation",currentReservation?.checkInDateTime)
+  const prevRoomRef = useRef("");
   const roomName = currentReservation?.roomDetails
     ? `${currentReservation.roomDetails.no} (${currentReservation.roomDetails.floor}) - ${currentReservation.roomDetails.basePrice} MMK`
     : "Loading...";
+
+  const stayType = currentReservation?.stayType;
 
   return (
     <div className="p-4 sm:p-4 md:p-6 lg:p-6 xl:p-6 mt-6 w-full flex flex-col md:mt-3  ">
@@ -99,12 +107,11 @@ const ReservationEdit = () => {
                 <div className="flex flex-col">
                   <input
                     type="text"
-                    {...register("roomId", {
+                    {...register("phone", {
                       required: "Phone No is required",
                     })}
-                    disabled
                     defaultValue={
-                      currentReservation.guestDetails?.phone || "09-XXXXXXXXX"
+                      currentReservation?.guestDetails?.phone || "09-XXXXXXXXX"
                     }
                     placeholder="Please Enter a Phone"
                     className="w-[202px] h-11   rounded-lg p-2 shadow-md border border-gray-200 focus:ring-2 focus:ring-red-300"
@@ -121,12 +128,12 @@ const ReservationEdit = () => {
               {/* stayType */}
               <div className="flex flex-col sm:flex-row sm:items-center gap-4">
                 <label className="w-40 text-gray-700">Stay Type</label>
-                <div className="flex flex-col">
+                {/* <div className="flex flex-col">
                   <select
                     {...register("stayType", {
                       required: "Type is required",
                     })}
-                    // defaultValue={currentReservation?.stayType}
+                    defaultValue={currentReservation?.stayType}
                     className="w-[202px] h-11   rounded-lg p-2 shadow-md border border-gray-200 focus:ring-2 focus:ring-red-300"
                   >
                     <option value="">Select Stay Type</option>
@@ -139,91 +146,14 @@ const ReservationEdit = () => {
                       {errors.stayType.message}
                     </span>
                   )}
-                </div>
-              </div>
-
-              {/* Check-in Dates */}
-
-              <div className="flex flex-col sm:flex-row sm:items-center gap-4">
-                <label className="w-40 text-gray-700">Check in Date</label>
-
-                <div className="relative">
-                  <Controller
-                    name="checkInTime"
-                    control={control}
-                    rules={{ required: "Date of Birth is required" }}
-                    render={({ field }) => (
-                      <DatePicker
-                        placeholderText="Select Date"
-                        selected={field.value}
-                        onChange={(date) => field.onChange(date)}
-                        dateFormat="MM/dd/yyyy"
-                        className="w-[202px] h-11 rounded-lg p-2 shadow-md border border-gray-200 
-                                            focus:ring-2 focus:ring-red-300"
-                      />
-                    )}
-                  />
-
-                  <FaRegCalendarAlt className="absolute right-3 top-3 text-gray-500" />
-                </div>
-              </div>
-              <div className="flex flex-col sm:flex-row sm:items-center gap-4">
-                <label className="w-40 text-gray-700">Check in Date</label>
-                {/* Check-out  Date */}
-                <div className="relative">
-                  {/* <Controller
-                    name="checkOutTime"
-                    control={control}
-                    rules={{ required: "Date  is required" }}
-                    render={({ field }) => (
-                      <DatePicker
-                        placeholderText="Select Date & Time"
-                        selected={field.value ? new Date(field.value) : null}
-                        onChange={(date) => field.onChange(date)}
-                        showTimeSelect
-                        showTimeSelectSide //ui side by side
-                        timeFormat="HH:mm"
-                        timeIntervals={15} //15 min
-                        dateFormat="yyyy-MM-dd HH:mm"
-                        //  minDate={new Date()}//  past dates are disabled
-                        className="w-[202px] h-11 rounded-lg p-2 shadow-md border border-gray-200 
-                                            focus:ring-2 focus:ring-red-300"
-                      />
-                    )}
-                  /> */}
-                  <Controller
-                    name="checkOutTime"
-                    control={control}
-                    rules={{ required: "Date of Birth is required" }}
-                    render={({ field }) => (
-                      <DatePicker
-                        placeholderText="Select Date"
-                        selected={field.value}
-                        onChange={(date) => field.onChange(date)}
-                        dateFormat="MM/dd/yyyy"
-                        className="w-[202px] h-11 rounded-lg p-2 shadow-md border border-gray-200 
-                                            focus:ring-2 focus:ring-red-300"
-                      />
-                    )}
-                  />
-
-                  <FaRegCalendarAlt className="absolute right-3 top-3 text-gray-500" />
-                </div>
-              </div>
-            </div>
-
-            {/* RIGHT COLUMN */}
-            <div className="flex flex-col gap-6 ">
-              {/* Available Rooms */}
-              <div className="flex flex-col sm:flex-row sm:items-center gap-4">
-                <label className="w-40 text-gray-700">Current Rooms</label>
-
+                </div> */}
                 <div className="flex flex-col">
                   <input
                     type="text"
                     disabled
-                    defaultValue={roomName}
+                    defaultValue={stayType}
                     className="w-[202px] h-11 rounded-lg p-2 shadow-md border border-gray-200 focus:ring-2 focus:ring-red-300"
+                    readOnly
                   />
                 </div>
               </div>
@@ -255,6 +185,207 @@ const ReservationEdit = () => {
                 </div>
               </div>
 
+              {/* Check-in Dates */}
+
+              <div className="flex flex-col sm:flex-row sm:items-center gap-4">
+                <label className="w-40 text-gray-700">Check in Date</label>
+
+                <div className="relative">
+                  <Controller
+                    name="checkInDateTime"
+                    control={control}
+                    rules={{ required: "CheckIn Time is required" }}
+                    defaultValue={currentReservation?.checkInDateTime}
+                    render={({ field }) => (
+                      <DatePicker
+                        placeholderText="Select Date & Time"
+                        selected={field.value ? new Date(field.value) : null}
+                        onChange={(date) =>
+                          field.onChange(date ? getDateTime(date) : null)
+                        }
+                        dateFormat="yyyy-MM-dd HH:mm:ss"
+                        disabled={currentReservation?.status === "ACTIVE"}
+                        // className="w-[202px] h-11 rounded-lg p-2 shadow-md border border-gray-200
+                        //                     focus:ring-2 focus:ring-red-300"
+                        className={`w-[202px] h-11 rounded-lg p-2 shadow-md border 
+                          ${
+                            currentReservation?.status === "active"
+                              ? "bg-gray-100 cursor-not-allowed opacity-60"
+                              : "border-gray-200 focus:ring-2 focus:ring-red-300"
+                          }`}
+                      />
+                    )}
+                  />
+
+                  <FaRegCalendarAlt
+                    className={`absolute right-3 top-3 
+                 ${currentReservation?.status === "active" ? "text-gray-400" : "text-gray-500"}`}
+                  />
+                </div>
+              </div>
+              <div className="flex flex-col sm:flex-row sm:items-center gap-4">
+                <label className="w-40 text-gray-700">Check Out Date</label>
+                {/* Check-out  Date */}
+                <div className="relative">
+                  {/* <Controller
+                    name="checkOutTime"
+                    control={control}
+                    rules={{ required: "Date  is required" }}
+                    render={({ field }) => (
+                      <DatePicker
+                        placeholderText="Select Date & Time"
+                        selected={field.value ? new Date(field.value) : null}
+                        onChange={(date) => field.onChange(date)}
+                        showTimeSelect
+                        showTimeSelectSide //ui side by side
+                        timeFormat="HH:mm"
+                        timeIntervals={15} //15 min
+                        dateFormat="yyyy-MM-dd HH:mm"
+                        //  minDate={new Date()}//  past dates are disabled
+                        className="w-[202px] h-11 rounded-lg p-2 shadow-md border border-gray-200 
+                                            focus:ring-2 focus:ring-red-300"
+                      />
+                    )}
+                  /> */}
+                  <div className="relative">
+                    <Controller
+                      name="checkOutDateTime"
+                      control={control}
+                      defaultValue={
+                        currentReservation?.checkOutDateTime || null
+                      }
+                      rules={{
+                        validate: (value) => {
+                          if (
+                            (stayType === "SECTION" || stayType === "NORMAL") &&
+                            !value
+                          ) {
+                            return "Date Time  is required";
+                          }
+                          return true;
+                        },
+                      }}
+                      render={({ field }) => (
+                        <DatePicker
+                          placeholderText="Select Date & Time"
+                          selected={field.value ? new Date(field.value) : null}
+                          onChange={(date) =>
+                            field.onChange(date ? getDateTime(date) : null)
+                          }
+                          showTimeSelect
+                          showTimeSelectSide //ui side by side
+                          timeFormat="HH:mm"
+                          timeIntervals={15} //15 min
+                          dateFormat="yyyy-MM-dd HH:mm:ss"
+                          //  minDate={new Date()}//  past dates are disabled
+                          className="w-[202px] h-11 rounded-lg p-2 shadow-md border border-gray-200 
+                                           focus:ring-2 focus:ring-red-300"
+                        />
+                      )}
+                    />
+
+                    <FaRegCalendarAlt className="absolute right-3 top-3 text-gray-500" />
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* RIGHT COLUMN */}
+            <div className="flex flex-col gap-6 ">
+              {/* Current Rooms */}
+              <div className="flex flex-col gap-6 ">
+                <div className="flex flex-col sm:flex-row sm:items-center gap-4">
+                  <label className="w-40 text-gray-700">Current Room</label>
+
+                  <div className="flex flex-col">
+                    <input
+                      type="text"
+                      disabled
+                      defaultValue={roomName}
+                      className="w-[202px] h-11 rounded-lg p-2 shadow-md border border-gray-200 focus:ring-2 focus:ring-red-300"
+                    />
+                  </div>
+                </div>
+              </div>
+              {/* Available Rooms */}
+              <div className="flex flex-col sm:flex-row sm:items-center gap-4">
+                <label className="w-40 text-gray-700 mb-2">New Change Room</label>
+                <div className="flex flex-col">
+                  <Controller
+                    name="roomId"
+                    control={control}
+                    defaultValue={currentReservation?.roomDetails?.no}
+                    rules={{ required: "Room is required" }}
+                    render={({ field }) => (
+                      <select
+                        {...field}
+                        className="w-[202px] h-11 rounded-lg p-2 shadow-md border border-gray-200 focus:ring-2 focus:ring-red-300"
+                      >
+                        <option value=""disabled={!!field.value}
+                         hidden={!!field.value}>Select Room</option>
+
+                        {Array.isArray(activeRoomList) &&
+                          activeRoomList.map((room) => (
+                            <option key={room.no} value={room.no}>
+                              {room.name}
+                            </option>
+                          ))}
+                      </select>
+                    )}
+                  />
+                  {/* <Controller
+                    name="roomId"
+                    control={control}
+                    defaultValue=""
+                    render={({ field }) => (
+                      <select
+                        {...field}
+                        onFocus={() => {
+                          prevRoomRef.current = field.value;
+                        }}
+                        onChange={(e) => {
+                          const newValue = e.target.value;
+
+                          
+                          if (!prevRoomRef.current) {
+                            field.onChange(newValue);
+                            return;
+                          }
+
+                         
+                          const ok = window.confirm(
+                            "Are you sure you want to change the room?",
+                          );
+
+                          if (ok) {
+                            field.onChange(newValue); 
+                          } else {
+                            field.onChange(prevRoomRef.current); // 
+                          }
+                        }}
+                        className="w-[202px] h-11 rounded-lg p-2 shadow-md border border-gray-200
+                   focus:ring-2 focus:ring-red-300"
+                      >
+                        <option
+                          value=""
+                          disabled={!!field.value}
+                          hidden={!!field.value}
+                        >
+                          Select Room
+                        </option>
+
+                        {Array.isArray(activeRoomList) &&
+                          activeRoomList.map((room) => (
+                            <option key={room.no} value={room.no}>
+                              {room.name}
+                            </option>
+                          ))}
+                      </select>
+                    )}
+                  /> */}
+                </div>
+              </div>
+
               {/*Discount */}
               <div className="flex flex-col sm:flex-row sm:items-center gap-4">
                 <label className="w-40 text-gray-700">Discount </label>
@@ -267,18 +398,36 @@ const ReservationEdit = () => {
                 />
               </div>
 
-              {/* Amount*/}
+              {/* Price*/}
               <div className="flex flex-col sm:flex-row sm:items-center gap-4">
                 <label className="w-40 text-gray-700">Price</label>
+                <div className="flex flex-col w-[202px]">
+                  <input
+                    type="number"
+                    {...register("price", { valueAsNumber: true })}
+                    disabled
+                    defaultValue={currentReservation?.price}
+                    placeholder="Please Enter a amount"
+                    className="w-[202px] h-11   rounded-lg p-2 shadow-md border border-gray-200 focus:ring-2 focus:ring-red-300"
+                    readOnly
+                    value={watch("price")}
+                  />
+                  {(price || 0) > 0 && (discount || 0) > 0 && (
+                    <span className="text-blue-600">
+                      Total Amount: {Number(price) - discount} MMK
+                    </span>
+                  )}
+                </div>
+              </div>
+              {/* Extra price */}
+              <div className="flex flex-col sm:flex-row sm:items-center gap-4">
+                <label className="w-40 text-gray-700">Extra Price</label>
 
                 <input
                   type="number"
-                  {...register("price", { valueAsNumber: true })}
-                  disabled
-                  defaultValue={currentReservation?.price}
-                  placeholder="Please Enter a amount"
+                  {...register("extraPrice", { valueAsNumber: true })}
+                  defaultValue={0}
                   className="w-[202px] h-11   rounded-lg p-2 shadow-md border border-gray-200 focus:ring-2 focus:ring-red-300"
-                  readOnly
                 />
               </div>
 
@@ -308,9 +457,15 @@ const ReservationEdit = () => {
           </div>
 
           {/* RELATIONS SECTION */}
-          <div className="flex flex-col gap-6  ">
-            <div className="flex items-center justify-between  mb-2 border-b  mr-28">
-              <h3 className="font-semibold text-lg   pb-1 mb-2">Relations</h3>
+           <div className="flex flex-col gap-6 w-full lg:max-w-5xl 2xl:max-w-5xl md:max-w-4xl max-w-8xl">
+            <div className="lg:col-span-2 pb-4 grid  md:grid-cols-2 gap-2 border-b-1  ">
+               {/* Header */}
+              <div className="  grid lg:grid-cols-1 md:grid-cols-2 gap-4">
+                <h3 className="font-semibold text-lg text-gray-800">
+                  Relations
+                </h3>
+              </div>
+              <div className="flex sm:justify-end mr-8">
               <button
                 type="button"
                 onClick={() => append({ name: "", phone: "", relation: "" })}
@@ -318,31 +473,32 @@ const ReservationEdit = () => {
               >
                 <IoMdPersonAdd size={30} />
               </button>
+              </div>
             </div>
 
             {fields.length > 0 &&
               fields.map((item, index) => (
                 <div
                   key={item.id}
-                  className="grid grid-cols-1 md:grid-cols-4 gap-10 mb-4 items-center"
+                      className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 items-center"
                 >
                   <input
                     {...register(`contacts.${index}.name`)}
                     placeholder="Name"
-                    className="w-[202px] h-11   rounded-lg p-2 shadow-md border border-gray-200 focus:ring-2 focus:ring-red-300"
-                  />
+                          className="w-full h-11 rounded-lg px-3 shadow-sm border border-gray-200
+                     focus:ring-2 focus:ring-red-300 focus:outline-none"  />
 
                   <input
                     {...register(`contacts.${index}.phone`)}
                     placeholder="Phone"
-                    className="w-[202px] h-11   rounded-lg p-2 shadow-md border border-gray-200 focus:ring-2 focus:ring-red-300"
-                  />
+                            className="w-full h-11 rounded-lg px-3 shadow-sm border border-gray-200
+                     focus:ring-2 focus:ring-red-300 focus:outline-none"  />
 
                   <input
                     {...register(`contacts.${index}.relation`)}
                     placeholder="Relation"
-                    className="w-[202px] h-11   rounded-lg p-2 shadow-md border border-gray-200 focus:ring-2 focus:ring-red-300"
-                  />
+                           className="w-full h-11 rounded-lg px-3 shadow-sm border border-gray-200
+                     focus:ring-2 focus:ring-red-300 focus:outline-none"  />
 
                   <button
                     type="button"
@@ -367,7 +523,7 @@ const ReservationEdit = () => {
 
             <button
               type="submit"
-              className="w-[100px] border inline-flex rounded-md px-6 py-2 text-white bg-[#C39596]"
+              className=" w-[100px] px-4 py-2 text-white bg-[var(--color-regal-pink)] rounded-lg hover:bg-red-700 cursor-pointer"
             >
               Confirm
               {isSubmitting && (

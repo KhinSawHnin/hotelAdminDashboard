@@ -26,7 +26,7 @@ const GuestEdit = () => {
     handleNRCChange,
   } = useEditGuest();
 
-  // console.log("currentGuest",currentGuest)
+  // console.log("currentGuest",currentGuest?.status)
 
   return (
     <div className="p-4 sm:p-4 md:p-6 lg:p-6 xl:p-6 mt-6 w-full flex flex-col md:mt-3  ">
@@ -80,7 +80,7 @@ const GuestEdit = () => {
 
           {/* Name */}
           <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 ">
-            <label className="w-full sm:w-32 text-gray-700 ">Name</label>
+            <label className="w-full sm:w-32 text-gray-700 ">Name<span className="text-red-500"> *</span></label>
             <input
               type="text"
               {...register("name", { required: "Name is required" })}
@@ -103,7 +103,7 @@ const GuestEdit = () => {
 
           {/* Phone*/}
           <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 ">
-            <label className="w-full  sm:w-32 text-gray-700">Phone</label>
+            <label className="w-full  sm:w-32 text-gray-700">Phone<span className="text-red-500"> *</span></label>
             <input
               type="phone"
               {...register("phone")}
@@ -165,7 +165,7 @@ const GuestEdit = () => {
         <div className="flex flex-col gap-2 sm:gap-6">
           {/* NRC */}
           <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 ">
-            <label className="w-full sm:w-32 text-gray-700">NRC</label>
+            <label className="w-full sm:w-32 text-gray-700">NRC<span className="text-red-500"> *</span></label>
             <input
               type="text"
               {...register("nrc", { required: "Nrc is required" })}
@@ -239,10 +239,27 @@ const GuestEdit = () => {
               defaultValue={currentGuest?.maritalStatus}
               className="w-[200px] border lg:w-[242px] md:w-[180px] rounded-lg p-2 shadow-sm focus:ring-2 focus:ring-red-300"
             >
+              <option value="">Select Marital Status</option>
               <option value="single">Single</option>
               <option value="married">Married</option>
             </select>
           </div>
+
+            {/* Status */}
+
+          <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4">
+            <label className="w-full sm:w-32 text-gray-700 ">Status</label>
+            <select
+              {...register("status")}
+              defaultValue={currentGuest?.status}
+              className="w-[200px] border lg:w-[242px] md:w-[180px] rounded-lg p-2 shadow-sm focus:ring-2 focus:ring-red-300"
+            >
+              <option value="GOOD">GOOD</option>
+                    <option value="WARNING">WARNING</option>
+                    <option value="BLACKLIST">BLACKLIST</option>
+            </select>
+          </div>
+
 
           {/* Note*/}
           <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 ">
