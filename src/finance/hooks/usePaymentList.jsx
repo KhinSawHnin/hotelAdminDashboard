@@ -23,8 +23,9 @@ const endOfMonth = new Date(today.getFullYear(), today.getMonth() + 1, 0).toISOS
   const totalPages =useSelector((state)=>state.payment.totalPages);
   const loading = useSelector((state) => state.payment.loading);
   const error = useSelector((state) => state.payment.error);
+  console.log("start of month payment",startOfMonth)
   useEffect(() => {
-    if(selected || setSelectedToDate){
+    if(selected || selectToDate){
       dispatch(fetchPayment({page:page,size:10,from:selected,to:selectToDate,type,query}));
     }else{
       dispatch(fetchPayment({page:page,size:10,from:startOfMonth,to:endOfMonth,type,query}));
