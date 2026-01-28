@@ -86,7 +86,7 @@ const PaymentCreateVoucher = ({
             <option value="">Select Pay Method</option>
             <option value="CASH">Cash</option>
             <option value="KPAY">KPay</option>
-            <option value="DEPOSIT">Deposit</option>
+            {/* <option value="DEPOSIT">Deposit</option> */}
             <option value="EXPEDIA">Expedia</option>
           </select>
         </div>
