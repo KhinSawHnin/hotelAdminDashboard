@@ -8,7 +8,9 @@ const Refund = () => {
   const { refund, loading, totalItems, totalPages, page, size, setPage,
      setSelected,setSelectedToDate,
     setType,
-    handleInputChange
+    handleInputChange,
+    startOfMonth,
+    endOfMonth
    } =
     useRefund();
 
@@ -23,11 +25,13 @@ const Refund = () => {
           <div className="flex gap-2 w-[300px]">
             <input
               type="date"
+              defaultValue={startOfMonth}
               className="text-base flex-1 min-w-0 text-red-800 bg-white border-red-800 border py-1.5 rounded-lg px-2 shadow-sm focus:ring-2 focus:ring-red-300"
               onChange={(e) => setSelected(e.target.value)}
             />
             <input
               type="date"
+              defaultValue={endOfMonth}
               className="text-base flex-1 min-w-0 text-red-800 bg-white border-red-800 border py-1.5 rounded-lg px-2 shadow-sm focus:ring-2 focus:ring-red-300"
               onChange={(e) => setSelectedToDate(e.target.value)}
             />
