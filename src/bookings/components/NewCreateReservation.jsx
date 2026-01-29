@@ -40,11 +40,11 @@ const NewCreateReservation = () => {
             <div
               className={`p-2 rounded ${
                 message.includes("blacklisted")
-                  ? "text-red-800 bg-red-200"
+                  ? "bg-regal-pink opacity-80  text-white"
                   : message.includes("warning")
-                    ? "text-yellow-500 bg-orange-100"
+                    ? "text-white bg-yellow-600"
                     : message.includes("New guest")
-                      ? "text-blue-700 bg-blue-100"
+                      ? "text-white bg-blue-600"
                       : ""
               }`}
             >
