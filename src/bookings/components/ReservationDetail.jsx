@@ -902,8 +902,8 @@ const ReservationDetail = () => {
                 // color logic mapping
                 const colorClass =
                   {
-                         NORMAL: "text-[#cc66ff]",
-                            LONG: "text-[#ff6699]",
+                     NORMAL: "text-[#cc66ff]",
+                            LONG: "text-red-600",
                             SECTION:"text-[#ffb31a]",
                   }[item.value] ||
                   (item.highlight ? "text-red-600 font-bold" : "text-black");

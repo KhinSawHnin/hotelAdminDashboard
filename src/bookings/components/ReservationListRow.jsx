@@ -18,7 +18,7 @@ const ReservationListRow = ({
 }) => {
   const stayTypeColor = {
     NORMAL: "bg-[#cc66ff]", // Purple
-    LONG: "bg-[#ff6699]", // Pink
+    LONG: "bg-red-600", // Pink
     SECTION: "bg-[#ffb31a]", // Orange
   };
 
