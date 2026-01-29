@@ -24,6 +24,7 @@ export const useEditReservation = () => {
     (state) => state.reservation.currentReservation,
   );
 
+  // console.log("currentReservation",currentReservation)
   const {
     register,
     handleSubmit,
@@ -58,6 +59,7 @@ export const useEditReservation = () => {
   );
   const guests = Number(watch("noOfGuests") || 1);
   const stayType = watch("stayType");
+
   const checkIn = watch("checkInDateTime");
   const checkOut = watch("checkOutDateTime");
    const discount = watch("discount") || 0;
@@ -75,9 +77,11 @@ export const useEditReservation = () => {
       ? activeRoomList.find((room) => Number(room.no) === Number(roomId))
       : null;
   }, [roomId, activeRoomList]);
-  const roomType = selectedRoom?.type || selectedRoom?.roomType || "";
+  // const roomType = selectedRoom?.type || selectedRoom?.roomType || "";
+const roomType = selectedRoom?.roomType || selectedRoom?.type || currentReservation?.roomDetails?.roomType || "";
 
   const price = pricingAmountData?.response?.price || 0;
+  
   useEffect(() => {
     if (!roomId || !stayType || !guests) {
       setValue("price", 0);
