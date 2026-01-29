@@ -51,6 +51,8 @@ const endOfMonth = new Date(today.getFullYear(), today.getMonth() + 1, 0).toISOS
     setSelectedToDate,
     handleInputChange,
     setType,setQuery,
+    startOfMonth,
+    endOfMonth
   }
 }
 

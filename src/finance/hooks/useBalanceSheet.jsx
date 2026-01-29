@@ -32,7 +32,8 @@ const endOfMonth = new Date(today.getFullYear(), today.getMonth() + 1, 0).toISOS
     // monthYearList,
     selected,
     setSelected,
-    
+    startOfMonth,
+    endOfMonth,
     setSelectedToDate
   }
 }

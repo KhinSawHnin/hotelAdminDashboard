@@ -28,6 +28,8 @@ const Expenses = () => {
     setType,
     setQuery,
     handleInputChange,
+    startOfMonth,
+    endOfMonth
   } = useExpense();
   const expenseType = [
     "BREAKFAST",
@@ -53,6 +55,7 @@ const Expenses = () => {
            
             <input
               type="date"
+              defaultValue={startOfMonth}
               className="text-base flex-1 min-w-0 text-red-800 bg-white border-red-800 border md:py-1 sm:py-1 py-1.5 rounded-lg px-2 shadow-sm focus:ring-2 focus:ring-red-300"
               onChange={(e) => setSelected(e.target.value)}
               />
@@ -60,6 +63,7 @@ const Expenses = () => {
           
             <input
               type="date"
+              defaultValue={endOfMonth}
               className="text-base flex-1 min-w-0 text-red-800 bg-white border-red-800 border md:py-1 sm:py-1 py-1.5 rounded-lg px-2 shadow-sm focus:ring-2 focus:ring-red-300"
               onChange={(e) => setSelectedToDate(e.target.value)}
               />
