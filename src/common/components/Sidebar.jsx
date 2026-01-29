@@ -244,6 +244,7 @@ const Sidebar = () => {
           </Link>
 
           {/* //reservation */}
+          {authData?.response?.role !== "STAFF" && (
           <div className="flex flex-col">
             {/* Finance main button */}
             <button
@@ -282,13 +283,15 @@ const Sidebar = () => {
               </div>
             )}
           </div>
-
+    )}
+     {authData?.response?.role !== "STAFF" && (
           <Link to="/dashboard/rooms" className={link("/dashboard/rooms")}>
             <MdOutlineBedroomParent className="w-6 h-6" />
             <span className="text-sm md:text-xl">Rooms</span>
           </Link>
-
+     )}
           {/* guest */}
+           {authData?.response?.role !== "STAFF" && (
           <div className="flex flex-col">
             {/* Finance main button */}
             <button
@@ -324,7 +327,7 @@ const Sidebar = () => {
               </div>
             )}
           </div>
-
+           )}
           {/* Finance Dropdown */}
           {authData?.response?.role !== "STAFF" && authData?.response?.role !== "RECEPTION" && (
             <div className="flex flex-col">

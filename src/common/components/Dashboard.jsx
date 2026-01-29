@@ -18,6 +18,7 @@ const Dashboard = () => {
   const [selectedRoom, setSelectedRoom] = useState(null);
   const { dashboardList, loading, data, options, changeRoomPopup, roomPopup } =
     useDashboard();
+  const authData = JSON.parse(localStorage.getItem("authData") || "{}");
   // console.log("dashboard", dashboardList);
   const floors = {
     fourth: "4th Floor",
@@ -33,7 +34,12 @@ const Dashboard = () => {
     dashboardList?.rooms?.serviceRooms;
   return (
     <div className="m-5 xs:m-0 sm:m-5">
-      <div className="flex sm:flex-col xs:flex-col xs:gap-6 sm:gap-10 md:flex-row  lg:flex-row lg:justify-between items-center my-5 px-5 mt-10">
+      <div
+  className="flex sm:flex-col xs:flex-col xs:gap-6 sm:gap-10 md:flex-row 
+  lg:flex-row  items-center my-5 px-5 mt-10"
+ 
+>
+
         <div className="bg-red-700 py-2 rounded-lg items-center justify-center shadow-md hover:bg-red-400 text-white flex flex-col gap-4 lg:w-1/3 md:w-1/3  xl:w-1/4  sm:w-1/2 xs:w-2/3">
           <h2 className="font-semibold xl:text-2xl lg:text-lg md:text-lg xs:text-xl  sm:text-xl ">
             No. of Check-ins
@@ -57,6 +63,7 @@ const Dashboard = () => {
             </div>
           </div>
         </div>
+        {authData?.response?.role !== "STAFF" && (
         <div className="bg-[#b52247] opacity-85 py-2 rounded-lg items-center justify-center shadow-md hover:bg-pink-300 text-white flex flex-col gap-4 xl:w-1/4 lg:w-1/3 md:w-1/3 sm:w-1/2 xs:w-2/3">
           <h2 className="font-semibold xl:text-2xl lg:text-lg md:text-lg xs:text-xl  sm:text-xl ">
             Today Income
@@ -85,6 +92,7 @@ const Dashboard = () => {
             </div>
           </div>
         </div>
+        )}
         <div className="bg-[#6e0505] opacity-85 py-3 rounded-lg px-2 items-center justify-center shadow-md hover:bg-red-300 text-white flex xl:flex-row lg:flex-col md:flex-col sm:flex-row xs:flex-col gap-4 xl:w-1/2 lg:w-1/3 md:w-1/3 sm:w-full xs:w-full">
           <div className="flex flex-col items-center gap-4">
           <h2 className="font-semibold xl:text-2xl lg:text-lg md:text-lg xs:text-xl sm:text-xl ">
@@ -129,7 +137,7 @@ const Dashboard = () => {
               </h3>
             </div>
             <div className="flex gap-2 items-center">
-             <span className="bg-[#ff6699] size-4 rounded-full flex-shrink-0" />
+             <span className="bg-red-600 size-4 rounded-full flex-shrink-0" />
                  <h2>Long Stay</h2>
               <h3 className="text-sm">
                 {dashboardList?.rooms?.longStayRooms}
@@ -145,7 +153,7 @@ const Dashboard = () => {
               </h3>
             </div>
             <div className="flex gap-2 items-center">
-             <span className="bg-gray-500 size-4 rounded-full flex-shrink-0" />
+             <span className="bg-black size-4 rounded-full flex-shrink-0" />
                  <h2>Sections</h2>
               <h3 className="text-sm">
                 {dashboardList?.rooms?.sectionRooms}
@@ -200,12 +208,12 @@ const Dashboard = () => {
                               : r.currentStatus === "NORMAL_STAY"
                                 ? "bg-[#ad35ea]"
                                 : r.currentStatus === "LONG_STAY"
-                                  ? "bg-[#ff6699]"
+                                  ? "bg-red-600"
                                   : r.currentStatus === "IN_SERVICE"
                                     ? "bg-[#ffb31a]"
                                     : r.currentStatus === "BOOKING"
                                       ? "bg-[#0600b3]"
-                                      : "bg-gray-500"
+                                      : "bg-black"
                           }`}
                         >
                           <button
