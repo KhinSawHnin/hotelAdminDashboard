@@ -25,6 +25,7 @@ export const useEditReservation = () => {
   );
 
   // console.log("currentReservation",currentReservation)
+  // console.log("CurrentReservation StayType:", currentReservation?.stayType);
   const {
     register,
     handleSubmit,
@@ -150,6 +151,7 @@ const roomType = selectedRoom?.roomType || selectedRoom?.type || currentReservat
         phone: currentReservation.guestDetails?.phone || "",
         noOfGuests: currentReservation.noOfGuests,
         stayType: currentReservation.stayType,
+        roomType: currentReservation?.roomDetails?.roomType || "",
         checkInDateTime: currentReservation?.checkInDateTime || null,
         checkOutDateTime: currentReservation?.checkOutDateTime || null,
         roomId: currentReservation.roomDetails?.no,
@@ -172,7 +174,7 @@ const roomType = selectedRoom?.roomType || selectedRoom?.type || currentReservat
 
   const handleUpdateReservation = async (data) => {
     // console.log("reservation update data",getDateTime(data.checkInTime))
-    console.log("data is for edit",data)
+    // console.log("data is for edit",data)
     try {
       setIsSending(true);
       const reservationPayload = {

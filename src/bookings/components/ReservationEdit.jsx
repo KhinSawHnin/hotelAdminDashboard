@@ -28,10 +28,12 @@ const ReservationEdit = () => {
     discount,
   } = useEditReservation();
   // console.log("current reservation",currentReservation?.checkInDateTime)
-  const prevRoomRef = useRef("");
+  
   const roomName = currentReservation?.roomDetails
     ? `${currentReservation.roomDetails.no} (${currentReservation.roomDetails.floor}) - ${currentReservation.roomDetails.basePrice} MMK`
     : "Loading...";
+
+    //  console.log("current reservation",roomName)
 
   const stayType = currentReservation?.stayType;
 
@@ -151,7 +153,7 @@ const ReservationEdit = () => {
                   <input
                     type="text"
                     disabled
-                    defaultValue={stayType}
+                   value={stayType}
                     className="w-[202px] h-11 rounded-lg p-2 shadow-md border border-gray-200 focus:ring-2 focus:ring-red-300"
                     readOnly
                   />
@@ -301,7 +303,7 @@ const ReservationEdit = () => {
                     <input
                       type="text"
                       disabled
-                      defaultValue={roomName}
+                      value={roomName || ""}
                       className="w-[202px] h-11 rounded-lg p-2 shadow-md border border-gray-200 focus:ring-2 focus:ring-red-300"
                     />
                   </div>
@@ -438,7 +440,7 @@ const ReservationEdit = () => {
                 <label className="w-40 text-gray-700">Deposit </label>
                 <input
                   type="number"
-                  {...register("depositAmount", { valueAsNumber: true })}
+                  {...register("deposit", { valueAsNumber: true })}
                   defaultValue={currentReservation?.deposit}
                   placeholder="Please Enter a deposit  "
                   className="w-[202px] h-11   rounded-lg p-2 shadow-md border border-gray-200 focus:ring-2 focus:ring-red-300"

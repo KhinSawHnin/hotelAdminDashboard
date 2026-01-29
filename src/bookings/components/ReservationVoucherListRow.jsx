@@ -25,7 +25,7 @@ const ReservationVoucherListRow = ({
     handlePaymentReundCancel,
   } = useCheckoutRoomChange();
 
-  // console.log("voucher",voucher)
+
 
   return (
     <tr className={`hover:bg-gray-100 h-[50px] text-black`}>
@@ -75,6 +75,7 @@ const ReservationVoucherListRow = ({
         <EditVoucherPopup
           handleUpdateVoucherCancel={handleUpdateVoucherCancel}
           handleUpdateVoucher={handleUpdateVoucher}
+          voucher={updateVoucherPopup.popupData}
         />
       )}
     </>

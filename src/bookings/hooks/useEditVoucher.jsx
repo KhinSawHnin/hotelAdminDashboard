@@ -19,6 +19,7 @@ export const useEditVoucher = () => {
   const [isSending, setIsSending] = useState(false);
 
   const currentVoucher = useSelector((state) => state.finance.currentVoucher);
+ 
 
   const { activeStatus, page, size } = useReservationVoucherList();
 
@@ -40,9 +41,14 @@ export const useEditVoucher = () => {
     }
   }, [currentVoucher, setValue]);
 
+  // const handleUpdateVoucherPopup = (voucher) => {
+  //   updateVoucherPopup.open(voucher.voucherNo);
+  // };
   const handleUpdateVoucherPopup = (voucher) => {
-    updateVoucherPopup.open(voucher.voucherNo);
-  };
+// console.log("voucherNo ", voucher);
+  updateVoucherPopup.open(voucher);
+};
+
 
   const handleUpdateVoucherCancel = () => {
     updateVoucherPopup.close();
@@ -50,8 +56,10 @@ export const useEditVoucher = () => {
 
   const handleUpdateVoucher = async (data) => {
 
-    // console.log("dta",data)
-    const voucherNo = updateVoucherPopup.popupData;
+    console.log("dta",data)
+    const voucher = updateVoucherPopup.popupData; 
+  const voucherNo = voucher.voucherNo;
+    // console.log("voucherNo",voucherNo)
 
     try {
       setIsSending(true);

@@ -413,7 +413,7 @@ const financeSlice = createSlice({
       .addCase(fetchPricingAmount.fulfilled, (state, action) => {
         state.loading = false;
         state.pricingAmountData = action.payload;
-        console.log("pricingAmount", state.pricingAmountData);
+        // console.log("pricingAmount", state.pricingAmountData);
       })
       .addCase(fetchPricingAmount.rejected, (state, action) => {
         state.loading = false;
