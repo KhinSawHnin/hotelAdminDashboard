@@ -72,9 +72,9 @@ const RoomsList = () => {
                             : room.currentStatus === "IN_SERVICE"
                             ? "bg-[#ffb31a]"
                             : room.currentStatus === "NORMAL_STAY" ?"bg-[#cc66ff]"
-                            : room.currentStatus === "LONG_STAY"? "bg-[#ff6699]"
-                            :room.currentStatus ===  "BOOKING" ? "bg-[#66ccff]"
-                            : "bg-gray-500"
+                            : room.currentStatus === "LONG_STAY"? "bg-red-600"
+                            :room.currentStatus ===  "BOOKING" ? "bg-primary"
+                            : "bg-black"
                         }`}
                       >
                         {room.currentStatus}

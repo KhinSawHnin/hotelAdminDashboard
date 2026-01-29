@@ -24,6 +24,8 @@ export const useEditReservation = () => {
     (state) => state.reservation.currentReservation,
   );
 
+  // console.log("currentReservation",currentReservation)
+  // console.log("CurrentReservation StayType:", currentReservation?.stayType);
   const {
     register,
     handleSubmit,
@@ -58,6 +60,7 @@ export const useEditReservation = () => {
   );
   const guests = Number(watch("noOfGuests") || 1);
   const stayType = watch("stayType");
+
   const checkIn = watch("checkInDateTime");
   const checkOut = watch("checkOutDateTime");
    const discount = watch("discount") || 0;
@@ -75,9 +78,11 @@ export const useEditReservation = () => {
       ? activeRoomList.find((room) => Number(room.no) === Number(roomId))
       : null;
   }, [roomId, activeRoomList]);
-  const roomType = selectedRoom?.type || selectedRoom?.roomType || "";
+  // const roomType = selectedRoom?.type || selectedRoom?.roomType || "";
+const roomType = selectedRoom?.roomType || selectedRoom?.type || currentReservation?.roomDetails?.roomType || "";
 
   const price = pricingAmountData?.response?.price || 0;
+  
   useEffect(() => {
     if (!roomId || !stayType || !guests) {
       setValue("price", 0);
@@ -146,6 +151,7 @@ export const useEditReservation = () => {
         phone: currentReservation.guestDetails?.phone || "",
         noOfGuests: currentReservation.noOfGuests,
         stayType: currentReservation.stayType,
+        roomType: currentReservation?.roomDetails?.roomType || "",
         checkInDateTime: currentReservation?.checkInDateTime || null,
         checkOutDateTime: currentReservation?.checkOutDateTime || null,
         roomId: currentReservation.roomDetails?.no,
@@ -168,7 +174,7 @@ export const useEditReservation = () => {
 
   const handleUpdateReservation = async (data) => {
     // console.log("reservation update data",getDateTime(data.checkInTime))
-    console.log("data is for edit",data)
+    // console.log("data is for edit",data)
     try {
       setIsSending(true);
       const reservationPayload = {

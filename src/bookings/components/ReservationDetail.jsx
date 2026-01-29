@@ -721,7 +721,8 @@ const ReservationDetail = () => {
   useEffect(() => {
     setSelectedRoom(roomId);
   }, [roomId]);
-  // console.log("currentReservation is:", currentReservation);
+  
+  
 
   useEffect(() => {
     if (currentReservation?.roomDetails?.no) {
@@ -901,8 +902,9 @@ const ReservationDetail = () => {
                 // color logic mapping
                 const colorClass =
                   {
-                    NORMAL: "text-sky-500 ",
-                    LONG: "text-yellow-600 ",
+                     NORMAL: "text-[#cc66ff]",
+                            LONG: "text-red-600",
+                            SECTION:"text-[#ffb31a]",
                   }[item.value] ||
                   (item.highlight ? "text-red-600 font-bold" : "text-black");
 
@@ -988,8 +990,9 @@ const ReservationDetail = () => {
                 // color logic mapping
                 const colorClass =
                   {
-                    NORMAL: "text-sky-500 ",
-                    LONG: "text-yellow-600 ",
+                     NORMAL: "text-[#cc66ff]",
+                     LONG: "text-[#ff6699]",
+                      SECTION:"text-[#ffb31a]",
                   }[item.value] ||
                   (item.highlight ? "text-red-600 font-bold" : "text-black");
 
@@ -1062,9 +1065,10 @@ const ReservationDetail = () => {
                       item.highlight && item.color
                         ? `${item.color} font-bold text-xl`
                         : {
-                            NORMAL: "text-sky-500",
-                            LONG: "text-yellow-600",
-                          }[item.value] || "text-black";
+                            NORMAL: "text-[#cc66ff]",
+                            LONG: "text-[#ff6699]",
+                            SECTION:"text-[#ffb31a]",
+                          }[item.value] || "text-[#ffb31a]";
 
                     const bgClass = item.highlight
                       ? "bg-red-10"
