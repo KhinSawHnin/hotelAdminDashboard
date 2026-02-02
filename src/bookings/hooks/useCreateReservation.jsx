@@ -256,8 +256,8 @@ export const useCreateReservation = (onSuccess) => {
       roomId: "",
       stayType: "",
       noOfGuests: 1,
-      discount: 0,
-      price: 0,
+      depositType:null,
+      price:0,
       contacts: [],
       checkOutDateTime: null,
     },
@@ -413,8 +413,9 @@ useEffect(() => {
         ...data,
         roomId: parseInt(data.roomId),
         noOfGuests: parseInt(data.noOfGuests),
-        price: parseInt(data.price),
+        price: parseInt(data.price || 0),
         deposit: parseInt(data.deposit || 0),
+        depositType:data.depositType || null,
         checkOutDateTime: data.checkOutDateTime || null,
       };
 
