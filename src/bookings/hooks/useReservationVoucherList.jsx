@@ -40,6 +40,7 @@ export const useReservationVoucherList = () => {
     handleSubmit,
     formState: { isSubmitting, errors },
     reset,
+    setValue
   } = useForm();
 
   const {
@@ -120,7 +121,7 @@ export const useReservationVoucherList = () => {
   };
 
   const handleCreatePayment = async (formData) => {
-    // console.log("formData is:", formData);
+    // console.log("formData is data:", formData);
 
     try {
       const voucherIds = selectedVouchers.map((v) => v.voucherNo);
@@ -152,6 +153,15 @@ export const useReservationVoucherList = () => {
       console.error(err);
     }
   };
+
+  useEffect(() => {
+  if (selectedVouchers.length > 0) {
+    // if multiple vouchers, take first voucher's type
+    setValue("incomeType", selectedVouchers[0].type);
+  } else {
+    setValue("incomeType", ""); // reset if none selected
+  }
+}, [selectedVouchers, setValue]);
 
   const handelAddVoucher = async (data) => {
     try {

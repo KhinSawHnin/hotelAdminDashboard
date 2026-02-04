@@ -14,8 +14,7 @@ const CreateAddVoucherPopup = ({
     formState: { errors },
   } = useForm({
     defaultValues: {
-      price: 0,
-      discount:0,
+      price: "",
     },
   });
   const price = watch("price") 
@@ -67,7 +66,6 @@ const CreateAddVoucherPopup = ({
                   {...register("price", { valueAsNumber: true,
                     min: { value: 0 },
                    })}
-                     value={price === 0 ? "Enter the price" : price}
                   className="w-[202px] h-11 rounded-lg p-2 shadow-md border border-gray-200 focus:ring-2 focus:ring-red-300"
                     placeholder="Enter the price"
                    onKeyDown={(e) => {

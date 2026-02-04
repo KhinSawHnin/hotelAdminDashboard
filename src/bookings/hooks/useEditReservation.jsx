@@ -44,9 +44,9 @@ export const useEditReservation = () => {
       // roomId: 0,
       noOfGuests: "",
       stayType: "",
-      discount: 0,
+      discount: "",
       price: "",
-      deposit:0,
+      deposit:"",
       note: "",
     },
   });

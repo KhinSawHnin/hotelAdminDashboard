@@ -179,9 +179,9 @@ const NewCreateReservation = () => {
                         }}
                         showTimeSelect
                         showTimeSelectSide //ui side by side
-                        timeFormat="HH:mm"
+                        timeFormat="hh:mm aa"
                         timeIntervals={15} //15 min
-                        dateFormat="yyyy-MM-dd HH:mm"
+                        dateFormat="yyyy-MM-dd hh:mm aa"
                         minDate={new Date()} //  past dates are disabled
                         className="w-[202px] h-11 rounded-lg p-2 shadow-md border border-gray-200 
                           focus:ring-2 focus:ring-red-300"
@@ -241,9 +241,9 @@ const NewCreateReservation = () => {
                         }}
                         showTimeSelect
                         showTimeSelectSide //ui side by side
-                        timeFormat="HH:mm"
+                        timeFormat="hh:mm aa"
                         timeIntervals={15} //15 min
-                        dateFormat="yyyy-MM-dd HH:mm"
+                        dateFormat="yyyy-MM-dd hh:mm aa"
                         minDate={new Date()} //  past dates are disabled
                         className="w-[202px] h-11 rounded-lg p-2 shadow-md border border-gray-200 
                           focus:ring-2 focus:ring-red-300"
@@ -331,7 +331,7 @@ const NewCreateReservation = () => {
                   valueAsNumber: true,
                   min: { value: 0 },
                 })}
-                value={discount === 0 ? "Enter a discount amount" : discount}
+                // value={discount === 0 ? "Enter a discount amount" : discount}
                 placeholder="Please Enter a discount amount"
                 onKeyDown={(e) => {
                   if (e.key === "-" || e.key === "e") {
@@ -366,34 +366,42 @@ const NewCreateReservation = () => {
               </div>
             </div>
 
-            {/* Amount*/}
+            {/* Deposit*/}
             <div className="flex flex-col sm:flex-row sm:items-center gap-4">
               <label className="w-40 text-gray-700">Deposit</label>
+                <div className="flex flex-col">
               <div className="flex gap-1">
                 <input
-                 min={0}
-                 step={1000}
+                  min={0}
+                  step={1000}
                   type="number"
-                  {...register("deposit", { valueAsNumber: true,
-                      min: { value: 0 },
-                   })}
-                  placeholder="Enter deposit "
+                  {...register("deposit", {
+                    valueAsNumber: true,
+                    min: { value: 0, message: "Deposit cannot be negative" },
+                  })}
+                  placeholder="Enter deposit"
                   onKeyDown={(e) => {
-                  if (e.key === "-" || e.key === "e") {
-                    e.preventDefault();
-                  }
-                }}
-                  value={deposit === 0 ? "Enter a deposit amount" : deposit}
-                  className="w-[131px] h-11   rounded-lg p-2 shadow-md border border-gray-200 focus:ring-2 focus:ring-red-300"
+                    if (e.key === "-" || e.key === "e") e.preventDefault();
+                  }}
+                  className="w-[131px] h-11 rounded-lg p-2 shadow-md border border-gray-200 focus:ring-2 focus:ring-red-300"
                 />
+              
+               {deposit > 0 && (
                 <select
-                  {...register("depositType")}
-                  className="w-[71px] h-11   rounded-lg p-2 shadow-md border border-gray-200 focus:ring-2 focus:ring-red-300"
+                  {...register("depositType",  { required: "Deposit type is required" })}
+                  className="w-[71px] h-11 rounded-lg p-2 shadow-md border border-gray-200 focus:ring-2 focus:ring-red-300"
                 >
                   <option value="">Type</option>
                   <option value="CASH">Cash</option>
                   <option value="KPAY">Kpay</option>
                 </select>
+               )}
+              </div>
+              {errors.depositType && (
+                <p className="text-red-500 text-sm mt-1">
+                  {errors.depositType.message}
+                </p>
+              )}
               </div>
             </div>
 

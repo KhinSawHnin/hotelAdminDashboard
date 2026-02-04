@@ -91,8 +91,8 @@ const PaymentCreateVoucher = ({
           </select>
         </div>
          <div className="flex flex-col gap-1">
-          <label className="text-sm font-medium">Payment  Type</label>
-          <select
+          {/* <label className="text-sm font-medium">Payment  Type</label> */}
+          {/* <select
             {...register("incomeType", { required: true })}
             className="w-full sm:w-[200px] h-11 rounded-lg p-2 border shadow-md"
           >
@@ -101,7 +101,11 @@ const PaymentCreateVoucher = ({
             <option value="SERVICE_CHARGES">Service Charges</option>
             <option value="FOOD_CHARGES">Food Charges</option>
          
-          </select>
+          </select> */}
+          <input
+  type="hidden"
+  {...register("incomeType", { required: true })}
+/>
         </div>
 
         <div className="flex flex-col gap-1">
