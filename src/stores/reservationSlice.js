@@ -2,7 +2,7 @@ import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
 import axios from "axios";
 import { getAuthHeader } from "../utils/getAuthHeader";
 import toast from "react-hot-toast";
-import { getCheckoutDay, getTodayAtNoon } from "../utils/date";
+
 
 export const reservationUrl = `${
   import.meta.env.VITE_API_URL

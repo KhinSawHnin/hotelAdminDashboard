@@ -10,6 +10,7 @@ const CreateAddVoucherPopup = ({
   const {
     register,
     handleSubmit,
+    watch,
     formState: { errors },
   } = useForm({
     defaultValues: {
@@ -17,6 +18,7 @@ const CreateAddVoucherPopup = ({
       discount:0,
     },
   });
+  const price = watch("price") 
 
   const VOUCHER_TYPES = [
     "ROOM_RENT",
@@ -60,9 +62,19 @@ const CreateAddVoucherPopup = ({
                 <label className="font-semibold">Price</label>
                 <input
                   type="number"
-                  {...register("price", { valueAsNumber: true })}
+                   min={0}
+                   step={1000}
+                  {...register("price", { valueAsNumber: true,
+                    min: { value: 0 },
+                   })}
+                     value={price === 0 ? "Enter the price" : price}
                   className="w-[202px] h-11 rounded-lg p-2 shadow-md border border-gray-200 focus:ring-2 focus:ring-red-300"
-                  defaultValue={0}
+                    placeholder="Enter the price"
+                   onKeyDown={(e) => {
+                  if (e.key === "-" || e.key === "e") {
+                    e.preventDefault();
+                  }
+                }}
                 />
               </div>
 

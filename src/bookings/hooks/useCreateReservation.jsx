@@ -226,8 +226,9 @@ import { useNavigate } from "react-router-dom";
 import { fetchRoomNameList } from "../../stores/roomSlice";
 import { fetchRoomNameDouble } from "../../stores/roomSlice";
 import { createReservation } from "../../stores/reservationSlice";
-import { useGuestList } from "../../guests/hooks/useGuestList";
+// import { useGuestList } from "../../guests/hooks/useGuestList";
 import { fetchPricingAmount } from "../../stores/financeSlice";
+import { guestStatus } from "../../stores/guestSlice";
 
 //  helpers
 export const getHours = (checkIn, checkOut) => {
@@ -241,7 +242,9 @@ export const getHours = (checkIn, checkOut) => {
 export const useCreateReservation = (onSuccess) => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
-   const [open, setOpen] = useState(false);
+  const [open, setOpen] = useState(false);
+
+  const { statusGuestData } = useSelector((state) => state.guest);
 
   const {
     register,
@@ -255,10 +258,15 @@ export const useCreateReservation = (onSuccess) => {
     defaultValues: {
       roomId: "",
       stayType: "",
+      guestName: "",
+      guestNrc: "",
+      phone: "",
       noOfGuests: 1,
-      depositType:null,
-      price:0,
-      contacts: [],
+      depositType: null,
+      price: 0,
+      discount:0,
+      deposit:0,
+      contacts:[],
       checkOutDateTime: null,
     },
   });
@@ -274,16 +282,17 @@ export const useCreateReservation = (onSuccess) => {
     (state) => state.room,
   );
 
-  const { guestData } = useGuestList();
+  // const { guestData } = useGuestList();
 
   //  watch fields
   const stayType = watch("stayType");
   const roomId = watch("roomId");
   const guests = watch("noOfGuests");
   const discount = watch("discount") || 0;
+  const deposit = watch("deposit");
   const checkIn = watch("checkInDateTime");
   const checkOut = watch("checkOutDateTime");
-  const guestName = watch("guestName");
+  // const guestName = watch("guestName");
   const guestNrc = watch("guestNrc");
   const isSection = stayType === "SECTION";
 
@@ -298,7 +307,7 @@ export const useCreateReservation = (onSuccess) => {
   }, [roomId, activeRoomList]);
   const roomType = selectedRoom?.type || selectedRoom?.roomType || "";
 
-// console.log("Section,",roomListNameDouble)
+  // console.log("Section,",roomListNameDouble)
   //to see price api value
   const price = pricingAmountData?.response?.price || 0;
   useEffect(() => {
@@ -306,15 +315,13 @@ export const useCreateReservation = (onSuccess) => {
       setValue("price", 0);
       return;
     }
-     setValue("price", price > 0 ? price : 0);
+    setValue("price", price > 0 ? price : 0);
     // if (price > 0) {
     //   setValue("price", price);
     // } else {
     //   setValue("price", 0);
     // }
   }, [price, roomId, stayType, guests, setValue]);
-
-  
 
   //  initial load
   useEffect(() => {
@@ -326,39 +333,74 @@ export const useCreateReservation = (onSuccess) => {
 
   const [message, setMessage] = useState("");
 
-useEffect(() => {
-  if (!guestName || !guestNrc) {
-    setMessage("");
-    return;
-  }
+  // useEffect(() => {
+  //   setMessage("");
 
-  // find guest by name + nrc
-  const guest = Array.isArray(guestData)
-    ? guestData.find(
-        (g) =>
-          String(g?.name || "").toLowerCase() === guestName.toLowerCase() &&
-          String(g?.nrc || "") === guestNrc
-      )
-    : null;
+  // }, [guestNrc, setMessage]);
 
-  if (!guest) {
-    // guest not found → new guest
-    setMessage("Guest does not exist! New guest will be created");
-  } else if (guest.status === "BLACKLIST") {
-    // blacklisted guest
-    setMessage(" This guest is blacklisted!");
-  } else if (guest.status === "WARNING") {
-    // guest with warning
-    setMessage(" This guest has a warning!");
-  } else if (guest.status === "GOOD") {
-    // guest exists and good
+  const handleCheckGuest = () => {
     setMessage("");
-  } else {
-    // fallback
-    setMessage("");
-  }
-}, [guestName, guestNrc, guestData]);
+    if (!guestNrc) {
+      setMessage("");
+      reset({
+        guestName: "",
+        phone: "",
+      });
+      return;
+    }
 
+    dispatch(guestStatus(guestNrc));
+  };
+
+  useEffect(() => {
+    if (!statusGuestData) {
+      setMessage("");
+      reset({
+        guestNrc: "",
+        guestName: "",
+        phone: "",
+      });
+      return;
+    }
+
+    if (statusGuestData.code === 404) {
+      setMessage("Create New Guest");
+      reset({
+        guestName: "",
+        phone: "",
+      });
+      return;
+    }
+
+    const guest = statusGuestData.response;
+    if (!guest) return;
+    // console.log("data",guest)
+    reset({
+      guestNrc: guest.nrc,
+      guestName: guest.name,
+      phone: guest.phone,
+    });
+
+    // Friendly status message
+    const msg =
+      guest.status === "BLACKLIST"
+        ? "This guest is on Blacklist."
+        : guest.status === "WARNING"
+          ? "This guest has a warning."
+          : guest.status === "GOOD"
+            ? "This guest has a Good."
+            : "";
+
+    setMessage(msg);
+  }, [statusGuestData, reset]);
+  useEffect(() => {
+    reset({
+      guestNrc: "",
+      guestName: "",
+      phone: "",
+    });
+    setMessage("");
+  }, []);
 
   //  pricing API call
 
@@ -376,7 +418,7 @@ useEffect(() => {
     // SECTION = Hours only (guest=null/ignored)
     if (stayType === "SECTION") {
       const hours = getHours(checkIn, checkOut);
-      console.log("Hour",hours)
+      console.log("Hour", hours);
       if (!hours) {
         console.log("SECTION: Need checkIn/checkOut dates");
         return;
@@ -386,7 +428,7 @@ useEffect(() => {
         fetchPricingAmount({
           roomType,
           stayType,
-           noOfGuests: Number(guests),
+          noOfGuests: Number(guests),
           hours: Number(hours),
         }),
       );
@@ -398,16 +440,15 @@ useEffect(() => {
           roomType,
           stayType,
           noOfGuests: Number(guests || 1),
-          hours: null, 
+          hours: null,
         }),
       );
     }
   }, [roomId, stayType, guests, roomType, checkIn, checkOut, dispatch]);
 
-  
   //  submit
   const handleNewReservation = async (data) => {
-    // console.log("data is for create",data)
+    console.log("data is for create",data)
     try {
       const payload = {
         ...data,
@@ -415,8 +456,10 @@ useEffect(() => {
         noOfGuests: parseInt(data.noOfGuests),
         price: parseInt(data.price || 0),
         deposit: parseInt(data.deposit || 0),
-        depositType:data.depositType || null,
+        discount: parseInt(data.discount || 0),
+        depositType: data.depositType || null,
         checkOutDateTime: data.checkOutDateTime || null,
+        contacts: data.contacts || [],
       };
 
       await dispatch(createReservation(payload)).unwrap();
@@ -428,7 +471,6 @@ useEffect(() => {
       console.error("Reservation failed:", err);
     }
   };
-
 
   return {
     register,
@@ -452,8 +494,10 @@ useEffect(() => {
     price,
     stayType,
     discount,
+    deposit,
     open,
-    setOpen
-   
+    setOpen,
+    handleCheckGuest,
+
   };
 };

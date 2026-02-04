@@ -5,8 +5,7 @@ import { FaRegCalendarAlt, FaSpinner } from "react-icons/fa";
 import { useCreateReservation } from "../../bookings/hooks/useCreateReservation";
 import { IoIosRemoveCircleOutline, IoMdPersonAdd } from "react-icons/io";
 import { getDateTime } from "../../utils/date";
-import kpay from "../../assets/kpay.webp";
-import { BsCash } from "react-icons/bs";
+import { SiSearxng } from "react-icons/si";
 
 const NewCreateReservation = () => {
   const {
@@ -26,7 +25,11 @@ const NewCreateReservation = () => {
     price,
     stayType,
     discount,
+    deposit,
+    handleCheckGuest,
   } = useCreateReservation();
+  // console.log("Current message:", message);
+  // console.log("Current statusGuestData:", statusGuestData);
 
   return (
     <div className="p-4 sm:p-4 md:p-6 lg:p-6 w-full flex flex-col  mx-2 lg:py-0 mt-2   xl:p-4">
@@ -38,14 +41,16 @@ const NewCreateReservation = () => {
 
         {message && (
           <div
-            className={`p-2 rounded ${
-              message.includes("blacklisted")
-                ? "bg-regal-pink opacity-80  text-white"
-                : message.includes("warning")
-                  ? "text-white bg-yellow-600"
-                  : message.includes("New guest")
-                    ? "text-white bg-blue-600"
-                    : ""
+            className={`p-3 rounded text-xl font-bold ${
+              message.includes("Create New Guest")
+                ? "bg-blue-600 text-white"
+                : message.toLowerCase().includes("blacklist")
+                  ? "bg-regal-pink text-white"
+                  : message.toLowerCase().includes("warning")
+                    ? "bg-yellow-500 text-white"
+                    : message.toLowerCase().includes("good")
+                      ? "bg-green-500 text-white"
+                      : ""
             }`}
           >
             {message}
@@ -66,20 +71,20 @@ const NewCreateReservation = () => {
                   type="text"
                   {...register("guestNrc", { required: "NRC is required" })}
                   placeholder=" Enter a NRC"
-                  className="w-[202px] h-11   rounded-lg p-2 shadow-md border border-gray-200 focus:ring-2 focus:ring-red-300"
+                  className="w-[202px] h-11   rounded-lg px-1 py-2 shadow-md border border-gray-200 focus:ring-2 focus:ring-red-300"
                 />
                 <span
-                  // onClick={checkNRC}
+                  onClick={handleCheckGuest}
                   className="
-        absolute right-3 top-1/2 -translate-y-1/2
-        text-sm font-medium text-red-500
+        absolute right-1 ml-2 top-1/2 -translate-y-1/2
+        text-sm font-medium 
         cursor-pointer select-none
         hover:text-red-600
         active:scale-95
-        transition
+        transition    px-1 py-0.5 
       "
                 >
-                  Check
+                  <SiSearxng className="text-regal-pink text-2xl font-semibold hover:scale-110 transition-transform duration-200" />
                 </span>
                 {errors.guestNrc && (
                   <span className="text-red-600 text-sm">
@@ -177,7 +182,7 @@ const NewCreateReservation = () => {
                         timeFormat="HH:mm"
                         timeIntervals={15} //15 min
                         dateFormat="yyyy-MM-dd HH:mm"
-                        //  minDate={new Date()}//  past dates are disabled
+                        minDate={new Date()} //  past dates are disabled
                         className="w-[202px] h-11 rounded-lg p-2 shadow-md border border-gray-200 
                           focus:ring-2 focus:ring-red-300"
                       />
@@ -239,7 +244,7 @@ const NewCreateReservation = () => {
                         timeFormat="HH:mm"
                         timeIntervals={15} //15 min
                         dateFormat="yyyy-MM-dd HH:mm"
-                        //  minDate={new Date()}//  past dates are disabled
+                        minDate={new Date()} //  past dates are disabled
                         className="w-[202px] h-11 rounded-lg p-2 shadow-md border border-gray-200 
                           focus:ring-2 focus:ring-red-300"
                       />
@@ -320,8 +325,19 @@ const NewCreateReservation = () => {
               <label className="w-40 text-gray-700">Discount </label>
               <input
                 type="number"
-                {...register("discount", { valueAsNumber: true })}
+                min={0}
+                step={1000}
+                {...register("discount", {
+                  valueAsNumber: true,
+                  min: { value: 0 },
+                })}
+                value={discount === 0 ? "Enter a discount amount" : discount}
                 placeholder="Please Enter a discount amount"
+                onKeyDown={(e) => {
+                  if (e.key === "-" || e.key === "e") {
+                    e.preventDefault();
+                  }
+                }}
                 className="w-[202px] h-11   rounded-lg p-2 shadow-md border border-gray-200 focus:ring-2 focus:ring-red-300"
               />
             </div>
@@ -355,9 +371,19 @@ const NewCreateReservation = () => {
               <label className="w-40 text-gray-700">Deposit</label>
               <div className="flex gap-1">
                 <input
+                 min={0}
+                 step={1000}
                   type="number"
-                  {...register("deposit", { valueAsNumber: true })}
+                  {...register("deposit", { valueAsNumber: true,
+                      min: { value: 0 },
+                   })}
                   placeholder="Enter deposit "
+                  onKeyDown={(e) => {
+                  if (e.key === "-" || e.key === "e") {
+                    e.preventDefault();
+                  }
+                }}
+                  value={deposit === 0 ? "Enter a deposit amount" : deposit}
                   className="w-[131px] h-11   rounded-lg p-2 shadow-md border border-gray-200 focus:ring-2 focus:ring-red-300"
                 />
                 <select

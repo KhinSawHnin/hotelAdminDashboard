@@ -23,7 +23,7 @@ export const fetchGuest = createAsyncThunk(
     } catch (error) {
       return rejectWithValue(error.message);
     }
-  }
+  },
 );
 
 //create new guess
@@ -42,7 +42,7 @@ export const createGuest = createAsyncThunk(
       toast.error(message);
       return rejectWithValue(message);
     }
-  }
+  },
 );
 
 //search guest
@@ -61,13 +61,13 @@ export const searchGuest = createAsyncThunk(
         {
           params: requestParams,
           headers: getAuthHeader(),
-        }
+        },
       );
       return response.data;
     } catch (error) {
       return rejectWithValue(error.response.data);
     }
-  }
+  },
 );
 // Search Guest Records
 
@@ -86,13 +86,13 @@ export const searchRecordGuest = createAsyncThunk(
         {
           params: requestParams,
           headers: getAuthHeader(),
-        }
+        },
       );
       return response.data;
     } catch (error) {
       return rejectWithValue(error.response.data);
     }
-  }
+  },
 );
 
 //current
@@ -111,13 +111,13 @@ export const searchCurrentGuest = createAsyncThunk(
         {
           params: requestParams,
           headers: getAuthHeader(),
-        }
+        },
       );
       return response.data;
     } catch (error) {
       return rejectWithValue(error.response.data);
     }
-  }
+  },
 );
 
 //delete guest
@@ -138,7 +138,7 @@ export const deleteGuest = createAsyncThunk(
       toast.error(message);
       return rejectWithValue(message);
     }
-  }
+  },
 );
 
 //fetch by ID
@@ -157,7 +157,7 @@ export const fetchGuestById = createAsyncThunk(
 
       return rejectWithValue(message);
     }
-  }
+  },
 );
 
 //update guest
@@ -176,7 +176,7 @@ export const updateGuest = createAsyncThunk(
       toast.error(message);
       return rejectWithValue(message);
     }
-  }
+  },
 );
 
 // Current Guests
@@ -193,7 +193,7 @@ export const fetchCurrentGuests = createAsyncThunk(
     } catch (error) {
       return rejectWithValue(error.message);
     }
-  }
+  },
 );
 
 // All Guest Records
@@ -209,7 +209,7 @@ export const fetchAllGuestRecords = createAsyncThunk(
     } catch (error) {
       return rejectWithValue(error.message);
     }
-  }
+  },
 );
 
 //guest status
@@ -222,8 +222,8 @@ export const fetchChangeStatusGuest = createAsyncThunk(
         status === "GOOD"
           ? "GOOD"
           : status === "WARNING"
-          ? "WARNING"
-          : "BLACKLIST";
+            ? "WARNING"
+            : "BLACKLIST";
       // console.log("status raw:", status); // user input
       // console.log("action mapped:", action);
       const response = await axios.put(
@@ -232,7 +232,7 @@ export const fetchChangeStatusGuest = createAsyncThunk(
         {
           params: { page, size },
           headers: getAuthHeader(),
-        }
+        },
       );
       // console.log("status result is response", response.data);
       return response.data;
@@ -241,7 +241,7 @@ export const fetchChangeStatusGuest = createAsyncThunk(
       toast.error(message);
       return rejectWithValue(message);
     }
-  }
+  },
 );
 
 // fetch image guest
@@ -255,16 +255,16 @@ export const fetchGuestImage = createAsyncThunk(
         {
           params: { photo },
           headers: getAuthHeader(),
-        }
+        },
       );
       return response.data;
     } catch (error) {
       return rejectWithValue(error);
     }
-  }
+  },
 );
 
-//fetch guest nrc
+//fetch //guest status
 export const fetchGuestNrc = createAsyncThunk(
   "guestNrc/fetchGuestNrc",
   async ({ id, nrc }, { rejectWithValue }) => {
@@ -275,14 +275,58 @@ export const fetchGuestNrc = createAsyncThunk(
         {
           params: { nrc },
           headers: getAuthHeader(),
-        }
+        },
       );
       return response.data;
     } catch (error) {
       return rejectWithValue(error);
     }
+  },
+);
+
+//guest status
+// export const guestStatus = createAsyncThunk(
+//   "guest/guestStatus",
+//   async (guestNrc, { rejectWithValue }) => {
+//     try {
+//       const response = await axios.get(
+//         `${guestUrl}/check-guest-status?nrc=${guestNrc}`,
+//         { headers: getAuthHeader() },
+//       );
+
+//       return response.data;
+//     } catch (error) {
+//       const message = error.response?.data?.message || error.message;
+//       return rejectWithValue(message);
+//     }
+//   },
+// );
+export const guestStatus = createAsyncThunk(
+  "guest/guestStatus",
+  async (guestNrc, { rejectWithValue }) => {
+    try {
+      const response = await axios.get(
+        `${guestUrl}/check-guest-status?nrc=${encodeURIComponent(guestNrc)}`,
+        { headers: getAuthHeader() }
+      );
+
+      // returned backend data already has code
+      return response.data;
+    } catch (error) {
+      const status = error.response?.status;
+      const data = error.response?.data;
+
+    
+      if (status === 404 && data) {
+        return data; 
+      }
+
+      // other errors we want to reject
+      return rejectWithValue(data?.message || error.message);
+    }
   }
 );
+
 
 const guestSlice = createSlice({
   name: "guest",
@@ -294,7 +338,7 @@ const guestSlice = createSlice({
     totalItems: 0,
     totalPages: 0,
     currentPage: 1,
-
+    statusGuestData: null,
     totalItemsCurrent: 0,
     totalPagesCurrent: 0,
     totalItemsRecords: 0,
@@ -438,7 +482,7 @@ const guestSlice = createSlice({
       .addCase(deleteGuest.fulfilled, (state, action) => {
         state.loading = false;
         state.guestData = state.guestData.filter(
-          (g) => g.id !== action.meta.arg
+          (g) => g.id !== action.meta.arg,
         );
       })
 
@@ -492,7 +536,7 @@ const guestSlice = createSlice({
 
         if (Array.isArray(state.guestData)) {
           const idx = state.guestData.findIndex(
-            (s) => s.id === action.payload.id
+            (s) => s.id === action.payload.id,
           );
           if (idx !== -1) state.guestData[idx] = action.payload;
         }
@@ -522,7 +566,28 @@ const guestSlice = createSlice({
       .addCase(fetchGuestNrc.rejected, (state, action) => {
         state.loading = false;
         state.error = action.payload;
-      });
+      })
+
+      //guest status change
+      .addCase(guestStatus.pending, (state) => {
+        state.loading = true;
+        state.error = null;
+      })
+      .addCase(guestStatus.fulfilled, (state, action) => {
+        state.loading = false;
+        state.statusGuestData = action.payload;
+      })
+      // .addCase(guestStatus.rejected, (state, action) => {
+      //   state.loading = false;
+      //   state.statusGuestData = { code: 404,
+      //     message: action.payload,
+      //     response: null,
+      //   };
+      // });
+      .addCase(guestStatus.rejected, (state, action) => {
+  state.loading = false;
+  state.error = action.payload;
+});
   },
 });
 
