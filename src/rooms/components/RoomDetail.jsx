@@ -181,7 +181,7 @@ const RoomDetail = () => {
             <hr className="m-6 border-gray-300" />
 
             {/* Change Room Status */}
-            {authData.response.role !== "STAFF" && (
+            {authData.response.role === "ADMIN" && (
             <div>
             <div className="px-6">
               <h2 className="text-base   text-red-600 border-l-4 border-red-400 pl-2 mb-8 ">

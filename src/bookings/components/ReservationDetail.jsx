@@ -671,7 +671,7 @@ import React, { useEffect } from "react";
 import { useReservationDetail } from "../hooks/useReservationDetail";
 import { Link } from "react-router-dom";
 import { MdKeyboardDoubleArrowRight } from "react-icons/md";
-import {  formatMyanmarDateTime } from "../../utils/date";
+import { formatMyanmarDateTime } from "../../utils/date";
 import { useCheckoutRoomChange } from "../hooks/useCheckoutRoomChange";
 import { useCreateReservation } from "../hooks/useCreateReservation";
 import RefundPopup from "../../finance/components/RefundPopup";
@@ -721,8 +721,6 @@ const ReservationDetail = () => {
   useEffect(() => {
     setSelectedRoom(roomId);
   }, [roomId]);
-  
-  
 
   useEffect(() => {
     if (currentReservation?.roomDetails?.no) {
@@ -737,6 +735,7 @@ const ReservationDetail = () => {
   const canEdit = status === "BOOKING" || status === "ACTIVE";
   const canCheckout = status === "ACTIVE";
   const hideAllActions = status === "CHECKED_OUT";
+  console.log("currentReservation", currentReservation);
 
   return (
     <div className="p-6 w-full">
@@ -850,7 +849,6 @@ const ReservationDetail = () => {
           depositId={currentReservation?.id}
         />
       )}
-      
 
       {/*  Popup Modal for Change Room  */}
 
@@ -884,35 +882,44 @@ const ReservationDetail = () => {
                 {
                   label: "CheckIn Time",
                   value:
-                    formatMyanmarDateTime(currentReservation?.checkInDateTime) ||
-                    "None",
+                    formatMyanmarDateTime(
+                      currentReservation?.checkInDateTime,
+                    ) || "None",
                 },
                 {
                   label: "CheckOut Time",
                   value: currentReservation?.checkOutDateTime
-                    ? formatMyanmarDateTime(currentReservation?.checkOutDateTime)
+                    ? formatMyanmarDateTime(
+                        currentReservation?.checkOutDateTime,
+                      )
                     : "None",
                 },
 
                 {
                   label: "Registered Staff",
-                  value: currentReservation?.registeredStaff || "None",
+                  value: currentReservation?.registerStaff || "None",
+                },
+
+                {
+                  label: "Check-In Staff",
+                  value: currentReservation?.checkInStaff || "None",
+                },
+                {
+                  label: "Check-Out Staff",
+                  value: currentReservation?.checkOutStaff || "None",
                 },
               ].map((item, idx) => {
                 // color logic mapping
                 const colorClass =
                   {
-                     NORMAL: "text-[#cc66ff]",
-                            LONG: "text-red-600",
-                            SECTION:"text-[#ffb31a]",
+                    NORMAL: "text-[#cc66ff]",
+                    LONG: "text-red-600",
+                    SECTION: "text-[#ffb31a]",
                   }[item.value] ||
                   (item.highlight ? "text-red-600 font-bold" : "text-black");
 
-                const bgClass = item.highlight
-                  ? "bg-red-50"
-                  : idx >= 6
-                    ? "bg-gray-50"
-                    : "";
+                const bgClass =
+                  item.highlight && item.value !== "None" ? "bg-red-50" : "";
 
                 return (
                   <div
@@ -990,9 +997,9 @@ const ReservationDetail = () => {
                 // color logic mapping
                 const colorClass =
                   {
-                     NORMAL: "text-[#cc66ff]",
-                     LONG: "text-[#ff6699]",
-                      SECTION:"text-[#ffb31a]",
+                    NORMAL: "text-[#cc66ff]",
+                    LONG: "text-[#ff6699]",
+                    SECTION: "text-[#ffb31a]",
                   }[item.value] ||
                   (item.highlight ? "text-red-600 font-bold" : "text-black");
 
@@ -1043,6 +1050,12 @@ const ReservationDetail = () => {
                     hasDepositButton: true,
                   },
                   {
+                    label: "Deposit Type ",
+                    value: `${currentReservation?.depositType || "None"}`,
+                    highlight: true,
+                    color: "text-[#000000]",
+                  },
+                  {
                     label: "Total Price",
                     value: `${currentReservation?.totalPrice || 0} MMK`,
                     highlight: true,
@@ -1067,7 +1080,7 @@ const ReservationDetail = () => {
                         : {
                             NORMAL: "text-[#cc66ff]",
                             LONG: "text-[#ff6699]",
-                            SECTION:"text-[#ffb31a]",
+                            SECTION: "text-[#ffb31a]",
                           }[item.value] || "text-[#ffb31a]";
 
                     const bgClass = item.highlight

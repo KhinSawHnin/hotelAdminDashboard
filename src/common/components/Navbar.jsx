@@ -53,7 +53,7 @@ const Navbar = ({ onMenuClick }) => {
 
   return (
     <div className="bg-white  top-0 z-30 sticky p-4 border-b border-b-red-700  shadow-lg">
-      <div className="flex justify-between items-center gap-4  md:gap-0 md:pr-3.5">
+      <div className=" flex justify-between  items-center gap-4  md:gap-0 md:pr-3.5">
         {/* Mobile menu button */}
         <button
           className="lg:hidden text-red-700 text-2xl"
@@ -63,26 +63,18 @@ const Navbar = ({ onMenuClick }) => {
         </button>
 
         {/* Mobile profile image */}
-        <div className="lg:hidden text-red-700 text-2xl">
-          <button
-            type="button"
-            onClick={handleLogout}
-            className="flex items-center flex-col gap-2 cursor-pointer  hover:text-regal-pink"
-          >
-            <IoLogOutOutline className="w-6 h-6" />
-            <span className="text-base">Logout</span>
-          </button>
-        </div>
+     
+        <div className="lg:hidden text-red-700 text-2xl"></div>
 
         {/* Desktop / Laptop: Date + Email + Logout */}
-        <div className="hidden lg:flex flex-1 justify-between items-center px-4">
+        <div className="lg:flex lg:flex-1 justify-between items-center px-4">
           {/* Date */}
-          <h2 className="text-red-600 text-lg font-semibold">
+          <h2 className="text-red-600 text-lg font-semibold md:hidden sm:hidden lg:block">
             {formatCreatedAt(Date.now())}
           </h2>
 
           {/* User info */}
-          <div className="flex items-center gap-6 text-red-600">
+          <div className="flex items-center gap-6 text-red-600 md:mr-5 lg:mr-0">
             <div ref={dropdownRef} className="relative ">
               {/* Profile */}
               <div
@@ -138,7 +130,7 @@ const Navbar = ({ onMenuClick }) => {
               className="flex items-center flex-col gap-2 cursor-pointer  hover:rounded-lg hover:text-regal-pink"
             >
               <IoLogOutOutline className="w-6 h-6" />
-              <span className="text-base">Logout</span>
+              <span className="text-base ">Logout</span>
             </button>
           </div>
         </div>

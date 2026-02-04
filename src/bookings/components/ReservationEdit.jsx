@@ -1,5 +1,5 @@
 import { useEditReservation } from "../hooks/useEditReservation";
-import { Controller, useWatch } from "react-hook-form";
+import { Controller } from "react-hook-form";
 import DatePicker from "react-datepicker";
 import "react-datepicker/dist/react-datepicker.css";
 import { FaRegCalendarAlt, FaSpinner } from "react-icons/fa";
@@ -7,7 +7,7 @@ import { Link } from "react-router-dom";
 import { MdKeyboardDoubleArrowRight } from "react-icons/md";
 import { IoIosRemoveCircleOutline, IoMdPersonAdd } from "react-icons/io";
 import { getDateTime } from "../../utils/date";
-import { useRef } from "react";
+
 
 const ReservationEdit = () => {
   const {
@@ -26,8 +26,10 @@ const ReservationEdit = () => {
     activeRoomList,
     price,
     discount,
+     deposit,
+     extraPrice
   } = useEditReservation();
-  // console.log("current reservation",currentReservation?.checkInDateTime)
+  // console.log("current reservation",currentReservation)
   
   const roomName = currentReservation?.roomDetails
     ? `${currentReservation.roomDetails.no} (${currentReservation.roomDetails.floor}) - ${currentReservation.roomDetails.basePrice} MMK`
@@ -393,9 +395,16 @@ const ReservationEdit = () => {
                 <label className="w-40 text-gray-700">Discount </label>
                 <input
                   type="number"
-                  {...register("discount", { valueAsNumber: true })}
+                   min={0}
+                   step={1000}
+                  {...register("discount", { valueAsNumber: true, min: { value: 0 }, })}
                   defaultValue={currentReservation?.discount}
                   placeholder="Please Enter a discount amount"
+                  onKeyDown={(e) => {
+                  if (e.key === "-" || e.key === "e") {
+                    e.preventDefault();
+                  }
+                }}
                   className="w-[202px] h-11   rounded-lg p-2 shadow-md border border-gray-200 focus:ring-2 focus:ring-red-300"
                 />
               </div>
@@ -429,7 +438,9 @@ const ReservationEdit = () => {
                 <input
                   type="number"
                   {...register("extraPrice", { valueAsNumber: true })}
-                  defaultValue={0}
+                  // defaultValue={0}
+                   value={extraPrice === 0 ? "Enter a Extra Price" : extraPrice}
+                   placeholder="Enter the Extra Price"
                   className="w-[202px] h-11   rounded-lg p-2 shadow-md border border-gray-200 focus:ring-2 focus:ring-red-300"
                 />
               </div>
@@ -438,13 +449,30 @@ const ReservationEdit = () => {
               {/* Amount*/}
               <div className="flex flex-col sm:flex-row sm:items-center gap-4">
                 <label className="w-40 text-gray-700">Deposit </label>
+                 <div className="flex gap-1">
                 <input
+                 min={0}
+                 step={1000}
                   type="number"
-                  {...register("deposit", { valueAsNumber: true })}
+                  {...register("deposit", { valueAsNumber: true,min: { value: 0 }, })}
                   defaultValue={currentReservation?.deposit}
                   placeholder="Please Enter a deposit  "
-                  className="w-[202px] h-11   rounded-lg p-2 shadow-md border border-gray-200 focus:ring-2 focus:ring-red-300"
+                   onKeyDown={(e) => {
+                  if (e.key === "-" || e.key === "e") {
+                    e.preventDefault();
+                  }
+                }}
+                  className="w-[131px] h-11   rounded-lg p-2 shadow-md border border-gray-200 focus:ring-2 focus:ring-red-300"
                 />
+                <select
+                  {...register("depositType")}
+                  className="w-[71px] h-11   rounded-lg p-2 shadow-md border border-gray-200 focus:ring-2 focus:ring-red-300"
+                >
+                  <option value="">Type</option>
+                  <option value="CASH">Cash</option>
+                  <option value="KPAY">Kpay</option>
+                </select>
+                </div>
               </div>
 
               {/* Note */}
@@ -473,7 +501,7 @@ const ReservationEdit = () => {
               <button
                 type="button"
                 onClick={() => append({ name: "", phone: "", relation: "" })}
-                className=" text-[#C39596] underline flex items-center gap-1 mb-2"
+                  className="flex items-center gap-2 text-[var(--color-regal-pink)] hover:opacity-80 transition cursor-pointer "
               >
                 <IoMdPersonAdd size={30} />
               </button>

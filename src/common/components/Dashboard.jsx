@@ -18,6 +18,7 @@ const Dashboard = () => {
   const [selectedRoom, setSelectedRoom] = useState(null);
   const { dashboardList, loading, data, options, changeRoomPopup, roomPopup } =
     useDashboard();
+   
   const authData = JSON.parse(localStorage.getItem("authData") || "{}");
   // console.log("dashboard", dashboardList);
   const floors = {
@@ -35,7 +36,7 @@ const Dashboard = () => {
   return (
     <div className="m-5 xs:m-0 sm:m-5">
       <div
-  className="flex sm:flex-col xs:flex-col xs:gap-6 sm:gap-10 md:flex-row 
+  className="flex sm:flex-col xs:flex-col xs:gap-6 sm:gap-10 xl:gap-4 lg:gap-4 md:flex-row 
   lg:flex-row  items-center my-5 px-5 mt-10"
  
 >
@@ -50,21 +51,23 @@ const Dashboard = () => {
               {dashboardList?.noOfCheckins}
             </h1>
           </div>
-          <div className="flex gap-4 px-0 xs:px-2 lg:px-2 md:px-2">
-            <div className="flex gap-2 items-center font-semibold border-e-2 pr-3">
+          <div className="flex gap-3 items-center px-0 xs:px-2 lg:px-2 md:px-2">
+            <div className="flex gap-2 items-center text-sm font-semibold ">
               <WiDayCloudy className="size-8 font-semibold" />
-              <h2 className="">Day Shift </h2>
+              <h2 className="">DayShift </h2>
               <h3 className="">{dashboardList?.dayShiftCheckins}</h3>
             </div>
+            <hr className="text-white size-4 rotate-90"/>
             <div className="flex gap-2 items-center font-semibold">
               <IoCloudyNightOutline className="size-6 font-semibold" />
-              <h2 className="">Night Shift </h2>
+              <h2 className="">NightShift </h2>
               <h3 className="">{dashboardList?.nightShiftCheckins}</h3>
             </div>
           </div>
         </div>
         {authData?.response?.role !== "STAFF" && (
-        <div className="bg-[#b52247] opacity-85 py-2 rounded-lg items-center justify-center shadow-md hover:bg-pink-300 text-white flex flex-col gap-4 xl:w-1/4 lg:w-1/3 md:w-1/3 sm:w-1/2 xs:w-2/3">
+        <div className="bg-[#b52247] opacity-85 py-2 rounded-lg items-center justify-center
+         shadow-md hover:bg-pink-300 text-white flex flex-col gap-4 xl:w-1/4 lg:w-1/3 md:w-1/3 sm:w-1/2 xs:w-2/3">
           <h2 className="font-semibold xl:text-2xl lg:text-lg md:text-lg xs:text-xl  sm:text-xl ">
             Today Income
           </h2>
@@ -75,14 +78,15 @@ const Dashboard = () => {
               <span className=" xl:text-2xl sm:text-xl">MMK</span>
             </h1>
           </div>
-          <div className="flex gap-4 px-0 xs:px-2  lg:px-2 md:px-2">
-            <div className="flex gap-2 items-center font-semibold border-e-2 ">
+          <div className="flex gap-3 px-0 xs:px-2 items-center  lg:px-2 md:px-2">
+            <div className="flex gap-2 items-center font-semibold ">
               <img src={kpay} className="size-8 font-semibold rounded-2xl" />
               <h2 className="">Kpay </h2>
               <h3 className="text-sm pr-3">
                 {dashboardList?.kpayIncome?.toLocaleString()}
               </h3>
             </div>
+            <hr className="text-white size-4 rotate-90"/>
             <div className="flex gap-2 items-center font-semibold">
               <BsCash className="size-6 font-semibold" />
               <h2 className="">Cash</h2>
@@ -102,16 +106,16 @@ const Dashboard = () => {
             <MdOutlineBedroomParent className="size-12 md:size-9 sm:size-10" />
             <h1 className="font-semibold text-2xl">48</h1>
           </div>
-          <div className="gap-4 px-0 xs:px-2  lg:px-2 md:px-2 xl:flex sm:flex xs:hidden lg:hidden md:hidden">
+          <div className="gap-4 px-0 xs:px-2 items-center lg:px-2 md:px-2 xl:flex sm:flex xs:hidden lg:hidden md:hidden">
            
-            <div className="flex gap-2 items-center font-semibold border-e-2 pr-3">
+            <div className="flex gap-2 items-center font-semibold ">
               <span className="bg-[#00b300] size-4 rounded-full flex-shrink-0" />
               <h2>Available</h2>
               <h3 className="text-sm">
                 {dashboardList?.rooms?.availableRooms}
               </h3>
             </div>
-
+              <hr className="text-white size-4 rotate-90"/>
             <div className="flex gap-2 items-center font-semibold">
               <span className="bg-black size-4 rounded-full flex-shrink-0" />
               <h2>Occupied</h2>
@@ -220,7 +224,7 @@ const Dashboard = () => {
                             type="button"
                             className="w-full"
                             onClick={() => {
-                              if (r.currentStatus === "IN_SERVICE") {
+                              if (r.currentStatus === "IN_SERVICE" ) {
                                 setSelectedRoom({
                                   id: r.no,
                                   status: "AVAILABLE",
@@ -232,7 +236,7 @@ const Dashboard = () => {
                           >
                             {r.no}
                           </button>
-                          {roomPopup.isOpen && (
+                          {(roomPopup.isOpen && authData?.response?.role == "STAFF")   && (
                             <ChangeRoomPopup
                               status={selectedRoom.status}
                               id={selectedRoom.id}
