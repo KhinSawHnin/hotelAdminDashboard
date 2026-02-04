@@ -46,7 +46,7 @@ export const useEditReservation = () => {
       stayType: "",
       discount: "",
       price: "",
-      deposit: "",
+      deposit:"",
       note: "",
     },
   });
@@ -63,7 +63,10 @@ export const useEditReservation = () => {
 
   const checkIn = watch("checkInDateTime");
   const checkOut = watch("checkOutDateTime");
-   const discount = watch("discount") || 0;
+   const discount = watch("discount");
+   const deposit = watch("deposit") ;
+   const  extraPrice = watch("extraPrice") || 0;
+  
   const [isSending, setIsSending] = useState(false);
 
   const { roomListName } = useSelector((state) => state.room);
@@ -150,6 +153,7 @@ const roomType = selectedRoom?.roomType || selectedRoom?.type || currentReservat
         guestNrc: currentReservation.guestDetails?.nrc,
         phone: currentReservation.guestDetails?.phone || "",
         noOfGuests: currentReservation.noOfGuests,
+        depositType: currentReservation.depositType,
         stayType: currentReservation.stayType,
         roomType: currentReservation?.roomDetails?.roomType || "",
         checkInDateTime: currentReservation?.checkInDateTime || null,
@@ -174,7 +178,7 @@ const roomType = selectedRoom?.roomType || selectedRoom?.type || currentReservat
 
   const handleUpdateReservation = async (data) => {
     // console.log("reservation update data",getDateTime(data.checkInTime))
-    // console.log("data is for edit",data)
+    console.log("data is for edit",data)
     try {
       setIsSending(true);
       const reservationPayload = {
@@ -221,6 +225,8 @@ const roomType = selectedRoom?.roomType || selectedRoom?.type || currentReservat
     activeRoomList,
     price,
     discount,
+    deposit,
+    extraPrice,
     setValue
   };
 };

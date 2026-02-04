@@ -95,7 +95,6 @@ export const useCheckoutRoomChange = () => {
 
    //checkIn
      const handleCheckIn = async () => {
-
     try {
       
       const response = await dispatch(
