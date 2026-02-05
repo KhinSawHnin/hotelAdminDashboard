@@ -11,7 +11,7 @@ import DatePicker from "react-datepicker";
 import "react-datepicker/dist/react-datepicker.css";
 import { FaRegCalendarAlt } from "react-icons/fa";
 import useRoomDetailData from "../hooks/useRoomDetailData";
-import { formatCreatedAt } from "../../utils/date";
+import { formatCreatedAt, formatMyanmarDateTime, getTodayAtNoon } from "../../utils/date";
 import { changeRoomStatus, fetchRoomById } from "../../stores/roomSlice";
 import ChangePricePopup from "./ChangePricePopup";
 const RoomDetail = () => {
@@ -140,7 +140,7 @@ const RoomDetail = () => {
                           Phone No
                         </span>
                         <span className="text-gray-900 ">
-                          {roomData?.response?.guestInfo.guestPhone}
+                          {roomData?.response?.guestInfo.phone}
                         </span>
                       </div>
                       <div className="flex justify-between py-2">
@@ -157,7 +157,7 @@ const RoomDetail = () => {
                           Check-in Date
                         </span>
                         <span className="text-gray-900 ">
-                          {formatCreatedAt(
+                          {formatMyanmarDateTime(
                             roomData?.response?.guestInfo.checkInTime
                           )}
                         </span>

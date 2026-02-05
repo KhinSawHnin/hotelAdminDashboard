@@ -384,11 +384,11 @@ export const useCreateReservation = (onSuccess) => {
     // Friendly status message
     const msg =
       guest.status === "BLACKLIST"
-        ? "This guest is on Blacklist."
+        ? "This guest is currently restricted."
         : guest.status === "WARNING"
-          ? "This guest has a warning."
+          ? "Please note: this guest has a prior warning."
           : guest.status === "GOOD"
-            ? "This guest has a Good."
+            ? "This guest is okay for rent."
             : "";
 
     setMessage(msg);

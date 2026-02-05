@@ -73,13 +73,16 @@ export function formatMyanmarDateTime(dateString) {
   const day = date.toLocaleString("en-US", { ...options, day: "2-digit" });
 
   let hours = date.toLocaleString("en-US", { ...options, hour: "2-digit", hour12: false });
-  let minutes = date.toLocaleString("en-US", { ...options, minute: "2-digit" });
-  let seconds = date.toLocaleString("en-US", { ...options, second: "2-digit" });
+  const minutes = date.toLocaleString("en-US", { ...options, minute: "2-digit" }).padStart(2, "0"); 
+    //  let seconds = date.toLocaleString("en-US", { ...options, second: "2-digit" }).padStart(2, "0"); ;
+
+
+
 
   hours = parseInt(hours, 10);
   const ampm = hours >= 12 ? "PM" : "AM";
   hours = hours % 12 || 12;
-  const hoursStr = String(hours).padStart(2, "0");
+  const hoursStr = String(hours).padStart(2, "00");
 
-  return `${year}-${month}-${day} ${hoursStr}:${minutes}:${seconds} ${ampm}`;
+  return `${year}-${month}-${day} ${hoursStr}:${minutes} ${ampm}`;
 }
