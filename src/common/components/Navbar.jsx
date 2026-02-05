@@ -69,7 +69,7 @@ const Navbar = ({ onMenuClick }) => {
         {/* Desktop / Laptop: Date + Email + Logout */}
         <div className="lg:flex lg:flex-1 justify-between items-center px-4">
           {/* Date */}
-          <h2 className="text-red-600 text-lg font-semibold md:hidden sm:hidden lg:block">
+          <h2 className="text-red-600 text-lg font-semibold md:hidden sm:hidden xs:hidden lg:block">
             {formatCreatedAt(Date.now())}
           </h2>
 

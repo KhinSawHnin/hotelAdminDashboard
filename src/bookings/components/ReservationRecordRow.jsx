@@ -26,6 +26,7 @@ const ReservationRecordRow = ({ reservationRecord, no }) => {
           ? formatCreatedAt(reservationRecord.checkOutTime)
           : "None"}
       </td>
+      <td className="p-4 ">{reservationRecord.checkOutStaff || "None"}</td>
       <td className="p-4 ">{reservationRecord.roomNo || "None"}</td>
       <td className="p-4 ">{reservationRecord.daysOfStay || 0}</td>
       <td className="p-4 font-semibold">

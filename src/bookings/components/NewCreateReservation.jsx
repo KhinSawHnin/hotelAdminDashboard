@@ -44,11 +44,11 @@ const NewCreateReservation = () => {
             className={`p-3 rounded text-xl font-bold ${
               message.includes("Create New Guest")
                 ? "bg-blue-600 text-white"
-                : message.toLowerCase().includes("blacklist")
+                : message.toLowerCase().includes("restricted")
                   ? "bg-regal-pink text-white"
                   : message.toLowerCase().includes("warning")
                     ? "bg-yellow-500 text-white"
-                    : message.toLowerCase().includes("good")
+                    : message.toLowerCase().includes("okay")
                       ? "bg-green-500 text-white"
                       : ""
             }`}
