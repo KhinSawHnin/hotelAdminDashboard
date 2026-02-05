@@ -35,7 +35,7 @@ const Login = () => {
       />
 
       <div className="relative flex items-center justify-center h-full">
-        <div className="bg-white shadow-lg rounded-lg flex gap-6 p-6 sm:w-2/3 xs:w-3/4  md:w-2/3  w-3/4 max-w-4xl">
+        <div className="bg-white shadow-lg rounded-lg flex gap-6 p-6  sm:w-2/3 xs:w-full xs:mx-4  md:w-2/3  w-3/4 max-w-4xl">
           <div className="w-1/2 md:hidden sm:hidden xs:hidden lg:block  ">
             <img src={login_form} alt="" />
           </div>
