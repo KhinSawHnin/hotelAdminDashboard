@@ -61,7 +61,7 @@ const NewCreateStaff = ({ setActiveTab }) => {
           {/* Name */}
           <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 md:gap-20 lg:gap-4 xl:gap-4 ">
             <label className="w-full sm:w-32 lg:w-14 xl:w-28  md:w-36 text-gray-700 ">
-              Name
+              Name<span className="text-red-500"> *</span>
             </label>
             <div className="flex flex-col">
               <input
@@ -98,7 +98,7 @@ const NewCreateStaff = ({ setActiveTab }) => {
         
               <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 md:gap-20 lg:gap-4 xl:gap-4 ">
             <label className="w-full sm:w-32 lg:w-14 xl:w-28  md:w-36 text-gray-700 ">
-               Email
+               Email<span className="text-red-500"> *</span>
             </label>
             <div className="flex flex-col">
               <input
@@ -171,8 +171,8 @@ const NewCreateStaff = ({ setActiveTab }) => {
         <div className="flex flex-col gap-2 sm:gap-6 lg:pt-4 md:items-center md:pl-6 xl:items-start">
           {/* Phone Number*/}
           <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 md:gap-20 lg:gap-4 xl:gap-4 ">
-            <label className="w-full sm:w-32 lg:w-14 xl:w-28 md:w-36 text-gray-700">
-              Phone Number
+            <label className="w-full sm:w-32 lg:w-14 xl:w-28 md:w-36 text-gray-700 ">
+              Phone No.<span className="text-red-500">*</span>
             </label>
             <div className="flex flex-col">
               <input
@@ -271,7 +271,7 @@ const NewCreateStaff = ({ setActiveTab }) => {
 
           <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 md:gap-20 lg:gap-4 xl:gap-4">
             <label className="w-full sm:w-32 lg:w-14 xl:w-28 md:w-36 text-gray-700 ">
-              Role
+              Role<span className="text-red-500"> *</span>
             </label>
             <div className="flex flex-col">
               <select
@@ -283,9 +283,8 @@ const NewCreateStaff = ({ setActiveTab }) => {
                 <option value="" disabled>
                   Select Role
                 </option>
-                <option value="RECEPTION">Reception</option>
                 <option value="ADMIN">Admin</option>
-                <option value="MANAGER">Manager</option>
+                <option value="RECEPTION">Reception</option>
                 <option value="STAFF">Staff</option>
               </select>
               {errors.role && (

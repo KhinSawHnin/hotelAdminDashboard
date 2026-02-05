@@ -19,7 +19,7 @@ export const useReservationVoucherList = () => {
   const navigate = useNavigate();
 
   const addVoucherPopup = usePopup();
-  const paymentPopup=usePopup();
+  const paymentPopup = usePopup();
 
   const handleAddVoucherPopup = (id) => {
     addVoucherPopup.open(id);
@@ -35,12 +35,12 @@ export const useReservationVoucherList = () => {
   //   paymentPopup.close();
   // };
 
-
   const {
     register,
     handleSubmit,
     formState: { isSubmitting, errors },
     reset,
+    setValue
   } = useForm();
 
   const {
@@ -55,8 +55,6 @@ export const useReservationVoucherList = () => {
   const { currentReservation } = useReservationDetail();
   const [activeStatus, setActiveStatus] = useState("Unpaid");
   const [selectedIds, setSelectedIds] = useState([]);
-
-
 
   const [page, setPage] = useState(0);
   const [size, setSize] = useState(10);
@@ -98,7 +96,7 @@ export const useReservationVoucherList = () => {
       (prev) =>
         prev.includes(id)
           ? prev.filter((item) => item !== id) // uncheck
-          : [...prev, id] // check
+          : [...prev, id], // check
     );
   };
 
@@ -116,17 +114,16 @@ export const useReservationVoucherList = () => {
     try {
       await dispatch(fetchSelectedVouchers(selectedIds)).unwrap();
       // setShowPaymentModal(true);
-       paymentPopup.open();
+      paymentPopup.open();
     } catch (err) {
       console.error(err);
     }
   };
 
   const handleCreatePayment = async (formData) => {
-    // console.log("formData is:", formData);
+    // console.log("formData is data:", formData);
 
     try {
-     
       const voucherIds = selectedVouchers.map((v) => v.voucherNo);
       // Calculate total amount
       const amount = selectedVouchers.reduce((sum, v) => sum + v.price, 0);
@@ -139,21 +136,32 @@ export const useReservationVoucherList = () => {
         paymentDate: new Date().toISOString().split("T")[0], // today
         amount,
         paymentMethod: formData.paymentMethod,
+        incomeType: formData.incomeType,
         notes: formData.note || "",
         reservationId: selectedVouchers[0]?.reservationId, // assuming same reservation
         voucherIds,
       };
-      await dispatch(createPayment(payload)).unwrap();
 
+       await dispatch(createPayment(payload)).unwrap();
       setSelectedIds([]);
       reset();
       dispatch(fetchReservationVoucherById({ id, page, size }));
-        paymentPopup.close();
-      
+      paymentPopup.close();
     } catch (err) {
+      toast.error(err.message);
+
       console.error(err);
     }
   };
+
+  useEffect(() => {
+  if (selectedVouchers.length > 0) {
+    // if multiple vouchers, take first voucher's type
+    setValue("incomeType", selectedVouchers[0].type);
+  } else {
+    setValue("incomeType", ""); // reset if none selected
+  }
+}, [selectedVouchers, setValue]);
 
   const handelAddVoucher = async (data) => {
     try {
@@ -198,7 +206,5 @@ export const useReservationVoucherList = () => {
     addVoucherPopup,
     handelAddVoucher,
     paymentPopup,
-  
-
   };
 };

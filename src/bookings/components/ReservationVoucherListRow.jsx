@@ -25,7 +25,7 @@ const ReservationVoucherListRow = ({
     handlePaymentReundCancel,
   } = useCheckoutRoomChange();
 
-  // console.log("voucher",voucher)
+
 
   return (
     <tr className={`hover:bg-gray-100 h-[50px] text-black`}>
@@ -43,11 +43,12 @@ const ReservationVoucherListRow = ({
        <td className="p-4">
         {activeStatus === "Unpaid"
           ? ""
-          : voucher.id || "None"}
+          : voucher.incomeType || "None"}
       </td>
-      <td className="p-4">
+    
+        <td className="p-4">
         {activeStatus === "Unpaid"
-          ? voucher.voucherNo || "None"
+          ? voucher.type || "None"
           : voucher.paymentMethod || "None"}
       </td>
 
@@ -74,6 +75,7 @@ const ReservationVoucherListRow = ({
         <EditVoucherPopup
           handleUpdateVoucherCancel={handleUpdateVoucherCancel}
           handleUpdateVoucher={handleUpdateVoucher}
+          voucher={updateVoucherPopup.popupData}
         />
       )}
     </>

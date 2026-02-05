@@ -8,7 +8,7 @@ import { MdOutlineBedroomParent, MdOutlineStickyNote2 } from "react-icons/md";
 import { FaPeopleLine, FaPeopleRoof } from "react-icons/fa6";
 import { TbReportMoney } from "react-icons/tb";
 import { formatCreatedAt } from "../../utils/date";
-import { PiUserListLight } from "react-icons/pi";
+import { PiMoneyLight, PiUserListLight } from "react-icons/pi";
 import balanceSheet from "../../assets/balance_sheet.svg";
 import expensesIcon from "../../assets/fly-money.svg";
 import refundIcon from "../../assets/gridicons_refund.svg";
@@ -42,6 +42,7 @@ const Sidebar = () => {
       "/dashboard/balance_expenses",
       "/dashboard/balance_payment",
       "/dashboard/balance_refund",
+      "/dashboard/pricing_list",
     ];
 
     const isActive =
@@ -52,21 +53,21 @@ const Sidebar = () => {
           currentPath.startsWith("/dashboard/guests_edit") ||
           currentPath.startsWith("/dashboard/guests_detail")
         : path === "/dashboard/reservation"
-        ? currentPath === "/dashboard/reservation" ||
-          currentPath.startsWith("/dashboard/reservation_register") ||
-          currentPath.startsWith("/dashboard/reservation_records") ||
-          currentPath.startsWith("/dashboard/reservation_edit") ||
-          currentPath.startsWith("/dashboard/reservation_detail")
-        : path === "/dashboard/staff"
-        ? currentPath === "/dashboard/staff" ||
-          currentPath.startsWith("/dashboard/staff_edit") ||
-          currentPath.startsWith("/dashboard/staff_detail")
-        : path === "/dashboard/finance"
-        ? financePaths.includes(currentPath)
-        : path === "/dashboard/rooms"
-        ? currentPath === "/dashboard/rooms" ||
-          currentPath.startsWith("/dashboard/rooms-detail")
-        : currentPath === path;
+          ? currentPath === "/dashboard/reservation" ||
+            currentPath.startsWith("/dashboard/reservation_register") ||
+            currentPath.startsWith("/dashboard/reservation_records") ||
+            currentPath.startsWith("/dashboard/reservation_edit") ||
+            currentPath.startsWith("/dashboard/reservation_detail")
+          : path === "/dashboard/staff"
+            ? currentPath === "/dashboard/staff" ||
+              currentPath.startsWith("/dashboard/staff_edit") ||
+              currentPath.startsWith("/dashboard/staff_detail")
+            : path === "/dashboard/finance"
+              ? financePaths.includes(currentPath)
+              : path === "/dashboard/rooms"
+                ? currentPath === "/dashboard/rooms" ||
+                  currentPath.startsWith("/dashboard/rooms-detail")
+                : currentPath === path;
 
     //navlink
 
@@ -113,6 +114,11 @@ const Sidebar = () => {
       ),
       name: "Refund",
       path: "/dashboard/balance_refund",
+    },
+    {
+      icon: <PiMoneyLight className="w-5 h-5 inline mr-2" />,
+      name: "Pricing List",
+      path: "/dashboard/pricing_list",
     },
   ];
   //guest
@@ -238,120 +244,42 @@ const Sidebar = () => {
           </Link>
 
           {/* //reservation */}
-          <div className="flex flex-col">
-            {/* Finance main button */}
-            <button
-              // onClick={handleReservationOpen}
-              onClick={() => toggleMenu("reservation")} // use hook toggleMenu
-              className={`${link("/dashboard/reservation", {
-                matchPrefix: true,
-              })} rounded-t-lg`}
-            >
-              <BsEnvelopePlus className="w-6 h-6" />
-              <span className="text-sm md:text-xl xl:text-lg">Reservation</span>
-              <span className="ml-auto">
-                {isOpen("reservation") ? <FaAngleUp /> : <FaAngleDown />}
-              </span>
-            </button>
-
-            {/* Finance submenu */}
-            {isOpen("reservation") && (
-              <div className="flex flex-col  overflow-hidden ">
-                {reservationSubmenu.map((item) => (
-                  <Link
-                    key={item.path}
-                    to={item.path}
-                    className={`pl-6 py-2 text-sm text-white transition-colors flex items-center gap-2  ${
-                      currentPath === item.path
-                        ? " text-white"
-                        : "text-white-700 hover:bg-red-800 hover:rounded-xl"
-                    }`}
-                  >
-                    {item.icon}
-                    <span className="text-sm md:text-xl 2xl:text-lg">
-                      {item.name}
-                    </span>
-                  </Link>
-                ))}
-              </div>
-            )}
-          </div>
-
-          <Link to="/dashboard/rooms" className={link("/dashboard/rooms")}>
-            <MdOutlineBedroomParent className="w-6 h-6" />
-            <span className="text-sm md:text-xl">Rooms</span>
-          </Link>
-
-          {/* guest */}
-          <div className="flex flex-col">
-            {/* Finance main button */}
-            <button
-              onClick={() => toggleMenu("guest")} // use hook toggleMenu
-              className={`${link("/dashboard/guests", {
-                matchPrefix: true,
-              })} rounded-t-lg`}
-            >
-              <FaPeopleRoof className="w-6 h-6" />
-              <span className="text-sm md:text-xl xl:text-lg">Guests Info</span>
-              <span className="ml-auto">
-                {isOpen("guest") ? <FaAngleUp /> : <FaAngleDown />}
-              </span>
-            </button>
-
-            {/* Finance submenu */}
-            {isOpen("guest") && (
-              <div className="flex flex-col  overflow-hidden ">
-                {guestSubmenu.map((item) => (
-                  <Link
-                    key={item.path}
-                    to={item.path}
-                    className={`pl-6 py-2 text-sm transition-colors rounded-xl flex items-center gap-2  ${
-                      currentPath === item.path
-                        ? "text-white"
-                        : "text-white hover:bg-red-800"
-                    }`}
-                  >
-                    {item.icon}
-                    <span className="text-sm md:text-lg">{item.name}</span>
-                  </Link>
-                ))}
-              </div>
-            )}
-          </div>
-
-          {/* Finance Dropdown */}
           {authData?.response?.role !== "STAFF" && (
             <div className="flex flex-col">
               {/* Finance main button */}
-
               <button
-                onClick={() => toggleMenu("finance")}
-                className={`${link("/dashboard/finance", {
+                // onClick={handleReservationOpen}
+                onClick={() => toggleMenu("reservation")} // use hook toggleMenu
+                className={`${link("/dashboard/reservation", {
                   matchPrefix: true,
                 })} rounded-t-lg`}
               >
-                <TbReportMoney className="w-6 h-6" />
-                <span className="text-sm md:text-xl">Finance</span>
+                <BsEnvelopePlus className="w-6 h-6" />
+                <span className="text-sm md:text-xl xl:text-lg">
+                  Reservation
+                </span>
                 <span className="ml-auto">
-                  {isOpen("finance") ? <FaAngleUp /> : <FaAngleDown />}
+                  {isOpen("reservation") ? <FaAngleUp /> : <FaAngleDown />}
                 </span>
               </button>
 
               {/* Finance submenu */}
-              {isOpen("finance") && (
+              {isOpen("reservation") && (
                 <div className="flex flex-col  overflow-hidden ">
-                  {financeSubmenu.map((item) => (
+                  {reservationSubmenu.map((item) => (
                     <Link
                       key={item.path}
                       to={item.path}
-                      className={`pl-6 py-2 text-sm transition-colors flex items-center gap-2 rounded-xl ${
+                      className={`pl-6 py-2 text-sm text-white transition-colors flex items-center gap-2  ${
                         currentPath === item.path
-                          ? "text-white"
-                          : "text-white hover:bg-red-800"
+                          ? " text-white"
+                          : "text-white-700 hover:bg-red-800 hover:rounded-xl"
                       }`}
                     >
-                      <span className="text-white">{item.icon}</span>
-                      <span className="text-sm md:text-xl">{item.name}</span>
+                      {item.icon}
+                      <span className="text-sm md:text-xl 2xl:text-lg">
+                        {item.name}
+                      </span>
                     </Link>
                   ))}
                 </div>
@@ -359,21 +287,110 @@ const Sidebar = () => {
             </div>
           )}
           {authData?.response?.role !== "STAFF" && (
-            <Link to="/dashboard/staff" className={link("/dashboard/staff")}>
-              <PiUserListLight className="w-6 h-6" />
-              <span className="text-sm md:text-xl">Staff</span>
+            <Link to="/dashboard/rooms" className={link("/dashboard/rooms")}>
+              <MdOutlineBedroomParent className="w-6 h-6" />
+              <span className="text-sm md:text-xl">Rooms</span>
             </Link>
           )}
+          {/* guest */}
+          {authData?.response?.role !== "STAFF" && (
+            <div className="flex flex-col">
+              {/* Finance main button */}
+              <button
+                onClick={() => toggleMenu("guest")} // use hook toggleMenu
+                className={`${link("/dashboard/guests", {
+                  matchPrefix: true,
+                })} rounded-t-lg`}
+              >
+                <FaPeopleRoof className="w-6 h-6" />
+                <span className="text-sm md:text-xl xl:text-lg">
+                  Guests Info
+                </span>
+                <span className="ml-auto">
+                  {isOpen("guest") ? <FaAngleUp /> : <FaAngleDown />}
+                </span>
+              </button>
+
+              {/* Finance submenu */}
+              {isOpen("guest") && (
+                <div className="flex flex-col  overflow-hidden ">
+                  {guestSubmenu.map((item) => (
+                    <Link
+                      key={item.path}
+                      to={item.path}
+                      className={`pl-6 py-2 text-sm transition-colors rounded-xl flex items-center gap-2  ${
+                        currentPath === item.path
+                          ? "text-white"
+                          : "text-white hover:bg-red-800"
+                      }`}
+                    >
+                      {item.icon}
+                      <span className="text-sm md:text-lg">{item.name}</span>
+                    </Link>
+                  ))}
+                </div>
+              )}
+            </div>
+          )}
+          {/* Finance Dropdown */}
+          {authData?.response?.role !== "STAFF" &&
+            authData?.response?.role !== "RECEPTION" && (
+              <div className="flex flex-col">
+                {/* Finance main button */}
+
+                <button
+                  onClick={() => toggleMenu("finance")}
+                  className={`${link("/dashboard/finance", {
+                    matchPrefix: true,
+                  })} rounded-t-lg`}
+                >
+                  <TbReportMoney className="w-6 h-6" />
+                  <span className="text-sm md:text-xl">Finance</span>
+                  <span className="ml-auto">
+                    {isOpen("finance") ? <FaAngleUp /> : <FaAngleDown />}
+                  </span>
+                </button>
+
+                {/* Finance submenu */}
+                {isOpen("finance") && (
+                  <div className="flex flex-col  overflow-hidden ">
+                    {financeSubmenu.map((item) => (
+                      <Link
+                        key={item.path}
+                        to={item.path}
+                        className={`pl-6 py-2 text-sm transition-colors flex items-center gap-2 rounded-xl ${
+                          currentPath === item.path
+                            ? "text-white"
+                            : "text-white hover:bg-red-800"
+                        }`}
+                      >
+                        <span className="text-white">{item.icon}</span>
+                        <span className="text-sm md:text-xl">{item.name}</span>
+                      </Link>
+                    ))}
+                  </div>
+                )}
+              </div>
+            )}
+          {authData?.response?.role !== "STAFF" &&
+            authData?.response?.role !== "RECEPTION" && (
+              <Link to="/dashboard/staff" className={link("/dashboard/staff")}>
+                <PiUserListLight className="w-6 h-6" />
+                <span className="text-sm md:text-xl">Staff</span>
+              </Link>
+            )}
         </div>
 
         {/* //for md  */}
 
-        <div className="mt-auto pb-6 flex flex-col items-center gap-2 lg:hidden">
+        {/* <div className="mt-auto pb-6 flex flex-col items-center gap-2 lg:hidden">
           <IoPersonOutline className="w-6 h-6 text-amber-50" />
           <span className="text-lg text-white">
             {authData?.response?.email}
           </span>
-        </div>
+        </div> */}
+        {/* User info */}
+      
       </div>
     </>
   );

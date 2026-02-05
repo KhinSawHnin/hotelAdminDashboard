@@ -22,7 +22,7 @@ const ReservationList = () => {
           to={"/dashboard/reservation"}
           className={`px-4 py-1.5 text-md font-medium transition-all rounded-s-lg shadow  ${
             location.pathname === "/dashboard/reservation"
-              ? "bg-[#C51114BD] text-white shadow-xl"
+              ? "bg-regal-pink opacity-80  text-white shadow-xl"
               : "bg-white text-[#b33e3e] shadow-md "
           }`}
         >
@@ -37,7 +37,7 @@ const ReservationList = () => {
           }
           className={`px-4 py-1.5 text-md font-medium transition-all rounded-e-lg shadow  ${
             location.pathname === "/dashboard/reservation_register"
-              ? "bg-[#C51114BD] text-white shadow-xl "
+              ? "bg-regal-pink opacity-80  text-white shadow-xl "
               : "bg-white text-[#b33e3e]  shadow-md"
           }`}
         >

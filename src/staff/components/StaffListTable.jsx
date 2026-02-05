@@ -29,7 +29,7 @@ const StaffListTable = () => {
       <div className="overflow-x-auto shadow-md rounded  bg-white">
         <table className="w-full min-w-max text-sm table-auto border-collapse  rounded-lg ">
           <thead>
-            <tr className="bg-[#C51114BD] text-white text-left ">
+            <tr className="bg-regal-pink opacity-85 text-white text-left ">
               <th className="p-3">No.</th>
               <th className="p-3">Image</th>
               <th className="p-3">Name</th>

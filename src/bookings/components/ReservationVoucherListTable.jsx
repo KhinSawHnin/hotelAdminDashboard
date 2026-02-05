@@ -20,7 +20,7 @@ const ReservationVoucherListTable = () => {
     financeData,
     loading,
     selectedIds,
-    handleSelectAll,
+    // handleSelectAll,
     handleCheckboxChange,
     activeStatus,
     setActiveStatus,
@@ -166,9 +166,9 @@ const ReservationVoucherListTable = () => {
           <div className="overflow-x-auto shadow-md rounded  bg-white">
             <table className="w-full text-sm table-auto border-collapse  rounded-lg ">
               <thead>
-                <tr className="bg-[#C51114BD] text-white text-left rounded-lg px-4 ">
+                <tr className="bg-regal-pink opacity-80 text-white text-left rounded-lg px-4 ">
                   <th className="px-4">
-                    {activeStatus === "Unpaid" && (
+                    {/* {activeStatus === "Unpaid" && (
                       <input
                         type="checkbox"
                         className="size-3.5"
@@ -178,14 +178,15 @@ const ReservationVoucherListTable = () => {
                         }
                         onChange={() => handleSelectAll(financeData)}
                       />
-                    )}
+                    )} */}
                   </th>
                  
                    <th className="p-3">
-                    {activeStatus === "Paid" ? "Payment ID" : ""}
+                    {activeStatus === "Paid" ? "Payment Type" : ""}
                   </th>
-                  <th className="p-3">
-                    {activeStatus === "Paid" ? "Payment Method" : "Voucher No."}
+                   {/* <th className="p-3 ">Payment Method</th> */}
+                     <th className="p-3">
+                    {activeStatus === "Paid" ? "Payment Method" : "Payment Type"}
                   </th>
                   <th className="p-3 "> Date</th>
                   <th className="p-3 ">Guest Name</th>

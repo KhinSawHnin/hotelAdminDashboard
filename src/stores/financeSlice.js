@@ -5,50 +5,47 @@ import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
 import { getAuthHeader } from "../utils/getAuthHeader";
 import toast from "react-hot-toast";
 export const voucherUrl = `${import.meta.env.VITE_API_URL}/finance/api`;
-export const paymentUrl = `${import.meta.env.VITE_API_URL}/finance/api/payment/create`;
+export const paymentUrl = `${
+  import.meta.env.VITE_API_URL
+}/finance/api/payment/create`;
 import api from "../services/api";
 import axios from "axios";
 export const balanceUrl = `${import.meta.env.VITE_API_URL}/finance/api`;
-
+export const pricingUrl = `${import.meta.env.VITE_API_URL}/pricing/api`;
 
 //unpaid voucher list po
 export const fetchReservationVoucherById = createAsyncThunk(
   "finance/fetchReservationVoucherById ",
-  async (
-    { id,   page = 0, size = 10 },
-    { rejectWithValue }
-  ) => {
+  async ({ id, page = 0, size = 10 }, { rejectWithValue }) => {
     try {
-      
-      const response = await axios.get(
-        `${voucherUrl}/vouchers/${id}/false`,
-        {
-          params: { page, size },
-          headers: getAuthHeader(),
-        }
-      );
-      return response.data;
-    } catch (error) {
-      return rejectWithValue(error.message);
-    }
-  }
-);
-
-// Fetch Paid payment list po
-export const fetchPaymentListById = createAsyncThunk(
-  'finance/fetchPaymentListById',
-  async ({ reservationId, page = 0, size = 10 }, { rejectWithValue }) => {
-   
-    try {
-      const response = await axios.get(`${voucherUrl}/payment/list/${reservationId}`, {
+      const response = await axios.get(`${voucherUrl}/vouchers/${id}/false`, {
         params: { page, size },
         headers: getAuthHeader(),
       });
       return response.data;
     } catch (error) {
+      return rejectWithValue(error.message);
+    }
+  },
+);
+
+// Fetch Paid payment list po
+export const fetchPaymentListById = createAsyncThunk(
+  "finance/fetchPaymentListById",
+  async ({ reservationId, page = 0, size = 10 }, { rejectWithValue }) => {
+    try {
+      const response = await axios.get(
+        `${voucherUrl}/payment/list/${reservationId}`,
+        {
+          params: { page, size },
+          headers: getAuthHeader(),
+        },
+      );
+      return response.data;
+    } catch (error) {
       return rejectWithValue(error.response?.data?.message || error.message);
     }
-  }
+  },
 );
 
 //daily voucher select  for payment   by po
@@ -56,16 +53,20 @@ export const fetchSelectedVouchers = createAsyncThunk(
   "finance/fetchSelectedVouchers",
   async (voucherNo, { rejectWithValue }) => {
     try {
-      const response = await axios.post(`${voucherUrl}/vouchers/selected`, voucherNo, {
-        headers: getAuthHeader(),
-      });
+      const response = await axios.post(
+        `${voucherUrl}/vouchers/selected`,
+        voucherNo,
+        {
+          headers: getAuthHeader(),
+        },
+      );
       // console.log("Response axios",response.data)
 
       return response.data;
     } catch (err) {
       return rejectWithValue(err.response?.data || err.message);
     }
-  }
+  },
 );
 
 //payment create by po
@@ -83,7 +84,7 @@ export const createPayment = createAsyncThunk(
     } catch (err) {
       return rejectWithValue(err.response?.data);
     }
-  }
+  },
 );
 
 //create add for voucher by po
@@ -101,7 +102,7 @@ export const addVoucher = createAsyncThunk(
     } catch (err) {
       return rejectWithValue(err.response?.data);
     }
-  }
+  },
 );
 
 //detail for voucher by po
@@ -120,24 +121,23 @@ export const fetchVoucherById = createAsyncThunk(
       toast.error(message);
       return rejectWithValue(message);
     }
-  }
+  },
 );
 
 //update for voucher by po
 
 export const updateVoucher = createAsyncThunk(
   "finance/updateVoucher",
-  async ({voucherNo, voucherData }, { rejectWithValue }) => {
-    
+  async ({ voucherNo, voucherData }, { rejectWithValue }) => {
     try {
       const response = await axios.put(
         `${voucherUrl}/vouchers/update/${voucherNo}`,
         voucherData,
         {
           headers: getAuthHeader(),
-        }
+        },
       );
-    
+
       toast.success(response.data.message);
       return response.data;
     } catch (error) {
@@ -145,79 +145,213 @@ export const updateVoucher = createAsyncThunk(
       toast.error(message);
       return rejectWithValue(message);
     }
-  }
+  },
+);
+
+//create pricing list for po
+export const createPricingRule = createAsyncThunk(
+  "finance/createPricingRule",
+  async (priceData, { rejectWithValue }) => {
+    try {
+      const response = await axios.post(`${pricingUrl}/add-rule`, priceData, {
+        headers: getAuthHeader(),
+      });
+      toast.success(response.data.message);
+      return response.data;
+    } catch (error) {
+      const message = error.response?.message || error.message;
+      toast.error(message);
+      return rejectWithValue(message);
+    }
+  },
+);
+
+//delete pricing list for po
+
+export const deletePricingRule = createAsyncThunk(
+  "finance/deletePricingRule",
+  async (id, { rejectWithValue }) => {
+    try {
+      const response = await axios.delete(`${pricingUrl}/delete-rule/${id}`, {
+        headers: getAuthHeader(),
+      });
+      toast.success(response.data.message);
+      return response.data;
+    } catch (error) {
+      const message = error.response?.data?.message || error.message;
+      toast.error(message);
+      return rejectWithValue(message);
+    }
+  },
+);
+
+// pricing list for po
+export const fetchPricingRuleList = createAsyncThunk(
+  "finance/fetchPricingRuleList",
+  async (_, { rejectWithValue }) => {
+    try {
+      const response = await axios.get(`${pricingUrl}/rule-list`, {
+        headers: getAuthHeader(),
+      });
+
+      return response.data;
+    } catch (error) {
+      const message = error.response?.message || error.message;
+      toast.error(message);
+      return rejectWithValue(message);
+    }
+  },
+);
+// pricing get amount for po
+
+export const fetchPricingAmount = createAsyncThunk(
+  "finance/fetchPricingAmount",
+  async ({ roomType, stayType, noOfGuests, hours }, { rejectWithValue }) => {
+    try {
+      const response = await axios.get(`${pricingUrl}/get-amount`, {
+        params: {
+          roomType,
+          stayType,
+          guests: noOfGuests,
+          hours,
+        },
+      });
+      // console.log("API Payload:", { roomType, stayType, guests: noOfGuests, hours });
+      return response.data;
+    } catch (error) {
+      const message = error.response?.message || error.message;
+      toast.error(message);
+      return rejectWithValue(message);
+    }
+  },
+);
+
+// pricing detail for po
+
+export const fetchPricingById = createAsyncThunk(
+  "finance/fetchPricingById",
+  async (id, { rejectWithValue }) => {
+    try {
+      const response = await axios.get(`${pricingUrl}/rule/${id}`, {
+        headers: getAuthHeader(),
+      });
+      return response.data;
+    } catch (error) {
+      const message = error.response?.data?.message || error.message;
+      // toast.error(message);
+      return rejectWithValue(message);
+    }
+  },
+);
+
+// pricing edit for po
+
+export const updatePricingList = createAsyncThunk(
+  "finance/updatePricingList",
+  async ({ id, pricingData }, { rejectWithValue }) => {
+    try {
+      const response = await axios.put(
+        `${pricingUrl}/update-rule/${id}`,
+        pricingData,
+        {
+          headers: getAuthHeader(),
+        },
+      );
+      toast.success(response.data.message);
+      return response.data;
+    } catch (error) {
+      const message = error.response?.data?.message || error.message;
+      toast.error(message);
+      return rejectWithValue(message);
+    }
+  },
 );
 
 // fetch balance sheet data
 
 export const fetchBalanceSheet = createAsyncThunk(
   "balance/fetchBalanceSheet",
-  async({year,month},{rejectWithValue})=>{
-    try{
-      const response =await axios.get(`${balanceUrl}/balance/${year}/${month}`,{
-       
-        headers: getAuthHeader()
-      });
+  async ({ from, to }, { rejectWithValue }) => {
+    try {
+      const response = await axios.get(
+        `${balanceUrl}/balance`,
+        {
+          params:{from,to},
+          headers: getAuthHeader(),
+        },
+      );
       return response.data;
     } catch (err) {
       return rejectWithValue(err.response?.data);
     }
-  }
+  },
 );
 
-//create deposit refund 
-export const storeRefund =createAsyncThunk(
+//create deposit refund
+export const storeRefund = createAsyncThunk(
   "refund/storeRefund",
-  async({id,data},{rejectWithValue})=>{
-    try{
-      const response =await axios.post(`${balanceUrl}/refund/deposit/${id}`,data,{
-        headers: getAuthHeader()
-      })
+  async ({ id, data }, { rejectWithValue }) => {
+    try {
+      const response = await axios.post(
+        `${balanceUrl}/refund/deposit/${id}`,
+        data,
+        {
+          headers: getAuthHeader(),
+        },
+      );
       toast.success(response.data.message);
       return response.data;
     } catch (err) {
       toast.error(err.response.data.message);
       return rejectWithValue(err);
     }
-  }
+  },
 );
 
-//create payment refund 
+//create payment refund
 export const storePaymentRefund = createAsyncThunk(
   "paymentRefund/storePaymentRefund",
   async ({ id, data }, { rejectWithValue }) => {
     try {
-      const response = await axios.post(`${balanceUrl}/refund/payment/${id}`, data, {
-        headers: getAuthHeader()
-      })
+      const response = await axios.post(
+        `${balanceUrl}/refund/payment/${id}`,
+        data,
+        {
+          headers: getAuthHeader(),
+        },
+      );
       toast.success(response.data.message);
       return response.data;
     } catch (err) {
       toast.error(err.response.data.message);
       return rejectWithValue(err);
     }
-  }
-)
+  },
+);
 //fetch refund list
 export const fetchRefundList = createAsyncThunk(
   "refund/fetchRefundList",
-  async ({ page = 0, size = 10 }, { rejectWithValue }) => {
+  async ({ page = 0, size = 10 ,from,to,type,query}, { rejectWithValue }) => {
     try {
       const response = await axios.get(`${balanceUrl}/refund/list`, {
-        params: { page, size },
+        params: { page, size,from,to,type,query },
         headers: getAuthHeader(),
       });
       return response.data;
     } catch (err) {
       return rejectWithValue(err);
     }
-  }
+  },
 );
+
 const financeSlice = createSlice({
   name: "finance",
   initialState: {
     financeData: [], //po
+    pricingData: [], //po
+    pricingAmountData: null, //po
     currentVoucher: null, //po
+    currentPricingList: null, //po
     refundList: [],
     totalItems: 0,
     totalPages: 0,
@@ -234,7 +368,95 @@ const financeSlice = createSlice({
 
   extraReducers: (builder) => {
     builder
-  //po
+
+      //fetch pricing list po
+      .addCase(fetchPricingRuleList.pending, (state, action) => {
+        state.loading = true;
+        state.error = action.payload;
+      })
+
+      .addCase(fetchPricingRuleList.fulfilled, (state, action) => {
+        state.loading = false;
+        state.pricingData = action.payload?.response || [];
+        // console.log("pricingData list", state.pricingData);
+      })
+      .addCase(fetchPricingRuleList.rejected, (state, action) => {
+        state.loading = false;
+        state.error = action.payload;
+      })
+
+      //create ricing list po
+      .addCase(createPricingRule.pending, (state) => {
+        state.loading = true;
+      })
+      .addCase(createPricingRule.fulfilled, (state, action) => {
+        state.loading = false;
+        state.pricingData = action.payload;
+      })
+      .addCase(createPricingRule.rejected, (state, action) => {
+        state.loading = false;
+        state.error = action.payload;
+      })
+      //delete ricing list po
+      .addCase(deletePricingRule.fulfilled, (state, action) => {
+        state.loading = false;
+        state.pricingData = state.pricingData.filter(
+          (s) => s.id !== action.meta.arg,
+        );
+      })
+      //po pricing amount
+
+      .addCase(fetchPricingAmount.pending, (state) => {
+        state.loading = true;
+        state.error = null;
+      })
+      .addCase(fetchPricingAmount.fulfilled, (state, action) => {
+        state.loading = false;
+        state.pricingAmountData = action.payload;
+        // console.log("pricingAmount", state.pricingAmountData);
+      })
+      .addCase(fetchPricingAmount.rejected, (state, action) => {
+        state.loading = false;
+        state.error = action.payload;
+      })
+
+      //pricing detail po
+      .addCase(fetchPricingById.pending, (state, action) => {
+        state.loading = true;
+        state.error = action.payload;
+      })
+      .addCase(fetchPricingById.fulfilled, (state, action) => {
+        state.loading = false;
+        state.currentPricingList = action.payload.response;
+      })
+      .addCase(fetchPricingById.rejected, (action, state) => {
+        state.loading = false;
+        state.error = action.payload;
+      })
+      //pricing update po
+
+      .addCase(updatePricingList.pending, (state, action) => {
+        state.loading = true;
+        state.error = action.payload;
+      })
+      .addCase(updatePricingList.fulfilled, (state, action) => {
+        state.loading = false;
+        state.error = null;
+        state.currentPricingList = action.payload;
+
+        const updatedPricingList = action.payload;
+        const idx = state.pricingData.findIndex(
+          (s) => s.id === updatedPricingList.id,
+        );
+        if (idx !== -1) {
+          state.pricingData[idx] = updatedPricingList;
+        }
+      })
+      .addCase(updatePricingList.rejected, (state, action) => {
+        state.loading = false;
+        state.error = action.payload || action.error?.message;
+      })
+      //po
       .addCase(fetchReservationVoucherById.pending, (state) => {
         state.loading = true;
         state.error = null;
@@ -252,18 +474,18 @@ const financeSlice = createSlice({
       })
       //po payment
 
-        .addCase(fetchPaymentListById .pending, (state) => {
+      .addCase(fetchPaymentListById.pending, (state) => {
         state.loading = true;
         state.error = null;
       })
-      .addCase(fetchPaymentListById .fulfilled, (state, action) => {
+      .addCase(fetchPaymentListById.fulfilled, (state, action) => {
         state.loading = false;
         state.financeData = action.payload.response.contents || [];
         state.totalItems = action.payload.response.totalItems;
         state.totalPages = action.payload.response.totalPages;
         state.currentPage = action.payload.response.currentPage;
       })
-      .addCase(fetchPaymentListById .rejected, (state, action) => {
+      .addCase(fetchPaymentListById.rejected, (state, action) => {
         state.loading = false;
         state.error = action.payload;
       })
@@ -311,7 +533,6 @@ const financeSlice = createSlice({
 
       .addCase(updateVoucher.pending, (state) => {
         state.loading = true;
-       
       })
       .addCase(updateVoucher.fulfilled, (state, action) => {
         state.loading = false;
@@ -321,7 +542,7 @@ const financeSlice = createSlice({
         const updatedVoucher = action.payload;
 
         const idx = state.financeData.findIndex(
-          (v) => v.voucherNo === updatedVoucher.voucherNo 
+          (v) => v.voucherNo === updatedVoucher.voucherNo,
         );
         if (idx !== -1) {
           state.financeData[idx] = updatedVoucher;
@@ -372,7 +593,7 @@ const financeSlice = createSlice({
         state.loading = false;
         state.error = action.payload;
       })
-      
+
       //store payment refund
       .addCase(storePaymentRefund.pending, (state) => {
         state.loading = true;
@@ -384,7 +605,7 @@ const financeSlice = createSlice({
       })
       .addCase(storePaymentRefund.rejected, (state, action) => {
         state.loading = false;
-        state.error=action.payload
+        state.error = action.payload;
       })
       //fetch refund
       .addCase(fetchRefundList.pending, (state) => {

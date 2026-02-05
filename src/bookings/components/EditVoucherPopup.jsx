@@ -1,27 +1,40 @@
-import React from 'react'
+import React, { useEffect } from 'react'
 import { useForm } from 'react-hook-form';
 import { RxCross2 } from 'react-icons/rx';
 
 const EditVoucherPopup = ({
   handleUpdateVoucherCancel,
   handleUpdateVoucher,
+  voucher
 }) => {
   const {
     register,
     handleSubmit,
+    reset,
     formState: { errors },
   } = useForm({
     defaultValues: { price: 0, notes: "",  isPaid: false },
   });
 
     const VOUCHER_TYPES = [
-    "SECTION",
-    "DAILY",
-    "CASH_DOWN",
-    "EXTEND",
-    "FOOD_BEVERAGE",
-    "SERVICE",
+    "ROOM_RENT",
+    "SERVICE_CHARGES",
+    "FOOD_CHARGES"
   ];
+   useEffect(() => {
+    if (voucher) {
+      reset({
+        price: voucher.price || 0,
+        notes: voucher.notes || "",
+        isPaid: voucher.isPaid || false,
+        type: voucher.type,
+      });
+    }
+  }, [voucher, reset]);
+
+
+//  console.log("Current Form Values:", voucher);
+//   console.log("Current Form Values type:", voucher.type);
 
   return (
      <>
@@ -61,7 +74,7 @@ const EditVoucherPopup = ({
                       type="number"
                       {...register("price", { valueAsNumber: true })}
                       className="w-[202px] h-11 rounded-lg p-2 shadow-md border border-gray-200 focus:ring-2 focus:ring-red-300"
-                      defaultValue={0}
+                      
                     />
                   </div>
     

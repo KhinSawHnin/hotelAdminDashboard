@@ -32,7 +32,7 @@ const RoomsList = () => {
       <div className="overflow-x-auto shadow-md rounded p-4 xl:max-w-full  bg-white my-4">
         <table className="w-full text-sm table-auto border-collapse  rounded-lg ">
           <thead>
-            <tr className="bg-[#C51114BD] text-white text-left rounded-lg px-4 ">
+            <tr className="bg-regal-pink opacity-85 text-white text-left rounded-lg px-4 ">
               <th className="p-3 ">Room No.</th>
               <th className="p-3 ">Price</th>
               <th className="p-3 ">Capacity</th>
@@ -72,9 +72,9 @@ const RoomsList = () => {
                             : room.currentStatus === "IN_SERVICE"
                             ? "bg-[#ffb31a]"
                             : room.currentStatus === "NORMAL_STAY" ?"bg-[#cc66ff]"
-                            : room.currentStatus === "LONG_STAY"? "bg-[#ff6699]"
-                            :room.currentStatus ===  "BOOKING" ? "bg-[#66ccff]"
-                            : "bg-gray-500"
+                            : room.currentStatus === "LONG_STAY"? "bg-red-600"
+                            :room.currentStatus ===  "BOOKING" ? "bg-[#0600b3]"
+                            : "bg-black"
                         }`}
                       >
                         {room.currentStatus}

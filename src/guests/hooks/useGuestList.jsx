@@ -23,6 +23,7 @@ export const useGuestList = () => {
     (state) => state.guest
   );
 
+  // console.log("guestDate",guestData)
 
   const [isDeleting, setIsDeleting] = useState(false);
 

@@ -84,12 +84,17 @@ const ExpenseRegister = ({ setActiveTab }) => {
             </label>
             <div className="flex flex-col">
               <input
+               min={0}
+               step={1000}
                 type="number"
                 placeholder="Please Enter amount"
                 className="w-[200px] lg:w-[242px] md:w-[180px] border rounded-lg p-2 shadow-sm focus:ring-2 focus:ring-red-300"
                 {...register("amount", {
-                  required: "Expense amount is required.",
+                  required: "Expense amount is required.",value: 0, 
                 })}
+                onKeyDown={(e) => {
+                    if (e.key === "-" || e.key === "e") e.preventDefault();
+                  }}
               />
               {errors.amount && (
                 <span className="text-red-500">{errors.amount.message}</span>
