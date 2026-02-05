@@ -1,5 +1,5 @@
 import React from 'react'
-import { formatCreatedAt } from '../../utils/date';
+import { formatMyanmarDateTime } from '../../utils/date';
 
 const CurrentGuestRow = ({recordGuest,no}) => {
 
@@ -11,15 +11,20 @@ const CurrentGuestRow = ({recordGuest,no}) => {
       <td className="p-4 ">{recordGuest.guestName || "None"}</td>
       {/* <td className="p-4 ">{recordGuest.email || "None"}</td> */}
       <td className="p-4 ">
-        {formatCreatedAt(recordGuest.checkInTime) || "None"}
+        {formatMyanmarDateTime(recordGuest.checkInTime) || "None"}
       </td>
-      <td className="p-4 ">
-        {recordGuest.checkOutTime
-          ? formatCreatedAt(recordGuest.checkOutTime)
-          : "None"}
-      </td>
+    
+      <td className="p-4">
+              {recordGuest.checkOutTime ? (
+                formatMyanmarDateTime(recordGuest.checkOutTime)
+              ) : (
+                <span className="px-2 py-1 rounded bg-yellow-100 text-regal-pink font-medium">
+                  Not checked out yet
+                </span>
+              )}
+            </td>
       <td className="p-4 ">{recordGuest.roomNo || "None"}</td>
-      <td className="p-4 ">{recordGuest.daysOfStay || "None"}</td>
+      <td className="p-4 ">{recordGuest.daysOfStay || 0}</td>
 
       
     </tr>

@@ -1,8 +1,8 @@
 import React from "react";
-import { formatCreatedAt } from "../../utils/date";
 import { Link } from "react-router-dom";
 import { TbListDetails } from "react-icons/tb";
 import { FaRegCircle } from "react-icons/fa";
+import { formatMyanmarDateTime } from "../../utils/date";
 
 const ReservationRecordRow = ({ reservationRecord, no }) => {
   const statusColor = {
@@ -19,13 +19,18 @@ const ReservationRecordRow = ({ reservationRecord, no }) => {
       <td className="p-4 ">{reservationRecord.guestName || "None"}</td>
       {/* <td className="p-4 ">{reservationRecord.email || "None"}</td> */}
       <td className="p-4 ">
-        {formatCreatedAt(reservationRecord.checkInTime) || "None"}
+        {formatMyanmarDateTime(reservationRecord.checkInTime) || "None"}
       </td>
-      <td className="p-4 ">
-        {reservationRecord.checkOutTime
-          ? formatCreatedAt(reservationRecord.checkOutTime)
-          : "None"}
+      <td className="p-4">
+        {reservationRecord.checkOutTime ? (
+          formatMyanmarDateTime(reservationRecord.checkOutTime)
+        ) : (
+          <span className="px-2 py-1 rounded bg-yellow-100 text-regal-pink font-medium">
+            Not checked out yet
+          </span>
+        )}
       </td>
+
       <td className="p-4 ">{reservationRecord.checkOutStaff || "None"}</td>
       <td className="p-4 ">{reservationRecord.roomNo || "None"}</td>
       <td className="p-4 ">{reservationRecord.daysOfStay || 0}</td>

@@ -872,12 +872,12 @@ const ReservationDetail = () => {
                 },
                 {
                   label: "No Of Guests",
-                  value: currentReservation?.noOfGuests || "None",
+                  value: currentReservation?.noOfGuests ,
                   hasButton: true,
                 },
                 {
                   label: "Days Of Stay",
-                  value: currentReservation?.daysOfStay || "None",
+                  value: currentReservation?.daysOfStay || 0,
                 },
                 {
                   label: "CheckIn Time",
