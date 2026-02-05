@@ -207,7 +207,9 @@ const ReservationEdit = () => {
                         onChange={(date) =>
                           field.onChange(date ? getDateTime(date) : null)
                         }
-                        dateFormat="yyyy-MM-dd HH:mm:ss"
+                       dateFormat="yyyy-MM-dd hh:mm aa"
+                        timeFormat="hh:mm aa"
+                         minDate={new Date()}
                         disabled={currentReservation?.status === "ACTIVE"}
                         // className="w-[202px] h-11 rounded-lg p-2 shadow-md border border-gray-200
                         //                     focus:ring-2 focus:ring-red-300"
@@ -278,10 +280,10 @@ const ReservationEdit = () => {
                           }
                           showTimeSelect
                           showTimeSelectSide //ui side by side
-                          timeFormat="HH:mm"
+                         timeFormat="hh:mm aa"
                           timeIntervals={15} //15 min
-                          dateFormat="yyyy-MM-dd HH:mm:ss"
-                          //  minDate={new Date()}//  past dates are disabled
+                          dateFormat="yyyy-MM-dd hh:mm aa"
+                           minDate={new Date()}//  past dates are disabled
                           className="w-[202px] h-11 rounded-lg p-2 shadow-md border border-gray-200 
                                            focus:ring-2 focus:ring-red-300"
                         />
@@ -437,10 +439,17 @@ const ReservationEdit = () => {
 
                 <input
                   type="number"
-                  {...register("extraPrice", { valueAsNumber: true })}
+                   min={0}
+                  step={1000}
+                  {...register("extraPrice", { valueAsNumber: true,
+                    min: { value: 0}
+                   })}
                   // defaultValue={0}
-                   value={extraPrice === 0 ? "Enter a Extra Price" : extraPrice}
+                  //  value={extraPrice === 0 ? "Enter a Extra Price" : extraPrice}
                    placeholder="Enter the Extra Price"
+                     onKeyDown={(e) => {
+                    if (e.key === "-" || e.key === "e") e.preventDefault();
+                  }}
                   className="w-[202px] h-11   rounded-lg p-2 shadow-md border border-gray-200 focus:ring-2 focus:ring-red-300"
                 />
               </div>
@@ -449,13 +458,14 @@ const ReservationEdit = () => {
               {/* Amount*/}
               <div className="flex flex-col sm:flex-row sm:items-center gap-4">
                 <label className="w-40 text-gray-700">Deposit </label>
+                   <div className="flex flex-col">
                  <div className="flex gap-1">
                 <input
                  min={0}
                  step={1000}
                   type="number"
                   {...register("deposit", { valueAsNumber: true,min: { value: 0 }, })}
-                  defaultValue={currentReservation?.deposit}
+                  defaultValue={currentReservation?.deposit || "Please Enter a deposit "}
                   placeholder="Please Enter a deposit  "
                    onKeyDown={(e) => {
                   if (e.key === "-" || e.key === "e") {
@@ -464,15 +474,24 @@ const ReservationEdit = () => {
                 }}
                   className="w-[131px] h-11   rounded-lg p-2 shadow-md border border-gray-200 focus:ring-2 focus:ring-red-300"
                 />
+                    {deposit > 0 && (
                 <select
-                  {...register("depositType")}
+                  {...register("depositType", { required: "Deposit type is required" })}
                   className="w-[71px] h-11   rounded-lg p-2 shadow-md border border-gray-200 focus:ring-2 focus:ring-red-300"
                 >
                   <option value="">Type</option>
                   <option value="CASH">Cash</option>
                   <option value="KPAY">Kpay</option>
                 </select>
+                 )}
+
                 </div>
+                {errors.depositType && (
+                <p className="text-red-500 text-sm mt-1">
+                  {errors.depositType.message}
+                </p>
+              )}
+              </div>
               </div>
 
               {/* Note */}

@@ -39,7 +39,6 @@ export const useEditReservation = () => {
       checkInDateTime: null,
       checkOutDateTime: null,
       contacts: [],
-      extraPrice: 0,
        roomId: currentReservation.roomDetails?.no,
       // roomId: 0,
       noOfGuests: "",
@@ -48,6 +47,7 @@ export const useEditReservation = () => {
       price: "",
       deposit:"",
       note: "",
+      extraPrice:""
     },
   });
 
@@ -65,7 +65,7 @@ export const useEditReservation = () => {
   const checkOut = watch("checkOutDateTime");
    const discount = watch("discount");
    const deposit = watch("deposit") ;
-   const  extraPrice = watch("extraPrice") || 0;
+   const  extraPrice = watch("extraPrice");
   
   const [isSending, setIsSending] = useState(false);
 
@@ -162,7 +162,7 @@ const roomType = selectedRoom?.roomType || selectedRoom?.type || currentReservat
         discount: currentReservation.discount,
         price: currentReservation.price,
         deposit: currentReservation.deposit,
-        extraPrice: currentReservation.extraPrice || 0,
+        extraPrice: currentReservation.extraPrice,
         note: currentReservation.guestDetails?.notes,
         contacts: currentReservation.contacts || [],
       });
@@ -178,7 +178,7 @@ const roomType = selectedRoom?.roomType || selectedRoom?.type || currentReservat
 
   const handleUpdateReservation = async (data) => {
     // console.log("reservation update data",getDateTime(data.checkInTime))
-    console.log("data is for edit",data)
+    // console.log("data is for edit",data)
     try {
       setIsSending(true);
       const reservationPayload = {

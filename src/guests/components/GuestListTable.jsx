@@ -24,7 +24,7 @@ const GuestListTable = () => {
     handleDeleteCancel,
   } = useGuestList();
 
-  console.log("guestData is",guestData)
+  // console.log("guestData is",guestData)
 
   return (
     <>

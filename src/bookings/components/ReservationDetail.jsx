@@ -872,12 +872,12 @@ const ReservationDetail = () => {
                 },
                 {
                   label: "No Of Guests",
-                  value: currentReservation?.noOfGuests || "None",
+                  value: currentReservation?.noOfGuests ,
                   hasButton: true,
                 },
                 {
                   label: "Days Of Stay",
-                  value: currentReservation?.daysOfStay || "None",
+                  value: currentReservation?.daysOfStay || 0,
                 },
                 {
                   label: "CheckIn Time",
@@ -1043,18 +1043,22 @@ const ReservationDetail = () => {
                     hasButton: true,
                   },
                   {
-                    label: "Deposit ",
-                    value: `${currentReservation?.deposit || 0} MMK`,
+                    label: "Deposit",
+                    value: (
+                      <div className="flex items-center gap-2">
+                        <span className="text-[#C39596] font-semibold text-xl">
+                          {currentReservation?.deposit || 0} MMK
+                        </span>
+
+                        <span className="text-black  text-lg">
+                          ({currentReservation?.depositType || "None"})
+                        </span>
+                      </div>
+                    ),
                     highlight: true,
-                    color: "text-[#C39596]",
                     hasDepositButton: true,
                   },
-                  {
-                    label: "Deposit Type ",
-                    value: `${currentReservation?.depositType || "None"}`,
-                    highlight: true,
-                    color: "text-[#000000]",
-                  },
+
                   {
                     label: "Total Price",
                     value: `${currentReservation?.totalPrice || 0} MMK`,
