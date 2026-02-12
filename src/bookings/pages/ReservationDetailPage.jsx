@@ -11,11 +11,13 @@ const ReservationDetailPage = () => {
     } = useReservationDetail();
     const status = currentReservation?.status;
 
+    
+
   return (
     <section>
       <Container>
       <ReservationDetail/>
-       {status === "ACTIVE" && <ReservationVoucherListTable />}
+       {status !== "BOOKING" && <ReservationVoucherListTable />}
       </Container>
     </section>
   )

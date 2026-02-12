@@ -735,7 +735,7 @@ const ReservationDetail = () => {
   const canEdit = status === "BOOKING" || status === "ACTIVE";
   const canCheckout = status === "ACTIVE";
   const hideAllActions = status === "CHECKED_OUT";
-  console.log("currentReservation", currentReservation);
+  // console.log("currentReservation", currentReservation);
 
   return (
     <div className="p-6 w-full">

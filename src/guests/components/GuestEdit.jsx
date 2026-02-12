@@ -89,17 +89,7 @@ const GuestEdit = () => {
               className="w-[200px] lg:w-[242px] md:w-[180px] border rounded-lg p-2 shadow-sm focus:ring-2 focus:ring-red-300"
             />
           </div>
-          {/* Email */}
-          <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 ">
-            <label className="w-full sm:w-32 text-gray-700">Email</label>
-            <input
-              type="email"
-              {...register("email")}
-              defaultValue={currentGuest?.email}
-              placeholder="Please Enter an Email"
-              className="w-[200px] lg:w-[242px] md:w-[180px] border rounded-lg p-2 shadow-sm focus:ring-2 focus:ring-red-300"
-            />
-          </div>
+       
 
           {/* Phone*/}
           <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 ">
@@ -109,6 +99,17 @@ const GuestEdit = () => {
               {...register("phone")}
               defaultValue={currentGuest?.phone}
               placeholder="Please Enter phone"
+              className="w-[200px] lg:w-[242px] md:w-[180px] border rounded-lg p-2 shadow-sm focus:ring-2 focus:ring-red-300"
+            />
+          </div>
+             {/* NRC */}
+          <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 ">
+            <label className="w-full sm:w-32 text-gray-700">NRC<span className="text-red-500"> *</span></label>
+            <input
+              type="text"
+              {...register("nrc", { required: "Nrc is required" })}
+              defaultValue={currentGuest?.nrc}
+              placeholder="Please Enter nrc"
               className="w-[200px] lg:w-[242px] md:w-[180px] border rounded-lg p-2 shadow-sm focus:ring-2 focus:ring-red-300"
             />
           </div>
@@ -163,17 +164,18 @@ const GuestEdit = () => {
         {/* Right Column */}
 
         <div className="flex flex-col gap-2 sm:gap-6">
-          {/* NRC */}
+             {/* Email */}
           <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 ">
-            <label className="w-full sm:w-32 text-gray-700">NRC<span className="text-red-500"> *</span></label>
+            <label className="w-full sm:w-32 text-gray-700">Email</label>
             <input
-              type="text"
-              {...register("nrc", { required: "Nrc is required" })}
-              defaultValue={currentGuest?.nrc}
-              placeholder="Please Enter nrc"
+              type="email"
+              {...register("email")}
+              defaultValue={currentGuest?.email}
+              placeholder="Please Enter an Email"
               className="w-[200px] lg:w-[242px] md:w-[180px] border rounded-lg p-2 shadow-sm focus:ring-2 focus:ring-red-300"
             />
           </div>
+       
           {/* Address */}
           <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4">
             <label className="w-full sm:w-32 text-gray-700 ">Address</label>
@@ -219,7 +221,7 @@ const GuestEdit = () => {
           </div>
 
           {/* Passport*/}
-          <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4">
+          {/* <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4">
             <label className="w-full  sm:w-32 text-gray-700 ">Passport</label>
             <input
               type="text"
@@ -228,7 +230,7 @@ const GuestEdit = () => {
               placeholder="Please Enter a Passport"
               className="w-[200px] border lg:w-[242px] md:w-[180px]  rounded-lg p-2 shadow-sm focus:ring-2 focus:ring-red-300"
             />
-          </div>
+          </div> */}
 
           {/* maritalStatus */}
 

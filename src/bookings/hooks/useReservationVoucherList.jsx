@@ -8,7 +8,7 @@ import {
   fetchReservationVoucherById,
   fetchSelectedVouchers,
 } from "../../stores/financeSlice";
-import { useForm } from "react-hook-form";
+import { useFieldArray, useForm, useWatch } from "react-hook-form";
 import { usePopup } from "../../common/hooks/usePopup";
 import { useReservationDetail } from "./useReservationDetail";
 import toast from "react-hot-toast";
@@ -40,8 +40,25 @@ export const useReservationVoucherList = () => {
     handleSubmit,
     formState: { isSubmitting, errors },
     reset,
-    setValue
-  } = useForm();
+    setValue,
+    control,
+   watch,
+   setError
+  } =  useForm({
+  defaultValues: {
+    payments: [
+      { paymentMethod: "", amount: "" }
+    ],
+    incomeType: ""
+  }
+});
+const { fields, append, remove } = useFieldArray({
+  control,
+  name: "payments"
+});
+  const payments = useWatch({ control, name: "payments" });
+
+const selectedMethods = payments?.filter(p => p?.paymentMethod).map(p => p.paymentMethod) || [];
 
   const {
     financeData,
@@ -121,26 +138,62 @@ export const useReservationVoucherList = () => {
   };
 
   const handleCreatePayment = async (formData) => {
-    // console.log("formData is data:", formData);
+    console.log("formData is data:", formData);
 
     try {
       const voucherIds = selectedVouchers.map((v) => v.voucherNo);
       // Calculate total amount
-      const amount = selectedVouchers.reduce((sum, v) => sum + v.price, 0);
+      // const amount = selectedVouchers.reduce((sum, v) => sum + v.price, 0);
       if (voucherIds.length === 0) {
         console.error("No vouchers available to pay!");
         return;
       }
+          const methods = formData.payments.map(p => p.paymentMethod).filter(Boolean);
+
+       const hasDuplicates = methods.some((method, index) => methods.indexOf(method) !== index);
+        if (hasDuplicates) {
+      setError("payments", { 
+        type: "manual", 
+        message: "Duplicate payment methods not allowed" 
+      });
+      return;
+    }
+      // Build paymentAmountMap
+       
+         const paymentAmountMap = {};
+
+          formData.payments.forEach((p) => {
+      if (!p.paymentMethod || !p.amount) return;
+
+      paymentAmountMap[p.paymentMethod] =
+        (paymentAmountMap[p.paymentMethod] || 0) + Number(p.amount);
+    });
+     const totalVoucherAmount = selectedVouchers.reduce(
+      (sum, v) => sum + v.price,
+      0
+    );
+
+    const totalPaymentAmount = Object.values(paymentAmountMap).reduce(
+      (sum, amount) => sum + amount,
+      0
+    );
+
+     if (totalPaymentAmount !== totalVoucherAmount) {
+      toast.error("Payment total must equal voucher total!");
+      return;
+    }
 
       const payload = {
         paymentDate: new Date().toISOString().split("T")[0], // today
-        amount,
-        paymentMethod: formData.paymentMethod,
+        // amount,
+         paymentAmountMap,
+        // paymentMethod: formData.paymentMethod,
         incomeType: formData.incomeType,
         notes: formData.note || "",
         reservationId: selectedVouchers[0]?.reservationId, // assuming same reservation
         voucherIds,
       };
+        console.log("payload",payload);
 
        await dispatch(createPayment(payload)).unwrap();
       setSelectedIds([]);
@@ -206,5 +259,13 @@ export const useReservationVoucherList = () => {
     addVoucherPopup,
     handelAddVoucher,
     paymentPopup,
+    fields,
+     append,
+      remove,
+      isSubmitting, 
+      errors,
+      watch,
+      selectedMethods
+    
   };
 };

@@ -64,7 +64,7 @@ const NewCreateReservation = () => {
             {/* NRC */}
             <div className="flex flex-col sm:flex-row sm:items-center gap-4">
               <label className="w-40 text-gray-700">
-                NRC<span className="text-red-500"> *</span>
+                NRC Or Passport<span className="text-red-500"> *</span>
               </label>
               <div className="flex flex-col relative">
                 <input

@@ -77,20 +77,7 @@ const NewCreateCustomer = () => {
                 )}
               </div>
             </div>
-            {/* Email */}
-            <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 md:gap-20 lg:gap-4 xl:gap-4 ">
-              <label className="w-full sm:w-32 lg:w-20 xl:w-28 md:w-32 text-gray-700">
-                Email
-              </label>
-              <div className="flex flex-col">
-                <input
-                  type="email"
-                  {...register("email")}
-                  placeholder="Please Enter an Email"
-                  className="w-[200px] lg:w-[235px] xl:w-[250px] md:w-[250px] border rounded-lg p-2 shadow-sm focus:ring-2 focus:ring-red-300"
-                />
-              </div>
-            </div>
+       
 
             {/* Phone*/}
             <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 md:gap-20 lg:gap-4 xl:gap-4 ">
@@ -109,18 +96,24 @@ const NewCreateCustomer = () => {
                 )}
               </div>
             </div>
-            {/* occupation */}
+          
+              {/* NRC */}
             <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 md:gap-20 lg:gap-4 xl:gap-4 ">
               <label className="w-full sm:w-32 lg:w-20 xl:w-28 md:w-32 text-gray-700">
-                Occupation
+                NRC<span className="text-red-500"> *</span>
               </label>
               <div className="flex flex-col">
                 <input
                   type="text"
-                  {...register("occupation")}
-                  placeholder="Please Enter a Occupation"
-                  className="w-[200px] border  lg:w-[235px] xl:w-[250px]  md:w-[250px]  rounded-lg p-2 shadow-sm focus:ring-2 focus:ring-red-300"
+                  {...register("nrc", { required: "Nrc is required" })}
+                  placeholder="Please Enter nrc"
+                  className="w-[200px] lg:w-[230px] md:w-[250px] xl:w-[250px] border rounded-lg p-2 shadow-sm focus:ring-2 focus:ring-red-300"
                 />
+                {errors.nrc && (
+                  <span className="text-red-500 text-xs mt-1 sm:mt-0">
+                    {errors.nrc.message}
+                  </span>
+                )}
               </div>
             </div>
             {/* NRC */}
@@ -162,25 +155,21 @@ const NewCreateCustomer = () => {
           {/* Right Column */}
 
           <div className="flex flex-col gap-2 sm:gap-6 lg:pt-4 md:items-center md:pl-6 xl:items-start">
-            {/* NRC */}
+                 {/* Email */}
             <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 md:gap-20 lg:gap-4 xl:gap-4 ">
               <label className="w-full sm:w-32 lg:w-20 xl:w-28 md:w-32 text-gray-700">
-                NRC<span className="text-red-500"> *</span>
+                Email
               </label>
               <div className="flex flex-col">
                 <input
-                  type="text"
-                  {...register("nrc", { required: "Nrc is required" })}
-                  placeholder="Please Enter nrc"
-                  className="w-[200px] lg:w-[230px] md:w-[250px] xl:w-[250px] border rounded-lg p-2 shadow-sm focus:ring-2 focus:ring-red-300"
+                  type="email"
+                  {...register("email")}
+                  placeholder="Please Enter an Email"
+                  className="w-[200px] lg:w-[235px] xl:w-[250px] md:w-[250px] border rounded-lg p-2 shadow-sm focus:ring-2 focus:ring-red-300"
                 />
-                {errors.nrc && (
-                  <span className="text-red-500 text-xs mt-1 sm:mt-0">
-                    {errors.nrc.message}
-                  </span>
-                )}
               </div>
             </div>
+          
             {/* Address */}
             <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 md:gap-20 lg:gap-4 xl:gap-4">
               <label className="w-full sm:w-32 lg:w-20 xl:w-28 md:w-32 text-gray-700">
@@ -229,7 +218,7 @@ const NewCreateCustomer = () => {
 
             {/* Passport*/}
 
-            <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 md:gap-20 lg:gap-4 xl:gap-4">
+            {/* <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 md:gap-20 lg:gap-4 xl:gap-4">
               <label className="w-full sm:w-32 lg:w-20 xl:w-28 md:w-32 text-gray-700 ">
                 Passport
               </label>
@@ -241,7 +230,7 @@ const NewCreateCustomer = () => {
                   className="w-[200px] lg:w-[230px]  md:w-[250px] xl:w-[250px]  border rounded-lg p-2 shadow-sm focus:ring-2 focus:ring-red-300"
                 />
               </div>
-            </div>
+            </div> */}
 
             {/* maritalStatus */}
 
@@ -258,6 +247,20 @@ const NewCreateCustomer = () => {
                   <option value="single">Single</option>
                   <option value="married">Married</option>
                 </select>
+              </div>
+            </div>
+              {/* occupation */}
+            <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 md:gap-20 lg:gap-4 xl:gap-4 ">
+              <label className="w-full sm:w-32 lg:w-20 xl:w-28 md:w-32 text-gray-700">
+                Occupation
+              </label>
+              <div className="flex flex-col">
+                <input
+                  type="text"
+                  {...register("occupation")}
+                  placeholder="Please Enter a Occupation"
+                  className="w-[200px] border  lg:w-[235px] xl:w-[250px]  md:w-[250px]  rounded-lg p-2 shadow-sm focus:ring-2 focus:ring-red-300"
+                />
               </div>
             </div>
 

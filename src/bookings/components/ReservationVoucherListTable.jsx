@@ -38,11 +38,15 @@ const ReservationVoucherListTable = () => {
     handelAddVoucher,
     addVoucherPopup,
     paymentPopup,
-    handleCreatePayment 
-    
+    handleCreatePayment,
+    fields,
+    append,
+    remove,
+    isSubmitting,
+    errors,
+    watch,
+    selectedMethods
   } = useReservationVoucherList(currentReservation);
-
-
 
   // console.log("financeData",financeData)
 
@@ -57,7 +61,6 @@ const ReservationVoucherListTable = () => {
     handleSubmit,
   } = useEditVoucher();
   //  before the return
- 
 
   // console.log("Active Status:", activeStatus);
   // console.log("financeData:", financeData);
@@ -158,7 +161,14 @@ const ReservationVoucherListTable = () => {
             selectedVouchers={selectedVouchers}
             loadingPayment={loadingPayment}
             paymentPopup={paymentPopup}
-            handleCreatePayment ={handleCreatePayment }
+            handleCreatePayment={handleCreatePayment}
+            fields={fields}
+            append={append}
+            remove={remove}
+            isSubmitting={isSubmitting}
+            errors={errors}
+            watch={watch}
+            selectedMethods={selectedMethods}
           />
         )}
 
@@ -180,13 +190,15 @@ const ReservationVoucherListTable = () => {
                       />
                     )} */}
                   </th>
-                 
-                   <th className="p-3">
+
+                  <th className="p-3">
                     {activeStatus === "Paid" ? "Payment Type" : ""}
                   </th>
-                   {/* <th className="p-3 ">Payment Method</th> */}
-                     <th className="p-3">
-                    {activeStatus === "Paid" ? "Payment Method" : "Payment Type"}
+                  {/* <th className="p-3 ">Payment Method</th> */}
+                  <th className="p-3">
+                    {activeStatus === "Paid"
+                      ? "Payment Method"
+                      : "Payment Type"}
                   </th>
                   <th className="p-3 "> Date</th>
                   <th className="p-3 ">Guest Name</th>
@@ -235,7 +247,6 @@ const ReservationVoucherListTable = () => {
                   </tr>
                 )}
               </tbody>
-             
             </table>
           </div>
         </div>
