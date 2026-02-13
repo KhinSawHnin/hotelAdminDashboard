@@ -186,12 +186,12 @@ const ReservationVoucherListTable = () => {
                   </th>
                    {/* <th className="p-3 ">Payment Method</th> */}
                      <th className="p-3">
-                    {activeStatus === "Paid" ? "Payment Method" : "Payment Type"}
+                    {activeStatus === "Unpaid" ?  "Payment Type": ""}
                   </th>
                   <th className="p-3 "> Date</th>
                   <th className="p-3 ">Guest Name</th>
                   <th className="p-3 ">Room No.</th>
-                  <th className="p-3 ">Price</th>
+                  <th className="p-3 "> {activeStatus === "Paid" ? "Amount": ""}</th>
                   <th className="p-3">
                     {activeStatus === "Unpaid" ? "Action" : "Payment Refund"}
                   </th>

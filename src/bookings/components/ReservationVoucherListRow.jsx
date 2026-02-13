@@ -49,7 +49,7 @@ const ReservationVoucherListRow = ({
         <td className="p-4">
         {activeStatus === "Unpaid"
           ? voucher.type || "None"
-          : voucher.paymentMethod || "None"}
+          : "None"}
       </td>
 
       <td className="p-4">
@@ -61,7 +61,7 @@ const ReservationVoucherListRow = ({
       <td className="p-4 ">{voucher.guestName || "None"}</td>
       <td className="p-4 ">{voucher.roomNo || "None"}</td>
       <td className="p-4">
-        {activeStatus === "Unpaid" ? voucher.price ?? 0 : voucher.amount ?? 0} MMK
+        {activeStatus === "Unpaid" ? voucher.price ?? 0 : voucher?.paymentAmountMap?.map((item)=>item).join(",") ?? 0} MMK
       </td>
 
       <td className="p-4 flex gap-4">
