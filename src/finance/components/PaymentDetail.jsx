@@ -30,14 +30,14 @@ const PaymentDetail = () => {
             <h3 className="w-1/5 font-semibold">Paymet Date</h3>
             <p className="">{ payment.paymentDate}</p>
           </div>
-          <div className="flex items-center gap-4">
+          {/* <div className="flex items-center gap-4">
             <h3 className="w-1/5 font-semibold">Amount</h3>
             <p className="">{ payment.amount} MMK</p>
-          </div>
+          </div> */}
            <div className="flex items-center gap-4">
             <h3 className="w-1/5 font-semibold">Payment Method</h3>
-            <p className="">{payment.paymentMethod}</p>
-            {payment.paymentMethod === "EXPEDIA" && (
+            <p className="">{payment?.amountAndMethods?.map((item)=>item).join(",")}</p>
+            {payment?.amountAndMethods?.some(item => item.includes("EXPEDIA")) && (
               <button type="button" onClick={handleExpediaPopup}
                 className="flex gap-2 text-blue-600 items-center cursor-pointer">
                 <span className="">Edit</span>
@@ -45,7 +45,7 @@ const PaymentDetail = () => {
               </button>
             )}
             {expediaPopup.isOpen && (
-              <ExpediaPopup handleExpediaCancel={handleExpediaCancel} amount={payment.amount} notes={ payment.notes} />
+              <ExpediaPopup handleExpediaCancel={handleExpediaCancel} amount={payment?.amountAndMethods?.[0]?.split(" ")[0]} notes={ payment.notes} />
             )}
           </div>
            <div className="flex items-center gap-4">
