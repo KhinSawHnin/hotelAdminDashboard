@@ -34,6 +34,7 @@ const ExpediaPopup = ({ handleExpediaCancel, amount, notes }) => {
             <label htmlFor="" className="font-semibold">Expedia Amount</label>
             <input
               type="number"
+              min={0}
               className="w-[200px] lg:w-[242px] md:w-[180px] border rounded-lg p-2 shadow-sm focus:ring-2 focus:ring-red-300"
             defaultValue={amount}
               {...register("amount", )}
