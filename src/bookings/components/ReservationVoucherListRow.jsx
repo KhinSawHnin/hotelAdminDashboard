@@ -109,7 +109,10 @@ const ReservationVoucherListRow = ({
             {paymentRefundPopup.isOpen && (
               <PaymentRefundPopup
                 id={voucher?.id}
-                payment={voucher?.amount}
+                payment={voucher.amountAndMethods?.reduce((sum, entry) => {
+              const amount = parseFloat(entry.split(" ")[0]) || 0;
+              return sum + amount;
+            }, 0) ?? 0}
                 onClose={handlePaymentReundCancel}
               />
             )}

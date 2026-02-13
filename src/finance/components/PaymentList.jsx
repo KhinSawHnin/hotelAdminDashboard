@@ -104,7 +104,7 @@ const PaymentList = () => {
                     <td className="p-4 ">{payment.paymentDate}</td>
                     <td className="p-4 ">{payment.guestName}</td>
                     <td className="p-4 ">{payment.roomNo}</td>
-                    <td className="p-4 ">{payment?.paymentAmountMap?.map((item)=>item).join(",")}</td>
+                    <td className="p-4 ">{payment?.amountAndMethods?.map((item)=>item).join(",")}</td>
                     <td className="p-4 ">{payment.reservationId}</td>
                     <td className="p-4 ">
                       <div className="flex gap-4">

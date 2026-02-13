@@ -22,7 +22,7 @@ const PaymentCreateVoucher = ({
   const selectedMethods =
     watch("payments")
       ?.filter((p) => p?.paymentMethod)
-      .map((p) => p.paymentMethod) || [];
+      ?.map((p) => p.paymentMethod) || [];
   // console.log("selectedVouchers, is", selectedVouchers);
   return (
     <div className="fixed inset-0 lg:left-[14%] z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm ">
