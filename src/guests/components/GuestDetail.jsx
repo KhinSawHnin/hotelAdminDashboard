@@ -85,7 +85,7 @@ const GuestDetail = () => {
                 { label: "Name", value: currentGuest?.name || "None" },
                 { label: "Email", value: currentGuest?.email || "None" },
                 { label: "Phone", value: currentGuest?.phone || "None" },
-                { label: "Passport", value: currentGuest?.passport || "None" },
+                // { label: "Passport", value: currentGuest?.passport || "None" },
                 { label: "NRC", value: currentGuest?.nrc || "None" },
                 { label: "Status", value: currentGuest?.status || "None" },
               ].map((item, idx) => {

@@ -41,7 +41,7 @@ const Dashboard = () => {
  
 >
 
-        <div className="bg-red-700 py-2 rounded-lg items-center justify-center shadow-md hover:bg-red-400 text-white flex flex-col gap-4 lg:w-1/3 md:w-1/3  xl:w-1/4  sm:w-1/2 xs:w-2/3">
+        <div className="bg-red-700 py-2 rounded-lg items-center justify-center shadow-md hover:bg-red-400 text-white flex flex-col gap-4 lg:w-1/3 md:w-1/3  xl:w-1/4  sm:w-1/2 xs:w-full">
           <h2 className="font-semibold xl:text-2xl lg:text-lg md:text-lg xs:text-xl  sm:text-xl ">
             No. of Check-ins
           </h2>
@@ -67,7 +67,7 @@ const Dashboard = () => {
         </div>
         {authData?.response?.role !== "STAFF" && (
         <div className="bg-[#b52247] opacity-85 py-2 rounded-lg items-center justify-center
-         shadow-md hover:bg-pink-300 text-white flex flex-col gap-4 xl:w-1/4 lg:w-1/3 md:w-1/3 sm:w-1/2 xs:w-2/3">
+         shadow-md hover:bg-pink-300 text-white flex flex-col gap-4 xl:w-1/4 lg:w-1/3 md:w-1/3 sm:w-1/2 xs:w-full">
           <h2 className="font-semibold xl:text-2xl lg:text-lg md:text-lg xs:text-xl  sm:text-xl ">
             Today Income
           </h2>

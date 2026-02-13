@@ -44,11 +44,11 @@ const NewCreateReservation = () => {
             className={`p-3 rounded text-xl font-bold ${
               message.includes("Create New Guest")
                 ? "bg-blue-600 text-white"
-                : message.toLowerCase().includes("blacklist")
+                : message.toLowerCase().includes("restricted")
                   ? "bg-regal-pink text-white"
                   : message.toLowerCase().includes("warning")
                     ? "bg-yellow-500 text-white"
-                    : message.toLowerCase().includes("good")
+                    : message.toLowerCase().includes("okay")
                       ? "bg-green-500 text-white"
                       : ""
             }`}
@@ -64,7 +64,7 @@ const NewCreateReservation = () => {
             {/* NRC */}
             <div className="flex flex-col sm:flex-row sm:items-center gap-4">
               <label className="w-40 text-gray-700">
-                NRC<span className="text-red-500"> *</span>
+                NRC Or Passport<span className="text-red-500"> *</span>
               </label>
               <div className="flex flex-col relative">
                 <input

@@ -735,7 +735,7 @@ const ReservationDetail = () => {
   const canEdit = status === "BOOKING" || status === "ACTIVE";
   const canCheckout = status === "ACTIVE";
   const hideAllActions = status === "CHECKED_OUT";
-  console.log("currentReservation", currentReservation);
+  // console.log("currentReservation", currentReservation);
 
   return (
     <div className="p-6 w-full">
@@ -872,12 +872,12 @@ const ReservationDetail = () => {
                 },
                 {
                   label: "No Of Guests",
-                  value: currentReservation?.noOfGuests || "None",
+                  value: currentReservation?.noOfGuests ,
                   hasButton: true,
                 },
                 {
                   label: "Days Of Stay",
-                  value: currentReservation?.daysOfStay || "None",
+                  value: currentReservation?.daysOfStay || 0,
                 },
                 {
                   label: "CheckIn Time",

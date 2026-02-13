@@ -30,10 +30,19 @@ const ReservationListRow = ({
 
       <td className="p-4">{formatMyanmarDateTime(reservation.checkInTime)}</td>
 
-      <td className="p-4">{formatMyanmarDateTime(reservation.checkOutTime)}</td>
+      {/* <td className="p-4">{formatMyanmarDateTime(reservation.checkOutTime)}</td> */}
+      <td className="p-4 ">{reservation.registerStaff || "None"}</td>
+      <td className="p-4 ">
+        {reservation.checkInStaff ? (
+          reservation.checkInStaff
+        ) : (
+          <span className="px-2 py-1 rounded bg-yellow-100 text-regal-pink font-medium">
+            Not CheckIn yet
+          </span>
+        )}
+      </td>
 
       <td className="p-4 ">{reservation.roomNo || "None"}</td>
-      <td className="p-4 ">{reservation.daysOfStay || 0}</td>
       <td className="p-4 ">
         <span
           className={`px-3 py-1 rounded-full text-white text-sm font-medium ${

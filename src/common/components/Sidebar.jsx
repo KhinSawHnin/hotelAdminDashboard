@@ -168,14 +168,14 @@ const Sidebar = () => {
       <div
         className={`fixed lg:static top-0 left-0 h-screen flex flex-col bg-regal-pink 
     transition-transform duration-300 ease-in-out z-[100]
-   xl:w-[16%] lg:w-[24%]
+   xl:w-[16%] lg:w-[24%] xs:w-[55%] sm:w-[45%]
           ${
             sidebarOpen ? "translate-x-0" : "-translate-x-full"
           } lg:translate-x-0`}
       >
         {/* Desktop profile */}
 
-        <div className="hidden lg:flex items-center gap-4 pt-4 px-5">
+        <div className="hidden lg:flex items-center gap-4 pt-4 px-5 lg:pt-4">
           <img
             src={login_form}
             alt="Profile"
@@ -189,9 +189,9 @@ const Sidebar = () => {
 
         {/* Mobile/Tablet date */}
         {/* Close Button */}
-        <div className="relative flex flex-col md:flex-row items-center justify-between px-5 py-4 transition-all duration-500">
+        <div className="relative flex flex-col md:flex-row items-center justify-between px-5 py-4 lg:py-2  transition-all duration-500">
           {/* Left: Profile Image + Date (Mobile & Tablet) */}
-          <div className="flex items-center gap-4 lg:hidden">
+          <div className="flex items-center gap-4 lg:hidden pt-3">
             {/* Profile Image */}
             <div className="relative">
               <img
@@ -204,10 +204,10 @@ const Sidebar = () => {
 
             {/* Date - Only shows on mobile/tablet */}
             <div className="text-left">
-              <p className="text-xs text-white tracking-wider uppercase">
+              {/* <p className="text-xs text-white tracking-wider uppercase">
                 Today
-              </p>
-              <h2 className="text-lg font-semibold text-white tracking-tight">
+              </p> */}
+              <h2 className="text-xs font-semibold text-white tracking-tight">
                 {formatCreatedAt(Date.now())}
               </h2>
             </div>
@@ -226,8 +226,8 @@ const Sidebar = () => {
           {/* Right: Close Button (Mobile & Tablet only) */}
           <button
             onClick={closeMenuIcon}
-            className="absolute top-4 right-4 lg:hidden 
-               p-2 rounded-full  hover:ring-red-400 
+            className="absolute top-0 right-1 lg:hidden 
+               py-4 px-2 rounded-full  hover:ring-red-400 
                text-white transition-all duration-300 
                group"
             aria-label="Close menu"

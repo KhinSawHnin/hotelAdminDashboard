@@ -37,9 +37,12 @@ const ReservationListTable = () => {
               <th className="p-3 ">No.</th>
               <th className="p-3 ">Name</th>
               <th className="p-3 ">Check-in Date Time</th>
-              <th className="p-3 ">Check-out Date Time</th>
+               <th className="p-3 ">Registered Staff</th>
+               <th className="p-3 ">Check-In Staff</th>
+              {/* <th className="p-3 ">Check-out Date Time</th> */}
               <th className="p-3 ">Room No</th>
-              <th className="p-3 ">Days</th>
+              {/* <th className="p-3 ">Days</th> */}
+              
               <th className="p-3 ">Type</th>
               <th className="p-3 ">Status</th>
               <th className="p-3 ">Action</th>
