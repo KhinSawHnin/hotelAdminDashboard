@@ -1,5 +1,6 @@
 import React from "react";
 import { useForm } from "react-hook-form";
+import { FaSpinner } from "react-icons/fa";
 
 import { RxCross2 } from "react-icons/rx";
 
@@ -11,7 +12,7 @@ const CreateAddVoucherPopup = ({
     register,
     handleSubmit,
     watch,
-    formState: { errors },
+    formState: { errors,isSubmitting },
   } = useForm({
     defaultValues: {
       price: "",
@@ -58,12 +59,13 @@ const CreateAddVoucherPopup = ({
               </div>
 
                <div className="flex justify-between items-center p-5">
-                <label className="font-semibold">Price</label>
+                <label className="font-semibold">Price<span className="text-red-500">*</span></label>
+                 <div className="flex flex-col">
                 <input
                   type="number"
                    min={0}
                    step={1000}
-                  {...register("price", { valueAsNumber: true,
+                  {...register("price", { valueAsNumber: true, required:"Price is Required",
                     min: { value: 0 },
                    })}
                   className="w-[202px] h-11 rounded-lg p-2 shadow-md border border-gray-200 focus:ring-2 focus:ring-red-300"
@@ -74,6 +76,12 @@ const CreateAddVoucherPopup = ({
                   }
                 }}
                 />
+                  {errors.price && (
+                  <span className="text-red-600 text-sm">
+                    {errors.price.message}
+                  </span>
+                )}
+              </div>
               </div>
 
               <div className="flex justify-between items-center p-5">
@@ -90,15 +98,17 @@ const CreateAddVoucherPopup = ({
                 <button
                   type="button"
                   onClick={handleAddVoucherCancel}
-                className="px-4 py-2 border text-[#C39596] focus:ring-[#C39596] focus:border-[#C39596] cursor-pointer rounded-lg hover:bg-[#C39596] hover:text-white"
+                className="px-4 py-2 border text-[#C39596] focus:ring-[#C39596] focus:border-[#C39596] cursor-pointer rounded-lg hover:bg-[#C39596] hover:text-white cursor-pointer"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-               className="px-4 py-2 inline-flex items-center border text-white bg-[var(--color-regal-pink)] focus:ring-red-700 focus:border-red-500 rounded-lg hover:bg-red-700"
+               className="px-4 py-2 inline-flex items-center border text-white bg-[var(--color-regal-pink)] focus:ring-red-700 focus:border-red-500 rounded-lg hover:bg-red-700 cursor-pointer"
                 >
-                  Add Voucher
+                  Add Voucher{isSubmitting && (
+                                <FaSpinner className="animate-spin ml-2  size-5" />
+                              )}
                 </button>
               </div>
            

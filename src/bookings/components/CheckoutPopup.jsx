@@ -19,7 +19,7 @@ const CheckoutPopup = ({ handleCheckout, isSending, handleCheckoutCancel }) => {
           </h2>
           <button
             onClick={handleCheckoutCancel}
-            className="p-1 rounded-full hover:bg-gray-100 transition-colors"
+            className="p-1 rounded-full hover:bg-gray-100 transition-colors cursor-pointer"
           >
             <RxCross2 size={24} className="text-gray-600 hover:text-red-500" />
           </button>
@@ -42,7 +42,7 @@ const CheckoutPopup = ({ handleCheckout, isSending, handleCheckoutCancel }) => {
           <button
             type="button"
             onClick={handleCheckout}
-            className="px-4 py-2 inline-flex items-center border text-white bg-[var(--color-regal-pink)] focus:ring-red-700 focus:border-red-500 rounded-lg hover:bg-red-700"
+            className="px-4 py-2 inline-flex items-center border text-white bg-[var(--color-regal-pink)] focus:ring-red-700 focus:border-red-500 rounded-lg hover:bg-red-700 cursor-pointer"
           >
             Checkout
            {isSending && <FaSpinner className="animate-spin ml-2"/>}

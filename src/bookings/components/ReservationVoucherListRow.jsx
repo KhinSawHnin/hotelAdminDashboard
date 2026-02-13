@@ -85,7 +85,7 @@ const ReservationVoucherListRow = ({
           <>
             <BiEdit
               onClick={() => handleUpdateVoucherPopup(voucher)}
-              className="size-5 text-blue-600"
+              className="size-5 text-blue-600 hover:scale-110 transition-transform duration-150 cursor-pointer"
             />
             {updateVoucherPopup.isOpen && (
               <EditVoucherPopup

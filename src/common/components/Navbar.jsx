@@ -79,7 +79,7 @@ const Navbar = ({ onMenuClick }) => {
               {/* Profile */}
               <div
                 onClick={() => setShowChangeBtn((prev) => !prev)}
-                className="flex flex-col items-center gap-2 cursor-pointer"
+                className="flex flex-col items-center gap-2 cursor-pointer hover:text-regal-pink"
               >
                 <IoPersonOutline className="w-6 h-6" />
                 <span className="text-base">{authData?.response?.email}</span>
