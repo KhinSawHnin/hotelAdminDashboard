@@ -100,7 +100,7 @@ const PaymentCreateVoucher = ({
               return (
                 <div key={field.id} className="flex gap-5 items-center">
                   <label className="text-gray-700 font-medium text-sm">
-                    Payment Method
+                    Payment Method<span className="text-red-500">*</span>
                   </label>
                   <div>
                     <select
@@ -126,7 +126,7 @@ const PaymentCreateVoucher = ({
                   </div>
 
                   <label className="text-sm text-gray-700 font-medium">
-                    Amount
+                    Amount<span className="text-red-500">*</span>
                   </label>
                   <input
                     type="number"
