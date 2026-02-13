@@ -8,7 +8,7 @@ import {
   fetchReservationVoucherById,
   fetchSelectedVouchers,
 } from "../../stores/financeSlice";
-import { useForm } from "react-hook-form";
+import { useFieldArray, useForm, useWatch } from "react-hook-form";
 import { usePopup } from "../../common/hooks/usePopup";
 import { useReservationDetail } from "./useReservationDetail";
 import toast from "react-hot-toast";
@@ -40,8 +40,25 @@ export const useReservationVoucherList = () => {
     handleSubmit,
     formState: { isSubmitting, errors },
     reset,
-    setValue
-  } = useForm();
+    setValue,
+    control,
+   watch,
+   setError
+  } =  useForm({
+  defaultValues: {
+    payments: [
+      { paymentMethod: "", amount: "" }
+    ],
+    incomeType: ""
+  }
+});
+const { fields, append, remove } = useFieldArray({
+  control,
+  name: "payments"
+});
+  const payments = useWatch({ control, name: "payments" });
+
+const selectedMethods = payments?.filter(p => p?.paymentMethod).map(p => p.paymentMethod) || [];
 
   const {
     financeData,
@@ -120,39 +137,68 @@ export const useReservationVoucherList = () => {
     }
   };
 
-  const handleCreatePayment = async (formData) => {
-    // console.log("formData is data:", formData);
-
-    try {
-      const voucherIds = selectedVouchers.map((v) => v.voucherNo);
-      // Calculate total amount
-      const amount = selectedVouchers.reduce((sum, v) => sum + v.price, 0);
-      if (voucherIds.length === 0) {
-        console.error("No vouchers available to pay!");
-        return;
-      }
-
-      const payload = {
-        paymentDate: new Date().toISOString().split("T")[0], // today
-        amount,
-        paymentMethod: formData.paymentMethod,
-        incomeType: formData.incomeType,
-        notes: formData.note || "",
-        reservationId: selectedVouchers[0]?.reservationId, // assuming same reservation
-        voucherIds,
-      };
-
-       await dispatch(createPayment(payload)).unwrap();
-      setSelectedIds([]);
-      reset();
-      dispatch(fetchReservationVoucherById({ id, page, size }));
-      paymentPopup.close();
-    } catch (err) {
-      toast.error(err.message);
-
-      console.error(err);
+ 
+const handleCreatePayment = async (formData) => {
+  try {
+    const voucherIds = selectedVouchers.map(v => v.voucherNo);
+    if (!voucherIds.length) {
+      console.error("No vouchers available to pay!");
+      return;
     }
-  };
+
+    // const methods = formData.payments.map(p => p.paymentMethod).filter(Boolean);
+
+    // // Find duplicate indexes
+    // const duplicateIndexes = methods
+    //   .map((m, i) => (methods.indexOf(m) !== i ? i : -1))
+    //   .filter(i => i !== -1);
+
+    // if (duplicateIndexes.length) {
+    //   // Set error on each duplicate select
+    //   duplicateIndexes.forEach(index => {
+    //     setError(`payments.${index}.paymentMethod`, {
+    //       type: "manual",
+    //       message: "Duplicate payment not allowed",
+    //     });
+    //   });
+    //   return;
+    // }
+
+    // Build paymentAmountMap
+    const paymentAmountMap = {};
+    formData.payments.forEach(p => {
+      if (!p.paymentMethod || !p.amount) return;
+      paymentAmountMap[p.paymentMethod] =
+        (paymentAmountMap[p.paymentMethod] || 0) + Number(p.amount);
+    });
+
+    const totalVoucherAmount = selectedVouchers.reduce((sum, v) => sum + v.price, 0);
+    const totalPaymentAmount = Object.values(paymentAmountMap).reduce((sum, amt) => sum + amt, 0);
+
+    if (totalPaymentAmount !== totalVoucherAmount) {
+      toast.error("Payment total must equal voucher total!");
+      return;
+    }
+
+    const payload = {
+      paymentDate: new Date().toISOString().split("T")[0],
+      paymentAmountMap,
+      incomeType: formData.incomeType,
+      notes: formData.note || "",
+      reservationId: selectedVouchers[0]?.reservationId,
+      voucherIds,
+    };
+
+    await dispatch(createPayment(payload)).unwrap();
+    setSelectedIds([]);
+    reset();
+    dispatch(fetchReservationVoucherById({ id, page, size }));
+    paymentPopup.close();
+  } catch (err) {
+    toast.error(err.message);
+    console.error(err);
+  }
+};
 
   useEffect(() => {
   if (selectedVouchers.length > 0) {
@@ -206,5 +252,14 @@ export const useReservationVoucherList = () => {
     addVoucherPopup,
     handelAddVoucher,
     paymentPopup,
+    fields,
+     append,
+      remove,
+      isSubmitting, 
+      errors,
+      watch,
+      selectedMethods,
+      payments
+    
   };
 };

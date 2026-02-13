@@ -36,9 +36,9 @@ const GuestListTable = () => {
                 <th className="p-3">No.</th>
                 <th className="p-3">Name</th>
                 <th className="p-3">Phone No.</th>
-                <th className="p-3">NRC</th>
+                <th className="p-3">NRC Or Passport</th>
                 <th className="p-3">Occupation</th>
-                <th className="p-3">Passport</th>
+                {/* <th className="p-3">Passport</th> */}
                 <th className="p-3">Status</th>
                 <th className="p-3">Action</th>
               </tr>

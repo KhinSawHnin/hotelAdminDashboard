@@ -38,11 +38,16 @@ const ReservationVoucherListTable = () => {
     handelAddVoucher,
     addVoucherPopup,
     paymentPopup,
-    handleCreatePayment 
-    
+    handleCreatePayment,
+    fields,
+    append,
+    remove,
+    isSubmitting,
+    errors,
+    watch,
+    selectedMethods,
+    payments
   } = useReservationVoucherList(currentReservation);
-
-
 
   // console.log("financeData",financeData)
 
@@ -57,7 +62,6 @@ const ReservationVoucherListTable = () => {
     handleSubmit,
   } = useEditVoucher();
   //  before the return
- 
 
   // console.log("Active Status:", activeStatus);
   // console.log("financeData:", financeData);
@@ -158,7 +162,15 @@ const ReservationVoucherListTable = () => {
             selectedVouchers={selectedVouchers}
             loadingPayment={loadingPayment}
             paymentPopup={paymentPopup}
-            handleCreatePayment ={handleCreatePayment }
+            handleCreatePayment={handleCreatePayment}
+            fields={fields}
+            append={append}
+            remove={remove}
+            isSubmitting={isSubmitting}
+            errors={errors}
+            watch={watch}
+            selectedMethods={selectedMethods}
+            payments={payments}
           />
         )}
 
@@ -168,30 +180,35 @@ const ReservationVoucherListTable = () => {
               <thead>
                 <tr className="bg-regal-pink opacity-80 text-white text-left rounded-lg px-4 ">
                   <th className="px-4">
-                    {/* {activeStatus === "Unpaid" && (
-                      <input
-                        type="checkbox"
-                        className="size-3.5"
-                        checked={
-                          selectedIds.length === financeData?.length &&
-                          financeData?.length > 0
-                        }
-                        onChange={() => handleSelectAll(financeData)}
-                      />
-                    )} */}
+                   
                   </th>
-                 
-                   <th className="p-3">
+
+                  <th className="p-3">
                     {activeStatus === "Paid" ? "Payment Type" : ""}
                   </th>
-                   {/* <th className="p-3 ">Payment Method</th> */}
-                     <th className="p-3">
-                    {activeStatus === "Unpaid" ?  "Payment Type": ""}
+                  {/* <th className="p-3 ">Payment Method</th> */}
+                  <th className="p-3">
+                    {activeStatus === "Paid"
+                      ? "Date"
+                      : "Payment Type"}
                   </th>
-                  <th className="p-3 "> Date</th>
-                  <th className="p-3 ">Guest Name</th>
-                  <th className="p-3 ">Room No.</th>
-                  <th className="p-3 "> {activeStatus === "Paid" ? "Amount": ""}</th>
+                  <th className="p-3">
+                    {activeStatus === "Paid"
+                      ? "Guest Name"
+                      : "Date"}
+                  </th>
+                   <th className="p-3">
+                    {activeStatus === "Paid"
+                      ? "Room No"
+                      : "Guest Name"}
+                  </th>
+                    <th className="p-3">
+                    {activeStatus === "Paid"
+                      ? "Payment Price"
+                      : "Room No"}
+                  </th>
+                 
+                  <th className="p-3 ">Total Price</th>
                   <th className="p-3">
                     {activeStatus === "Unpaid" ? "Action" : "Payment Refund"}
                   </th>
@@ -235,7 +252,6 @@ const ReservationVoucherListTable = () => {
                   </tr>
                 )}
               </tbody>
-             
             </table>
           </div>
         </div>

@@ -1,5 +1,7 @@
 import React from "react";
 import { useReservationVoucherList } from "../hooks/useReservationVoucherList";
+import { BiX } from "react-icons/bi";
+import { IoIosAddCircleOutline } from "react-icons/io";
 
 const PaymentCreateVoucher = ({
   selectedIds,
@@ -7,9 +9,21 @@ const PaymentCreateVoucher = ({
   loadingPayment,
   handleCreatePayment,
   paymentPopup,
+  fields,
+  append,
+  remove,
+  errors,
+  watch,
+  isSubmitting,
+  payments,
+  // selectedMethods,
 }) => {
   const { register, handleSubmit } = useReservationVoucherList();
-  console.log("selectedVouchers, is", selectedVouchers);
+  const selectedMethods =
+    watch("payments")
+      ?.filter((p) => p?.paymentMethod)
+      .map((p) => p.paymentMethod) || [];
+  // console.log("selectedVouchers, is", selectedVouchers);
   return (
     <div className="fixed inset-0 lg:left-[14%] z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm ">
       <div className="bg-white rounded-lg p-2 sm:p-2 w-[95%] sm:w-[90%] md:w-[700px] max-h-[90vh] ">
@@ -56,10 +70,10 @@ const PaymentCreateVoucher = ({
                   ))}
               </tbody>
             </table>
-
             {/* Total */}
-            <div className="flex justify-end mt-3 sticky bottom-0 bg-white py-3">
-              <div className="flex items-center gap-2 px-4 py-2 border border-yellow-500 rounded-lg shadow-md text-sm sm:text-lg font-semibold">
+        
+             <div className="flex justify-end  sticky bottom-0  py-3">
+              <div className="flex items-center gap-2 px-4 py-2  rounded-lg  text-sm sm:text-lg font-semibold">
                 <span>Total:</span>
                 <span>
                   {selectedVouchers
@@ -71,66 +85,145 @@ const PaymentCreateVoucher = ({
               </div>
             </div>
           </div>
+          
         )}
 
         {/* Form */}
-        <form onSubmit={handleSubmit(handleCreatePayment)}>
-          <div className="flex flex-col sm:flex-row gap-4 mt-4">
-            <div className="flex  gap-1">
-              <label className="text-sm font-medium">Payment Method</label>
-              <select
-                {...register("paymentMethod", { required: true })}
-                className="w-full sm:w-[200px] h-11 rounded-lg p-2 border shadow-md"
-              >
-                <option value="">Select Pay Method</option>
-                <option value="CASH">Cash</option>
-                <option value="KPAY">KPay</option>
-                <option value="DEPOSIT">Deposit</option>
-                <option value="EXPEDIA">Expedia</option>
-              </select>
-            </div>
-            <div className="flex flex-col gap-1">
-              {/* <label className="text-sm font-medium">Payment  Type</label> */}
-              {/* <select
-            {...register("incomeType", { required: true })}
-            className="w-full sm:w-[200px] h-11 rounded-lg p-2 border shadow-md"
-          >
-            <option value="">Select Payment Type</option>
-            <option value="ROOM_RENT">Room Rent</option>
-            <option value="SERVICE_CHARGES">Service Charges</option>
-            <option value="FOOD_CHARGES">Food Charges</option>
-         
-          </select> */}
-              <input
-                type="hidden"
-                {...register("incomeType", { required: true })}
-              />
-            </div>
+        <form
+          onSubmit={handleSubmit(handleCreatePayment)}
+          className="flex flex-col gap-6 p-6 pt-0 px-3  max-w-3xl mx-auto"
+        >
+          {/* Dynamic Payments */}
+          <div className="flex flex-col gap-3">
+            <button
+              type="button"
+              onClick={() => append({ paymentMethod: "", amount: "" })}
+              className="justify-end flex gap-2 px-3 py-1 text-[var(--color-regal-pink)] hover:text-[#C39596] font-semibold text-sm transition mr-5"
+            >
+              <IoIosAddCircleOutline className="size-6" />
+            </button>
+            {fields.map((field, index) => {
+              return (
+                <div key={field.id} className="flex gap-5 items-center">
+                  <label className="text-gray-700 font-medium text-sm">
+                    Payment Method
+                  </label>
+                  <div>
+                    <select
+                      {...register(`payments.${index}.paymentMethod`, {
+                        required: "Payment method is required",
+                        validate: (value) => {
+                          const duplicates = payments.filter(
+                            (p, i) => p.paymentMethod === value && i !== index,
+                          );
 
-            <div className="flex  gap-1">
-              <label className="text-sm font-medium">Note</label>
+                          return (
+                            duplicates.length === 0 ||
+                            "Duplicate payment not allowed"
+                          );
+                        },
+                      })}
+                      className="w-full sm:w-[200px] h-11 rounded-lg p-2 border shadow-md"
+                    >
+                      <option value="">Select Method</option>
+                      {["CASH", "KPAY", "DEPOSIT", "EXPEDIA"].map((method) => {
+                        const isSelectedElsewhere = selectedMethods.some(
+                          (m, i) => i !== index && m === method,
+                        );
+
+                        return (
+                          <option
+                            key={method}
+                            value={method}
+                            disabled={isSelectedElsewhere}
+                          >
+                            {isSelectedElsewhere
+                              ? `${method} (Already selected)`
+                              : method}
+                          </option>
+                        );
+                      })}
+                    </select>
+
+                    {errors.payments?.[index]?.paymentMethod && (
+                      <span className="text-red-600 text-sm">
+                        {errors.payments[index].paymentMethod.message}
+                      </span>
+                    )}
+                  </div>
+
+                  <label className="text-sm text-gray-700 font-medium">
+                    Amount
+                  </label>
+                  <input
+                    type="number"
+                    {...register(`payments.${index}.amount`, {
+                      required: "Amount is required",
+                    })}
+                    placeholder="Amount"
+                    className="w-full sm:w-[200px] h-11 rounded-lg p-2 border shadow-md"
+                  />
+
+                  {errors?.payments?.[index]?.amount && (
+                    <span className="text-red-600 text-sm">
+                      {errors.payments[index].amount.message}
+                    </span>
+                  )}
+
+                  {fields.length > 1 && (
+                    <button
+                      type="button"
+                      onClick={() => remove(index)}
+                      className="text-red-500 hover:text-red-700 transition text-xl self-end"
+                    >
+                      <BiX />
+                    </button>
+                  )}
+                </div>
+              );
+            })}
+            {errors.payments?.root && (
+              <div className="ml-4 mt-2">
+                <span className="text-red-600 text-sm font-medium bg-red-50 px-3 py-1 rounded">
+                  {errors.payments.root.message}
+                </span>
+              </div>
+            )}
+          </div>
+
+          {/* Note */}
+
+          <div className="grid grid-cols-2 gap-5 ">
+            {/* Note - Full Width */}
+            <div className="col-span-2 flex gap-3">
+              <label className="w-28 text-sm text-gray-700 font-medium">
+                Note
+              </label>
               <textarea
                 {...register("note")}
-                className="w-full sm:w-[200px] min-h-[60px] p-2 rounded-lg border shadow-md"
+                placeholder="Add a note..."
+                className="w-full min-h-[80px] p-2 rounded-lg border shadow-md mx-8"
               />
             </div>
           </div>
 
           {/* Buttons */}
-          <div className="flex justify-end gap-3 mt-6">
+          <div className="flex justify-end gap-4 mt-6 mr-7">
             <button
               type="button"
               onClick={() => paymentPopup.close()}
-              className="px-4 py-2 border text-[#C39596] rounded-lg hover:bg-[#C39596] hover:text-white cursor-pointer"
+              className="w-[100px] border rounded-md px-6 py-2 text-[#C39596] cursor-pointer"
             >
               Cancel
             </button>
-
             <button
               type="submit"
-              className="px-4 py-2 text-white bg-[var(--color-regal-pink)] rounded-lg hover:bg-red-700 cursor-pointer"
+              className="w-[100px] border  inline-flex justify-center items-center text-center rounded-md px-3 py-2 text-white bg-regal-pink focus:ring-red-700 focus:border-red-500 cursor-pointer"
             >
               Confirm
+              {isSubmitting && (
+                <FaSpinner className="animate-spin ml-2  size-6" />
+              )}
             </button>
           </div>
         </form>
