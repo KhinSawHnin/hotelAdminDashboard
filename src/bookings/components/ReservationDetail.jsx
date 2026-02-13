@@ -766,7 +766,7 @@ const ReservationDetail = () => {
               <>
                 <button
                   onClick={handleCheckInPopup}
-                  className="group flex items-center gap-2 px-4 py-2 text-sm font-bold text-red-600"
+                  className="group flex items-center gap-2 px-4 py-2 text-sm font-bold text-red-600 cursor-pointer"
                 >
                   <FaCalendarCheck className="w-5 h-5" />
                   CheckIn
@@ -824,7 +824,7 @@ const ReservationDetail = () => {
               <>
                 <button
                   onClick={handleCancelPopup}
-                  className="group flex items-center gap-2 px-3 py-1.5 text-sm font-bold text-red-600"
+                  className="group flex items-center gap-2 px-3 py-1.5 text-sm font-bold text-red-600 cursor-pointer"
                 >
                   <HiOutlineXMark className="size-5" />
                   Cancel
