@@ -62,7 +62,7 @@ const PaymentRefundPopup = ({ payment, onClose ,id}) => {
                 <input
                   type="text"
                   disabled
-                  className="w-[200px] lg:w-[242px] md:w-[180px] border rounded-lg p-2 shadow-sm focus:ring-2 focus:ring-red-300"
+                  className="w-[200px] bg-gray-200 lg:w-[242px] md:w-[180px] border rounded-lg p-2 shadow-sm focus:ring-2 focus:ring-red-300"
                   defaultValue={payment? payment : 0}
                 />
                 
@@ -72,7 +72,7 @@ const PaymentRefundPopup = ({ payment, onClose ,id}) => {
                 <div className="flex flex-col">
                 <input
                   type="number"
-                  
+                  min={0}
                   placeholder="Please Enter Refund Amount"
                   className="w-[200px] lg:w-[242px] md:w-[180px] border rounded-lg p-2 shadow-sm focus:ring-2 focus:ring-red-300"
                   {...register("amount", { required: "Refund Amount is required.",
