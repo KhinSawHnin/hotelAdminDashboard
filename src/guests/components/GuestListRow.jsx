@@ -29,7 +29,7 @@ const GuestListRow = ({
       <td className="p-3 text-nowrap">{guest.nrc || "None"}</td>
       <td className="p-3 text-nowrap">{guest.occupation || "None"}</td>
 
-      <td className="p-3 text-nowrap">{guest.passport || "None"}</td>
+      {/* <td className="p-3 text-nowrap">{guest.passport || "None"}</td> */}
       <td className="p-3  text-nowrap ">
         <FaRegCircle
           className={`size-4 rounded-full text-cyan-50 ${
