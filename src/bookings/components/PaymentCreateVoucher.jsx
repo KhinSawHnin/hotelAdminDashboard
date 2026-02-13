@@ -15,9 +15,13 @@ const PaymentCreateVoucher = ({
   errors,
   watch,
   isSubmitting,
-  selectedMethods,
+  // selectedMethods,
 }) => {
   const { register, handleSubmit } = useReservationVoucherList();
+  const selectedMethods =
+    watch("payments")
+      ?.filter((p) => p?.paymentMethod)
+      .map((p) => p.paymentMethod) || [];
   // console.log("selectedVouchers, is", selectedVouchers);
   return (
     <div className="fixed inset-0 lg:left-[14%] z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm ">
@@ -89,31 +93,40 @@ const PaymentCreateVoucher = ({
                   <label className="text-gray-700 font-medium text-sm">
                     Payment Method
                   </label>
-                  <select
-                    {...register(`payments.${index}.paymentMethod`, {
-                      required: "Payment method is required",
-                    })}
-                    key={`${field.id}-select`}
-                    className="w-full sm:w-[200px] h-11 rounded-lg p-2 border shadow-md"
-                  >
-                    <option value="">Select Method</option>
-                    {["CASH", "KPAY", "DEPOSIT", "EXPEDIA"].map((method) => (
-                      <option
-                        key={method}
-                        value={method}
-                        disabled={selectedMethods.some(
+                  <div>
+                    <select
+                      {...register(`payments.${index}.paymentMethod`, {
+                        required: "Payment method is required",
+                      })}
+                      key={`${field.id}-select`}
+                      className="w-full sm:w-[200px] h-11 rounded-lg p-2 border shadow-md"
+                    >
+                      <option value="">Select Method</option>
+                      {["CASH", "KPAY", "DEPOSIT", "EXPEDIA"].map((method) => {
+                        const isSelectedElsewhere = selectedMethods.some(
                           (m, i) => i !== index && m === method,
-                        )}
-                      >
-                        {method}
-                      </option>
-                    ))}
-                  </select>
-                  {errors.payments?.[index]?.paymentMethod && (
-                    <span className="text-red-600 text-sm">
-                      {errors.payments[index].paymentMethod.message}
-                    </span>
-                  )}
+                        );
+
+                        return (
+                          <option
+                            key={method}
+                            value={method}
+                            disabled={isSelectedElsewhere}
+                          >
+                            {isSelectedElsewhere
+                              ? `${method} (Already selected)`
+                              : method}
+                          </option>
+                        );
+                      })}
+                    </select>
+
+                    {errors.payments?.[index]?.paymentMethod && (
+                      <span className="text-red-600 text-sm">
+                        {errors.payments[index].paymentMethod.message}
+                      </span>
+                    )}
+                  </div>
 
                   <label className="text-sm text-gray-700 font-medium">
                     Amount
@@ -145,6 +158,13 @@ const PaymentCreateVoucher = ({
                 </div>
               );
             })}
+            {errors.payments?.root && (
+              <div className="ml-4 mt-2">
+                <span className="text-red-600 text-sm font-medium bg-red-50 px-3 py-1 rounded">
+                  {errors.payments.root.message}
+                </span>
+              </div>
+            )}
           </div>
 
           {/* Note */}

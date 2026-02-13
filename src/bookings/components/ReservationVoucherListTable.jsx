@@ -178,17 +178,7 @@ const ReservationVoucherListTable = () => {
               <thead>
                 <tr className="bg-regal-pink opacity-80 text-white text-left rounded-lg px-4 ">
                   <th className="px-4">
-                    {/* {activeStatus === "Unpaid" && (
-                      <input
-                        type="checkbox"
-                        className="size-3.5"
-                        checked={
-                          selectedIds.length === financeData?.length &&
-                          financeData?.length > 0
-                        }
-                        onChange={() => handleSelectAll(financeData)}
-                      />
-                    )} */}
+                   
                   </th>
 
                   <th className="p-3">
@@ -197,13 +187,26 @@ const ReservationVoucherListTable = () => {
                   {/* <th className="p-3 ">Payment Method</th> */}
                   <th className="p-3">
                     {activeStatus === "Paid"
-                      ? "Payment Method"
+                      ? "Date"
                       : "Payment Type"}
                   </th>
-                  <th className="p-3 "> Date</th>
-                  <th className="p-3 ">Guest Name</th>
-                  <th className="p-3 ">Room No.</th>
-                  <th className="p-3 ">Price</th>
+                  <th className="p-3">
+                    {activeStatus === "Paid"
+                      ? "Guest Name"
+                      : "Date"}
+                  </th>
+                   <th className="p-3">
+                    {activeStatus === "Paid"
+                      ? "Room No"
+                      : "Guest Name"}
+                  </th>
+                    <th className="p-3">
+                    {activeStatus === "Paid"
+                      ? "Payment Price"
+                      : "Room No"}
+                  </th>
+                 
+                  <th className="p-3 ">Total Price</th>
                   <th className="p-3">
                     {activeStatus === "Unpaid" ? "Action" : "Payment Refund"}
                   </th>
