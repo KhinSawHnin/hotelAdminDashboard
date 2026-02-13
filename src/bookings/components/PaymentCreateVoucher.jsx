@@ -1,7 +1,7 @@
 import React from "react";
 import { useReservationVoucherList } from "../hooks/useReservationVoucherList";
 import { BiX } from "react-icons/bi";
-import { MdOutlineAddCard } from "react-icons/md";
+import { IoIosAddCircleOutline } from "react-icons/io";
 
 const PaymentCreateVoucher = ({
   selectedIds,
@@ -15,6 +15,7 @@ const PaymentCreateVoucher = ({
   errors,
   watch,
   isSubmitting,
+  payments,
   // selectedMethods,
 }) => {
   const { register, handleSubmit } = useReservationVoucherList();
@@ -69,23 +70,37 @@ const PaymentCreateVoucher = ({
                   ))}
               </tbody>
             </table>
+            {/* Total */}
+        
+             <div className="flex justify-end  sticky bottom-0  py-3">
+              <div className="flex items-center gap-2 px-4 py-2  rounded-lg  text-sm sm:text-lg font-semibold">
+                <span>Total:</span>
+                <span>
+                  {selectedVouchers
+                    .filter((v) => selectedIds.includes(v.voucherNo))
+                    .reduce((sum, v) => sum + v.price, 0)
+                    .toLocaleString()}{" "}
+                  MMK
+                </span>
+              </div>
+            </div>
           </div>
+          
         )}
 
         {/* Form */}
         <form
           onSubmit={handleSubmit(handleCreatePayment)}
-          className="flex flex-col gap-6 p-6 px-3  max-w-3xl mx-auto"
+          className="flex flex-col gap-6 p-6 pt-0 px-3  max-w-3xl mx-auto"
         >
           {/* Dynamic Payments */}
           <div className="flex flex-col gap-3">
             <button
               type="button"
               onClick={() => append({ paymentMethod: "", amount: "" })}
-              className="self-end flex gap-2 px-3 py-1 text-[var(--color-regal-pink)] hover:text-[#C39596] font-semibold text-sm transition "
+              className="justify-end flex gap-2 px-3 py-1 text-[var(--color-regal-pink)] hover:text-[#C39596] font-semibold text-sm transition mr-5"
             >
-              <MdOutlineAddCard className="size-5" />
-              Add Payment
+              <IoIosAddCircleOutline className="size-6" />
             </button>
             {fields.map((field, index) => {
               return (
@@ -97,8 +112,17 @@ const PaymentCreateVoucher = ({
                     <select
                       {...register(`payments.${index}.paymentMethod`, {
                         required: "Payment method is required",
+                        validate: (value) => {
+                          const duplicates = payments.filter(
+                            (p, i) => p.paymentMethod === value && i !== index,
+                          );
+
+                          return (
+                            duplicates.length === 0 ||
+                            "Duplicate payment not allowed"
+                          );
+                        },
                       })}
-                      key={`${field.id}-select`}
                       className="w-full sm:w-[200px] h-11 rounded-lg p-2 border shadow-md"
                     >
                       <option value="">Select Method</option>
@@ -168,31 +192,18 @@ const PaymentCreateVoucher = ({
           </div>
 
           {/* Note */}
-          <div className="flex gap-5 items-center   ">
-            <div className="flex gap-3  ">
-              <label className="w-28  text-sm text-gray-700 font-medium">
+
+          <div className="grid grid-cols-2 gap-5 ">
+            {/* Note - Full Width */}
+            <div className="col-span-2 flex gap-3">
+              <label className="w-28 text-sm text-gray-700 font-medium">
                 Note
               </label>
               <textarea
                 {...register("note")}
                 placeholder="Add a note..."
-                className="w-full sm:w-[200px] min-h-[60px] p-2 rounded-lg border shadow-md"
+                className="w-full min-h-[80px] p-2 rounded-lg border shadow-md mx-8"
               />
-            </div>
-            {/* Total */}
-
-            <div className="flex gap-3  ">
-              <label className="w-16 text-sm font-medium text-gray-700">
-                Total
-              </label>
-
-              <div className="w-full sm:w-[200px] h-11 rounded-lg p-2 border border-[var(--color-regal-pink)] shadow-md ">
-                {selectedVouchers
-                  .filter((v) => selectedIds.includes(v.voucherNo))
-                  .reduce((sum, v) => sum + v.price, 0)
-                  .toLocaleString()}{" "}
-                MMK
-              </div>
             </div>
           </div>
 
