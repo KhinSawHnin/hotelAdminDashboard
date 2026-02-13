@@ -13,17 +13,12 @@ const PaymentCreateVoucher = ({
   append,
   remove,
   errors,
-  watch,
+  // watch,
   isSubmitting,
-  payments,
-  // selectedMethods,
+
 }) => {
   const { register, handleSubmit } = useReservationVoucherList();
-  const selectedMethods =
-    watch("payments")
-      ?.filter((p) => p?.paymentMethod)
-      ?.map((p) => p.paymentMethod) || [];
-  // console.log("selectedVouchers, is", selectedVouchers);
+  
   return (
     <div className="fixed inset-0 lg:left-[14%] z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm ">
       <div className="bg-white rounded-lg p-2 sm:p-2 w-[95%] sm:w-[90%] md:w-[700px] max-h-[90vh] ">
@@ -71,8 +66,8 @@ const PaymentCreateVoucher = ({
               </tbody>
             </table>
             {/* Total */}
-        
-             <div className="flex justify-end  sticky bottom-0  py-3">
+
+            <div className="flex justify-end  sticky bottom-0  py-3">
               <div className="flex items-center gap-2 px-4 py-2  rounded-lg  text-sm sm:text-lg font-semibold">
                 <span>Total:</span>
                 <span>
@@ -85,7 +80,6 @@ const PaymentCreateVoucher = ({
               </div>
             </div>
           </div>
-          
         )}
 
         {/* Form */}
@@ -106,40 +100,19 @@ const PaymentCreateVoucher = ({
               return (
                 <div key={field.id} className="flex gap-5 items-center">
                   <label className="text-gray-700 font-medium text-sm">
-                    Payment Method
+                    Payment Method<span className="text-red-500">*</span>
                   </label>
                   <div>
                     <select
                       {...register(`payments.${index}.paymentMethod`, {
-                        required: "Payment method is required",
-                        validate: (value) => {
-                          const duplicates = payments.filter(
-                            (p, i) => p.paymentMethod === value && i !== index,
-                          );
-
-                          return (
-                            duplicates.length === 0 ||
-                            "Duplicate payment not allowed"
-                          );
-                        },
-                      })}
+                        required: "Payment method is required", })}
                       className="w-full sm:w-[200px] h-11 rounded-lg p-2 border shadow-md"
                     >
                       <option value="">Select Method</option>
                       {["CASH", "KPAY", "DEPOSIT", "EXPEDIA"].map((method) => {
-                        const isSelectedElsewhere = selectedMethods.some(
-                          (m, i) => i !== index && m === method,
-                        );
-
                         return (
-                          <option
-                            key={method}
-                            value={method}
-                            disabled={isSelectedElsewhere}
-                          >
-                            {isSelectedElsewhere
-                              ? `${method} (Already selected)`
-                              : method}
+                          <option key={method} value={method}>
+                            {method}
                           </option>
                         );
                       })}
@@ -153,14 +126,23 @@ const PaymentCreateVoucher = ({
                   </div>
 
                   <label className="text-sm text-gray-700 font-medium">
-                    Amount
+                    Amount<span className="text-red-500">*</span>
                   </label>
                   <input
                     type="number"
+                     min={0}
+                     step={1000}
                     {...register(`payments.${index}.amount`, {
                       required: "Amount is required",
+                        valueAsNumber: true,
+                      min: { value: 0 },
                     })}
                     placeholder="Amount"
+                    onKeyDown={(e) => {
+                  if (e.key === "-" || e.key === "e") {
+                    e.preventDefault();
+                  }
+                }}
                     className="w-full sm:w-[200px] h-11 rounded-lg p-2 border shadow-md"
                   />
 
