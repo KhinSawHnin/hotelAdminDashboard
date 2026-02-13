@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { useNavigate, useParams } from "react-router-dom";
+import {  useParams } from "react-router-dom";
 import {
   addVoucher,
   createPayment,
@@ -8,7 +8,7 @@ import {
   fetchReservationVoucherById,
   fetchSelectedVouchers,
 } from "../../stores/financeSlice";
-import { useFieldArray, useForm, useWatch } from "react-hook-form";
+import { useFieldArray, useForm} from "react-hook-form";
 import { usePopup } from "../../common/hooks/usePopup";
 import { useReservationDetail } from "./useReservationDetail";
 import toast from "react-hot-toast";
@@ -16,7 +16,7 @@ import toast from "react-hot-toast";
 export const useReservationVoucherList = () => {
   const { id } = useParams();
   const dispatch = useDispatch();
-  const navigate = useNavigate();
+
 
   const addVoucherPopup = usePopup();
   const paymentPopup = usePopup();
@@ -42,8 +42,7 @@ export const useReservationVoucherList = () => {
     reset,
     setValue,
     control,
-   watch,
-   setError
+  
   } =  useForm({
   defaultValues: {
     payments: [
@@ -56,9 +55,9 @@ const { fields, append, remove } = useFieldArray({
   control,
   name: "payments"
 });
-  const payments = useWatch({ control, name: "payments" });
+  // const payments = useWatch({ control, name: "payments" });
 
-const selectedMethods = payments?.filter(p => p?.paymentMethod).map(p => p.paymentMethod) || [];
+// const selectedMethods = payments?.filter(p => p?.paymentMethod).map(p => p.paymentMethod) || [];
 
   const {
     financeData,
@@ -257,9 +256,7 @@ const handleCreatePayment = async (formData) => {
       remove,
       isSubmitting, 
       errors,
-      watch,
-      selectedMethods,
-      payments
+     
     
   };
 };

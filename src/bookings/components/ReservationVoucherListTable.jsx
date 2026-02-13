@@ -44,9 +44,7 @@ const ReservationVoucherListTable = () => {
     remove,
     isSubmitting,
     errors,
-    watch,
-    selectedMethods,
-    payments
+   
   } = useReservationVoucherList(currentReservation);
 
   // console.log("financeData",financeData)
@@ -168,9 +166,7 @@ const ReservationVoucherListTable = () => {
             remove={remove}
             isSubmitting={isSubmitting}
             errors={errors}
-            watch={watch}
-            selectedMethods={selectedMethods}
-            payments={payments}
+            
           />
         )}
 
