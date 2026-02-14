@@ -87,7 +87,7 @@ const ReservationEdit = () => {
 
               {/* NRC */}
               <div className="flex flex-col sm:flex-row sm:items-center gap-4">
-                <label className="w-40 text-gray-700">NRC</label>
+                <label className="w-40 text-gray-700">NRC Or Passport</label>
                 <div className="flex flex-col">
                   <input
                     type="text"

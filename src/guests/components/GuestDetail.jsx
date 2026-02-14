@@ -86,7 +86,7 @@ const GuestDetail = () => {
                 { label: "Email", value: currentGuest?.email || "None" },
                 { label: "Phone", value: currentGuest?.phone || "None" },
                 // { label: "Passport", value: currentGuest?.passport || "None" },
-                { label: "NRC", value: currentGuest?.nrc || "None" },
+                { label: "NRC Or Passport", value: currentGuest?.nrc || "None" },
                 { label: "Status", value: currentGuest?.status || "None" },
               ].map((item, idx) => {
                 // Determine color for status dynamically

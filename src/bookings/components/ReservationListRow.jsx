@@ -79,7 +79,7 @@ const ReservationListRow = ({
           <>
             <button
               onClick={() => handleDeletePopup(reservation.id)}
-              className="hover:scale-110 transition-transform duration-150"
+              className="hover:scale-110 transition-transform duration-150 cursor-pointer"
             >
               {/* <BiTrash className="size-6 text-red-600" /> */}
               <BiTrash className="size-5 text-red-600" />
