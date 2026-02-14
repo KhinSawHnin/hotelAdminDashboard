@@ -4,11 +4,14 @@ import { FaBars } from "react-icons/fa6";
 import { IoPersonOutline, IoLogOutOutline } from "react-icons/io5";
 import { formatCreatedAt } from "../../utils/date";
 import { useLogout } from "../../auth/hooks/useLogout";
-
+import { WiDayCloudy } from "react-icons/wi";
 import { HiOutlineKey } from "react-icons/hi2";
 import ChangePasswordPopup from "../../staff/components/ChangePasswordPopup";
 import { useStaffDetail } from "../../staff/hooks/useStaffDetail";
-
+import useDashboard from "../hooks/useDashboard";
+import { IoIosPeople } from "react-icons/io";
+import { IoCloudyNightOutline } from "react-icons/io5";
+import { useLocation } from "react-router-dom";
 const Navbar = ({ onMenuClick }) => {
   const authData = JSON.parse(localStorage.getItem("authData") || "{}");
   // console.log("auth data",authData)
@@ -49,8 +52,9 @@ const Navbar = ({ onMenuClick }) => {
     document.removeEventListener("mousedown", handleClickOutside);
   };
 }, []);
-
-
+ const location = useLocation();
+ const path=location.pathname
+const {dashboardList} =useDashboard();
   return (
     <div className="bg-white  top-0 z-30 sticky p-4 border-b border-b-red-700  shadow-lg">
       <div className=" flex justify-between  items-center gap-4  md:gap-0 md:pr-3.5">
@@ -69,9 +73,29 @@ const Navbar = ({ onMenuClick }) => {
         {/* Desktop / Laptop: Date + Email + Logout */}
         <div className="lg:flex lg:flex-1 justify-between items-center px-4">
           {/* Date */}
+          <div className="flex gap-4 items-center">
           <h2 className="text-red-600 text-lg font-semibold md:hidden sm:hidden xs:hidden lg:block">
             {formatCreatedAt(Date.now())}
           </h2>
+          {path === "/dashboard" && (
+          <div className="flex text-red-600 justify-center items-center gap-10 sm:hidden xs:hidden lg:flex">
+           <h1 className="font-semibold">No. of Checkins</h1>
+            <h1 className="font-semibold text-2xl">
+              {dashboardList?.noOfCheckins}
+            </h1>
+           
+             
+              <WiDayCloudy className="size-8 font-semibold" />
+              <h3 className="">{dashboardList?.dayShiftCheckins}</h3>
+           
+             
+                <IoCloudyNightOutline className="size-6 font-semibold" />
+                 <h3 className="">{dashboardList?.nightShiftCheckins}</h3>
+             
+           
+          </div>
+)}
+          </div>
 
           {/* User info */}
           <div className="flex items-center gap-6 text-red-600 md:mr-5 lg:mr-0">
