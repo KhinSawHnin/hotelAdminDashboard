@@ -92,7 +92,7 @@ const PaymentCreateVoucher = ({
             <button
               type="button"
               onClick={() => append({ paymentMethod: "", amount: "" })}
-              className="justify-end flex gap-2 px-3 py-1 text-[var(--color-regal-pink)] hover:text-[#C39596] font-semibold text-sm transition mr-5"
+              className="justify-end flex gap-2 px-3 py-1 text-[var(--color-regal-pink)] hover:text-[#C39596] font-semibold text-sm transition mr-5 cursor-pointer"
             >
               <IoIosAddCircleOutline className="size-6" />
             </button>
@@ -156,7 +156,7 @@ const PaymentCreateVoucher = ({
                     <button
                       type="button"
                       onClick={() => remove(index)}
-                      className="text-red-500 hover:text-red-700 transition text-xl self-end"
+                      className="text-red-500 hover:text-red-700 transition text-xl self-end cursor-pointer"
                     >
                       <BiX />
                     </button>

@@ -218,7 +218,7 @@ const handleCreatePayment = async (formData) => {
       await dispatch(addVoucher(newAddVoucher)).unwrap();
 
       dispatch(fetchReservationVoucherById({ id, page, size }));
-
+      setActiveStatus("Unpaid");
       addVoucherPopup.close();
     } catch (error) {
       console.error("Registration error:", error);
