@@ -25,7 +25,7 @@ const ReservationEdit = () => {
     watch,
     activeRoomList,
     price,
-    discount,
+    // discount,
      deposit,
      extraPrice
   } = useEditReservation();
@@ -210,12 +210,12 @@ const ReservationEdit = () => {
                        dateFormat="yyyy-MM-dd hh:mm aa"
                         timeFormat="hh:mm aa"
                          minDate={new Date()}
-                        disabled={currentReservation?.status === "ACTIVE"}
+                        disabled={currentReservation?.status === "CHECK_IN"}
                         // className="w-[202px] h-11 rounded-lg p-2 shadow-md border border-gray-200
                         //                     focus:ring-2 focus:ring-red-300"
                         className={`w-[202px] h-11 rounded-lg p-2 shadow-md border 
                           ${
-                            currentReservation?.status === "active"
+                            currentReservation?.status === "check_in"
                               ? "bg-gray-100 cursor-not-allowed opacity-60"
                               : "border-gray-200 focus:ring-2 focus:ring-red-300"
                           }`}
@@ -225,7 +225,7 @@ const ReservationEdit = () => {
 
                   <FaRegCalendarAlt
                     className={`absolute right-3 top-3 
-                 ${currentReservation?.status === "active" ? "text-gray-400" : "text-gray-500"}`}
+                 ${currentReservation?.status === "check_in" ? "text-gray-400" : "text-gray-500"}`}
                   />
                 </div>
               </div>
@@ -393,7 +393,7 @@ const ReservationEdit = () => {
               </div>
 
               {/*Discount */}
-              <div className="flex flex-col sm:flex-row sm:items-center gap-4">
+              {/* <div className="flex flex-col sm:flex-row sm:items-center gap-4">
                 <label className="w-40 text-gray-700">Discount </label>
                 <input
                   type="number"
@@ -409,7 +409,7 @@ const ReservationEdit = () => {
                 }}
                   className="w-[202px] h-11   rounded-lg p-2 shadow-md border border-gray-200 focus:ring-2 focus:ring-red-300"
                 />
-              </div>
+              </div> */}
 
               {/* Price*/}
               <div className="flex flex-col sm:flex-row sm:items-center gap-4">
@@ -425,11 +425,11 @@ const ReservationEdit = () => {
                     readOnly
                     value={watch("price")}
                   />
-                  {(price || 0) > 0 && (discount || 0) > 0 && (
+                  {/* {(price || 0) > 0 && (discount || 0) > 0 && (
                     <span className="text-blue-600">
                       Total Amount: {Number(price) - discount} MMK
                     </span>
-                  )}
+                  )} */}
                 </div>
               </div>
               {/* Extra price */}

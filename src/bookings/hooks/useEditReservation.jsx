@@ -43,7 +43,7 @@ export const useEditReservation = () => {
       // roomId: 0,
       noOfGuests: "",
       stayType: "",
-      discount: "",
+      // discount: "",
       price: "",
       deposit:"",
       note: "",
@@ -63,7 +63,7 @@ export const useEditReservation = () => {
 
   const checkIn = watch("checkInDateTime");
   const checkOut = watch("checkOutDateTime");
-   const discount = watch("discount");
+  //  const discount = watch("discount");
    const deposit = watch("deposit") ;
    const  extraPrice = watch("extraPrice");
   
@@ -159,7 +159,7 @@ const roomType = selectedRoom?.roomType || selectedRoom?.type || currentReservat
         checkInDateTime: currentReservation?.checkInDateTime || null,
         checkOutDateTime: currentReservation?.checkOutDateTime || null,
         roomId: currentReservation.roomDetails?.no,
-        discount: currentReservation.discount,
+        // discount: currentReservation.discount,
         price: currentReservation.price,
         deposit: currentReservation.deposit,
         extraPrice: currentReservation.extraPrice,
@@ -190,7 +190,7 @@ const roomType = selectedRoom?.roomType || selectedRoom?.type || currentReservat
         extraPrice: parseInt(data.extraPrice),
         noOfGuests: parseInt(data.noOfGuests),
         roomId: parseInt(data.roomId),
-        discount: parseInt(data.discount),
+        // discount: parseInt(data.discount),
       };
 
       await dispatch(
@@ -224,7 +224,7 @@ const roomType = selectedRoom?.roomType || selectedRoom?.type || currentReservat
     watch,
     activeRoomList,
     price,
-    discount,
+    // discount,
     deposit,
     extraPrice,
     setValue

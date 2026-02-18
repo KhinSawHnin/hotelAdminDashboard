@@ -264,7 +264,7 @@ export const useCreateReservation = (onSuccess) => {
       noOfGuests: 1,
       depositType: null,
       price: 0,
-      discount:"",
+      // discount:"",
       deposit:"",
       contacts:[],
       checkOutDateTime: null,
@@ -288,7 +288,7 @@ export const useCreateReservation = (onSuccess) => {
   const stayType = watch("stayType");
   const roomId = watch("roomId");
   const guests = watch("noOfGuests");
-  const discount = watch("discount") || 0;
+  // const discount = watch("discount") || 0;
   const deposit = watch("deposit");
   const checkIn = watch("checkInDateTime");
   const checkOut = watch("checkOutDateTime");
@@ -456,7 +456,7 @@ export const useCreateReservation = (onSuccess) => {
         noOfGuests: parseInt(data.noOfGuests),
         price: parseInt(data.price || 0),
         deposit: parseInt(data.deposit || 0),
-        discount: parseInt(data.discount || 0),
+        // discount: parseInt(data.discount || 0),
         depositType: data.depositType || null,
         checkOutDateTime: data.checkOutDateTime || null,
         contacts: data.contacts || [],
@@ -493,7 +493,7 @@ export const useCreateReservation = (onSuccess) => {
     setValue,
     price,
     stayType,
-    discount,
+    // discount,
     deposit,
     open,
     setOpen,

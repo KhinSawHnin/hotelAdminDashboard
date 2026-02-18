@@ -55,7 +55,7 @@ const ReservationListRow = ({
       <td className="p-3  text-nowrap ">
         <FaRegCircle
           className={`size-4 rounded-full text-cyan-50 ${
-            reservation.status === "ACTIVE" ? "bg-green-500" : "bg-[#66ccff]"
+            reservation.status === "CHECK_IN" ? "bg-green-500" : "bg-[#66ccff]"
           }`}
         />
       </td>

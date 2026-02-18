@@ -16,6 +16,7 @@ const CreateAddVoucherPopup = ({
   } = useForm({
     defaultValues: {
       price: "",
+      discount:"",
     },
   });
   const price = watch("price") 
@@ -81,6 +82,28 @@ const CreateAddVoucherPopup = ({
                     {errors.price.message}
                   </span>
                 )}
+              </div>
+              </div>
+
+                 <div className="flex justify-between items-center p-5">
+                <label className="font-semibold">Discount</label>
+                 <div className="flex flex-col">
+                <input
+                  type="number"
+                   min={0}
+                   step={1000}
+                  {...register("discount", { valueAsNumber: true, 
+                    min: { value: 0 },
+                   })}
+                  className="w-[202px] h-11 rounded-lg p-2 shadow-md border border-gray-200 focus:ring-2 focus:ring-red-300"
+                    placeholder="Enter the discount"
+                   onKeyDown={(e) => {
+                  if (e.key === "-" || e.key === "e") {
+                    e.preventDefault();
+                  }
+                }}
+                />
+                 
               </div>
               </div>
 

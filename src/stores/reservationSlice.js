@@ -410,10 +410,33 @@ export const updateDeposit = createAsyncThunk(
   }
 );
 
+//fetch stay-segments
+
+export const fetchStaySegment = createAsyncThunk(
+  "reservation/fetchStaySegment",
+  async ({ id }, { rejectWithValue }) => {
+    try {
+      const response = await axios.get(
+        `${reservationUrl}/${id}/stay-segments`,
+   
+        {
+          headers: getAuthHeader(),
+        }
+      );
+
+      return response.data;
+    } catch (error) {
+      const message = error.response?.message || error.message;
+      return rejectWithValue(message);
+    }
+  }
+);
+
 const reservationSlice = createSlice({
   name: "reservation",
   initialState: {
     reservationData: [],
+     staySegments: [],
     reservationRecordData: [],
     contacts: [],
     recordTotalItems: 0,
@@ -696,6 +719,24 @@ const reservationSlice = createSlice({
       })
 
       .addCase(searchRecordReservation.rejected, (state, action) => {
+        state.loading = false;
+        state.error = action.payload;
+      })
+
+      //stay segment
+      .addCase(fetchStaySegment.pending, (state,action) => {
+        state.loading = false;
+        state.error = action.payload;
+      })
+
+     
+      .addCase(fetchStaySegment.fulfilled, (state, action) => {
+         state.loading = false;
+        state.staySegments = action.payload.response || [];
+      })
+
+     
+      .addCase(fetchStaySegment.rejected, (state, action) => {
         state.loading = false;
         state.error = action.payload;
       })

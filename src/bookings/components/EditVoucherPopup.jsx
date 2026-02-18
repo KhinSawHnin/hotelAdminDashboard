@@ -14,22 +14,22 @@ const EditVoucherPopup = ({
     reset,
     formState: { errors, isSubmitting },
   } = useForm({
-    defaultValues: { price: 0, notes: "", isPaid: false },
+    defaultValues: { leftPrice: 0,discount:0, notes: "", },
   });
 
   const VOUCHER_TYPES = ["ROOM_RENT", "SERVICE_CHARGES", "FOOD_CHARGES"];
   useEffect(() => {
     if (voucher) {
       reset({
-        price: voucher.price || 0,
+        leftPrice: voucher.leftPrice || 0,
         notes: voucher.notes || "",
-        isPaid: voucher.isPaid || false,
+        discount:voucher.discount || 0,
         type: voucher.type,
       });
     }
   }, [voucher, reset]);
 
-  //  console.log("Current Form Values:", voucher);
+  
   //   console.log("Current Form Values type:", voucher.type);
 
   return (
@@ -68,12 +68,27 @@ const EditVoucherPopup = ({
             </div>
 
             <div className="flex justify-between items-center p-5">
-              <label className="font-semibold">Price</label>
+              <label className="font-semibold">Left Price</label>
               <input
                 type="number"
                 min={0}
                 step={1000}
-                {...register("price", { valueAsNumber: true })}
+                {...register("leftPrice", { valueAsNumber: true })}
+                onKeyDown={(e) => {
+                  if (e.key === "-" || e.key === "e") {
+                    e.preventDefault();
+                  }
+                }}
+                className="w-[202px] h-11 rounded-lg p-2 shadow-md border border-gray-200 focus:ring-2 focus:ring-red-300"
+              />
+            </div>
+               <div className="flex justify-between items-center p-5">
+              <label className="font-semibold">Discount</label>
+              <input
+                type="number"
+                min={0}
+                step={1000}
+                {...register("discount", { valueAsNumber: true })}
                 onKeyDown={(e) => {
                   if (e.key === "-" || e.key === "e") {
                     e.preventDefault();

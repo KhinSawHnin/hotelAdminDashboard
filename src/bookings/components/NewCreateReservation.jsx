@@ -24,7 +24,7 @@ const NewCreateReservation = () => {
     watch,
     price,
     stayType,
-    discount,
+    // discount,
     deposit,
     handleCheckGuest,
   } = useCreateReservation();
@@ -321,7 +321,7 @@ const NewCreateReservation = () => {
             </div>
 
             {/*Discount Amount*/}
-            <div className="flex flex-col sm:flex-row sm:items-center gap-4">
+            {/* <div className="flex flex-col sm:flex-row sm:items-center gap-4">
               <label className="w-40 text-gray-700">Discount </label>
               <input
                 type="number"
@@ -340,7 +340,7 @@ const NewCreateReservation = () => {
                 }}
                 className="w-[202px] h-11   rounded-lg p-2 shadow-md border border-gray-200 focus:ring-2 focus:ring-red-300"
               />
-            </div>
+            </div> */}
 
             {/* Price*/}
             <div className="flex flex-col sm:flex-row sm:items-center gap-4">
@@ -358,11 +358,11 @@ const NewCreateReservation = () => {
                   value={watch("price")}
                 />
 
-                {(price || 0) > 0 && (discount || 0) > 0 && (
+                {/* {(price || 0) > 0 && (discount || 0) > 0 && (
                   <span className="text-blue-600">
                     Total Amount: {Number(price) - discount} MMK
                   </span>
-                )}
+                )} */}
               </div>
             </div>
 
