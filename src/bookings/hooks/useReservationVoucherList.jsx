@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import {  useParams } from "react-router-dom";
+import { useParams } from "react-router-dom";
 import {
   addVoucher,
   createPayment,
@@ -8,7 +8,7 @@ import {
   fetchReservationVoucherById,
   fetchSelectedVouchers,
 } from "../../stores/financeSlice";
-import { useFieldArray, useForm} from "react-hook-form";
+import { useFieldArray, useForm } from "react-hook-form";
 import { usePopup } from "../../common/hooks/usePopup";
 import { useReservationDetail } from "./useReservationDetail";
 import toast from "react-hot-toast";
@@ -17,7 +17,6 @@ import { fetchStaySegment } from "../../stores/reservationSlice";
 export const useReservationVoucherList = () => {
   const { id } = useParams();
   const dispatch = useDispatch();
-
 
   const addVoucherPopup = usePopup();
   const paymentPopup = usePopup();
@@ -30,7 +29,8 @@ export const useReservationVoucherList = () => {
   };
 
   const handlePaymentPopup = (voucher) => {
-    console.log("voucherNo ", voucher);
+    console.log("voucher ", voucher);
+       console.log("voucher Type ", voucher.type);
     paymentPopup.open(voucher);
   };
   const handlePaymentCancel = () => {
@@ -53,22 +53,19 @@ export const useReservationVoucherList = () => {
     reset,
     setValue,
     control,
-  
-  } =  useForm({
-  defaultValues: {
-    payments: [
-      { paymentMethod: "", amount: "" }
-    ],
-    incomeType: ""
-  }
-});
-const { fields, append, remove } = useFieldArray({
-  control,
-  name: "payments"
-});
+  } = useForm({
+    defaultValues: {
+      payments: [{ paymentMethod: "", amount: "" }],
+      incomeType: "",
+    },
+  });
+  const { fields, append, remove } = useFieldArray({
+    control,
+    name: "payments",
+  });
   // const payments = useWatch({ control, name: "payments" });
 
-// const selectedMethods = payments?.filter(p => p?.paymentMethod).map(p => p.paymentMethod) || [];
+  // const selectedMethods = payments?.filter(p => p?.paymentMethod).map(p => p.paymentMethod) || [];
 
   const {
     financeData,
@@ -79,13 +76,11 @@ const { fields, append, remove } = useFieldArray({
     totalItems,
   } = useSelector((state) => state.finance);
 
-    const {staySegments } =
-    useSelector((state) => state.reservation);
+  const { staySegments } = useSelector((state) => state.reservation);
 
-//     useEffect(() => {
-//   console.log("Mounted");
-// }, []);
-
+  //     useEffect(() => {
+  //   console.log("Mounted");
+  // }, []);
 
   const { currentReservation } = useReservationDetail();
   const [activeStatus, setActiveStatus] = useState("Stay");
@@ -94,9 +89,6 @@ const { fields, append, remove } = useFieldArray({
   const [page, setPage] = useState(0);
   const [size, setSize] = useState(10);
   const reservationId = currentReservation?.id;
-
-   
-
 
   // Handle tab click
   const handleTabChange = (status) => {
@@ -113,17 +105,17 @@ const { fields, append, remove } = useFieldArray({
     }
   };
   // Fetch voucher list based on reservationId and status
-const fetchVoucherList = () => {
-  if (!reservationId) return;
+  const fetchVoucherList = () => {
+    if (!reservationId) return;
 
-  if (activeStatus === "Stay") {
-    dispatch(fetchStaySegment({ id: reservationId }));
-  } else if (activeStatus === "Unpaid") {
-    dispatch(fetchReservationVoucherById({ id: reservationId, page, size }));
-  } else if (activeStatus === "Paid") {
-    dispatch(fetchPaymentListById({ reservationId, page, size }));
-  }
-};
+    if (activeStatus === "Stay") {
+      dispatch(fetchStaySegment({ id: reservationId }));
+    } else if (activeStatus === "Unpaid") {
+      dispatch(fetchReservationVoucherById({ id: reservationId, page, size }));
+    } else if (activeStatus === "Paid") {
+      dispatch(fetchPaymentListById({ reservationId, page, size }));
+    }
+  };
 
   useEffect(() => {
     fetchVoucherList();
@@ -159,77 +151,80 @@ const fetchVoucherList = () => {
     }
   };
 
- 
-const handleCreatePayment = async (formData) => {
-  // console.log("data",formData)
-    const voucher = paymentPopup.popupData; 
-  const voucherNo = voucher.voucherNo;
-  // console.log("voucherNo",voucherNo)
-  try {
-    // const voucherIds = selectedVouchers.map(v => v.voucherNo);
-    // if (!voucherIds.length) {
-    //   console.error("No vouchers available to pay!");
-    //   return;
-    // }
- 
+  const handleCreatePayment = async (formData) => {
+    console.log("data", formData);
+    const voucher = paymentPopup.popupData;
 
-    // Build paymentAmountMap
-    const paymentAmountMap = {};
-    formData.payments.forEach(p => {
-      if (!p.paymentMethod || !p.amount) return;
-      paymentAmountMap[p.paymentMethod] =
-        (paymentAmountMap[p.paymentMethod] || 0) + Number(p.amount);
-    });
+    const voucherNo = voucher.voucherNo;
+   
 
-    // const totalVoucherAmount = selectedVouchers.reduce((sum, v) => sum + v.price, 0);
-    // const totalPaymentAmount = Object.values(paymentAmountMap).reduce((sum, amt) => sum + amt, 0);
+    try {
+      // const voucherIds = selectedVouchers.map(v => v.voucherNo);
+      // if (!voucherIds.length) {
+      //   console.error("No vouchers available to pay!");
+      //   return;
+      // }
 
-    // if (totalPaymentAmount !== totalVoucherAmount) {
-    //   toast.error("Payment total must equal voucher total!");
-    //   return;
-    // }
+      // Build paymentAmountMap
+      const paymentAmountMap = {};
+      formData.payments.forEach((p) => {
+        if (!p.paymentMethod || !p.amount) return;
+        paymentAmountMap[p.paymentMethod] =
+          (paymentAmountMap[p.paymentMethod] || 0) + Number(p.amount);
+      });
 
-       // Calculate total payment entered
-    const totalPayment = Object.values(paymentAmountMap).reduce(
-      (sum, amt) => sum + amt,
-      0
-    );
-    // Check for overpayment
-    if (totalPayment > voucher.leftPrice) {
-      toast.error(`Payment exceeds remaining amount! Left: ${voucher.leftPrice.toLocaleString()} MMK`);
-      return; // Stop submission
+      // const totalVoucherAmount = selectedVouchers.reduce((sum, v) => sum + v.price, 0);
+      // const totalPaymentAmount = Object.values(paymentAmountMap).reduce((sum, amt) => sum + amt, 0);
+
+      // if (totalPaymentAmount !== totalVoucherAmount) {
+      //   toast.error("Payment total must equal voucher total!");
+      //   return;
+      // }
+
+      // Calculate total payment entered
+      const totalPayment = Object.values(paymentAmountMap).reduce(
+        (sum, amt) => sum + amt,
+        0,
+      );
+      // Check for overpayment
+      if (totalPayment > voucher.leftPrice) {
+        toast.error(
+          `Payment exceeds remaining amount! Left: ${voucher.leftPrice.toLocaleString()} MMK`,
+        );
+        return; // Stop submission
+      }
+
+      const payload = {
+        ...formData,
+        paymentDate: new Date().toISOString().split("T")[0],
+        paymentAmountMap,
+        // incomeType: formData.incomeType,
+        incomeType:  voucher.type,
+        notes: formData.note || "",
+        reservationId: currentReservation?.id,
+        voucherId: voucherNo,
+      };
+      // console.log("payload",payload)
+
+      await dispatch(createPayment(payload)).unwrap();
+      setSelectedIds([]);
+      reset();
+      dispatch(fetchReservationVoucherById({ id, page, size }));
+      paymentPopup.close();
+    } catch (err) {
+      toast.error(err.message);
+      console.error(err);
     }
-
-    const payload = {
-      paymentDate: new Date().toISOString().split("T")[0],
-      paymentAmountMap,
-      incomeType: formData.incomeType,
-      notes: formData.note || "",
-      reservationId: currentReservation?.id,
-      voucherId:voucherNo
-
-    };
-    // console.log("payload",payload)
-
-    await dispatch(createPayment(payload)).unwrap();
-    setSelectedIds([]);
-    reset();
-    dispatch(fetchReservationVoucherById({ id, page, size }));
-    paymentPopup.close();
-  } catch (err) {
-    toast.error(err.message);
-    console.error(err);
-  }
-};
+  };
 
   useEffect(() => {
-  if (selectedVouchers.length > 0) {
-    // if multiple vouchers, take first voucher's type
-    setValue("incomeType", selectedVouchers[0].type);
-  } else {
-    setValue("incomeType", ""); // reset if none selected
-  }
-}, [selectedVouchers, setValue]);
+    if (selectedVouchers.length > 0) {
+      // if multiple vouchers, take first voucher's type
+      setValue("incomeType", selectedVouchers[0].type);
+    } else {
+      setValue("incomeType", ""); // reset if none selected
+    }
+  }, [selectedVouchers, setValue]);
 
   const handelAddVoucher = async (data) => {
     // console.log("data",data)
@@ -238,7 +233,7 @@ const handleCreatePayment = async (formData) => {
         ...data,
         reservationId: id,
         price: parseInt(data.price || 0, 10),
-         discount: parseInt(data.discount || 0, 10),
+        discount: parseInt(data.discount || 0, 10),
       };
       await dispatch(addVoucher(newAddVoucher)).unwrap();
 
@@ -278,13 +273,11 @@ const handleCreatePayment = async (formData) => {
     handelAddVoucher,
     paymentPopup,
     fields,
-     append,
-      remove,
-      isSubmitting, 
-      errors,
-      handlePaymentPopup,
-      handlePaymentCancel
-     
-    
+    append,
+    remove,
+    isSubmitting,
+    errors,
+    handlePaymentPopup,
+    handlePaymentCancel,
   };
 };

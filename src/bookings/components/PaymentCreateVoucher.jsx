@@ -167,9 +167,10 @@ const PaymentCreateVoucher = ({
               </div>
             )}
           </div>
-
-          {/* Note */}
-
+      
+         
+       
+ {/* Note */}
           <div className="grid grid-cols-2 gap-5 ">
             {/* Note - Full Width */}
             <div className="col-span-2 flex gap-3">

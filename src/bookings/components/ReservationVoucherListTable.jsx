@@ -45,8 +45,8 @@ const ReservationVoucherListTable = () => {
   } = useReservationVoucherList(currentReservation);
 
   // console.log("financeData",financeData)
-  //   console.log("segment",staySegments)
-  //   console.log("Active:", activeStatus);
+    // console.log("segment",staySegments)
+    // console.log("Active:", activeStatus);
 
 
   const authData = JSON.parse(localStorage.getItem("authData") || "{}");
@@ -61,8 +61,8 @@ const ReservationVoucherListTable = () => {
   } = useEditVoucher();
   //  before the return
 
-  // console.log("Active Status:", activeStatus);
-  // console.log("financeData:", financeData);
+  console.log("Active Status:", activeStatus);
+  console.log("financeData:", financeData);
   // console.log("Normalized vouchers:", vouchers);
 
   return (
@@ -213,7 +213,7 @@ const ReservationVoucherListTable = () => {
        
         <th className="p-3">Paid Price</th>
          <th className="p-3">
-          Left Price
+          {activeStatus === "Unpaid" ? "Left Price" : ""}
         </th>
         <th className="p-3">
           {activeStatus === "Unpaid" ? "Action" : "Payment Refund"}
@@ -245,9 +245,9 @@ const ReservationVoucherListTable = () => {
           <td className="p-4">{segment.daysOfStay}</td>
           <td className="p-4">{segment.roomId}</td>
           <td className="p-4">{segment.noOfGuests}</td>
-          <td className="p-4">{segment.pricePerUnit}</td>
+          <td className="p-4">{segment.pricePerUnit} MMK</td>
           <td className="p-4 font-semibold">
-            {segment.totalPrice}
+            {segment.totalPrice} MMK
           </td>
         </tr>
       ))

@@ -87,12 +87,12 @@ const ReservationVoucherListRow = ({
         )) || ""}
       </td> */}
       <td className="p-4">
-        {/* {activeStatus === "Unpaid"
-          ? voucher.paidPrice
+        {activeStatus === "Unpaid"
+          ? `${voucher.paidPrice  || 0} MMK`
           : voucher.amountAndMethods?.map((amt, idx) => (
               <div key={idx}>{amt}</div>
-            )) || <span>-</span>} */}
-            {voucher.paidPrice || 0} MMK
+            )) || <span>-</span>} 
+           
       </td>
 
       <td className="p-4">
@@ -102,7 +102,8 @@ const ReservationVoucherListRow = ({
               const amount = parseFloat(entry.split(" ")[0]) || 0;
               return sum + amount;
             }, 0) ?? 0) + " MMK"} */}
-            {voucher.leftPrice || 0} MMK
+            {activeStatus === "Unpaid" ? `${voucher?.leftPrice || 0} MMK` : ""}
+            
       </td>
 
       <td className="p-4 flex gap-4">

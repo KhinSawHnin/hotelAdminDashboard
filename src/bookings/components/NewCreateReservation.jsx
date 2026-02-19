@@ -160,7 +160,7 @@ const NewCreateReservation = () => {
             {/* Check-in */}
             <div className="flex flex-col sm:flex-row sm:items-center gap-4">
               <label className="w-40 text-gray-700">
-                Check in Date<span className="text-red-500"> *</span>
+                CheckIn Date Time<span className="text-red-500"> *</span>
               </label>
               <div className="flex flex-col">
                 <div className="relative">
@@ -200,18 +200,12 @@ const NewCreateReservation = () => {
             </div>
 
             {/* Check-out Dates */}
+            {stayType != "LONG" && 
             <div className="flex flex-col sm:flex-row sm:items-center gap-4">
               <label className="w-40 text-gray-700">
-                Check Out Time
-                <span
-                  className={`text-red-500 ${
-                    stayType === "SECTION" || stayType === "NORMAL"
-                      ? "inline"
-                      : "hidden"
-                  }`}
-                >
-                  *
-                </span>
+                CheckOut Date Time
+                <span className="text-red-500"> *</span>
+                
               </label>
               <div className="flex flex-col">
                 <div className="relative">
@@ -219,17 +213,7 @@ const NewCreateReservation = () => {
                     name="checkOutDateTime"
                     control={control}
                     defaultValue={null}
-                    rules={{
-                      validate: (value) => {
-                        if (
-                          (stayType === "SECTION" || stayType === "NORMAL") &&
-                          !value
-                        ) {
-                          return "Date Time  is required";
-                        }
-                        return true;
-                      },
-                    }}
+                    rules={{ required: "Date Time  is required" }}
                     render={({ field }) => (
                       <DatePicker
                         placeholderText="Select Date & Time"
@@ -260,6 +244,7 @@ const NewCreateReservation = () => {
                 )}
               </div>
             </div>
+            }
           </div>
 
           {/* RIGHT COLUMN */}
