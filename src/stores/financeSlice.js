@@ -344,6 +344,20 @@ export const fetchRefundList = createAsyncThunk(
   },
 );
 
+export const balanceReport =createAsyncThunk(
+  "newBalanceReport/balanceReport",
+  async ({from,to},{rejectWithValue})=>{
+    try{
+      const response =await axios.get(`${balanceUrl}/balance/report`,{
+        params :{from,to},
+        headers: getAuthHeader(),
+      });
+      return response.data;
+    }catch(err){
+      return rejectWithValue(err);
+    }
+  }
+)
 const financeSlice = createSlice({
   name: "finance",
   initialState: {
@@ -359,6 +373,7 @@ const financeSlice = createSlice({
     loading: false,
     selectedVouchers: [], // for payment popup
     balanceSheet: {},
+    balanceReport:{},
     loadingPayment: false,
     paymentData: null,
     error: null,
@@ -617,7 +632,21 @@ const financeSlice = createSlice({
         state.refundList = action.payload.response.contents || [];
         state.totalItems = action.payload.response.totalItems;
         state.totalPages = action.payload.response.totalPages;
-      });
+      })
+
+      //balance report
+      .addCase(balanceReport.pending, (state)=>{
+        state.loading=true;
+        state.error=null;
+      })
+      .addCase(balanceReport.fulfilled,(state,action)=>{
+        state.loading=false;
+        state.balanceReport=action.payload.response;
+      })
+      .addCase(balanceReport.rejected,(state,action)=>{
+        state.loading=false;
+        state.error=action.payload
+      })
   },
 });
 export default financeSlice.reducer;

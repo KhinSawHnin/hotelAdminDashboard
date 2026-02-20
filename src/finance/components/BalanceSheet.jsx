@@ -117,7 +117,7 @@ useEffect(() => {
               <>
                 {currentItems?.map((daily, i) => (
                   <tr key={i} className="hover:bg-gray-100 h-[50px] text-black">
-                    <td className="p-4 ">{i + 1}</td>
+                    <td className="p-4 ">{page * size + i + 1}</td>
                     <td className="p-4 ">{daily?.date}</td>
                      <td className="p-4 ">{daily?.totalIncomes?.toLocaleString()}</td>
                     <td className="p-4 ">{daily?.totalExpenses?.toLocaleString()}</td>
