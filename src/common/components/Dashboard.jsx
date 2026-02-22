@@ -196,7 +196,7 @@ const Dashboard = () => {
              <span className="bg-[#ffb31a] size-4 rounded-full flex-shrink-0" />
                  <h2>In Service</h2>
               <h3 className="text-sm">
-                {dashboardList?.rooms?.serviceRooms}
+                {dashboardList?.rooms?.serviceRooms + dashboardList?.rooms?.stayingInServiceRooms}
               </h3>
                 </div>
                 </div>
@@ -245,7 +245,9 @@ const Dashboard = () => {
                                   : r.currentStatus === "IN_SERVICE"
                                     ? "bg-[#ffb31a]"
                                     : r.currentStatus === "BOOKING"
-                                      ? "bg-[#0600b3]"
+                                    ? "bg-[#0600b3]"
+                                      : r.currentStatus === "STAYING_IN_SERVICE"
+                                      ? "bg-[#a400b3]"
                                       : "bg-black"
                           }`}
                         >
