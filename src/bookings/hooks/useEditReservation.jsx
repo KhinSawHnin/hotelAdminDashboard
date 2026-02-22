@@ -196,9 +196,13 @@ const roomType = selectedRoom?.roomType || selectedRoom?.type || currentReservat
         ...data,
         checkInDateTime:data.checkInDateTime,
         checkOutDateTime:data.checkOutDateTime || null,
-          ...(stayType !== "SECTION" && {
-      updateDateTime: new Date().toISOString()
-    }),
+         ...(stayType !== "SECTION" && {
+        updateDateTime: new Date().toLocaleString("sv-SE", {
+          timeZone: "Asia/Yangon",
+          hour12: false,
+        }).replace(" ", "T"), // YYYY-MM-DDTHH:MM:SS format
+        
+      }),
         price: parseInt(data.price),
         deposit: parseInt(data.deposit),
         extraPrice: parseInt(data.extraPrice),
