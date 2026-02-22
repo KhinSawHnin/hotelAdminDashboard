@@ -2,6 +2,7 @@ import React, { useEffect } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import { fetchRoomById } from '../../stores/roomSlice';
 import { useParams } from 'react-router-dom';
+import { usePopup } from '../../common/hooks/usePopup';
 
 const useRoomDetailData = () => {
     const {id}=useParams();
@@ -11,14 +12,22 @@ const useRoomDetailData = () => {
     useEffect(()=>{
         dispatch(fetchRoomById({id}))
     },[dispatch,id])
-
-    
+  const changePopup = usePopup();
+  const handleRoomChangePopup = () => {
+    changePopup.open()
+  }
+  const handleStatusCancel = () => {
+     changePopup.close()
+   }
  
   return {
     roomData,
     loading,
     dispatch,
-    id
+    id,
+    changePopup,
+    handleRoomChangePopup,
+    handleStatusCancel
   }
 }
 
