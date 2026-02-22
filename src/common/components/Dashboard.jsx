@@ -33,6 +33,7 @@ const Dashboard = () => {
     dashboardList?.rooms?.normalStayRooms +
     dashboardList?.rooms?.sectionRooms +
     dashboardList?.rooms?.serviceRooms;
+  console.log("dashboard",dashboardList)
   return (
     <div className="m-5 xs:m-0 sm:m-5">
       <div
@@ -286,3 +287,7 @@ const Dashboard = () => {
 };
 
 export default Dashboard;
+
+
+
+
