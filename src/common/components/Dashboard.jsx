@@ -66,7 +66,7 @@ const Dashboard = () => {
           </div>
         </div>
         {authData?.response?.role !== "STAFF" && (
-        <div className="bg-[#b52247] opacity-85 py-2 w-1/2 md:w-full sm:w-full xs:w-full rounded-lg px-2 items-center justify-center shadow-md hover:bg-red-300 text-white flex xl:flex-row lg:flex-col md:flex-col sm:flex-row xs:flex-col gap-4 ">
+        <div className="bg-[#b52247] opacity-85 py-2 w-1/2 md:w-full sm:w-full xs:w-full rounded-lg px-2 items-center justify-center shadow-md hover:scale-105 text-white flex xl:flex-row lg:flex-col md:flex-col sm:flex-row xs:flex-col gap-4 ">
           <div className="flex flex-col items-center gap-4">
           <h2 className="font-semibold xl:text-2xl lg:text-lg md:text-lg xs:text-xl  sm:text-xl ">
             Today Income
@@ -125,7 +125,7 @@ const Dashboard = () => {
           </div>
         </div>
         )}
-        <div className="bg-[#6e0505] w-1/2 md:w-full sm:w-full xs:w-full opacity-85 py-3 rounded-lg px-2 items-center justify-center shadow-md hover:bg-red-300 text-white flex xl:flex-row lg:flex-col md:flex-col sm:flex-row xs:flex-col gap-4 ">
+        <div className="bg-[#6e0505] w-1/2 md:w-full sm:w-full xs:w-full opacity-85 py-3 rounded-lg px-2 items-center justify-center shadow-md hover:scale-105 text-white flex xl:flex-row lg:flex-col md:flex-col sm:flex-row xs:flex-col gap-4 ">
           <div className="flex flex-col items-center gap-4">
           <h2 className="font-semibold xl:text-2xl lg:text-lg md:text-lg xs:text-xl sm:text-xl ">
             Room List
