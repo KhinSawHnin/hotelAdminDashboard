@@ -7,6 +7,7 @@ import toast from "react-hot-toast";
 export const bucket = `${import.meta.env.VITE_AWS_BUCKET_NAME}`
 export const region = `${import.meta.env.VITE_AWS_REGION}`
 import api from "../services/api";
+
 export const fileUpload = createAsyncThunk(
   "fileUpload/fileUpload",
   async ({ data}, { rejectWithValue }) => {

@@ -7,16 +7,20 @@ import { MdPayments } from "react-icons/md";
 import { useCheckoutRoomChange } from "../hooks/useCheckoutRoomChange";
 import PaymentRefundPopup from "../../finance/components/PaymentRefundPopup";
 import { TbListDetails } from "react-icons/tb";
+import { HiOutlineCreditCard } from "react-icons/hi";
+import { useReservationVoucherList } from "../hooks/useReservationVoucherList";
+import PaymentCreateVoucher from "./PaymentCreateVoucher";
 const ReservationVoucherListRow = ({
   voucher,
-  selectedIds,
-  handleCheckboxChange,
   activeStatus,
   authData,
   handleUpdateVoucherPopup,
   updateVoucherPopup,
   handleUpdateVoucher,
   handleUpdateVoucherCancel,
+  currentReservation
+ 
+  
 }) => {
   const {
     paymentRefundPopup,
@@ -24,10 +28,24 @@ const ReservationVoucherListRow = ({
     handlePaymentReundCancel,
   } = useCheckoutRoomChange();
 
+    const {
+      paymentPopup,
+      handleCreatePayment,
+      fields,
+      append,
+      remove,
+      isSubmitting,
+      errors,
+      loadingPayment,
+      handlePaymentPopup,
+        handlePaymentCancel
+     
+    } = useReservationVoucherList(currentReservation);
+
   return (
     <tr className={`hover:bg-gray-100 h-[50px] text-black`}>
       {/* Checkbox column */}
-      <td className="p-4 text-start">
+      {/* <td className="p-4 text-start">
         {activeStatus === "Unpaid" && (
           <input
             type="checkbox"
@@ -35,26 +53,31 @@ const ReservationVoucherListRow = ({
             onChange={() => handleCheckboxChange(voucher.voucherNo)}
           />
         )}
+      </td> */}
+
+      <td className="p-4">
+        {activeStatus === "Unpaid" ? "" :  ""}
       </td>
 
       <td className="p-4">
-        {activeStatus === "Unpaid" ? "" : voucher.incomeType || ""}
-      </td>
-
-      <td className="p-4">
-        {activeStatus === "Unpaid" ? voucher.type || "" : voucher.paymentDate}
+        {activeStatus === "Unpaid" ? voucher.type || "" : voucher.incomeType}
         {/* //paid */}
       </td>
 
       <td className="p-4">
         {activeStatus === "Unpaid"
           ? formatCreatedAt(voucher.date)
-          : voucher.guestName || ""}
+          : voucher.paymentDate || ""}
       </td>
 
       {/* <td className="p-4 ">{ voucher.guestName}</td> */}
       <td className="p-4">
-        {activeStatus === "Unpaid" ? voucher.guestName : voucher.roomNo}
+       {voucher.guestName}
+        {/* //paid */}
+      </td>
+
+      <td className="p-4">
+        {voucher.discount || 0} MMK
         {/* //paid */}
       </td>
 
@@ -65,19 +88,22 @@ const ReservationVoucherListRow = ({
       </td> */}
       <td className="p-4">
         {activeStatus === "Unpaid"
-          ? voucher.roomNo
+          ? `${voucher.paidPrice  || 0} MMK`
           : voucher.amountAndMethods?.map((amt, idx) => (
               <div key={idx}>{amt}</div>
-            )) || <span>-</span>}
+            )) || <span>-</span>} 
+           
       </td>
 
       <td className="p-4">
-        {activeStatus === "Unpaid"
-          ? (voucher.price ?? 0)
+        {/* {activeStatus === "Unpaid"
+          ? (voucher.leftPrice ?? 0)
           : (voucher.amountAndMethods?.reduce((sum, entry) => {
               const amount = parseFloat(entry.split(" ")[0]) || 0;
               return sum + amount;
-            }, 0) ?? 0) + " MMK"}
+            }, 0) ?? 0) + " MMK"} */}
+            {activeStatus === "Unpaid" ? `${voucher?.leftPrice || 0} MMK` : ""}
+            
       </td>
 
       <td className="p-4 flex gap-4">
@@ -85,7 +111,7 @@ const ReservationVoucherListRow = ({
           <>
             <BiEdit
               onClick={() => handleUpdateVoucherPopup(voucher)}
-              className="size-5 text-blue-600"
+              className="size-5 text-blue-600 hover:scale-110 transition-transform duration-150 cursor-pointer"
             />
             {updateVoucherPopup.isOpen && (
               <EditVoucherPopup
@@ -94,6 +120,28 @@ const ReservationVoucherListRow = ({
                 voucher={updateVoucherPopup.popupData}
               />
             )}
+             <HiOutlineCreditCard
+              onClick={() => handlePaymentPopup(voucher)}
+              className="size-5 text-red-600 hover:scale-110 transition-transform duration-150 cursor-pointer"
+            />
+            
+               {paymentPopup.isOpen && (
+          <PaymentCreateVoucher
+            // selectedIds={selectedIds}
+            // selectedVouchers={selectedVouchers}
+            loadingPayment={loadingPayment}
+            paymentPopup={paymentPopup}
+            handleCreatePayment={handleCreatePayment}
+            fields={fields}
+            append={append}
+            remove={remove}
+            isSubmitting={isSubmitting}
+            errors={errors}
+            handlePaymentCancel={handlePaymentCancel}
+            voucher={paymentPopup.popupData}
+            
+          />
+        )}
           </>
         )}
 
@@ -109,10 +157,12 @@ const ReservationVoucherListRow = ({
             {paymentRefundPopup.isOpen && (
               <PaymentRefundPopup
                 id={voucher?.id}
-                payment={voucher.amountAndMethods?.reduce((sum, entry) => {
-              const amount = parseFloat(entry.split(" ")[0]) || 0;
-              return sum + amount;
-            }, 0) ?? 0}
+                payment={
+                  voucher.amountAndMethods?.reduce((sum, entry) => {
+                    const amount = parseFloat(entry.split(" ")[0]) || 0;
+                    return sum + amount;
+                  }, 0) ?? 0
+                }
                 onClose={handlePaymentReundCancel}
               />
             )}

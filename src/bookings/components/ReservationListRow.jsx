@@ -55,7 +55,7 @@ const ReservationListRow = ({
       <td className="p-3  text-nowrap ">
         <FaRegCircle
           className={`size-4 rounded-full text-cyan-50 ${
-            reservation.status === "ACTIVE" ? "bg-green-500" : "bg-[#66ccff]"
+            reservation.status === "CHECK_IN" ? "bg-green-500" : "bg-[#66ccff]"
           }`}
         />
       </td>
@@ -79,7 +79,7 @@ const ReservationListRow = ({
           <>
             <button
               onClick={() => handleDeletePopup(reservation.id)}
-              className="hover:scale-110 transition-transform duration-150"
+              className="hover:scale-110 transition-transform duration-150 cursor-pointer"
             >
               {/* <BiTrash className="size-6 text-red-600" /> */}
               <BiTrash className="size-5 text-red-600" />

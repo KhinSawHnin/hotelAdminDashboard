@@ -7,8 +7,8 @@ import { formatMyanmarDateTime } from "../../utils/date";
 const ReservationRecordRow = ({ reservationRecord, no }) => {
   const statusColor = {
     BOOKING: "bg-blue-600",
-    ACTIVE: "bg-green-600",
-    FINISHED: "bg-gray-500",
+    CHECK_IN: "bg-green-600",
+    CHECK_OUT: "bg-gray-500",
     CANCELED: "bg-red-600",
   };
 

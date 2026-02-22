@@ -732,8 +732,8 @@ const ReservationDetail = () => {
 
   const canCheckIn = status === "BOOKING";
   const canCancel = status === "BOOKING";
-  const canEdit = status === "BOOKING" || status === "ACTIVE";
-  const canCheckout = status === "ACTIVE";
+  const canEdit = status === "BOOKING" || status === "CHECK_IN";
+  const canCheckout = status === "CHECK_IN";
   const hideAllActions = status === "CHECKED_OUT";
   // console.log("currentReservation", currentReservation);
 
@@ -766,7 +766,7 @@ const ReservationDetail = () => {
               <>
                 <button
                   onClick={handleCheckInPopup}
-                  className="group flex items-center gap-2 px-4 py-2 text-sm font-bold text-red-600"
+                  className="group flex items-center gap-2 px-4 py-2 text-sm font-bold text-red-600 cursor-pointer"
                 >
                   <FaCalendarCheck className="w-5 h-5" />
                   CheckIn
@@ -791,7 +791,7 @@ const ReservationDetail = () => {
               <>
                 <button
                   onClick={handleCheckoutPopup}
-                  className="group flex items-center gap-2 px-4 py-2 text-sm font-bold text-red-600"
+                  className="group flex items-center gap-2 px-4 py-2 text-sm font-bold text-red-600 cursor-pointer"
                 >
                   <FaCalendarTimes className="w-5 h-5" />
                   Checkout
@@ -824,7 +824,7 @@ const ReservationDetail = () => {
               <>
                 <button
                   onClick={handleCancelPopup}
-                  className="group flex items-center gap-2 px-3 py-1.5 text-sm font-bold text-red-600"
+                  className="group flex items-center gap-2 px-3 py-1.5 text-sm font-bold text-red-600 cursor-pointer"
                 >
                   <HiOutlineXMark className="size-5" />
                   Cancel

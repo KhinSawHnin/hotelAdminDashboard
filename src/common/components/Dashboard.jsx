@@ -33,15 +33,16 @@ const Dashboard = () => {
     dashboardList?.rooms?.normalStayRooms +
     dashboardList?.rooms?.sectionRooms +
     dashboardList?.rooms?.serviceRooms;
+  console.log("dashboard",dashboardList)
   return (
     <div className="m-5 xs:m-0 sm:m-5">
       <div
   className="flex sm:flex-col xs:flex-col xs:gap-6 sm:gap-10 xl:gap-4 lg:gap-4 md:flex-row 
-  lg:flex-row  items-center my-5 px-5 mt-10"
+  lg:flex-row  items-center my-5 xs:px-5 sm:px-0 mt-10"
  
 >
 
-        <div className="bg-red-700 py-2 rounded-lg items-center justify-center shadow-md hover:bg-red-400 text-white flex flex-col gap-4 lg:w-1/3 md:w-1/3  xl:w-1/4  sm:w-1/2 xs:w-full">
+        <div className="bg-red-700 py-2 md:flex lg:hidden xl:hidden sm:flex xs:flex rounded-lg items-center justify-center shadow-md hover:bg-red-400 text-white flex flex-col gap-4 lg:w-1/3 md:w-1/3  xl:w-1/4  sm:w-1/2 xs:w-full">
           <h2 className="font-semibold xl:text-2xl lg:text-lg md:text-lg xs:text-xl  sm:text-xl ">
             No. of Check-ins
           </h2>
@@ -66,38 +67,66 @@ const Dashboard = () => {
           </div>
         </div>
         {authData?.response?.role !== "STAFF" && (
-        <div className="bg-[#b52247] opacity-85 py-2 rounded-lg items-center justify-center
-         shadow-md hover:bg-pink-300 text-white flex flex-col gap-4 xl:w-1/4 lg:w-1/3 md:w-1/3 sm:w-1/2 xs:w-full">
+        <div className="bg-[#b52247] opacity-85 py-2 w-1/2 md:w-full sm:w-full xs:w-full rounded-lg px-2 items-center justify-center shadow-md hover:scale-105 text-white flex xl:flex-row lg:flex-col md:flex-col sm:flex-row xs:flex-col gap-4 ">
+          <div className="flex flex-col items-center gap-4">
           <h2 className="font-semibold xl:text-2xl lg:text-lg md:text-lg xs:text-xl  sm:text-xl ">
             Today Income
           </h2>
           <div className="flex justify-center items-center gap-8">
             <TbReportMoney className="size-12 md:size-9 sm:size-10" />
             <h1 className="font-semibold text-2xl">
-              {dashboardList?.dailyIncome?.toLocaleString()}{" "}
+              {dashboardList?.dashboardIncomeDto?.dailyIncome?.toLocaleString()}{" "}
               <span className=" xl:text-2xl sm:text-xl">MMK</span>
             </h1>
           </div>
-          <div className="flex gap-3 px-0 xs:px-2 items-center  lg:px-2 md:px-2">
-            <div className="flex gap-2 items-center font-semibold ">
-              <img src={kpay} className="size-8 font-semibold rounded-2xl" />
-              <h2 className="">Kpay </h2>
-              <h3 className="text-sm pr-3">
-                {dashboardList?.kpayIncome?.toLocaleString()}
-              </h3>
+          <div className="xl:flex gap-3 px-0 xs:px-2 items-center  lg:px-2 md:px-2 xs:hidden lg:hidden md:hidden">
+             <div className="flex gap-2 items-center text-sm font-semibold ">
+              <WiDayCloudy className="size-8 font-semibold" />
+              <h2 className="">DayIncome </h2>
+              <h3 className="">{dashboardList?.dashboardIncomeDto?.dayShiftIncome}</h3>
             </div>
-            <hr className="text-white size-4 rotate-90"/>
+             <hr className="text-white size-4 rotate-90"/>
             <div className="flex gap-2 items-center font-semibold">
-              <BsCash className="size-6 font-semibold" />
-              <h2 className="">Cash</h2>
-              <h3 className="text-sm">
-                {dashboardList?.cashIncome?.toLocaleString()}
-              </h3>
+              <IoCloudyNightOutline className="size-6 font-semibold" />
+              <h2 className="">NightIncome </h2>
+              <h3 className="">{dashboardList?.dashboardIncomeDto?.nightShiftIncome}</h3>
             </div>
           </div>
         </div>
+        <div className="flex gap-4 px-1">
+        <div className="flex flex-col gap-3">
+           <div className="flex gap-4 px-1">
+            <img src={kpay} alt="" className="rounded-full size-6"/>
+            <span className="">{dashboardList?.dashboardIncomeDto?.dayShiftKpay+dashboardList?.dashboardIncomeDto?.nightShiftKpay}</span>
+            </div>
+        <div className="flex gap-4 px-1">
+          <span className="text-sm">DayShift Kpay</span>
+          <span className="">{dashboardList?.dashboardIncomeDto?.dayShiftKpay}</span>
+          </div>
+           <div className="flex gap-4 px-1">
+          <span className="text-sm">NightShift Kpay</span>
+          <span className="">{dashboardList?.dashboardIncomeDto?.nightShiftKpay}</span>
+          </div>
+          </div>
+           
+           <div className="flex flex-col gap-3">
+            <div className="flex gap-4 px-1">
+            <BsCash className="rounded-full size-6"/>
+            <span className="">{dashboardList?.dashboardIncomeDto?.dayShiftCash+dashboardList?.dashboardIncomeDto?.nightShiftCash}</span>
+            </div>
+          <div className="flex gap-4 px-1">
+          <span className="text-sm">DayShift Cash</span>
+          <span className="">{dashboardList?.dashboardIncomeDto?.dayShiftCash}</span>
+          </div>
+          <div className="flex gap-4 px-1">
+          <span className="text-sm">NightShift Cash</span>
+          <span className="">{dashboardList?.dashboardIncomeDto?.nightShiftCash}</span>
+          </div>
+          </div>
+          </div>
+        </div>
         )}
-        <div className="bg-[#6e0505] opacity-85 py-3 rounded-lg px-2 items-center justify-center shadow-md hover:bg-red-300 text-white flex xl:flex-row lg:flex-col md:flex-col sm:flex-row xs:flex-col gap-4 xl:w-1/2 lg:w-1/3 md:w-1/3 sm:w-full xs:w-full">
+        <div className="bg-[#6e0505] w-1/2 md:w-full sm:w-full xs:w-full opacity-85 py-3 rounded-lg px-2 items-center justify-center shadow-md hover:scale-105 text-white flex xl:flex-row lg:flex-col md:flex-col sm:flex-row xs:flex-col gap-4 ">
           <div className="flex flex-col items-center gap-4">
           <h2 className="font-semibold xl:text-2xl lg:text-lg md:text-lg xs:text-xl sm:text-xl ">
             Room List
@@ -150,7 +179,7 @@ const Dashboard = () => {
               </div>
                <div className="flex flex-col gap-3">
             <div className="flex gap-2 items-center">
-             <span className="bg-[#ad35ea] size-4 rounded-full flex-shrink-0" />
+             <span className="bg-[#9A835F] size-4 rounded-full flex-shrink-0" />
                  <h2>Normal Stay</h2>
               <h3 className="text-sm">
                 {dashboardList?.rooms?.normalStayRooms}
@@ -210,7 +239,7 @@ const Dashboard = () => {
                             r.currentStatus === "AVAILABLE"
                               ? "bg-[#00b300]"
                               : r.currentStatus === "NORMAL_STAY"
-                                ? "bg-[#ad35ea]"
+                                ? "bg-[#9A835F]"
                                 : r.currentStatus === "LONG_STAY"
                                   ? "bg-red-600"
                                   : r.currentStatus === "IN_SERVICE"
@@ -258,3 +287,7 @@ const Dashboard = () => {
 };
 
 export default Dashboard;
+
+
+
+

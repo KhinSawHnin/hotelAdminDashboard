@@ -19,7 +19,7 @@ const CheckInPopup = ({ handleCheckIn, isSending, handleCheckInCancel }) => {
           </h2>
           <button
             onClick={handleCheckInCancel}
-            className="p-1 rounded-full hover:bg-gray-100 transition-colors"
+            className="p-1 rounded-full hover:bg-gray-100 transition-colors cursor-pointer"
           >
             <RxCross2 size={24} className="text-gray-600 hover:text-red-500" />
           </button>
@@ -42,7 +42,7 @@ const CheckInPopup = ({ handleCheckIn, isSending, handleCheckInCancel }) => {
           <button
             type="button"
             onClick={handleCheckIn}
-            className="px-4 py-2 inline-flex items-center border text-white bg-[var(--color-regal-pink)] focus:ring-red-700 focus:border-red-500 rounded-lg hover:bg-red-700"
+            className="px-4 py-2 inline-flex items-center border text-white bg-[var(--color-regal-pink)] focus:ring-red-700 focus:border-red-500 rounded-lg hover:bg-red-700 cursor-pointer"
           >
             CheckIn
            {isSending && <FaSpinner className="animate-spin ml-2"/>}

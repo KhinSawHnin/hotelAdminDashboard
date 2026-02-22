@@ -43,7 +43,7 @@ export const useEditReservation = () => {
       // roomId: 0,
       noOfGuests: "",
       stayType: "",
-      discount: "",
+      // discount: "",
       price: "",
       deposit:"",
       note: "",
@@ -63,7 +63,7 @@ export const useEditReservation = () => {
 
   const checkIn = watch("checkInDateTime");
   const checkOut = watch("checkOutDateTime");
-   const discount = watch("discount");
+  //  const discount = watch("discount");
    const deposit = watch("deposit") ;
    const  extraPrice = watch("extraPrice");
   
@@ -116,25 +116,25 @@ const roomType = selectedRoom?.roomType || selectedRoom?.type || currentReservat
     if (!roomId || !stayType || !roomType) return;
 
     // SECTION = Hours only (guest=null/ignored)
-    if (stayType === "SECTION") {
-      const hours = getHours(checkIn, checkOut);
-      console.log("Hour", hours);
-      if (!hours) {
-        console.log("SECTION: Need checkIn/checkOut dates");
-        return;
-      }
+    // if (stayType === "SECTION") {
+    //   const hours = getHours(checkIn, checkOut);
+    //   console.log("Hour", hours);
+    //   if (!hours) {
+    //     console.log("SECTION: Need checkIn/checkOut dates");
+    //     return;
+    //   }
 
-      dispatch(
-        fetchPricingAmount({
-          roomType,
-          stayType,
-          noOfGuests: Number(guests),
-          hours: Number(hours),
-        }),
-      );
-    }
+    //   dispatch(
+    //     fetchPricingAmount({
+    //       roomType,
+    //       stayType,
+    //       noOfGuests: Number(guests),
+    //       hours: Number(hours),
+    //     }),
+    //   );
+    // }
     //  NORMAL/LONG = Hours null OK, guests required
-    else if (stayType === "NORMAL" || stayType === "LONG") {
+    if (stayType === "NORMAL" || stayType === "LONG") {
       dispatch(
         fetchPricingAmount({
           roomType,
@@ -145,6 +145,16 @@ const roomType = selectedRoom?.roomType || selectedRoom?.type || currentReservat
       );
     }
   }, [roomId, stayType, guests, roomType, checkIn, checkOut, dispatch]);
+
+  useEffect(()=>{
+
+ if(stayType === "SECTION"){
+
+  setValue("updateDateTime",null)
+
+ }
+
+},[stayType])
 
   useEffect(() => {
     if (currentReservation) {
@@ -159,12 +169,13 @@ const roomType = selectedRoom?.roomType || selectedRoom?.type || currentReservat
         checkInDateTime: currentReservation?.checkInDateTime || null,
         checkOutDateTime: currentReservation?.checkOutDateTime || null,
         roomId: currentReservation.roomDetails?.no,
-        discount: currentReservation.discount,
+        // discount: currentReservation.discount,
         price: currentReservation.price,
         deposit: currentReservation.deposit,
         extraPrice: currentReservation.extraPrice,
         note: currentReservation.guestDetails?.notes,
         contacts: currentReservation.contacts || [],
+        
       });
     }
   }, [currentReservation, reset]);
@@ -178,20 +189,24 @@ const roomType = selectedRoom?.roomType || selectedRoom?.type || currentReservat
 
   const handleUpdateReservation = async (data) => {
     // console.log("reservation update data",getDateTime(data.checkInTime))
-    // console.log("data is for edit",data)
+    console.log("data is for edit",data)
     try {
       setIsSending(true);
       const reservationPayload = {
         ...data,
         checkInDateTime:data.checkInDateTime,
         checkOutDateTime:data.checkOutDateTime || null,
+          ...(stayType !== "SECTION" && {
+      updateDateTime: new Date().toISOString()
+    }),
         price: parseInt(data.price),
         deposit: parseInt(data.deposit),
         extraPrice: parseInt(data.extraPrice),
         noOfGuests: parseInt(data.noOfGuests),
         roomId: parseInt(data.roomId),
-        discount: parseInt(data.discount),
+        // discount: parseInt(data.discount),
       };
+      console.log("reservationPayload",reservationPayload)
 
       await dispatch(
         updateReservation({ id, reservationData: reservationPayload }),
@@ -224,7 +239,7 @@ const roomType = selectedRoom?.roomType || selectedRoom?.type || currentReservat
     watch,
     activeRoomList,
     price,
-    discount,
+    // discount,
     deposit,
     extraPrice,
     setValue
