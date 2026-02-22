@@ -8,11 +8,15 @@ import PaymentDetailPage from "../finance/pages/PaymentDetailPage";
 import PricingPage from "../finance/pages/PricingPage";
 import PricingEditPage from "../finance/pages/PricingEditPage";
 
-
+import NewBalanceSheetPage from "../finance/pages/NewBalanceSheetPage";
 const financeRoute=[
     {
         path:"balance_sheet",
         element:<BalanceSheetPage/>
+    },
+       {
+        path:"new_balance_sheet",
+        element:<NewBalanceSheetPage/>
     },
      {
         path:"balance_expenses",

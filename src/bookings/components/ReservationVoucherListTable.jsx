@@ -5,18 +5,19 @@ import { ImSpinner3 } from "react-icons/im";
 import NotFoundData from "../../common/components/NotFoundData";
 import PaymentCreateVoucher from "./PaymentCreateVoucher";
 import Pagination from "../../common/components/Pagination";
-import {
-  HiOutlineCheckCircle,
-  HiOutlineCreditCard,
-  HiOutlineXCircle,
-} from "react-icons/hi2";
+import { HiOutlineCreditCard } from "react-icons/hi2";
+import { LiaListAlt } from "react-icons/lia";
+
 import { HiOutlineTicket } from "react-icons/hi";
 import { useReservationDetail } from "../hooks/useReservationDetail";
 import CreateAddVoucherPopup from "./CreateAddVoucherPopup";
 import { useEditVoucher } from "../hooks/useEditVoucher";
+import { IoIosListBox } from "react-icons/io";
+import { formatMyanmarDateTime } from "../../utils/date";
 const ReservationVoucherListTable = () => {
   const { currentReservation, hideActionButtons } = useReservationDetail();
   const {
+    staySegments,
     financeData,
     loading,
     selectedIds,
@@ -25,8 +26,6 @@ const ReservationVoucherListTable = () => {
     activeStatus,
     setActiveStatus,
     handlePaymentClick,
-    selectedVouchers,
-    loadingPayment,
     setPage,
     size,
     setSize,
@@ -37,17 +36,11 @@ const ReservationVoucherListTable = () => {
     handleAddVoucherCancel,
     handelAddVoucher,
     addVoucherPopup,
-    paymentPopup,
-    handleCreatePayment,
-    fields,
-    append,
-    remove,
-    isSubmitting,
-    errors,
-   
   } = useReservationVoucherList(currentReservation);
 
   // console.log("financeData",financeData)
+  // console.log("segment",staySegments)
+  // console.log("Active:", activeStatus);
 
   const authData = JSON.parse(localStorage.getItem("authData") || "{}");
 
@@ -61,19 +54,39 @@ const ReservationVoucherListTable = () => {
   } = useEditVoucher();
   //  before the return
 
-  // console.log("Active Status:", activeStatus);
-  // console.log("financeData:", financeData);
+  console.log("Active Status:", activeStatus);
+  console.log("financeData:", financeData);
   // console.log("Normalized vouchers:", vouchers);
 
   return (
     <>
       {/* Payment method */}
       <div className="p-6 w-full">
-        <h2 className="text-2xl font-medium  py-6">Voucher List</h2>
+        {/* <h2 className="text-2xl font-medium  py-6">Voucher List</h2> */}
 
         <div className="flex justify-between items-start  w-full">
           {/* Tabs */}
           <div className="flex items-center gap-4">
+            {/* stay */}
+            <button
+              onClick={() => setActiveStatus("Stay")}
+              //               onClick={() => {
+              //   console.log("Click Unpaid Tab");
+              //   handleTabChange("Unpaid");
+              //   console.log("activeStatus after click:", "Unpaid");
+              // }}
+              className={` group flex items-center gap-1.5 cursor-pointer px-3 py-1.5 text-sm font-bold
+                  rounded-lg transition-all duration-200
+
+              ${
+                activeStatus === "Stay"
+                  ? "text-[#0e11d4] underline underline-offset-4"
+                  : "text-gray-500 hover:text-[#C39596]"
+              } `}
+            >
+              <LiaListAlt className="w-5 h-5" />
+              Stay Segment List
+            </button>
             {/* Unpaid */}
             <button
               onClick={() => setActiveStatus("Unpaid")}
@@ -91,8 +104,8 @@ const ReservationVoucherListTable = () => {
                   : "text-gray-500 hover:text-[#C39596]"
               } `}
             >
-              <HiOutlineXCircle className="w-5 h-5" />
-              Unpaid
+              <IoIosListBox className="w-5 h-5" />
+              Voucher List
             </button>
 
             {/* Paid */}
@@ -107,8 +120,8 @@ const ReservationVoucherListTable = () => {
                     : "text-gray-500 hover:text-emerald-600"
                 } `}
             >
-              <HiOutlineCheckCircle className="w-5 h-5" />
-              Paid
+              <HiOutlineCreditCard className="w-5 h-5" />
+              Payment List
             </button>
 
             {authData?.response?.role !== "STAFF" && !hideActionButtons && (
@@ -136,7 +149,7 @@ const ReservationVoucherListTable = () => {
             )}
           </div>
 
-          {activeStatus === "Unpaid" && (
+          {/* {activeStatus === "Unpaid" && (
             <div>
               {authData?.response?.role !== "STAFF" && (
                 <button
@@ -150,76 +163,108 @@ const ReservationVoucherListTable = () => {
                 </button>
               )}
             </div>
-          )}
+          )} */}
         </div>
 
         {/* voucher popup */}
-        {paymentPopup.isOpen && (
-          <PaymentCreateVoucher
-            selectedIds={selectedIds}
-            selectedVouchers={selectedVouchers}
-            loadingPayment={loadingPayment}
-            paymentPopup={paymentPopup}
-            handleCreatePayment={handleCreatePayment}
-            fields={fields}
-            append={append}
-            remove={remove}
-            isSubmitting={isSubmitting}
-            errors={errors}
-            
-          />
-        )}
 
         <div className=" w-full  py-6">
           <div className="overflow-x-auto shadow-md rounded  bg-white">
             <table className="w-full text-sm table-auto border-collapse  rounded-lg ">
               <thead>
-                <tr className="bg-regal-pink opacity-80 text-white text-left rounded-lg px-4 ">
-                  <th className="px-4">
-                   
-                  </th>
+                <tr className="bg-regal-pink opacity-80 text-white text-left">
+                  {activeStatus === "Stay" ? (
+                    <>
+                      {/* <th className="p-3">No</th> */}
+                      <th className="p-3">From Date Time</th>
+                      <th className="p-3">To Date Time</th>
+                      {/* <th className="p-3">Days</th> */}
+                      <th className="p-3">
+                        {currentReservation.stayType === "SECTION"
+                          ? "Hours of Stay"
+                          : currentReservation.stayType === "NORMAL" ||
+                              currentReservation.stayType === "LONG"
+                            ? "Days"
+                            : "Price"}
+                      </th>
+                      <th className="p-3">Room</th>
+                      <th className="p-3">Guests</th>
+                      <th className="p-3">
+                        {currentReservation.stayType === "SECTION"
+                          ? "Price Per Section"
+                          : currentReservation.stayType === "NORMAL" ||
+                              currentReservation.stayType === "LONG"
+                            ? "Price Per Night"
+                            : "Price"}
+                      </th>
+                      <th className="p-3">Total Price</th>
+                    </>
+                  ) : (
+                    <>
+                      <th className="px-4"></th>
+                      <th className="p-3">Payment Type</th>
+                      <th className="p-3">Date</th>
+                      <th className="p-3">Guest Name</th>
+                      <th className="p-3">Discount</th>
 
-                  <th className="p-3">
-                    {activeStatus === "Paid" ? "Payment Type" : ""}
-                  </th>
-                  {/* <th className="p-3 ">Payment Method</th> */}
-                  <th className="p-3">
-                    {activeStatus === "Paid"
-                      ? "Date"
-                      : "Payment Type"}
-                  </th>
-                  <th className="p-3">
-                    {activeStatus === "Paid"
-                      ? "Guest Name"
-                      : "Date"}
-                  </th>
-                   <th className="p-3">
-                    {activeStatus === "Paid"
-                      ? "Room No"
-                      : "Guest Name"}
-                  </th>
-                    <th className="p-3">
-                    {activeStatus === "Paid"
-                      ? "Payment Price"
-                      : "Room No"}
-                  </th>
-                 
-                  <th className="p-3 ">Total Price</th>
-                  <th className="p-3">
-                    {activeStatus === "Unpaid" ? "Action" : "Payment Refund"}
-                  </th>
-                  {activeStatus === "Paid" && <th className="p-3"> Action</th>}
+                      <th className="p-3">Paid Price</th>
+                      <th className="p-3">
+                        {activeStatus === "Unpaid" ? "Left Price" : ""}
+                      </th>
+                      <th className="p-3">
+                        {activeStatus === "Unpaid"
+                          ? "Action"
+                          : "Payment Refund"}
+                      </th>
+                      {activeStatus === "Paid" && (
+                        <th className="p-3">Action</th>
+                      )}
+                    </>
+                  )}
                 </tr>
               </thead>
               <tbody>
                 {loading ? (
                   <tr>
-                    <td colSpan="11" className="py-10 text-center">
+                    <td colSpan="8" className="py-10 text-center">
                       <ImSpinner3 className="size-12 animate-spin mx-auto text-[#C51114BD]" />
                     </td>
                   </tr>
+                ) : activeStatus === "Stay" ? (
+                  staySegments?.length > 0 ? (
+                    staySegments.map((segment) => (
+                      <tr
+                        key={segment.id}
+                        className="hover:bg-gray-100 h-[50px] text-black"
+                      >
+                        {/* <td className="p-3">{idx + 1}</td> */}
+                        <td className="p-4">
+                          {formatMyanmarDateTime(segment.fromDateTime)}
+                        </td>
+                        <td className="p-4">
+                          {formatMyanmarDateTime(segment.toDateTime)}
+                        </td>
+                        <td className="p-4">
+                          {currentReservation.stayType === "SECTION"
+                            ? segment.hoursOfStay
+                            : segment.daysOfStay}
+                        </td>
+                        <td className="p-4">{segment.roomId}</td>
+                        <td className="p-4">{segment.noOfGuests}</td>
+                        <td className="p-4">{segment.pricePerUnit} MMK</td>
+                        <td className="p-4 font-semibold">
+                          {segment.totalPrice} MMK
+                        </td>
+                      </tr>
+                    ))
+                  ) : (
+                    <tr>
+                      <td colSpan="8" className="py-5 text-center">
+                        <NotFoundData />
+                      </td>
+                    </tr>
+                  )
                 ) : financeData?.length > 0 ? (
-                  Array.isArray(financeData) &&
                   financeData.map((voucher, idx) => (
                     <ReservationVoucherListRow
                       voucher={voucher}
@@ -235,14 +280,12 @@ const ReservationVoucherListTable = () => {
                       updateVoucherPopup={updateVoucherPopup}
                       handleUpdateVoucher={handleUpdateVoucher}
                       handleUpdateVoucherCancel={handleUpdateVoucherCancel}
+                      handlePaymentClick={handlePaymentClick}
                     />
                   ))
                 ) : (
                   <tr>
-                    <td
-                      colSpan="11"
-                      className="py-5 text-center text-[#C51114BD]"
-                    >
+                    <td colSpan="11" className="py-5 text-center">
                       <NotFoundData />
                     </td>
                   </tr>

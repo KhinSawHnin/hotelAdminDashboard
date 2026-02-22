@@ -4,8 +4,8 @@ import { BiX } from "react-icons/bi";
 import { IoIosAddCircleOutline } from "react-icons/io";
 
 const PaymentCreateVoucher = ({
-  selectedIds,
-  selectedVouchers,
+  // selectedIds,
+  // selectedVouchers,
   loadingPayment,
   handleCreatePayment,
   paymentPopup,
@@ -15,10 +15,11 @@ const PaymentCreateVoucher = ({
   errors,
   // watch,
   isSubmitting,
-
+  voucher,
 }) => {
   const { register, handleSubmit } = useReservationVoucherList();
-  
+
+  // console.log("Current Form Values:", voucher);
   return (
     <div className="fixed inset-0 lg:left-[14%] z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm ">
       <div className="bg-white rounded-lg p-2 sm:p-2 w-[95%] sm:w-[90%] md:w-[700px] max-h-[90vh] ">
@@ -40,29 +41,28 @@ const PaymentCreateVoucher = ({
                   {/* <th className="p-3">ReservationId</th> */}
                   <th className="p-3">Guest Name</th>
                   <th className="p-3">Type</th>
-                  <th className="p-3">Room No.</th>
-                  <th className="p-3 text-right">Price</th>
+                  <th className="p-3 text-right">Paid Price</th>
+                  <th className="p-3">Left Price</th>
                 </tr>
               </thead>
               <tbody>
-                {selectedVouchers
-                  .filter((v) => selectedIds.includes(v.voucherNo))
-                  .map((voucher) => (
-                    <tr
-                      key={voucher.voucherNo}
-                      className="border-b hover:bg-gray-50"
-                    >
-                      <td className="p-3">{voucher.voucherNo}</td>
-                      <td className="p-3">{voucher.date}</td>
-                      {/* <td className="p-3">{voucher.reservationId}</td> */}
-                      <td className="p-3">{voucher.guestName}</td>
-                      <td className="p-3 text-center">{voucher.type}</td>
-                      <td className="p-3 text-center">{voucher.roomNo}</td>
-                      <td className="p-3 text-right">
-                        {voucher.price.toLocaleString()}
-                      </td>
-                    </tr>
-                  ))}
+                <tr
+                  key={voucher.voucherNo}
+                  className="border-b hover:bg-gray-50"
+                >
+                  <td className="p-3">{voucher.voucherNo}</td>
+                  <td className="p-3">{voucher.date}</td>
+
+                  <td className="p-3">{voucher.guestName}</td>
+                  <td className="p-3 text-center">{voucher.type}</td>
+
+                  <td className="p-3 text-right">
+                    {voucher.paidPrice.toLocaleString()} MMK
+                  </td>
+                  <td className="p-3 text-center">
+                    {voucher.leftPrice.toLocaleString()} MMK
+                  </td>
+                </tr>
               </tbody>
             </table>
             {/* Total */}
@@ -70,13 +70,7 @@ const PaymentCreateVoucher = ({
             <div className="flex justify-end  sticky bottom-0  py-3">
               <div className="flex items-center gap-2 px-4 py-2  rounded-lg  text-sm sm:text-lg font-semibold">
                 <span>Total:</span>
-                <span>
-                  {selectedVouchers
-                    .filter((v) => selectedIds.includes(v.voucherNo))
-                    .reduce((sum, v) => sum + v.price, 0)
-                    .toLocaleString()}{" "}
-                  MMK
-                </span>
+                {(voucher.leftPrice || 0).toLocaleString()} MMK
               </div>
             </div>
           </div>
@@ -105,7 +99,8 @@ const PaymentCreateVoucher = ({
                   <div>
                     <select
                       {...register(`payments.${index}.paymentMethod`, {
-                        required: "Payment method is required", })}
+                        required: "Payment method is required",
+                      })}
                       className="w-full sm:w-[200px] h-11 rounded-lg p-2 border shadow-md"
                     >
                       <option value="">Select Method</option>
@@ -130,19 +125,19 @@ const PaymentCreateVoucher = ({
                   </label>
                   <input
                     type="number"
-                     min={0}
-                     step={1000}
+                    min={0}
+                    step={1000}
                     {...register(`payments.${index}.amount`, {
                       required: "Amount is required",
-                        valueAsNumber: true,
+                      valueAsNumber: true,
                       min: { value: 0 },
                     })}
                     placeholder="Amount"
                     onKeyDown={(e) => {
-                  if (e.key === "-" || e.key === "e") {
-                    e.preventDefault();
-                  }
-                }}
+                      if (e.key === "-" || e.key === "e") {
+                        e.preventDefault();
+                      }
+                    }}
                     className="w-full sm:w-[200px] h-11 rounded-lg p-2 border shadow-md"
                   />
 
@@ -172,9 +167,10 @@ const PaymentCreateVoucher = ({
               </div>
             )}
           </div>
-
-          {/* Note */}
-
+      
+         
+       
+ {/* Note */}
           <div className="grid grid-cols-2 gap-5 ">
             {/* Note - Full Width */}
             <div className="col-span-2 flex gap-3">

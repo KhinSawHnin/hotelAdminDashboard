@@ -39,6 +39,7 @@ const Sidebar = () => {
     // Finance submenu paths
     const financePaths = [
       "/dashboard/balance_sheet",
+      "/dashboard/new_balance_sheet",
       "/dashboard/balance_expenses",
       "/dashboard/balance_payment",
       "/dashboard/balance_refund",
@@ -96,6 +97,17 @@ const Sidebar = () => {
       name: "Balance Sheet",
       path: "/dashboard/balance_sheet",
     },
+      {
+      icon: (
+        <img
+          src={balanceSheet}
+          alt="Balance Sheet"
+          className="w-5 h-5 inline mr-2 text-red-500"
+        />
+      ),
+      name: "New Balance Sheet",
+      path: "/dashboard/new_balance_sheet",
+    },
     {
       icon: (
         <img src={expensesIcon} alt="Expenses" className="size-5 inline mr-2" />
@@ -103,6 +115,7 @@ const Sidebar = () => {
       name: "Expenses",
       path: "/dashboard/balance_expenses",
     },
+
     {
       icon: <img src={payment} alt="Refund" className="w-5 h-5 inline mr-2" />,
       name: "Income",
