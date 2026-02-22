@@ -180,20 +180,20 @@ const ReservationVoucherListTable = () => {
                       <th className="p-3">To Date Time</th>
                       {/* <th className="p-3">Days</th> */}
                       <th className="p-3">
-                        {currentReservation.stayType === "SECTION"
+                        {currentReservation?.stayType === "SECTION"
                           ? "Hours of Stay"
-                          : currentReservation.stayType === "NORMAL" ||
-                              currentReservation.stayType === "LONG"
+                          : currentReservation?.stayType === "NORMAL" ||
+                              currentReservation?.stayType === "LONG"
                             ? "Days"
                             : "Price"}
                       </th>
                       <th className="p-3">Room</th>
                       <th className="p-3">Guests</th>
                       <th className="p-3">
-                        {currentReservation.stayType === "SECTION"
+                        {currentReservation?.stayType === "SECTION"
                           ? "Price Per Section"
-                          : currentReservation.stayType === "NORMAL" ||
-                              currentReservation.stayType === "LONG"
+                          : currentReservation?.stayType === "NORMAL" ||
+                              currentReservation?.stayType === "LONG"
                             ? "Price Per Night"
                             : "Price"}
                       </th>
@@ -245,7 +245,7 @@ const ReservationVoucherListTable = () => {
                           {formatMyanmarDateTime(segment.toDateTime)}
                         </td>
                         <td className="p-4">
-                          {currentReservation.stayType === "SECTION"
+                          {currentReservation?.stayType === "SECTION"
                             ? segment.hoursOfStay
                             : segment.daysOfStay}
                         </td>

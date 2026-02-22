@@ -14,23 +14,22 @@ import useRoomDetailData from "../hooks/useRoomDetailData";
 import { formatCreatedAt, formatMyanmarDateTime, getTodayAtNoon } from "../../utils/date";
 import { changeRoomStatus, fetchRoomById } from "../../stores/roomSlice";
 import ChangePricePopup from "./ChangePricePopup";
+import ChangeRoomPopup from "./ChangeRoomPopup";
 const RoomDetail = () => {
-  const [status, setStatus] = useState("");
+
 
   // const [moveRoomChoice, setMoveRoomChoice] = useState("no");
   const [showModal, setShowModal] = useState(false);
-
+  const [status, setStatus] = useState(null);
   const handleStatusChange = () => {
     if (!status) return;
     alert(`Room status changed to: ${status}`);
   };
   const [open,setOpen]=useState(false);
   const { control } = useForm();
-  const { roomData, loading, error, dispatch, id } = useRoomDetailData();
-  const ChangeStatus = async (status) => {
-    await dispatch(changeRoomStatus({ id, status })).unwrap();
-    await dispatch(fetchRoomById({ id })).unwrap();
-  };
+  const { roomData, loading, error, dispatch, id ,changePopup,handleStatusCancel,
+    handleRoomChangePopup} = useRoomDetailData();
+
    const authData = JSON.parse(localStorage.getItem("authData") || "{}");
   return (
     <>
@@ -98,19 +97,27 @@ const RoomDetail = () => {
                             ? "text-[#00b300]"
                             : roomData?.response?.currentStatus ===
                               "NORMAL_STAY"
-                            ? "text-[#cc66ff]"
+                            ? "text-[#9A835F]"
                             : roomData?.response?.currentStatus === "LONG_STAY"
                             ? "text-[#ff6699]"
                             : roomData?.response?.currentStatus === "IN_SERVICE"
                             ? "text-[#ffb31a]"
                             :roomData?.response?.currentStatus === "BOOKING" 
-                            ? "text-[#66ccff]"
-                            : "text-gray-400"
+                                    ? "text-[#0600b3]"
+                                    :roomData?.response?.currentStatus ==="STAYING_IN_SERVICE"? "text-[#a400b3]"
+                            : "text-black"
                         }`}
                       >
-                        {roomData?.response?.currentStatus}
+                        {roomData?.response?.currentStatus === "STAYING_IN_SERVICE" ? "MAKEUP" : roomData?.response?.currentStatus}
                       </span>
-                    </div>
+                      </div>
+                      
+                      <div className="flex justify-between py-2">
+                        <span className="text-gray-700 font-medium ">
+                          Last InService Staff
+                        </span>
+                        <span className="text-gray-900 ">{ roomData?.response?.lastInServiceStaff?  roomData?.response?.lastInServiceStaff : 'None'}</span>
+                        </div>
                   </div>
                 </div>
               </div>
@@ -188,13 +195,29 @@ const RoomDetail = () => {
                 Change Room Status
               </h2>
             </div>
-            <div className="flex  px-6 gap-4 pb-6">
+            <div className="flex  px-6 gap-10 pb-6">
               <button onClick={()=>setOpen(true)} className="bg-regal-pink text-white px-3 py-1 rounded-lg">
                 Change Price
-              </button>
-              {open && <ChangePricePopup setOpen={setOpen}/>}
-
-              {(roomData?.response?.currentStatus === "AVAILABLE" ||
+                    </button>
+                    <div className="flex gap-4">
+                    {open && <ChangePricePopup setOpen={setOpen} />}
+                    <select name="" id=""
+                      defaultValue={roomData?.response?.currentStatus}
+                      onChange={(e) => setStatus(e.target.value)} className="border rounded-md border-red-800">
+                      <option value="AVAILABLE" className="">AVAILABLE</option>
+                      <option value="IN_SERVICE" className="">INSERVICE</option>
+                      <option value="STAYING_IN_SERVICE" className="">MAKEUP</option>
+                    </select>
+                   <button
+                  
+                  className= "text-white bg-[#ffb31a] px-3 py-1 rounded-lg"
+                    onClick={handleRoomChangePopup}
+                    >Change Room Status</button>
+                    {changePopup.isOpen && (
+                        <ChangeRoomPopup currentStatus={roomData?.response?.currentStatus} futureStatus={status ? status : roomData?.response?.currentStatus} close={ handleStatusCancel} />
+                      )}
+                      </div>
+              {/*{(roomData?.response?.currentStatus === "AVAILABLE" ||
                 roomData?.response?.currentStatus === "IN_SERVICE") && (
                 <button
                   onClick={() =>
@@ -216,7 +239,7 @@ const RoomDetail = () => {
                     ? "Mark as Available"
                     : "None"}{" "}
                 </button>
-              )}
+              )}*/}
             </div>
             </div>
             )}
