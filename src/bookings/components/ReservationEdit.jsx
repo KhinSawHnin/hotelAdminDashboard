@@ -30,6 +30,11 @@ const ReservationEdit = () => {
      extraPrice
   } = useEditReservation();
   // console.log("current reservation",currentReservation)
+const stayTypeTextColor = {
+  NORMAL: "text-[#cc66ff]", // Purple
+  LONG: "text-red-600",     // Red
+  SECTION: "text-[#ffb31a]",// Orange
+};
   
   const roomName = currentReservation?.roomDetails
     ? `${currentReservation.roomDetails.no} (${currentReservation.roomDetails.floor}) - ${currentReservation.roomDetails.basePrice} MMK`
@@ -52,6 +57,11 @@ const ReservationEdit = () => {
         <span className="text-gray-500 ">
           {currentReservation?.guestDetails?.name || "None"}
         </span>
+         <MdKeyboardDoubleArrowRight className="text-gray-500 size-6" />
+    <span className={`${stayTypeTextColor[currentReservation?.stayType] || "text-gray-500"} text-lg`}>
+  {currentReservation?.stayType || "None"}
+</span>
+
       </div>
 
       <div className="p-4 sm:p-4 md:p-6 lg:p-3 mt-3 w-full flex flex-col md:mt-3 xl:mt-0 xl:pt-0 xl:p-0">
@@ -129,38 +139,7 @@ const ReservationEdit = () => {
                 </div>
               </div>
 
-              {/* stayType */}
-              <div className="flex flex-col sm:flex-row sm:items-center gap-4">
-                <label className="w-40 text-gray-700">Stay Type</label>
-                {/* <div className="flex flex-col">
-                  <select
-                    {...register("stayType", {
-                      required: "Type is required",
-                    })}
-                    defaultValue={currentReservation?.stayType}
-                    className="w-[202px] h-11   rounded-lg p-2 shadow-md border border-gray-200 focus:ring-2 focus:ring-red-300"
-                  >
-                    <option value="">Select Stay Type</option>
-                    <option value="SECTION">SECTION</option>
-                    <option value="NORMAL">NORMAL</option>
-                    <option value="LONG">LONG STAY</option>
-                  </select>
-                  {errors.stayType && (
-                    <span className="text-red-600 text-sm">
-                      {errors.stayType.message}
-                    </span>
-                  )}
-                </div> */}
-                <div className="flex flex-col">
-                  <input
-                    type="text"
-                    disabled
-                   value={stayType}
-                    className="w-[202px] h-11 rounded-lg p-2 shadow-md border border-gray-200 focus:ring-2 focus:ring-red-300"
-                    readOnly
-                  />
-                </div>
-              </div>
+            
 
               {/* No. of Guest */}
 
@@ -229,6 +208,7 @@ const ReservationEdit = () => {
                   />
                 </div>
               </div>
+              {stayType !== "LONG" && 
               <div className="flex flex-col sm:flex-row sm:items-center gap-4">
                 <label className="w-40 text-gray-700">Check Out Date</label>
                 {/* Check-out  Date */}
@@ -293,11 +273,80 @@ const ReservationEdit = () => {
                     <FaRegCalendarAlt className="absolute right-3 top-3 text-gray-500" />
                   </div>
                 </div>
+              </div>}
+
+              {/* Update Date Time */}
+              {/* {stayType!=="SECTION" && 
+               <div className="flex flex-col sm:flex-row sm:items-center gap-4">
+                <label className="w-40 text-gray-700">Update Date Time</label>
+                <div className="relative">
+                  <div className="relative">
+                    <Controller
+                      name="updateDateTime"
+                      control={control}
+                    
+                     
+                      render={({ field }) => (
+                        <DatePicker
+                          placeholderText="Select Date & Time"
+                          selected={field.value ? new Date(field.value) : null}
+                          onChange={(date) =>
+                            field.onChange(date ? getDateTime(date) : null)
+                          }
+                          showTimeSelect
+                          showTimeSelectSide 
+                         timeFormat="hh:mm aa"
+                          timeIntervals={15} 
+                          dateFormat="yyyy-MM-dd hh:mm aa"
+                           minDate={new Date()}
+                          className="w-[202px] h-11 rounded-lg p-2 shadow-md border border-gray-200 
+                                           focus:ring-2 focus:ring-red-300"
+                        />
+                      )}
+                    />
+
+                    <FaRegCalendarAlt className="absolute right-3 top-3 text-gray-500" />
+                  </div>
+                </div>
               </div>
+              } */}
+              
             </div>
 
             {/* RIGHT COLUMN */}
             <div className="flex flex-col gap-6 ">
+                {/* stayType */}
+              <div className="flex flex-col sm:flex-row sm:items-center gap-4">
+                <label className="w-40 text-gray-700">Stay Type</label>
+                {/* <div className="flex flex-col">
+                  <select
+                    {...register("stayType", {
+                      required: "Type is required",
+                    })}
+                    defaultValue={currentReservation?.stayType}
+                    className="w-[202px] h-11   rounded-lg p-2 shadow-md border border-gray-200 focus:ring-2 focus:ring-red-300"
+                  >
+                    <option value="">Select Stay Type</option>
+                    <option value="SECTION">SECTION</option>
+                    <option value="NORMAL">NORMAL</option>
+                    <option value="LONG">LONG STAY</option>
+                  </select>
+                  {errors.stayType && (
+                    <span className="text-red-600 text-sm">
+                      {errors.stayType.message}
+                    </span>
+                  )}
+                </div> */}
+                <div className="flex flex-col">
+                  <input
+                    type="text"
+                    disabled
+                   value={stayType}
+                    className="w-[202px] h-11 rounded-lg p-2 shadow-md border border-gray-200 focus:ring-2 focus:ring-red-300"
+                    readOnly
+                  />
+                </div>
+              </div>
               {/* Current Rooms */}
               <div className="flex flex-col gap-6 ">
                 <div className="flex flex-col sm:flex-row sm:items-center gap-4">
@@ -314,6 +363,7 @@ const ReservationEdit = () => {
                 </div>
               </div>
               {/* Available Rooms */}
+              {stayType !== "SECTION" &&
               <div className="flex flex-col sm:flex-row sm:items-center gap-4">
                 <label className="w-40 text-gray-700 mb-2">New Change Room</label>
                 <div className="flex flex-col">
@@ -391,6 +441,7 @@ const ReservationEdit = () => {
                   /> */}
                 </div>
               </div>
+              }
 
               {/*Discount */}
               {/* <div className="flex flex-col sm:flex-row sm:items-center gap-4">
@@ -433,7 +484,7 @@ const ReservationEdit = () => {
                 </div>
               </div>
               {/* Extra price */}
-              {stayType !== "LONG" && (
+              {/* {stayType !== "LONG" && (
                 <div className="flex flex-col sm:flex-row sm:items-center gap-4">
                 <label className="w-40 text-gray-700">Extra Price</label>
 
@@ -453,7 +504,7 @@ const ReservationEdit = () => {
                   className="w-[202px] h-11   rounded-lg p-2 shadow-md border border-gray-200 focus:ring-2 focus:ring-red-300"
                 />
               </div>
-              )}
+              )} */}
 
               {/* Amount*/}
               <div className="flex flex-col sm:flex-row sm:items-center gap-4">

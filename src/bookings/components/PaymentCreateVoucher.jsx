@@ -19,7 +19,7 @@ const PaymentCreateVoucher = ({
 }) => {
   const { register, handleSubmit } = useReservationVoucherList();
 
-  console.log("Current Form Values:", voucher);
+  // console.log("Current Form Values:", voucher);
   return (
     <div className="fixed inset-0 lg:left-[14%] z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm ">
       <div className="bg-white rounded-lg p-2 sm:p-2 w-[95%] sm:w-[90%] md:w-[700px] max-h-[90vh] ">

@@ -5,11 +5,7 @@ import { ImSpinner3 } from "react-icons/im";
 import NotFoundData from "../../common/components/NotFoundData";
 import PaymentCreateVoucher from "./PaymentCreateVoucher";
 import Pagination from "../../common/components/Pagination";
-import {
- 
-  HiOutlineCreditCard,
- 
-} from "react-icons/hi2";
+import { HiOutlineCreditCard } from "react-icons/hi2";
 import { LiaListAlt } from "react-icons/lia";
 
 import { HiOutlineTicket } from "react-icons/hi";
@@ -40,14 +36,11 @@ const ReservationVoucherListTable = () => {
     handleAddVoucherCancel,
     handelAddVoucher,
     addVoucherPopup,
-  
-   
   } = useReservationVoucherList(currentReservation);
 
   // console.log("financeData",financeData)
-    // console.log("segment",staySegments)
-    // console.log("Active:", activeStatus);
-
+  // console.log("segment",staySegments)
+  // console.log("Active:", activeStatus);
 
   const authData = JSON.parse(localStorage.getItem("authData") || "{}");
 
@@ -74,8 +67,7 @@ const ReservationVoucherListTable = () => {
         <div className="flex justify-between items-start  w-full">
           {/* Tabs */}
           <div className="flex items-center gap-4">
-
-               {/* stay */}
+            {/* stay */}
             <button
               onClick={() => setActiveStatus("Stay")}
               //               onClick={() => {
@@ -93,7 +85,7 @@ const ReservationVoucherListTable = () => {
               } `}
             >
               <LiaListAlt className="w-5 h-5" />
-             Stay Segment List 
+              Stay Segment List
             </button>
             {/* Unpaid */}
             <button
@@ -112,7 +104,7 @@ const ReservationVoucherListTable = () => {
                   : "text-gray-500 hover:text-[#C39596]"
               } `}
             >
-              <IoIosListBox  className="w-5 h-5" />
+              <IoIosListBox className="w-5 h-5" />
               Voucher List
             </button>
 
@@ -175,120 +167,130 @@ const ReservationVoucherListTable = () => {
         </div>
 
         {/* voucher popup */}
-     
 
         <div className=" w-full  py-6">
           <div className="overflow-x-auto shadow-md rounded  bg-white">
             <table className="w-full text-sm table-auto border-collapse  rounded-lg ">
-           
               <thead>
-  <tr className="bg-regal-pink opacity-80 text-white text-left">
+                <tr className="bg-regal-pink opacity-80 text-white text-left">
+                  {activeStatus === "Stay" ? (
+                    <>
+                      {/* <th className="p-3">No</th> */}
+                      <th className="p-3">From Date Time</th>
+                      <th className="p-3">To Date Time</th>
+                      {/* <th className="p-3">Days</th> */}
+                      <th className="p-3">
+                        {currentReservation.stayType === "SECTION"
+                          ? "Hours of Stay"
+                          : currentReservation.stayType === "NORMAL" ||
+                              currentReservation.stayType === "LONG"
+                            ? "Days"
+                            : "Price"}
+                      </th>
+                      <th className="p-3">Room</th>
+                      <th className="p-3">Guests</th>
+                      <th className="p-3">
+                        {currentReservation.stayType === "SECTION"
+                          ? "Price Per Section"
+                          : currentReservation.stayType === "NORMAL" ||
+                              currentReservation.stayType === "LONG"
+                            ? "Price Per Night"
+                            : "Price"}
+                      </th>
+                      <th className="p-3">Total Price</th>
+                    </>
+                  ) : (
+                    <>
+                      <th className="px-4"></th>
+                      <th className="p-3">Payment Type</th>
+                      <th className="p-3">Date</th>
+                      <th className="p-3">Guest Name</th>
+                      <th className="p-3">Discount</th>
 
-    {activeStatus === "Stay" ? (
-      <>
-        {/* <th className="p-3">No</th> */}
-        <th className="p-3">From Date</th>
-        <th className="p-3">To Date</th>
-        <th className="p-3">Days</th>
-        <th className="p-3">Room</th>
-        <th className="p-3">Guests</th>
-        <th className="p-3">Price</th>
-        <th className="p-3">Total Price</th>
-      </>
-    ) : (
-      <>
-        <th className="px-4"></th>
-        <th className="p-3">
-          Payment Type
-        </th>
-        <th className="p-3">
-          Date
-        </th>
-        <th className="p-3">
-          Guest Name
-        </th>
-        <th className="p-3">
-          Discount
-        </th>
-       
-        <th className="p-3">Paid Price</th>
-         <th className="p-3">
-          {activeStatus === "Unpaid" ? "Left Price" : ""}
-        </th>
-        <th className="p-3">
-          {activeStatus === "Unpaid" ? "Action" : "Payment Refund"}
-        </th>
-        {activeStatus === "Paid" && <th className="p-3">Action</th>}
-      </>
-    )}
-
-  </tr>
-</thead>
-<tbody>
-  {loading ? (
-    <tr>
-      <td colSpan="8" className="py-10 text-center">
-        <ImSpinner3 className="size-12 animate-spin mx-auto text-[#C51114BD]" />
-      </td>
-    </tr>
-  ) : activeStatus === "Stay" ? (
-    staySegments?.length > 0 ? (
-      staySegments.map((segment) => (
-        <tr key={segment.id} className="hover:bg-gray-100 h-[50px] text-black">
-          {/* <td className="p-3">{idx + 1}</td> */}
-          <td className="p-4">
-            {formatMyanmarDateTime(segment.fromDateTime)}
-          </td>
-          <td className="p-4">
-            {formatMyanmarDateTime(segment.toDateTime)}
-          </td>
-          <td className="p-4">{segment.daysOfStay}</td>
-          <td className="p-4">{segment.roomId}</td>
-          <td className="p-4">{segment.noOfGuests}</td>
-          <td className="p-4">{segment.pricePerUnit} MMK</td>
-          <td className="p-4 font-semibold">
-            {segment.totalPrice} MMK
-          </td>
-        </tr>
-      ))
-    ) : (
-      <tr>
-        <td colSpan="8" className="py-5 text-center">
-          <NotFoundData />
-        </td>
-      </tr>
-    )
-  ) : financeData?.length > 0 ? (
-    financeData.map((voucher, idx) => (
-      <ReservationVoucherListRow
-        voucher={voucher}
-        key={idx}
-        idx={idx}
-        no={page * size + idx + 1}
-        selectedIds={selectedIds}
-        handleCheckboxChange={handleCheckboxChange}
-        activeStatus={activeStatus}
-        authData={authData}
-        handleUpdateVoucherPopup={handleUpdateVoucherPopup}
-        currentReservation={currentReservation}
-        updateVoucherPopup={updateVoucherPopup}
-        handleUpdateVoucher={handleUpdateVoucher}
-        handleUpdateVoucherCancel={handleUpdateVoucherCancel}
-        handlePaymentClick={handlePaymentClick}
-       
-      />
-    ))
-  ) : (
-    <tr>
-      <td colSpan="11" className="py-5 text-center">
-        <NotFoundData />
-      </td>
-    </tr>
-  )}
-</tbody>
-
-
-             
+                      <th className="p-3">Paid Price</th>
+                      <th className="p-3">
+                        {activeStatus === "Unpaid" ? "Left Price" : ""}
+                      </th>
+                      <th className="p-3">
+                        {activeStatus === "Unpaid"
+                          ? "Action"
+                          : "Payment Refund"}
+                      </th>
+                      {activeStatus === "Paid" && (
+                        <th className="p-3">Action</th>
+                      )}
+                    </>
+                  )}
+                </tr>
+              </thead>
+              <tbody>
+                {loading ? (
+                  <tr>
+                    <td colSpan="8" className="py-10 text-center">
+                      <ImSpinner3 className="size-12 animate-spin mx-auto text-[#C51114BD]" />
+                    </td>
+                  </tr>
+                ) : activeStatus === "Stay" ? (
+                  staySegments?.length > 0 ? (
+                    staySegments.map((segment) => (
+                      <tr
+                        key={segment.id}
+                        className="hover:bg-gray-100 h-[50px] text-black"
+                      >
+                        {/* <td className="p-3">{idx + 1}</td> */}
+                        <td className="p-4">
+                          {formatMyanmarDateTime(segment.fromDateTime)}
+                        </td>
+                        <td className="p-4">
+                          {formatMyanmarDateTime(segment.toDateTime)}
+                        </td>
+                        <td className="p-4">
+                          {currentReservation.stayType === "SECTION"
+                            ? segment.hoursOfStay
+                            : segment.daysOfStay}
+                        </td>
+                        <td className="p-4">{segment.roomId}</td>
+                        <td className="p-4">{segment.noOfGuests}</td>
+                        <td className="p-4">{segment.pricePerUnit} MMK</td>
+                        <td className="p-4 font-semibold">
+                          {segment.totalPrice} MMK
+                        </td>
+                      </tr>
+                    ))
+                  ) : (
+                    <tr>
+                      <td colSpan="8" className="py-5 text-center">
+                        <NotFoundData />
+                      </td>
+                    </tr>
+                  )
+                ) : financeData?.length > 0 ? (
+                  financeData.map((voucher, idx) => (
+                    <ReservationVoucherListRow
+                      voucher={voucher}
+                      key={idx}
+                      idx={idx}
+                      no={page * size + idx + 1}
+                      selectedIds={selectedIds}
+                      handleCheckboxChange={handleCheckboxChange}
+                      activeStatus={activeStatus}
+                      authData={authData}
+                      handleUpdateVoucherPopup={handleUpdateVoucherPopup}
+                      currentReservation={currentReservation}
+                      updateVoucherPopup={updateVoucherPopup}
+                      handleUpdateVoucher={handleUpdateVoucher}
+                      handleUpdateVoucherCancel={handleUpdateVoucherCancel}
+                      handlePaymentClick={handlePaymentClick}
+                    />
+                  ))
+                ) : (
+                  <tr>
+                    <td colSpan="11" className="py-5 text-center">
+                      <NotFoundData />
+                    </td>
+                  </tr>
+                )}
+              </tbody>
             </table>
           </div>
         </div>

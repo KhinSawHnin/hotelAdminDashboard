@@ -229,6 +229,7 @@ import { createReservation } from "../../stores/reservationSlice";
 // import { useGuestList } from "../../guests/hooks/useGuestList";
 import { fetchPricingAmount } from "../../stores/financeSlice";
 import { guestStatus } from "../../stores/guestSlice";
+import { getDateTime } from "../../utils/date";
 
 //  helpers
 export const getHours = (checkIn, checkOut) => {
@@ -401,6 +402,42 @@ export const useCreateReservation = (onSuccess) => {
     });
     setMessage("");
   }, []);
+
+
+  //Section auto fill
+useEffect(() => {
+  if (!checkIn) return;
+
+  if (stayType === "SECTION") {
+    const start = new Date(checkIn);
+
+    // Add 3 hours
+    const checkOutDate = new Date(start.getTime() + 3 * 60 * 60 * 1000);
+
+    console.log("checkOutDate", checkOutDate);
+
+    // Format as local YYYY-MM-DDTHH:MM for <input type="datetime-local">
+    // const yyyy = checkOutDate.getFullYear();
+    // const mm = String(checkOutDate.getMonth() + 1).padStart(2, "0");
+    // const dd = String(checkOutDate.getDate()).padStart(2, "0");
+    // const hh = String(checkOutDate.getHours()).padStart(2, "0");
+    // const min = String(checkOutDate.getMinutes()).padStart(2, "0");
+
+    // const formatted = `${yyyy}-${mm}-${dd}T${hh}:${min}`;
+  const formatted = getDateTime(checkOutDate);
+
+    setValue("checkOutDateTime", formatted);
+
+    const diffHr = (checkOutDate - start) / (1000 * 60 * 60);
+    console.log("Hours difference:", diffHr); // should always be 3
+  }
+
+  // NORMAL → user selects manually
+}, [checkIn, stayType, setValue]);
+
+
+
+
 
   //  pricing API call
 
