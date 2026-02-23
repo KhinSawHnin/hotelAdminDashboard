@@ -15,12 +15,13 @@ import { IoCloudyNightOutline } from "react-icons/io5";
 import { BsCash } from "react-icons/bs";
 import { MdOutlineBedroomParent } from "react-icons/md";
 const Dashboard = () => {
-  const [selectedRoom, setSelectedRoom] = useState(null);
-  const { dashboardList, loading, data, options, changeRoomPopup, roomPopup } =
+
+  const { dashboardList, loading, data, options, selectedRoom, changeRoomPopup, roomPopup, changeRoomCancel } =
     useDashboard();
-   
+   console.log("selected room",selectedRoom?.id )
+      console.log("selected room",  selectedRoom?.status)
   const authData = JSON.parse(localStorage.getItem("authData") || "{}");
-  // console.log("dashboard", dashboardList);
+   console.log("dashboard", authData);
   const floors = {
     fourth: "4th Floor",
     fifth: "5th Floor",
@@ -33,7 +34,7 @@ const Dashboard = () => {
     dashboardList?.rooms?.normalStayRooms +
     dashboardList?.rooms?.sectionRooms +
     dashboardList?.rooms?.serviceRooms;
-  console.log("dashboard",dashboardList)
+
   return (
     <div className="m-5 xs:m-0 sm:m-5">
       <div
@@ -255,24 +256,25 @@ const Dashboard = () => {
                             type="button"
                             className="w-full"
                             onClick={() => {
-                              if (r.currentStatus === "IN_SERVICE" ) {
-                                setSelectedRoom({
-                                  id: r.no,
-                                  status: "AVAILABLE",
-                                });
-                                changeRoomPopup();
+                              if (r.currentStatus === "IN_SERVICE" || r.currentStatus === "STAYING_IN_SERVICE" ) {
+                              changeRoomPopup(r);
+                             
+                                
                               }
                             }}
                             key={r.no}
                           >
                             {r.no}
                           </button>
-                          {(roomPopup.isOpen && authData?.response?.role == "STAFF")   && (
+                          {roomPopup.isOpen &&
+                            (authData?.response?.role === "STAFF" ||
+                            authData?.response?.role === "ADMIN") &&
+                            selectedRoom && (
                             <ChangeRoomPopup
-                              status={selectedRoom.status}
-                              id={selectedRoom.id}
-                              close={roomPopup.close}
-                            />
+                              futureStatus={selectedRoom?.status}
+                              id={selectedRoom?.id}
+                              close={changeRoomCancel}
+                            /> 
                           )}
                         </div>
                         // </Link>

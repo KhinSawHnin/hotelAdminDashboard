@@ -17,16 +17,10 @@ import ChangePricePopup from "./ChangePricePopup";
 import ChangeRoomPopup from "./ChangeRoomPopup";
 const RoomDetail = () => {
 
-
-  // const [moveRoomChoice, setMoveRoomChoice] = useState("no");
-  const [showModal, setShowModal] = useState(false);
   const [status, setStatus] = useState(null);
-  const handleStatusChange = () => {
-    if (!status) return;
-    alert(`Room status changed to: ${status}`);
-  };
+
   const [open,setOpen]=useState(false);
-  const { control } = useForm();
+
   const { roomData, loading, error, dispatch, id ,changePopup,handleStatusCancel,
     handleRoomChangePopup} = useRoomDetailData();
 
@@ -192,7 +186,7 @@ const RoomDetail = () => {
             <div>
             <div className="px-6">
               <h2 className="text-base   text-red-600 border-l-4 border-red-400 pl-2 mb-8 ">
-                Change Room Status
+                Change Price & Room Status
               </h2>
             </div>
             <div className="flex  px-6 gap-10 pb-6">
@@ -214,7 +208,7 @@ const RoomDetail = () => {
                     onClick={handleRoomChangePopup}
                     >Change Room Status</button>
                     {changePopup.isOpen && (
-                        <ChangeRoomPopup currentStatus={roomData?.response?.currentStatus} futureStatus={status ? status : roomData?.response?.currentStatus} close={ handleStatusCancel} />
+                        <ChangeRoomPopup id={id} currentStatus={roomData?.response?.currentStatus} futureStatus={status ? status : roomData?.response?.currentStatus} close={ handleStatusCancel} />
                       )}
                       </div>
               {/*{(roomData?.response?.currentStatus === "AVAILABLE" ||

@@ -39,7 +39,7 @@ useEffect(()=>{
       },
     ],
   };
-
+  const [selectedRoom, setSelectedRoom] = useState(null);
   const options = {
     cutout: "50%", // This makes it a donut instead of a pie
     radius: 100,
@@ -76,18 +76,26 @@ useEffect(()=>{
       },
     },
   };
-const changeRoomPopup=async(status,id)=>{
+const changeRoomPopup=async(r)=>{
+  setSelectedRoom({
+    id:r.no,
+    status:"AVAILABLE"
+  })
  roomPopup.open()
+}
+const changeRoomCancel=async()=>{
+  roomPopup.close()
 }
  
   return{
     dashboardList,
     loading,
     data, options,
-   
+  selectedRoom,
     open,
     changeRoomPopup,
-    roomPopup
+    roomPopup,
+    changeRoomCancel
   }
 }
 
