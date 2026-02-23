@@ -105,7 +105,7 @@ const Sidebar = () => {
           className="w-5 h-5 inline mr-2 text-red-500"
         />
       ),
-      name: "New Balance Sheet",
+      name: "Balance Report",
       path: "/dashboard/new_balance_sheet",
     },
     {

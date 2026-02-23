@@ -5,11 +5,11 @@ import { useDispatch } from 'react-redux';
 
 import { fetchRoomById } from '../../stores/roomSlice';
 import { useNavigate, useParams } from 'react-router-dom';
-const ChangeRoomPopup = ({currentStatus,futureStatus,close}) => {
+const ChangeRoomPopup = ({currentStatus,futureStatus,close,id}) => {
   const dispatch = useDispatch()
   const navigate=useNavigate()
   console.log("status check",futureStatus)
-  const {id}=useParams()
+
   const ChangeStatus = async (status) => {
     await dispatch(changeRoomStatus({ id, status })).unwrap();
     await dispatch(fetchRoomById({ id })).unwrap();
